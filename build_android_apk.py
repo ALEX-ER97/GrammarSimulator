@@ -34,8 +34,8 @@ OUT_APK = os.path.join(ROOT, "app", "GrammarSimulator.apk")
 MANIFEST_XML = """<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.rajkumar.grammarsimulator"
-    android:versionCode="15"
-    android:versionName="2.4.3">
+    android:versionCode="16"
+    android:versionName="2.4.4">
 
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -217,8 +217,8 @@ public class ApkFileProvider extends ContentProvider {
         Context ctx = getContext();
         if (ctx == null || uri == null) return null;
         String path = uri.getPath();
-        if ("/updates/GrammarSimulator-update.apk".equals(path)) {
-            return new File(new File(ctx.getFilesDir(), "updates"), "GrammarSimulator-update.apk");
+        if (path != null && path.startsWith("/updates/") && path.endsWith(".apk") && !path.contains("..")) {
+            return new File(new File(ctx.getFilesDir(), "updates"), path.substring("/updates/".length()));
         }
         if ("/shared/GrammarSimulator.apk".equals(path)) {
             File f = new File(new File(ctx.getFilesDir(), "shared"), "GrammarSimulator.apk");
@@ -301,7 +301,10 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.RectF;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
@@ -319,6 +322,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
 import android.view.animation.AccelerateDecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 import android.view.animation.OvershootInterpolator;
 import android.webkit.DownloadListener;
 import android.webkit.JavascriptInterface;
@@ -358,6 +362,7 @@ import java.util.Locale;
 public class MainActivity extends Activity {
     private static final int FILE_CHOOSER_REQ = 1001;
     private static final int NOTIF_PERM_REQ = 1002;
+    private static final int UNKNOWN_SOURCES_REQ = 1003;
     private WebView webView;
     private FrameLayout splashOverlay;
     private View splashProgressFill;
@@ -365,6 +370,34 @@ public class MainActivity extends Activity {
     private boolean minSplashDone = false;
     private boolean webAppReady = false;
     private boolean splashHidden = false;
+    private File pendingInstallApkFile = null;
+    private volatile boolean updateDownloading = false;
+
+    private static class OrbitalArcView extends View {
+        private final Paint arcPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF oval = new RectF();
+        private final float sweepDeg;
+        private final float strokePx;
+
+        OrbitalArcView(Context ctx, int color, float strokePx, float sweepDeg) {
+            super(ctx);
+            this.strokePx = strokePx;
+            this.sweepDeg = sweepDeg;
+            arcPaint.setStyle(Paint.Style.STROKE);
+            arcPaint.setStrokeCap(Paint.Cap.ROUND);
+            arcPaint.setStrokeWidth(strokePx);
+            arcPaint.setColor(color);
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            float pad = strokePx + 4f;
+            oval.set(pad, pad, getWidth() - pad, getHeight() - pad);
+            canvas.drawArc(oval, 0f, sweepDeg, false, arcPaint);
+            canvas.drawArc(oval, 180f, sweepDeg * 0.65f, false, arcPaint);
+        }
+    }
     private ValueCallback<Uri[]> filePathCallback;
     private TextToSpeech tts;
     private boolean ttsReady = false;
@@ -469,18 +502,31 @@ public class MainActivity extends Activity {
         throw new Exception("Too many redirects");
     }
 
+    private File getCachedUpdateFile(int versionCode) {
+        File dir = new File(getFilesDir(), "updates");
+        if (!dir.exists()) dir.mkdirs();
+        String fname = versionCode > 0 ? ("GrammarSimulator-update-v" + versionCode + ".apk") : "GrammarSimulator-update.apk";
+        return new File(dir, fname);
+    }
+
     private void launchApkInstaller(File apkFile) {
         if (apkFile == null || !apkFile.exists()) return;
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !getPackageManager().canRequestPackageInstalls()) {
-            Toast.makeText(MainActivity.this, "Please allow 'Install unknown apps' for GrammarSimulator, then tap Install again.", Toast.LENGTH_LONG).show();
+            pendingInstallApkFile = apkFile;
+            runOnUiThread(() -> {
+                if (webView != null) {
+                    webView.evaluateJavascript("window.__onAppUpdatePermissionNeeded && window.__onAppUpdatePermissionNeeded()", null);
+                }
+                Toast.makeText(MainActivity.this, "Allow 'Install unknown apps' once — installer will open automatically right after!", Toast.LENGTH_LONG).show();
+            });
             try {
                 Intent permIt = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()));
-                permIt.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                startActivity(permIt);
+                startActivityForResult(permIt, UNKNOWN_SOURCES_REQ);
             } catch (Exception ignored) {}
             return;
         }
-        Uri apkUri = Uri.parse("content://" + ApkFileProvider.AUTHORITY + "/updates/GrammarSimulator-update.apk");
+        pendingInstallApkFile = null;
+        Uri apkUri = Uri.parse("content://" + ApkFileProvider.AUTHORITY + "/updates/" + apkFile.getName());
         Intent installIt = new Intent(Intent.ACTION_VIEW);
         installIt.setDataAndType(apkUri, "application/vnd.android.package-archive");
         installIt.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -706,13 +752,13 @@ public class MainActivity extends Activity {
         public String getAppVersionInfo() {
             try {
                 JSONObject o = new JSONObject();
-                o.put("versionCode", 15);
-                o.put("versionName", "2.4.3");
+                o.put("versionCode", 16);
+                o.put("versionName", "2.4.4");
                 o.put("isNativeApk", true);
                 o.put("repo", "ALEX-ER97/GrammarSimulator");
                 return o.toString();
             } catch (Exception e) {
-                return "{\\"versionCode\\":15,\\"versionName\\":\\"2.4.3\\",\\"isNativeApk\\":true}";
+                return "{\\"versionCode\\":16,\\"versionName\\":\\"2.4.4\\",\\"isNativeApk\\":true}";
             }
         }
 
@@ -790,7 +836,7 @@ public class MainActivity extends Activity {
                                         String html = "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
                                             + "<title>GrammarSimulator APK Share</title>"
                                             + "<style>body{font-family:sans-serif;background:#0b2152;color:#fff;text-align:center;padding:32px 16px;} .card{max-width:420px;margin:auto;background:#fff;color:#0f172a;padding:24px;border-radius:18px;} .btn{display:inline-block;margin-top:16px;padding:14px 24px;border-radius:999px;background:#16a34a;color:#fff;font-weight:800;text-decoration:none;font-size:1.05rem;}</style></head>"
-                                            + "<body><div class='card'><h2>GrammarSimulator v2.4.3</h2><p>Offline English + हिंदी Grammar, 87k+ Vocab &amp; GK<br><b>Developer: RAJ KUMAR</b></p>"
+                                            + "<body><div class='card'><h2>GrammarSimulator v2.4.4</h2><p>Offline English + हिंदी Grammar, 87k+ Vocab &amp; GK<br><b>Developer: RAJ KUMAR</b></p>"
                                             + "<p>APK Size: " + sizeStr + "</p>"
                                             + "<a class='btn' href='/GrammarSimulator.apk'>Download GrammarSimulator.apk</a>"
                                             + "</div></body></html>";
@@ -869,15 +915,44 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public boolean isUpdateDownloaded(final int targetVersion) {
+            File f = getCachedUpdateFile(targetVersion);
+            return f.exists() && f.length() > 500000L;
+        }
+
+        @JavascriptInterface
+        public boolean installDownloadedUpdate(final int targetVersion) {
+            final File f = getCachedUpdateFile(targetVersion);
+            if (!f.exists() || f.length() <= 500000L) return false;
+            runOnUiThread(() -> launchApkInstaller(f));
+            return true;
+        }
+
+        @JavascriptInterface
         public void downloadAndInstallUpdate(final String apkUrl) {
+            downloadAndInstallUpdateVersion(apkUrl, 0);
+        }
+
+        @JavascriptInterface
+        public void downloadAndInstallUpdateVersion(final String apkUrl, final int targetVersion) {
+            if (updateDownloading) return;
+            final File cachedApk = getCachedUpdateFile(targetVersion);
+            if (cachedApk.exists() && cachedApk.length() > 500000L) {
+                runOnUiThread(() -> {
+                    if (webView != null) {
+                        webView.evaluateJavascript("window.__onAppUpdateDownloadProgress && window.__onAppUpdateDownloadProgress(100)", null);
+                        webView.evaluateJavascript("window.__onAppUpdateDownloadDone && window.__onAppUpdateDownloadDone(true,'CACHED')", null);
+                    }
+                    launchApkInstaller(cachedApk);
+                });
+                return;
+            }
+            updateDownloading = true;
             Thread t = new Thread(() -> {
                 HttpURLConnection conn = null;
                 try {
                     if (apkUrl == null || apkUrl.trim().isEmpty()) throw new Exception("Missing APK URL");
-                    File dir = new File(getFilesDir(), "updates");
-                    if (!dir.exists()) dir.mkdirs();
-                    File tmp = new File(dir, "GrammarSimulator-update.apk.tmp");
-                    File finalApk = new File(dir, "GrammarSimulator-update.apk");
+                    File tmp = new File(cachedApk.getParentFile(), cachedApk.getName() + ".tmp");
 
                     conn = openFollowingRedirects(apkUrl.trim());
                     int code = conn.getResponseCode();
@@ -903,14 +978,16 @@ public class MainActivity extends Activity {
                             }
                         }
                     }
-                    if (readBytes < 50000) throw new Exception("Downloaded file too small");
-                    if (finalApk.exists()) finalApk.delete();
-                    if (!tmp.renameTo(finalApk)) copyStreamToFile(tmp, finalApk);
+                    if (readBytes < 500000L) throw new Exception("Downloaded file too small");
+                    if (cachedApk.exists()) cachedApk.delete();
+                    if (!tmp.renameTo(cachedApk)) copyStreamToFile(tmp, cachedApk);
                     runOnUiThread(() -> {
+                        updateDownloading = false;
                         if (webView != null) webView.evaluateJavascript("window.__onAppUpdateDownloadDone && window.__onAppUpdateDownloadDone(true,'OK')", null);
-                        launchApkInstaller(finalApk);
+                        launchApkInstaller(cachedApk);
                     });
                 } catch (Exception e) {
+                    updateDownloading = false;
                     final String errQ = JSONObject.quote(String.valueOf(e.getMessage()));
                     runOnUiThread(() -> {
                         if (webView != null) webView.evaluateJavascript("window.__onAppUpdateDownloadDone && window.__onAppUpdateDownloadDone(false," + errQ + ")", null);
@@ -1043,16 +1120,50 @@ public class MainActivity extends Activity {
         );
         splashOverlay.setBackground(bgGrad);
 
-        // Decorative Pulsing Halo Rings
+        // Decorative Orbital Counter-Rotating Neon Arcs & Pulsing Aura
+        View topGlow = new View(this);
+        GradientDrawable topGlowDr = new GradientDrawable(
+            GradientDrawable.Orientation.TL_BR,
+            new int[]{Color.argb(95, 14, 165, 233), Color.argb(0, 14, 165, 233)}
+        );
+        topGlowDr.setShape(GradientDrawable.OVAL);
+        topGlow.setBackground(topGlowDr);
+        FrameLayout.LayoutParams tgLp = new FrameLayout.LayoutParams(dp(260), dp(260), Gravity.TOP | Gravity.END);
+        tgLp.topMargin = -dp(70);
+        tgLp.rightMargin = -dp(70);
+        splashOverlay.addView(topGlow, tgLp);
+
+        View botGlow = new View(this);
+        GradientDrawable botGlowDr = new GradientDrawable(
+            GradientDrawable.Orientation.BR_TL,
+            new int[]{Color.argb(85, 168, 85, 247), Color.argb(0, 168, 85, 247)}
+        );
+        botGlowDr.setShape(GradientDrawable.OVAL);
+        botGlow.setBackground(botGlowDr);
+        FrameLayout.LayoutParams bgLp = new FrameLayout.LayoutParams(dp(280), dp(280), Gravity.BOTTOM | Gravity.START);
+        bgLp.bottomMargin = -dp(80);
+        bgLp.leftMargin = -dp(80);
+        splashOverlay.addView(botGlow, bgLp);
+
         View outerRing = new View(this);
         GradientDrawable ring1Dr = new GradientDrawable();
         ring1Dr.setShape(GradientDrawable.OVAL);
         ring1Dr.setStroke(dp(2), Color.argb(65, 56, 189, 248));
         ring1Dr.setColor(Color.argb(18, 56, 189, 248));
         outerRing.setBackground(ring1Dr);
-        FrameLayout.LayoutParams r1Lp = new FrameLayout.LayoutParams(dp(220), dp(220), Gravity.CENTER);
-        r1Lp.bottomMargin = dp(46);
+        FrameLayout.LayoutParams r1Lp = new FrameLayout.LayoutParams(dp(230), dp(230), Gravity.CENTER);
+        r1Lp.bottomMargin = dp(48);
         splashOverlay.addView(outerRing, r1Lp);
+
+        OrbitalArcView orbit1 = new OrbitalArcView(this, Color.parseColor("#38BDF8"), dp(3), 108f);
+        FrameLayout.LayoutParams o1Lp = new FrameLayout.LayoutParams(dp(176), dp(176), Gravity.CENTER);
+        o1Lp.bottomMargin = dp(48);
+        splashOverlay.addView(orbit1, o1Lp);
+
+        OrbitalArcView orbit2 = new OrbitalArcView(this, Color.parseColor("#FBBF24"), dp(3), 92f);
+        FrameLayout.LayoutParams o2Lp = new FrameLayout.LayoutParams(dp(146), dp(146), Gravity.CENTER);
+        o2Lp.bottomMargin = dp(48);
+        splashOverlay.addView(orbit2, o2Lp);
 
         View innerRing = new View(this);
         GradientDrawable ring2Dr = new GradientDrawable();
@@ -1061,7 +1172,7 @@ public class MainActivity extends Activity {
         ring2Dr.setColor(Color.argb(26, 251, 191, 36));
         innerRing.setBackground(ring2Dr);
         FrameLayout.LayoutParams r2Lp = new FrameLayout.LayoutParams(dp(156), dp(156), Gravity.CENTER);
-        r2Lp.bottomMargin = dp(46);
+        r2Lp.bottomMargin = dp(48);
         splashOverlay.addView(innerRing, r2Lp);
 
         LinearLayout centerBox = new LinearLayout(this);
@@ -1150,15 +1261,28 @@ public class MainActivity extends Activity {
 
         splashOverlay.addView(centerBox, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT, Gravity.CENTER));
 
-        // Launch Entrance Animations
-        logoHalo.setScaleX(0.5f);
-        logoHalo.setScaleY(0.5f);
+        // Launch Entrance Animations (60fps RenderThread)
+        logoHalo.setScaleX(0.35f);
+        logoHalo.setScaleY(0.35f);
+        logoHalo.setRotation(-10f);
         logoHalo.setAlpha(0f);
-        logoHalo.animate().scaleX(1f).scaleY(1f).alpha(1f).setDuration(480).setInterpolator(new OvershootInterpolator(1.35f)).start();
+        logoHalo.animate().scaleX(1f).scaleY(1f).rotation(0f).alpha(1f).setDuration(520).setInterpolator(new OvershootInterpolator(1.45f)).start();
+
+        ObjectAnimator rot1 = ObjectAnimator.ofFloat(orbit1, "rotation", 0f, 360f);
+        rot1.setDuration(2200);
+        rot1.setRepeatCount(ValueAnimator.INFINITE);
+        rot1.setInterpolator(new LinearInterpolator());
+        rot1.start();
+
+        ObjectAnimator rot2 = ObjectAnimator.ofFloat(orbit2, "rotation", 360f, 0f);
+        rot2.setDuration(3000);
+        rot2.setRepeatCount(ValueAnimator.INFINITE);
+        rot2.setInterpolator(new LinearInterpolator());
+        rot2.start();
 
         titleTv.setAlpha(0f);
-        titleTv.setTranslationY(dp(18));
-        titleTv.animate().alpha(1f).translationY(0f).setStartDelay(120).setDuration(360).start();
+        titleTv.setTranslationY(dp(20));
+        titleTv.animate().alpha(1f).translationY(0f).setStartDelay(110).setDuration(380).setInterpolator(new OvershootInterpolator(1.1f)).start();
 
         pillTv.setAlpha(0f);
         pillTv.setTranslationY(dp(14));
@@ -1219,7 +1343,31 @@ public class MainActivity extends Activity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        if (pendingInstallApkFile != null && pendingInstallApkFile.exists()) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || getPackageManager().canRequestPackageInstalls()) {
+                final File toInstall = pendingInstallApkFile;
+                pendingInstallApkFile = null;
+                mainHandler.postDelayed(() -> launchApkInstaller(toInstall), 200);
+            }
+        }
+    }
+
+    @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == UNKNOWN_SOURCES_REQ) {
+            if (pendingInstallApkFile != null && pendingInstallApkFile.exists()) {
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || getPackageManager().canRequestPackageInstalls()) {
+                    final File toInstall = pendingInstallApkFile;
+                    pendingInstallApkFile = null;
+                    launchApkInstaller(toInstall);
+                } else {
+                    Toast.makeText(MainActivity.this, "Permission not granted yet. Tap Install again anytime without re-downloading.", Toast.LENGTH_LONG).show();
+                }
+            }
+            return;
+        }
         if (requestCode == FILE_CHOOSER_REQ && filePathCallback != null) {
             Uri[] results = WebChromeClient.FileChooserParams.parseResult(resultCode, data);
             filePathCallback.onReceiveValue(results);

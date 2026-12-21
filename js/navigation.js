@@ -86,31 +86,61 @@
     }
   }
 
+  let drawerCloseTimer = null;
+
   function openDrawer() {
     const drawer = document.getElementById('mobile-drawer');
     const backdrop = document.getElementById('drawer-backdrop');
     const menuBtn = document.getElementById('mobile-menu-btn');
     if (!drawer || !backdrop) return;
+    if (drawerCloseTimer) {
+      clearTimeout(drawerCloseTimer);
+      drawerCloseTimer = null;
+    }
     lastFocusedEl = document.activeElement;
+    drawer.classList.remove('is-dragging');
+    backdrop.classList.remove('is-dragging');
+    drawer.style.transform = '';
+    backdrop.style.opacity = '';
     drawer.hidden = false;
     backdrop.hidden = false;
     drawer.setAttribute('aria-hidden', 'false');
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
+    // Trigger CSS GPU slide-in on next frame
+    void drawer.offsetWidth;
+    drawer.classList.add('is-open');
+    backdrop.classList.add('is-open');
     const closeBtn = document.getElementById('drawer-close-btn');
     if (closeBtn) closeBtn.focus();
   }
 
-  function closeDrawer() {
+  function closeDrawer(immediate) {
     const drawer = document.getElementById('mobile-drawer');
     const backdrop = document.getElementById('drawer-backdrop');
     const menuBtn = document.getElementById('mobile-menu-btn');
     if (!drawer || !backdrop) return;
-    drawer.hidden = true;
-    backdrop.hidden = true;
+    if (drawerCloseTimer) {
+      clearTimeout(drawerCloseTimer);
+      drawerCloseTimer = null;
+    }
+    drawer.classList.remove('is-dragging', 'is-open');
+    backdrop.classList.remove('is-dragging', 'is-open');
+    drawer.style.transform = '';
+    backdrop.style.opacity = '';
     drawer.setAttribute('aria-hidden', 'true');
     if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
-    if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-      lastFocusedEl.focus();
+
+    const finishHide = () => {
+      drawer.hidden = true;
+      backdrop.hidden = true;
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus();
+      }
+    };
+    if (immediate) {
+      finishHide();
+    } else {
+      drawerCloseTimer = setTimeout(finishHide, 290);
     }
   }
 
@@ -163,8 +193,8 @@
     const backToTopBtn = document.getElementById('back-to-top-btn');
 
     if (menuBtn) menuBtn.addEventListener('click', openDrawer);
-    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
-    if (backdrop) backdrop.addEventListener('click', closeDrawer);
+    if (closeBtn) closeBtn.addEventListener('click', () => closeDrawer(false));
+    if (backdrop) backdrop.addEventListener('click', () => closeDrawer(false));
 
     if (collapseBtn) {
       collapseBtn.addEventListener('click', () => {
@@ -305,10 +335,12 @@
     if (drawer) {
       drawer.addEventListener('click', (e) => {
         if (e.target.closest('a.drawer-link, a.drawer-ch-chip')) {
-          closeDrawer();
+          closeDrawer(false);
         }
       });
     }
+
+    initRibbonAndSidebarGestures();
 
     // Mobile Bottom Bar Scroll Visual Swipe Cue (#mobile-nav-swipe-hint)
     const mobNav = document.getElementById('mobile-bottom-nav');
@@ -483,7 +515,7 @@
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if (drawer && !drawer.hidden) closeDrawer();
+        if (drawer && !drawer.hidden) closeDrawer(true);
         if (displayPop && !displayPop.hidden) {
           displayPop.hidden = true;
           if (displayBtn) displayBtn.setAttribute('aria-expanded', 'false');
@@ -582,6 +614,260 @@
     }
   }
 
+  function setRibbonsHidden(hideTop, hideBottom) {
+    document.body.classList.toggle('is-top-ribbon-hidden', Boolean(hideTop));
+    document.body.classList.toggle('is-bottom-ribbon-hidden', Boolean(hideBottom));
+    const topBtn = document.getElementById('ribbon-restore-top');
+    const botBtn = document.getElementById('ribbon-restore-bottom');
+    if (topBtn) topBtn.hidden = !hideTop;
+    if (botBtn) {
+      const isMob = window.innerWidth < 1024;
+      botBtn.hidden = !(hideBottom && isMob);
+    }
+  }
+
+  function initRibbonAndSidebarGestures() {
+    const headerEl = document.getElementById('app-header');
+    const mobNav = document.getElementById('mobile-bottom-nav');
+    const drawer = document.getElementById('mobile-drawer');
+    const backdrop = document.getElementById('drawer-backdrop');
+    const topRestore = document.getElementById('ribbon-restore-top');
+    const botRestore = document.getElementById('ribbon-restore-bottom');
+
+    if (topRestore && !topRestore.dataset.bound) {
+      topRestore.dataset.bound = '1';
+      topRestore.addEventListener('click', () => {
+        setRibbonsHidden(false, document.body.classList.contains('is-bottom-ribbon-hidden'));
+      });
+    }
+    if (botRestore && !botRestore.dataset.bound) {
+      botRestore.dataset.bound = '1';
+      botRestore.addEventListener('click', () => {
+        setRibbonsHidden(document.body.classList.contains('is-top-ribbon-hidden'), false);
+      });
+    }
+
+    window.addEventListener('hashchange', () => setRibbonsHidden(false, false));
+
+    // 1) Smart Reading Scroll Auto-Hide / Show for Upper & Bottom Ribbons
+    let lastScrollY = window.scrollY || 0;
+    let scrollAccum = 0;
+    let scrollDir = 0;
+    window.addEventListener('scroll', () => {
+      const curY = window.scrollY || document.documentElement.scrollTop || 0;
+      const dy = curY - lastScrollY;
+      lastScrollY = curY;
+      // Do not hide while top search or header popovers are active
+      const activeEl = document.activeElement;
+      const headerBusy = (activeEl && activeEl.closest && activeEl.closest('.app-header')) ||
+        (document.getElementById('display-prefs-popover') && !document.getElementById('display-prefs-popover').hidden) ||
+        (document.getElementById('eyecare-popover') && !document.getElementById('eyecare-popover').hidden) ||
+        (document.getElementById('live-search-dropdown') && !document.getElementById('live-search-dropdown').hidden);
+      if (headerBusy) return;
+
+      if (curY <= 24) {
+        scrollAccum = 0;
+        setRibbonsHidden(false, false);
+        return;
+      }
+      const dir = dy > 0 ? 1 : (dy < 0 ? -1 : 0);
+      if (dir !== scrollDir) {
+        scrollDir = dir;
+        scrollAccum = 0;
+      }
+      scrollAccum += dy;
+      if (scrollAccum > 36 && curY > 90) {
+        scrollAccum = 0;
+        setRibbonsHidden(true, true);
+      } else if (scrollAccum < -28) {
+        scrollAccum = 0;
+        setRibbonsHidden(false, false);
+      }
+    }, { passive: true });
+
+    // 2) Direct Up/Down Touch Swipe on Upper Header & Bottom Navigation Bar
+    if (headerEl && !headerEl.dataset.swipeBound) {
+      headerEl.dataset.swipeBound = '1';
+      let hx = 0, hy = 0;
+      headerEl.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        hx = e.touches[0].clientX;
+        hy = e.touches[0].clientY;
+      }, { passive: true });
+      headerEl.addEventListener('touchend', (e) => {
+        if (e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - hx;
+        const dy = e.changedTouches[0].clientY - hy;
+        if (dy < -24 && Math.abs(dy) > Math.abs(dx) * 1.2) {
+          setRibbonsHidden(true, document.body.classList.contains('is-bottom-ribbon-hidden'));
+        } else if (dy > 24 && Math.abs(dy) > Math.abs(dx) * 1.2) {
+          setRibbonsHidden(false, false);
+        }
+      }, { passive: true });
+    }
+
+    if (mobNav && !mobNav.dataset.swipeBound) {
+      mobNav.dataset.swipeBound = '1';
+      let bx = 0, by = 0;
+      mobNav.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        bx = e.touches[0].clientX;
+        by = e.touches[0].clientY;
+      }, { passive: true });
+      mobNav.addEventListener('touchend', (e) => {
+        if (e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - bx;
+        const dy = e.changedTouches[0].clientY - by;
+        if (dy > 22 && Math.abs(dy) > Math.abs(dx) * 1.25) {
+          setRibbonsHidden(document.body.classList.contains('is-top-ribbon-hidden'), true);
+        }
+      }, { passive: true });
+    }
+
+    // 3) Interactive Finger-Following Left/Right Swipe for Sidebar/Drawer + Edge Reveal for Ribbons
+    const SWIPE_IGNORE_SEL = '.tinder-card, .tinder-stage, .hero-carousel-track, .quote-carousel-track, .prog-chart-track, .mobile-bottom-nav, .table-wrap, input, textarea, select, [contenteditable="true"], svg.grammar-sim-svg, canvas, .modal-card, .quick-chips-bar, .tabs, .az-strip';
+    function hasHorizScroller(node) {
+      let cur = node;
+      while (cur && cur !== document.body && cur !== document.documentElement) {
+        if (cur.scrollWidth > cur.clientWidth + 6) {
+          const ov = window.getComputedStyle(cur).overflowX;
+          if (ov === 'auto' || ov === 'scroll') return true;
+        }
+        cur = cur.parentElement;
+      }
+      return false;
+    }
+    if (!document.body.dataset.globalSwipeBound) {
+      document.body.dataset.globalSwipeBound = '1';
+      let mode = ''; // 'open-drawer' | 'close-drawer' | 'edge-top' | 'edge-bottom' | 'desktop-sidebar'
+      let sx = 0, sy = 0, st = 0, lastDx = 0, lastDy = 0, drawerW = 300;
+      let locked = false;
+
+      document.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) { mode = ''; return; }
+        const t = e.touches[0];
+        sx = t.clientX;
+        sy = t.clientY;
+        st = Date.now();
+        lastDx = 0;
+        lastDy = 0;
+        locked = false;
+        mode = '';
+
+        const modal = document.getElementById('modal-root');
+        if (modal && !modal.hidden) return;
+
+        const isMob = window.innerWidth < 1024;
+        const drawerOpen = drawer && !drawer.hidden;
+
+        if (isMob && drawerOpen && (e.target.closest('#mobile-drawer') || e.target === backdrop)) {
+          mode = 'close-drawer';
+          drawerW = drawer.offsetWidth || 300;
+          return;
+        }
+        if (e.target && e.target.closest && e.target.closest(SWIPE_IGNORE_SEL)) return;
+
+        if (isMob && !drawerOpen && sx <= 42) {
+          mode = 'open-drawer';
+          drawerW = Math.min(340, window.innerWidth * 0.9);
+          return;
+        }
+        if (hasHorizScroller(e.target)) return;
+        if (!isMob) {
+          mode = 'desktop-sidebar';
+          return;
+        }
+        if (document.body.classList.contains('is-top-ribbon-hidden') && sy <= 52) {
+          mode = 'edge-top';
+        } else if (document.body.classList.contains('is-bottom-ribbon-hidden') && sy >= window.innerHeight - 52) {
+          mode = 'edge-bottom';
+        } else if (isMob && !drawerOpen) {
+          // Allow natural anywhere-right swipe if clearly horizontal
+          mode = 'open-drawer-soft';
+          drawerW = Math.min(340, window.innerWidth * 0.9);
+        }
+      }, { passive: true });
+
+      document.addEventListener('touchmove', (e) => {
+        if (!mode || e.touches.length !== 1) return;
+        const t = e.touches[0];
+        const dx = t.clientX - sx;
+        const dy = t.clientY - sy;
+        lastDx = dx;
+        lastDy = dy;
+
+        if (!locked) {
+          const dist = Math.hypot(dx, dy);
+          if (dist < 14) return;
+          if (mode === 'edge-top' || mode === 'edge-bottom') {
+            if (Math.abs(dy) < Math.abs(dx)) { mode = ''; return; }
+            locked = true;
+          } else {
+            const minHorizRatio = mode === 'open-drawer-soft' ? 1.85 : 1.3;
+            if (Math.abs(dx) < Math.abs(dy) * minHorizRatio) { mode = ''; return; }
+            if (mode === 'open-drawer-soft' && dx < 18) { mode = ''; return; }
+            if (mode === 'open-drawer' && dx < 8) { mode = ''; return; }
+            if (mode === 'close-drawer' && dx > -8) return;
+            locked = true;
+            if ((mode === 'open-drawer' || mode === 'open-drawer-soft') && drawer && backdrop) {
+              drawer.hidden = false;
+              backdrop.hidden = false;
+              drawer.classList.add('is-dragging');
+              backdrop.classList.add('is-dragging');
+            } else if (mode === 'close-drawer' && drawer && backdrop) {
+              drawer.classList.add('is-dragging');
+              backdrop.classList.add('is-dragging');
+            }
+          }
+        }
+
+        if ((mode === 'open-drawer' || mode === 'open-drawer-soft') && drawer && backdrop) {
+          const prog = Math.max(0, Math.min(1, dx / drawerW));
+          drawer.style.transform = 'translate3d(' + ((prog - 1) * 100).toFixed(2) + '%, 0, 0)';
+          backdrop.style.opacity = prog.toFixed(2);
+        } else if (mode === 'close-drawer' && drawer && backdrop) {
+          const prog = Math.max(0, Math.min(1, 1 + dx / drawerW));
+          drawer.style.transform = 'translate3d(' + ((prog - 1) * 100).toFixed(2) + '%, 0, 0)';
+          backdrop.style.opacity = prog.toFixed(2);
+        }
+      }, { passive: true });
+
+      document.addEventListener('touchend', () => {
+        if (!mode) return;
+        const m = mode;
+        mode = '';
+        if (!locked) return;
+        const dt = Math.max(1, Date.now() - st);
+        const fast = dt < 280;
+
+        if (m === 'open-drawer' || m === 'open-drawer-soft') {
+          if (lastDx > drawerW * 0.28 || (fast && lastDx > 52)) {
+            openDrawer();
+          } else {
+            closeDrawer(false);
+          }
+        } else if (m === 'close-drawer') {
+          if (lastDx < -drawerW * 0.24 || (fast && lastDx < -44)) {
+            closeDrawer(false);
+          } else {
+            openDrawer();
+          }
+        } else if (m === 'edge-top' && lastDy > 24) {
+          setRibbonsHidden(false, document.body.classList.contains('is-bottom-ribbon-hidden'));
+        } else if (m === 'edge-bottom' && lastDy < -24) {
+          setRibbonsHidden(document.body.classList.contains('is-top-ribbon-hidden'), false);
+        } else if (m === 'desktop-sidebar') {
+          const collapsed = document.body.classList.contains('is-sidebar-collapsed');
+          if (!collapsed && lastDx < -65) {
+            document.body.classList.add('is-sidebar-collapsed');
+          } else if (collapsed && lastDx > 65) {
+            document.body.classList.remove('is-sidebar-collapsed');
+          }
+        }
+      }, { passive: true });
+    }
+  }
+
   let currentZoomLevel = 1;
 
   function applyContentZoom(scale) {
@@ -635,7 +921,7 @@
       }
       const drawer = document.getElementById('mobile-drawer');
       if (drawer && !drawer.hidden) {
-        closeDrawer();
+        closeDrawer(true);
         return 'HANDLED';
       }
       const ecPop = document.getElementById('eyecare-popover');

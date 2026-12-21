@@ -15,9 +15,9 @@
     (function(){try{var raw=localStorage.getItem('grammarsetu_state_v1');if(!raw)return;var s=(JSON.parse(raw)||{}).settings||{};var valid=['light','sepia','dark','glass','frost','bento','motorsport','oled','sage'];var t=s.theme;if(!valid.includes(t)){if(t==='auto-schedule'){var hr=new Date().getHours();t=(hr>=6&&hr<17)?'frost':(hr>=17&&hr<21)?'sepia':'motorsport';}else{t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}}var h=document.documentElement;h.setAttribute('data-theme',t);h.setAttribute('data-wallpaper',s.wallpaperBg||'none');h.setAttribute('data-font-size',s.fontSize==='xl'?'xlarge':(s.fontSize||'normal'));h.setAttribute('data-font-style',s.fontStyle||'sans');h.setAttribute('data-corner-style',s.cornerStyle||'standard');h.setAttribute('data-reading-width',s.readingWidth||'comfortable');}catch(_){}})();
   </script>
   <link rel="stylesheet" href="css/themes.css?v=64">
-  <link rel="stylesheet" href="css/styles.css?v=90">
+  <link rel="stylesheet" href="css/styles.css?v=92">
   <link rel="stylesheet" href="css/components.css?v=91">
-  <link rel="stylesheet" href="css/responsive.css?v=90">
+  <link rel="stylesheet" href="css/responsive.css?v=92">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content / मुख्य सामग्री पर जाएँ</a>
@@ -351,6 +351,10 @@
   </nav>
   <button type="button" class="mobile-nav-swipe-hint no-print" id="mobile-nav-swipe-hint" aria-label="Scroll more tabs">›</button>
 
+  <!-- Subtle Ribbon Restore Pills (when top or bottom ribbon is tucked away via gesture) -->
+  <button type="button" class="ribbon-restore-pill is-top no-print" id="ribbon-restore-top" aria-label="Show top bar" hidden>▾ Show Top Bar</button>
+  <button type="button" class="ribbon-restore-pill is-bottom no-print" id="ribbon-restore-bottom" aria-label="Show bottom navigation bar" hidden>▴ Menu Bar</button>
+
   <!-- Floating Zoom Reset Pill (shown when double-tap zoomed) -->
   <button type="button" class="zoom-reset-pill no-print" id="zoom-reset-pill" aria-label="Reset zoom to 100%" hidden>🔍 Reset Zoom 100%</button>
 
@@ -434,8 +438,8 @@
   <script defer src="js/gk-hub.js?v=81"></script>
   <script defer src="js/language-studio.js?v=81"></script>
   <script defer src="js/power-features.js?v=81"></script>
-  <script defer src="js/views.js?v=91"></script>
-  <script defer src="js/navigation.js?v=81"></script>
+  <script defer src="js/views.js?v=92"></script>
+  <script defer src="js/navigation.js?v=92"></script>
   <script defer src="js/eyecare.js?v=68"></script>
   <script defer src="js/router.js?v=89"></script>
   <script defer src="js/app.js?v=91"></script>

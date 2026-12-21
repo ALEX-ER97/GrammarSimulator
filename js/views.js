@@ -4933,7 +4933,7 @@
   function buildAppUpdateAndShareCard(U) {
     const DEFAULT_UPDATE_URL = 'https://raw.githubusercontent.com/ALEX-ER97/GrammarSimulator/main/update.json';
     const RELEASE_DL_URL = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
-    let ver = { versionCode: 15, versionName: '2.4.3', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 16, versionName: '2.4.4', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -5031,25 +5031,43 @@
         if (data.notes) panel.appendChild(U.el('div', { style: 'font-size:0.82rem; margin-top:2px;', text: data.notes }));
         if (data.notesHi) panel.appendChild(U.el('div', { lang: 'hi', style: 'font-size:0.82rem; color:var(--text-secondary);', text: data.notesHi }));
         const progEl = U.el('div', { id: 'app-update-dl-progress', style: 'margin-top:6px; font-weight:700; font-size:0.8rem;' });
+        const alreadyCached = Boolean(global.AndroidBridge && typeof global.AndroidBridge.isUpdateDownloaded === 'function' && global.AndroidBridge.isUpdateDownloaded(remoteCode));
+        let isDownloading = false;
         const installBtn = U.el('button', {
           type: 'button',
           id: 'app-install-update-btn',
           class: 'btn btn-sm us-btn-emerald',
           style: 'margin-top:8px;',
-          text: '⬇️ Download & Install v' + remoteName,
+          text: alreadyCached ? ('📦 Install Downloaded v' + remoteName) : ('⬇️ Download & Install v' + remoteName),
           onClick: () => {
-            if (global.AndroidBridge && typeof global.AndroidBridge.downloadAndInstallUpdate === 'function') {
+            if (isDownloading) return;
+            if (global.AndroidBridge && typeof global.AndroidBridge.isUpdateDownloaded === 'function' && global.AndroidBridge.isUpdateDownloaded(remoteCode) && typeof global.AndroidBridge.installDownloadedUpdate === 'function') {
+              global.AndroidBridge.installDownloadedUpdate(remoteCode);
+              progEl.textContent = '📦 Opening Android Installer for v' + remoteName + '...';
+              return;
+            }
+            if (global.AndroidBridge && (typeof global.AndroidBridge.downloadAndInstallUpdateVersion === 'function' || typeof global.AndroidBridge.downloadAndInstallUpdate === 'function')) {
+              isDownloading = true;
               installBtn.disabled = true;
-              installBtn.textContent = '⏳ Downloading APK...';
+              installBtn.textContent = '⏳ Downloading v' + remoteName + '...';
               global.__onAppUpdateDownloadProgress = (pct) => {
                 progEl.textContent = 'Downloading update: ' + pct + '%';
               };
-              global.__onAppUpdateDownloadDone = (dlOk, dlMsg) => {
-                installBtn.disabled = false;
-                installBtn.textContent = '⬇️ Download & Install v' + remoteName;
-                progEl.textContent = dlOk ? '✅ Download complete — opening Android Installer...' : ('❌ Download error: ' + dlMsg);
+              global.__onAppUpdatePermissionNeeded = () => {
+                progEl.textContent = '🔐 Allow "Install unknown apps" — Installer will open automatically as soon as you come back!';
               };
-              global.AndroidBridge.downloadAndInstallUpdate(apkUrl);
+              global.__onAppUpdateDownloadDone = (dlOk, dlMsg) => {
+                isDownloading = false;
+                installBtn.disabled = false;
+                const cachedNow = dlOk || Boolean(global.AndroidBridge.isUpdateDownloaded && global.AndroidBridge.isUpdateDownloaded(remoteCode));
+                installBtn.textContent = cachedNow ? ('📦 Install Downloaded v' + remoteName) : ('⬇️ Download & Install v' + remoteName);
+                progEl.textContent = dlOk ? '✅ Ready — opening Android Installer...' : ('❌ Download error: ' + dlMsg);
+              };
+              if (typeof global.AndroidBridge.downloadAndInstallUpdateVersion === 'function') {
+                global.AndroidBridge.downloadAndInstallUpdateVersion(apkUrl, remoteCode);
+              } else {
+                global.AndroidBridge.downloadAndInstallUpdate(apkUrl);
+              }
             } else {
               window.open(apkUrl, '_blank', 'noopener');
             }
@@ -5227,7 +5245,7 @@
     const U = global.GrammarUtils;
     container.innerHTML = '';
 
-    let ver = { versionCode: 15, versionName: '2.4.3', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 16, versionName: '2.4.4', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
