@@ -521,6 +521,81 @@ body.is-sidebar-collapsed .desktop-sidebar {
 
 body.is-sidebar-collapsed .mobile-brand-link {
   display: flex;
+  flex: 0 1 auto;
+  max-width: 196px;
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  body.is-sidebar-collapsed .brand-sub {
+    display: none;
+  }
+  body.is-sidebar-collapsed .brand-title,
+  body.is-sidebar-collapsed .brand-marquee {
+    font-size: 0.96rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  body.is-sidebar-collapsed .header-search-wrap {
+    flex: 1 1 140px;
+    min-width: 120px;
+    max-width: 260px;
+  }
+  body.is-sidebar-collapsed .desktop-ribbon {
+    overflow-x: visible;
+    flex-shrink: 0;
+  }
+  body.is-sidebar-collapsed .desktop-ribbon .ribbon-link {
+    padding: 0.28rem 0.44rem;
+    font-size: 0.74rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1380px) {
+  body.is-sidebar-collapsed .mobile-brand-link {
+    max-width: 160px;
+  }
+  body.is-sidebar-collapsed .brand-marquee {
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+  }
+  body.is-sidebar-collapsed .brand-marquee-track {
+    will-change: transform;
+    animation: gsBrandMarquee 6.8s linear infinite;
+  }
+  body.is-sidebar-collapsed .brand-marquee-copy {
+    padding-right: 26px;
+  }
+  body.is-sidebar-collapsed .brand-marquee-track::after {
+    content: attr(data-marquee-text);
+    display: inline-block;
+    padding-right: 26px;
+  }
+  body.is-sidebar-collapsed .desktop-ribbon .ribbon-link .icon-slot {
+    display: none;
+  }
+  body.is-sidebar-collapsed .theme-pill-label {
+    display: none;
+  }
+  body.is-sidebar-collapsed .theme-pill-btn {
+    width: 36px;
+    min-width: 36px;
+    padding: 0;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1320px) {
+  .header-search-wrap {
+    flex: 1 1 150px;
+    min-width: 130px;
+    max-width: 240px;
+  }
+  .desktop-ribbon .ribbon-link {
+    padding: 0.3rem 0.44rem;
+    font-size: 0.74rem;
+  }
 }
 
 /* Quick Display Preferences Popover (Font + Hindi Priority) */
@@ -1293,13 +1368,14 @@ body.is-sidebar-collapsed .mobile-brand-link {
   width: 100%;
   max-width: var(--container-max-width);
   margin: 0 auto;
-  padding: 0.5rem var(--space-4);
-  min-height: var(--header-height);
+  padding: 0.45rem var(--space-4);
+  height: var(--header-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2);
+  gap: clamp(6px, 0.9vw, 12px);
   min-width: 0;
+  overflow: hidden;
 }
 
 .brand-group {
@@ -1308,6 +1384,7 @@ body.is-sidebar-collapsed .mobile-brand-link {
   gap: var(--space-2);
   flex: 0 1 auto;
   min-width: 0;
+  overflow: hidden;
 }
 
 /* Hidden on Desktop because left navy sidebar shows the brand */
@@ -1318,6 +1395,7 @@ body.is-sidebar-collapsed .mobile-brand-link {
   text-decoration: none;
   color: var(--text-primary);
   min-width: 0;
+  overflow: hidden;
 }
 
 .brand-logo {
@@ -1335,15 +1413,20 @@ body.is-sidebar-collapsed .mobile-brand-link {
 .brand-text {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   line-height: 1.15;
   min-width: 0;
+  overflow: hidden;
 }
 
 .brand-title {
   font-family: var(--font-headline);
   font-weight: 700;
-  font-size: 1.08rem;
+  font-size: 1.04rem;
   letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .brand-marquee {
@@ -1374,13 +1457,17 @@ body.is-sidebar-collapsed .mobile-brand-link {
 .brand-sub {
   font-size: 0.72rem;
   color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Header Search Input (Desktop & Tablet) */
 .header-search-wrap {
   position: relative;
-  flex: 1 1 260px;
-  max-width: 420px;
+  flex: 1 1 200px;
+  min-width: 130px;
+  max-width: 380px;
   display: flex;
   align-items: center;
 }

@@ -942,46 +942,64 @@
       type: 'search',
       id: 'home-lookup-input',
       class: 'input-field',
-      placeholder: 'Type word, verb (go/write), or Hindi meaning...'
+      placeholder: 'Word, Roman Hindi (haath/paani), हिंदी, or spelling...'
     });
     const lkList = U.el('div', { class: 'widget-lookup-list', id: 'home-lookup-results' });
 
     function paintLookup() {
       lkList.innerHTML = '';
-      const q = (lkInp.value || '').trim().toLowerCase();
+      const rawQ = (lkInp.value || '').trim();
+      const q = rawQ.toLowerCase();
       const hits = [];
       if (q) {
-        if (global.GrammarData && typeof global.GrammarData.ensureFullVocabVault === 'function') {
-          global.GrammarData.ensureFullVocabVault();
+        if (U.smartDictionaryLookup) {
+          const res = U.smartDictionaryLookup(rawQ, 5);
+          (res.matches || []).forEach((m) => {
+            hits.push({
+              title: m.forms ? (m.forms) : (m.word + (m.cat ? ' (' + m.cat + ')' : '')),
+              sub: (m.hi || '') + (m.pron ? ' (' + m.pron + (m.roman ? ' · ' + m.roman : '') + ')' : (m.roman ? ' (' + m.roman + ')' : '')),
+              speak: m.forms ? m.forms : m.word,
+              wordKey: m.word,
+              href: '#/vocab?tab=' + (m.forms && m.cat === 'Verb Forms' ? 'verbs' : 'words') + '&q=' + encodeURIComponent(m.word)
+            });
+          });
         }
-        (vaultData.verbs || []).some((v) => {
-          if ((v.v1 + ' ' + v.v2 + ' ' + v.v3 + ' ' + v.meaningHi).toLowerCase().includes(q)) {
-            hits.push({
-              title: v.v1 + ' · ' + v.v2 + ' · ' + v.v3,
-              sub: v.meaningHi + ' (' + v.pronHi + ')',
-              speak: v.v1 + ', ' + v.v2 + ', ' + v.v3,
-              href: '#/vocab'
-            });
+        if (!hits.length) {
+          if (global.GrammarData && typeof global.GrammarData.ensureFullVocabVault === 'function') {
+            global.GrammarData.ensureFullVocabVault();
           }
-          return hits.length >= 2;
-        });
-        (vaultData.words || []).some((w) => {
-          if ((w.word + ' ' + w.meaningHi).toLowerCase().includes(q)) {
-            hits.push({
-              title: w.word + ' (' + w.category + ')',
-              sub: w.meaningHi + ' (' + w.pronHi + ')',
-              speak: w.word,
-              href: '#/vocab?tab=words'
-            });
-          }
-          return hits.length >= 4;
-        });
+          (vaultData.verbs || []).some((v) => {
+            if ((v.v1 + ' ' + v.v2 + ' ' + v.v3 + ' ' + v.meaningHi + ' ' + (v.roman || '')).toLowerCase().includes(q)) {
+              hits.push({
+                title: v.v1 + ' · ' + v.v2 + ' · ' + v.v3,
+                sub: v.meaningHi + ' (' + v.pronHi + ')',
+                speak: v.v1 + ', ' + v.v2 + ', ' + v.v3,
+                wordKey: v.v1,
+                href: '#/vocab'
+              });
+            }
+            return hits.length >= 2;
+          });
+          (vaultData.words || []).some((w) => {
+            if ((w.word + ' ' + w.meaningHi + ' ' + (w.roman || '')).toLowerCase().includes(q)) {
+              hits.push({
+                title: w.word + ' (' + w.category + ')',
+                sub: w.meaningHi + ' (' + w.pronHi + ')',
+                speak: w.word,
+                wordKey: w.word,
+                href: '#/vocab?tab=words'
+              });
+            }
+            return hits.length >= 4;
+          });
+        }
       } else {
         (vaultData.verbs || []).slice(0, 2).forEach((v) => {
           hits.push({
             title: v.v1 + ' · ' + v.v2 + ' · ' + v.v3,
             sub: v.meaningHi,
             speak: v.v1 + ', ' + v.v2 + ', ' + v.v3,
+            wordKey: v.v1,
             href: '#/vocab'
           });
         });
@@ -990,6 +1008,7 @@
             title: cp.wordA + ' vs ' + cp.wordB,
             sub: cp.hiNote,
             speak: cp.wordA + '. ' + cp.wordB,
+            wordKey: cp.wordA,
             href: '#/studio?tab=confusing'
           });
         });
@@ -1011,6 +1030,12 @@
               'aria-label': 'Listen ' + h.title,
               text: '🔊 Listen',
               onClick: () => U.speakEnglish(h.speak)
+            }),
+            U.el('button', {
+              type: 'button',
+              class: 'btn btn-xs btn-outline',
+              text: '🕸️ Web',
+              onClick: () => U.openWordWebModal && U.openWordWebModal(h.wordKey || h.speak)
             }),
             U.el('a', { href: h.href, class: 'btn btn-xs btn-outline', text: 'Open →' })
           ])
@@ -4933,7 +4958,7 @@
   function buildAppUpdateAndShareCard(U) {
     const DEFAULT_UPDATE_URL = 'https://raw.githubusercontent.com/ALEX-ER97/GrammarSimulator/main/update.json';
     const RELEASE_DL_URL = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
-    let ver = { versionCode: 16, versionName: '2.4.4', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 17, versionName: '2.4.5', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -5245,7 +5270,7 @@
     const U = global.GrammarUtils;
     container.innerHTML = '';
 
-    let ver = { versionCode: 16, versionName: '2.4.4', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 17, versionName: '2.4.5', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());

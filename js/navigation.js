@@ -393,36 +393,48 @@
         }
       }
 
-      // 2. Vocab Vault (up to 2)
+      // 2. Smart Bilingual Vocab Vault (Exact + Roman Hindi + Fuzzy Spelling)
       const V = D.vocabVault || {};
-      let vCount = 0;
-      const words = Array.isArray(V.words) ? V.words : [];
-      for (let i = 0; i < words.length && vCount < 2; i++) {
-        const w = words[i];
-        const wTxt = w.word || w.en || '';
-        const wHi = w.meaningHi || w.hi || '';
-        if ((wTxt + ' ' + wHi + ' ' + (w.category || '')).toLowerCase().includes(q)) {
+      if (U && typeof U.smartDictionaryLookup === 'function') {
+        const smart = U.smartDictionaryLookup(rawQ.trim(), 3);
+        (smart.matches || []).forEach((m) => {
           hits.push({
-            tag: 'Vocab',
-            title: wTxt,
-            sub: wHi + (w.category ? ' · ' + w.category : ''),
-            hash: '#/vocab?tab=words&q=' + encodeURIComponent(wTxt)
+            tag: m.kind && m.kind.includes('roman') ? 'HI→EN' : (m.forms ? 'Verb' : 'Vocab'),
+            title: m.word + (m.forms ? ' (' + m.forms + ')' : ''),
+            sub: (m.hi || '') + (m.roman ? ' · ' + m.roman : ''),
+            hash: '#/vocab?tab=' + (m.cat === 'Verb Forms' ? 'verbs' : 'words') + '&q=' + encodeURIComponent(m.word)
           });
-          vCount++;
+        });
+      } else {
+        let vCount = 0;
+        const words = Array.isArray(V.words) ? V.words : [];
+        for (let i = 0; i < words.length && vCount < 2; i++) {
+          const w = words[i];
+          const wTxt = w.word || w.en || '';
+          const wHi = w.meaningHi || w.hi || '';
+          if ((wTxt + ' ' + wHi + ' ' + (w.category || '')).toLowerCase().includes(q)) {
+            hits.push({
+              tag: 'Vocab',
+              title: wTxt,
+              sub: wHi + (w.category ? ' · ' + w.category : ''),
+              hash: '#/vocab?tab=words&q=' + encodeURIComponent(wTxt)
+            });
+            vCount++;
+          }
         }
-      }
-      const verbs = Array.isArray(V.verbs) ? V.verbs : [];
-      for (let i = 0; i < verbs.length && vCount < 2; i++) {
-        const v = verbs[i];
-        const vHi = v.meaningHi || v.hi || '';
-        if ((v.v1 + ' ' + v.v2 + ' ' + v.v3 + ' ' + vHi).toLowerCase().includes(q)) {
-          hits.push({
-            tag: 'Verb',
-            title: v.v1 + ' / ' + v.v2 + ' / ' + v.v3,
-            sub: vHi,
-            hash: '#/vocab?tab=verbs&q=' + encodeURIComponent(v.v1)
-          });
-          vCount++;
+        const verbs = Array.isArray(V.verbs) ? V.verbs : [];
+        for (let i = 0; i < verbs.length && vCount < 2; i++) {
+          const v = verbs[i];
+          const vHi = v.meaningHi || v.hi || '';
+          if ((v.v1 + ' ' + v.v2 + ' ' + v.v3 + ' ' + vHi).toLowerCase().includes(q)) {
+            hits.push({
+              tag: 'Verb',
+              title: v.v1 + ' / ' + v.v2 + ' / ' + v.v3,
+              sub: vHi,
+              hash: '#/vocab?tab=verbs&q=' + encodeURIComponent(v.v1)
+            });
+            vCount++;
+          }
         }
       }
 

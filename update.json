@@ -1,8 +1,8 @@
 {
-  "versionCode": 16,
-  "versionName": "2.4.4",
+  "versionCode": 17,
+  "versionName": "2.4.5",
   "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
   "releasePage": "https://github.com/ALEX-ER97/GrammarSimulator/releases",
-  "notes": "1-Tap OTA App Update (fixes double-download after Install Unknown Apps permission), Dual Orbital Neon Splash Animation, and Smooth Up/Down Ribbon & Left/Right Sidebar Swipe Gestures.",
-  "notesHi": "नया वर्ज़न 2.4.4: 1-टैप अपडेट इंस्टॉल (दोबारा डाउनलोड समस्या ठीक), डबल-रिंग एनिमेटेड स्पलैश और ऊपर/नीचे रिबन व बाएँ/दाएँ साइडबार स्वाइप जेस्चर।"
+  "notes": "Smart Roman-Hindi & Auto Spell-Correct Quick Dictionary + Word Web (haath -> Hand, gramer -> Grammar), plus clean Desktop Web Collapsed-Sidebar Header layout.",
+  "notesHi": "नया वर्ज़न 2.4.5: स्मार्ट रोमन-हिंदी व गलत स्पेलिंग सुधार वाला Quick Dictionary & Word Web (जैसे haath -> Hand) और वेब वर्ज़न का साफ़ हेडर लेआउट।"
 }

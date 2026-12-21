@@ -992,37 +992,356 @@
     } catch (e) {}
   }
 
-  function findWordAssociationWeb(rawWord) {
-    const clean = String(rawWord || '').trim().toLowerCase().replace(/[^a-z'-]/g, '');
-    if (!clean) return null;
+  const ROMAN_HINDI_QUICK = {
+    haath: 'hand', hath: 'hand', hatheli: 'palm', ungli: 'finger', aanguli: 'finger',
+    pani: 'water', paani: 'water', jal: 'water', doodh: 'milk', dudh: 'milk',
+    kitab: 'book', kitaab: 'book', pustak: 'book', kalam: 'pen', kagaz: 'paper',
+    ghar: 'house', makaan: 'house', kamra: 'room', darwaza: 'door', khidki: 'window',
+    dost: 'friend', mitr: 'friend', saathi: 'companion', parivar: 'family',
+    maata: 'mother', maa: 'mother', pita: 'father', baap: 'father', bhai: 'brother', behan: 'sister', bahan: 'sister',
+    bachcha: 'child', baccha: 'child', ladka: 'boy', ladki: 'girl', aadmi: 'man', aurat: 'woman',
+    sar: 'head', sir: 'head', aankh: 'eye', ankh: 'eye', kaan: 'ear', naak: 'nose',
+    munh: 'mouth', muh: 'mouth', daant: 'tooth', pair: 'foot', paer: 'foot', dil: 'heart', baal: 'hair',
+    khana: 'eat', bhojan: 'food', pina: 'drink', peena: 'drink', jana: 'go', jaana: 'go',
+    aana: 'come', ana: 'come', likhna: 'write', padhna: 'read', parhna: 'read',
+    bolna: 'speak', sunna: 'listen', dekhna: 'see', chalna: 'walk', daudna: 'run', bhagna: 'run',
+    sona: 'sleep', jagna: 'wake', hasna: 'laugh', rona: 'cry', khelna: 'play',
+    pyar: 'love', prem: 'love', sneh: 'affection', khush: 'happy', udas: 'sad', udaas: 'sad',
+    achha: 'good', accha: 'good', bura: 'bad', bada: 'big', chhota: 'small', chota: 'small',
+    naya: 'new', purana: 'old', tez: 'fast', dheema: 'slow', garam: 'hot', thanda: 'cold',
+    safed: 'white', kala: 'black', kaala: 'black', laal: 'red', lal: 'red', neela: 'blue', nila: 'blue', hara: 'green', peela: 'yellow',
+    suraj: 'sun', surya: 'sun', chand: 'moon', chaand: 'moon', tara: 'star', taara: 'star',
+    aasman: 'sky', aasmaan: 'sky', zamin: 'earth', zameen: 'earth', dharti: 'earth', hawa: 'wind', aag: 'fire', agni: 'fire',
+    ped: 'tree', per: 'tree', phool: 'flower', ful: 'flower', patta: 'leaf', fal: 'fruit', phal: 'fruit', sabzi: 'vegetable',
+    roti: 'bread', chawal: 'rice', namak: 'salt', chini: 'sugar', shahad: 'honey',
+    subah: 'morning', dopahar: 'afternoon', shaam: 'evening', sham: 'evening', raat: 'night', rat: 'night',
+    aaj: 'today', kal: 'tomorrow', samay: 'time', waqt: 'time', paisa: 'money', dhan: 'wealth',
+    kaam: 'work', kam: 'work', khel: 'play', vidyalay: 'school', shikshak: 'teacher', adhyapak: 'teacher',
+    chhatra: 'student', vidyarthi: 'student', kursi: 'chair', mez: 'table', rasta: 'road', sadak: 'road',
+    shahar: 'city', gaon: 'village', desh: 'country', bharat: 'india', bhasha: 'language', shabd: 'word',
+    vyakaran: 'grammar', abhyas: 'practice', safalta: 'success', mehanat: 'effort', mehnat: 'effort',
+    vishwas: 'confidence', aatmvishwas: 'confidence', imandar: 'honest', imaandar: 'honest', bahadur: 'brave', shant: 'calm'
+  };
+
+  const DEV_CONSONANTS = {
+    'क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'n',
+    'च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'n',
+    'ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n',
+    'त':'t','थ':'th','द':'d','ध':'dh','न':'n',
+    'प':'p','फ':'ph','ब':'b','भ':'bh','म':'m',
+    'य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h',
+    'क़':'k','ख़':'kh','ग़':'g','ज़':'z','ड़':'d','ढ़':'dh','फ़':'f','य़':'y'
+  };
+  const DEV_VOWELS = {
+    'अ':'a','आ':'aa','इ':'i','ई':'ee','उ':'u','ऊ':'oo','ऋ':'ri','ए':'e','ऐ':'ai','ओ':'o','औ':'au','ऑ':'o'
+  };
+  const DEV_MATRAS = {
+    'ा':'a','ि':'i','ी':'i','ु':'u','ू':'u','ृ':'ri','े':'e','ै':'ai','ो':'o','ौ':'au','ॉ':'o','ं':'n','ँ':'n','ः':'h'
+  };
+
+  function devToRomanPhonetic(str) {
+    const s = String(str || '');
+    let out = '';
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i];
+      if (DEV_VOWELS[ch]) {
+        out += DEV_VOWELS[ch];
+      } else if (DEV_CONSONANTS[ch]) {
+        out += DEV_CONSONANTS[ch];
+        const nxt = s[i + 1];
+        if (nxt === '्' || nxt === '़') {
+          if (nxt === '्') i++;
+        } else if (nxt && DEV_MATRAS[nxt]) {
+          // matra handled in next iter
+        } else if (nxt && (DEV_CONSONANTS[nxt] || DEV_VOWELS[nxt])) {
+          out += 'a';
+        }
+      } else if (DEV_MATRAS[ch]) {
+        out += DEV_MATRAS[ch];
+      } else if (ch === '्' || ch === '़') {
+        // skip
+      } else if (/[a-zA-Z0-9]/.test(ch)) {
+        out += ch.toLowerCase();
+      } else {
+        out += ' ';
+      }
+    }
+    return out;
+  }
+
+  function normalizePhonetic(str) {
+    return String(str || '')
+      .toLowerCase()
+      .replace(/[^a-z]/g, '')
+      .replace(/([a-z])\1+/g, '$1')
+      .replace(/ph/g, 'f')
+      .replace(/ee|ea|ei/g, 'i')
+      .replace(/oo|ou/g, 'u')
+      .replace(/ae|ai/g, 'e')
+      .replace(/au/g, 'o')
+      .replace(/w/g, 'v')
+      .replace(/q/g, 'k')
+      .replace(/z/g, 'j');
+  }
+
+  function damerauDist(a, b, maxD) {
+    const la = a.length;
+    const lb = b.length;
+    if (Math.abs(la - lb) > maxD) return maxD + 1;
+    if (a === b) return 0;
+    const prev2 = new Array(lb + 1);
+    const prev = new Array(lb + 1);
+    const curr = new Array(lb + 1);
+    for (let j = 0; j <= lb; j++) prev[j] = j;
+    for (let i = 1; i <= la; i++) {
+      curr[0] = i;
+      let rowMin = curr[0];
+      const ca = a.charCodeAt(i - 1);
+      for (let j = 1; j <= lb; j++) {
+        const cb = b.charCodeAt(j - 1);
+        const cost = ca === cb ? 0 : 1;
+        let v = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+        if (i > 1 && j > 1 && ca === b.charCodeAt(j - 2) && a.charCodeAt(i - 2) === cb) {
+          v = Math.min(v, prev2[j - 2] + 1);
+        }
+        curr[j] = v;
+        if (v < rowMin) rowMin = v;
+      }
+      if (rowMin > maxD) return maxD + 1;
+      for (let j = 0; j <= lb; j++) {
+        prev2[j] = prev[j];
+        prev[j] = curr[j];
+      }
+    }
+    return prev[lb];
+  }
+
+  let _smartDictCache = null;
+  let _smartDictCount = 0;
+
+  function getSmartDictIndex() {
     const gd = global.GrammarData || {};
     if (typeof gd.ensureFullVocabVault === 'function') gd.ensureFullVocabVault();
     const V = gd.vocabVault || {};
-    const wd = (V.words || []).find((w) => w.word && w.word.toLowerCase() === clean) || null;
-    const vb = (V.verbs || []).find((v) => [v.v1, v.v2, v.v3, v.v4, v.v5].some((f) => f && f.toLowerCase() === clean)) || null;
-    const sy = (V.synonyms || []).find((s) => s.word && s.word.toLowerCase() === clean) || null;
-    const an = (V.antonyms || []).find((a) => (a.word && a.word.toLowerCase() === clean) || (a.antWord && a.antWord.toLowerCase() === clean)) || null;
-    const si = (V.silentWords || []).find((x) => x.word && x.word.toLowerCase() === clean) || null;
-    const idm = (V.idioms || []).find((x) => x.en && x.en.toLowerCase().includes(clean)) || null;
-    const ncert = (gd.ncertVault && gd.ncertVault.entries || []).find((n) => n.word && n.word.toLowerCase() === clean) || null;
-    const gl = GRAMMAR_GLOSSARY_MAP[clean] || null;
-    return { clean, wd, vb, sy, an, si, idm, ncert, gl };
+    const totalNow = (V.words ? V.words.length : 0) + (V.verbs ? V.verbs.length : 0);
+    if (_smartDictCache && _smartDictCount === totalNow) return _smartDictCache;
+
+    const map = new Map();
+    function addRec(word, hi, pron, roman, forms, cat) {
+      const cleanW = String(word || '').replace(/\s*\(.*?\)/g, '').trim();
+      if (!cleanW) return;
+      const key = cleanW.toLowerCase();
+      if (map.has(key)) {
+        const ex = map.get(key);
+        if (!ex.hi && hi) ex.hi = String(hi);
+        if (!ex.roman && roman) ex.roman = String(roman);
+        if (!ex.forms && forms) ex.forms = forms;
+        return;
+      }
+      const hiStr = String(hi || '');
+      const romStr = String(roman || '');
+      const enLow = key;
+      const enPhon = normalizePhonetic(key);
+      const romParts = [];
+      romStr.toLowerCase().split(/[\/,;|()\s]+/).forEach((tok) => {
+        if (tok.length >= 2) {
+          const p = normalizePhonetic(tok);
+          if (p.length >= 2 && !romParts.includes(p)) romParts.push(p);
+        }
+      });
+      if (/[\u0900-\u097F]/.test(hiStr)) {
+        devToRomanPhonetic(hiStr).split(/\s+/).forEach((tok) => {
+          const p = normalizePhonetic(tok);
+          if (p.length >= 2 && !romParts.includes(p)) romParts.push(p);
+        });
+      }
+      map.set(key, {
+        word: cleanW,
+        hi: hiStr,
+        hiLow: hiStr.toLowerCase(),
+        pron: String(pron || ''),
+        roman: romStr,
+        romLow: romStr.toLowerCase(),
+        forms: forms || '',
+        cat: String(cat || ''),
+        enLow,
+        enPhon,
+        romParts
+      });
+    }
+
+    (V.verbs || []).forEach((v) => {
+      addRec(v.v1, v.meaningHi, v.pronHi, v.roman, [v.v1, v.v2, v.v3, v.v4, v.v5].filter(Boolean).join(' · '), 'Verb Forms');
+    });
+    (V.words || []).forEach((w) => {
+      addRec(w.word, w.meaningHi, w.pronHi, w.roman, '', w.category || 'Vocab');
+    });
+    (V.synonyms || []).forEach((s) => {
+      addRec(s.word, s.meaningHi, '', '', (s.synonyms || []).slice(0, 3).join(', '), 'Synonyms');
+    });
+    (V.antonyms || []).forEach((a) => {
+      addRec(a.word, a.meaningHi, '', '', 'Opp: ' + (a.antWord || ''), 'Antonyms');
+    });
+    Object.keys(GRAMMAR_GLOSSARY_MAP).forEach((k) => {
+      const g = GRAMMAR_GLOSSARY_MAP[k];
+      addRec(k, g.hiTitle || g.defHi, '', '', '', 'Grammar Term');
+    });
+
+    _smartDictCache = Array.from(map.values());
+    _smartDictCount = totalNow;
+    return _smartDictCache;
+  }
+
+  function smartDictionaryLookup(rawQuery, limit) {
+    const qRaw = String(rawQuery || '').trim();
+    const maxHits = limit || 8;
+    if (!qRaw) return { query: '', best: null, matches: [], matchKind: 'none', targetEnglishHint: '' };
+
+    const qLow = qRaw.toLowerCase();
+    const qAscii = qLow.replace(/[^a-z'-]/g, '');
+    const isDevanagari = /[\u0900-\u097F]/.test(qRaw);
+    const qPhon = isDevanagari ? normalizePhonetic(devToRomanPhonetic(qRaw)) : normalizePhonetic(qAscii);
+    const hintEn = (!isDevanagari && (ROMAN_HINDI_QUICK[qAscii] || ROMAN_HINDI_QUICK[qPhon])) || '';
+
+    const idx = getSmartDictIndex();
+    const scored = [];
+    const maxEdit = qAscii.length >= 7 ? 3 : (qAscii.length >= 4 ? 2 : 1);
+
+    for (let i = 0; i < idx.length; i++) {
+      const r = idx[i];
+      let score = 0;
+      let kind = '';
+
+      if (hintEn && r.enLow === hintEn) {
+        score = 112;
+        kind = 'roman-hindi';
+      } else if (!isDevanagari && r.enLow === qAscii) {
+        score = 110;
+        kind = 'exact';
+      } else if (isDevanagari && r.hiLow && (r.hiLow === qLow || r.hiLow.split(/[/,\s]+/).includes(qLow))) {
+        score = 108;
+        kind = 'hindi-exact';
+      } else if (!isDevanagari && qPhon && r.romParts.includes(qPhon)) {
+        score = 102;
+        kind = 'roman-hindi';
+      } else if (!isDevanagari && r.enPhon && qPhon && r.enPhon === qPhon) {
+        score = 96;
+        kind = 'spelling-phonetic';
+      } else if (isDevanagari && r.hiLow.includes(qLow)) {
+        score = 88;
+        kind = 'hindi-match';
+      } else if (!isDevanagari && qAscii.length >= 2 && r.enLow.startsWith(qAscii)) {
+        score = 86 - Math.min(8, r.enLow.length - qAscii.length);
+        kind = 'prefix';
+      } else if (!isDevanagari && qAscii.length >= 3 && Math.abs(r.enLow.length - qAscii.length) <= maxEdit) {
+        const dRaw = damerauDist(r.enLow, qAscii, maxEdit);
+        const sameStart = qAscii[0] === r.enLow[0] ? 5 : 0;
+        const derivedPenalty = /er$|est$|ing$|ed$/.test(r.enLow) && !/er$|est$|ing$|ed$/.test(qAscii) ? 3 : 0;
+        if (qPhon.length >= 4 && Math.abs(r.enPhon.length - qPhon.length) <= 1 && damerauDist(r.enPhon, qPhon, 1) <= 1) {
+          score = 90 + sameStart - derivedPenalty;
+          kind = 'spelling-fuzzy';
+        } else if (dRaw <= maxEdit) {
+          score = 89 - dRaw * 11 + sameStart - derivedPenalty;
+          kind = 'spelling-fuzzy';
+        } else if (qPhon.length >= 3 && Math.abs(r.enPhon.length - qPhon.length) <= 2) {
+          const dPhon = damerauDist(r.enPhon, qPhon, 2);
+          if (dPhon <= 2) {
+            score = 78 - dPhon * 10 + sameStart - derivedPenalty;
+            kind = 'spelling-fuzzy';
+          }
+        }
+      } else if (!isDevanagari && qPhon.length >= 3 && r.romParts.some((rp) => rp.startsWith(qPhon) || (Math.abs(rp.length - qPhon.length) <= 1 && damerauDist(rp, qPhon, 1) <= 1))) {
+        score = 76;
+        kind = 'roman-hindi';
+      } else if (isDevanagari && qPhon.length >= 3 && r.romParts.some((rp) => damerauDist(rp, qPhon, 1) <= 1)) {
+        score = 76;
+        kind = 'hindi-fuzzy';
+      } else if (!isDevanagari && qAscii.length >= 4 && r.enLow.includes(qAscii)) {
+        score = 64;
+        kind = 'substring';
+      }
+
+      if (score > 0) {
+        scored.push({ rec: r, score, kind });
+      }
+    }
+
+    scored.sort((a, b) => b.score - a.score || a.rec.enLow.length - b.rec.enLow.length);
+    const top = scored.slice(0, maxHits);
+    return {
+      query: qRaw,
+      best: top.length ? top[0].rec : null,
+      matchKind: top.length ? top[0].kind : 'none',
+      targetEnglishHint: hintEn,
+      matches: top.map((item) => Object.assign({ score: item.score, kind: item.kind }, item.rec))
+    };
+  }
+
+  function findWordAssociationWeb(rawWord) {
+    const raw = String(rawWord || '').trim();
+    if (!raw) return null;
+    const clean = raw.toLowerCase().replace(/[^a-z'-]/g, '');
+    const gd = global.GrammarData || {};
+    if (typeof gd.ensureFullVocabVault === 'function') gd.ensureFullVocabVault();
+    const V = gd.vocabVault || {};
+
+    let targetClean = clean;
+    let smartInfo = null;
+    const hasExactEn = clean && (
+      (V.words || []).some((w) => w.word && w.word.toLowerCase() === clean) ||
+      (V.verbs || []).some((v) => [v.v1, v.v2, v.v3, v.v4, v.v5].some((f) => f && f.toLowerCase() === clean)) ||
+      Boolean(GRAMMAR_GLOSSARY_MAP[clean])
+    );
+
+    if (!hasExactEn) {
+      smartInfo = smartDictionaryLookup(raw, 8);
+      if (smartInfo && smartInfo.best) {
+        targetClean = smartInfo.best.enLow;
+      }
+    }
+    if (!targetClean) return null;
+
+    const wd = (V.words || []).find((w) => w.word && w.word.toLowerCase() === targetClean) || null;
+    const vb = (V.verbs || []).find((v) => [v.v1, v.v2, v.v3, v.v4, v.v5].some((f) => f && f.toLowerCase() === targetClean)) || null;
+    const sy = (V.synonyms || []).find((s) => s.word && s.word.toLowerCase() === targetClean) || null;
+    const an = (V.antonyms || []).find((a) => (a.word && a.word.toLowerCase() === targetClean) || (a.antWord && a.antWord.toLowerCase() === targetClean)) || null;
+    const si = (V.silentWords || []).find((x) => x.word && x.word.toLowerCase() === targetClean) || null;
+    const idm = (V.idioms || []).find((x) => x.en && x.en.toLowerCase().includes(targetClean)) || null;
+    const ncert = (gd.ncertVault && gd.ncertVault.entries || []).find((n) => n.word && n.word.toLowerCase() === targetClean) || null;
+    const gl = GRAMMAR_GLOSSARY_MAP[targetClean] || null;
+    return { clean: targetClean, origQuery: raw, smartInfo, wd, vb, sy, an, si, idm, ncert, gl };
   }
 
   function openWordWebModal(initialWord) {
     const body = el('div', { id: 'word-web-modal-body' });
-    const row = el('div', { style: 'display:flex; gap:8px; margin-bottom:12px;' });
+    const row = el('div', { style: 'display:flex; gap:8px; margin-bottom:8px;' });
     const inp = el('input', {
       type: 'search',
       id: 'quick-lookup-input',
       class: 'input-field',
       value: initialWord || '',
-      placeholder: 'Type any English word / हिंदी अर्थ खोजें (e.g. abundant, write, honest)...'
+      placeholder: 'Search English, Roman Hindi (haath/paani), हिंदी (हाथ), or typo (gramer)...'
     });
     const goBtn = el('button', { type: 'button', id: 'quick-lookup-go-btn', class: 'btn btn-sm btn-primary', text: '🔍 Search' });
     row.appendChild(inp);
     row.appendChild(goBtn);
     body.appendChild(row);
+
+    const sampleRow = el('div', { style: 'display:flex; flex-wrap:wrap; gap:5px; align-items:center; margin-bottom:12px;' }, [
+      el('span', { style: 'font-size:0.72rem; font-weight:700; color:var(--text-muted);', text: 'Try:' })
+    ]);
+    ['haath', 'paani', 'abudant', 'gramer', 'writting', 'हाथ', 'write'].forEach((sample) => {
+      sampleRow.appendChild(el('button', {
+        type: 'button',
+        class: 'btn btn-xs btn-outline',
+        text: sample,
+        onClick: () => {
+          inp.value = sample;
+          renderLookup(sample);
+        }
+      }));
+    });
+    body.appendChild(sampleRow);
 
     const out = el('div', { id: 'word-web-result' });
     body.appendChild(out);
@@ -1032,24 +1351,38 @@
       out.innerHTML = '';
       if (!q) {
         out.appendChild(bilingualPair({
-          en: 'Enter any English word (or Hindi meaning fragment) to view its complete Word Association Web: Meaning, V1–V3, Synonyms, Antonyms, Silent Letters & Example.',
-          hi: 'किसी भी शब्द का अर्थ, V1–V3 रूप, पर्यायवाची, विलोम, मूक अक्षर और उदाहरण एक ही वेब में देखने के लिए ऊपर लिखें।'
+          en: 'Enter any English word, wrong spelling (e.g. "abudant", "gramer"), Roman Hindi (e.g. "haath", "paani", "kitaab"), or Devanagari Hindi ("हाथ") to view its complete Word Association Web.',
+          hi: 'कोई भी अंग्रेज़ी शब्द, गलत स्पेलिंग, रोमन हिंदी शब्द (जैसे haath, paani) या हिंदी शब्द लिखें — तुरंत सही शब्द व पूरा शब्द-संबंध जाल खुलेगा।'
         }, { noExpand: true }));
         return;
       }
       const web = findWordAssociationWeb(q);
-      const gd = global.GrammarData || {};
-      const V = gd.vocabVault || {};
+      const smartRes = (web && web.smartInfo) || smartDictionaryLookup(q, 8);
       if (web && (web.wd || web.vb || web.sy || web.an || web.si || web.ncert || web.gl)) {
+        if (web.smartInfo && web.smartInfo.matchKind && web.smartInfo.matchKind !== 'exact') {
+          const kindLabel = web.smartInfo.matchKind.includes('roman')
+            ? 'Roman Hindi → English Match'
+            : (web.smartInfo.matchKind.includes('hindi') ? 'Hindi → English Match' : 'Smart Spelling Correction');
+          const primaryTitle = (web.wd && web.wd.word) || (web.vb && web.vb.v1) || web.clean;
+          out.appendChild(el('div', {
+            id: 'word-web-smart-banner',
+            style: 'margin-bottom:10px; padding:8px 12px; border-radius:12px; background:linear-gradient(135deg, rgba(14,165,233,0.14), rgba(16,185,129,0.14)); border:1px solid var(--primary-border); font-size:0.82rem; font-weight:700; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; align-items:center;'
+          }, [
+            el('span', { text: '✨ ' + kindLabel + ': "' + q + '" → ' + primaryTitle }),
+            el('span', { class: 'badge badge-success', text: 'Auto-Matched' })
+          ]));
+        }
+
         const primaryMeaning = (web.wd && web.wd.meaningHi) || (web.vb && web.vb.meaningHi) || (web.an && web.an.meaningHi) || (web.ncert && web.ncert.meaningHi) || (web.gl && web.gl.hiTitle) || '';
         const pron = (web.wd && web.wd.pronHi) || (web.vb && web.vb.pronHi) || (web.si && web.si.pronHi) || '';
+        const romHint = (web.wd && web.wd.roman) || (web.vb && web.vb.roman) || '';
         const ex = (web.wd && web.wd.exampleEn) || (web.vb && web.vb.exampleEn) || (web.gl && web.gl.ex) || '';
 
         const hub = el('div', { class: 'word-web-hub' }, [
           el('div', { style: 'display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;' }, [
             el('div', {}, [
               el('strong', { style: 'font-size:1.3rem; color:var(--primary);', text: (web.wd && web.wd.word) || (web.vb && web.vb.v1) || web.clean }),
-              pron ? el('span', { style: 'margin-left:8px; font-size:0.86rem; color:var(--text-secondary);', text: '(' + pron + ')' }) : null
+              pron ? el('span', { style: 'margin-left:8px; font-size:0.86rem; color:var(--text-secondary);', text: '(' + pron + (romHint ? ' · ' + romHint : '') + ')' }) : null
             ]),
             createBilingualAudioCell(web.clean + (ex ? '. ' + ex : ''), primaryMeaning)
           ]),
@@ -1089,6 +1422,12 @@
             el('div', { style: 'font-size:0.84rem; margin-top:4px;', text: web.gl.defEn + ' — ' + web.gl.defHi })
           ]));
         }
+        if (web.ncert) {
+          nodes.appendChild(el('div', { class: 'subtopic-card', style: 'margin:0;' }, [
+            el('span', { class: 'badge badge-primary', text: 'NCERT · ' + (web.ncert.subject || 'Book') }),
+            el('div', { style: 'font-size:0.84rem; font-weight:600; margin-top:4px;', text: (web.ncert.meaningHi || '') + (web.ncert.exampleEn ? ' — ' + web.ncert.exampleEn : '') })
+          ]));
+        }
         if (ex) {
           nodes.appendChild(el('div', { class: 'subtopic-card', style: 'margin:0;' }, [
             el('span', { class: 'badge badge-secondary', text: 'Usage Example' }),
@@ -1096,36 +1435,50 @@
           ]));
         }
         out.appendChild(nodes);
-      } else {
-        const ql = q.toLowerCase();
-        const hits = (V.words || []).filter((w) =>
-          (w.word && w.word.toLowerCase().includes(ql)) || (w.meaningHi && w.meaningHi.includes(q))
-        ).slice(0, 8);
-        if (!hits.length) {
-          out.appendChild(semanticPanel('hint', 'No exact match for "' + q + '"', 'कोई सटीक प्रविष्टि नहीं मिली।', 'info'));
-        } else {
-          hits.forEach((h) => {
-            const card = el('div', { class: 'subtopic-card', style: 'margin:0 0 8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;' }, [
-              el('div', {}, [
-                el('strong', { text: h.word }),
-                el('div', { lang: 'hi', style: 'font-size:0.84rem; color:var(--text-secondary);', text: h.meaningHi })
-              ]),
-              el('div', { style: 'display:flex; gap:6px; align-items:center;' }, [
-                createBilingualAudioCell(h.word, h.meaningHi),
-                el('button', { type: 'button', class: 'btn btn-xs btn-outline', text: 'Web →', onClick: () => { inp.value = h.word; renderLookup(h.word); } })
-              ])
-            ]);
-            out.appendChild(card);
+
+        const alts = (smartRes && smartRes.matches ? smartRes.matches : []).filter((m) => m.enLow !== web.clean).slice(0, 6);
+        if (alts.length) {
+          const altBox = el('div', { style: 'margin-top:10px; padding-top:8px; border-top:1px dashed var(--border-subtle); display:flex; flex-wrap:wrap; gap:6px; align-items:center;' }, [
+            el('span', { style: 'font-size:0.75rem; font-weight:800; color:var(--text-muted);', text: 'Close Matches / अन्य विकल्प:' })
+          ]);
+          alts.forEach((m) => {
+            altBox.appendChild(el('button', {
+              type: 'button',
+              class: 'btn btn-xs btn-outline',
+              text: m.word + (m.hi ? ' (' + m.hi.split('/')[0].trim() + ')' : ''),
+              onClick: () => {
+                inp.value = m.word;
+                renderLookup(m.word);
+              }
+            }));
           });
+          out.appendChild(altBox);
         }
+      } else if (smartRes && smartRes.matches && smartRes.matches.length) {
+        smartRes.matches.forEach((h) => {
+          const card = el('div', { class: 'subtopic-card', style: 'margin:0 0 8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;' }, [
+            el('div', {}, [
+              el('strong', { text: h.word + (h.forms ? ' (' + h.forms + ')' : '') }),
+              el('div', { lang: 'hi', style: 'font-size:0.84rem; color:var(--text-secondary);', text: h.hi + (h.roman ? ' · ' + h.roman : '') })
+            ]),
+            el('div', { style: 'display:flex; gap:6px; align-items:center;' }, [
+              createBilingualAudioCell(h.word, h.hi),
+              el('button', { type: 'button', class: 'btn btn-xs btn-outline', text: 'Web →', onClick: () => { inp.value = h.word; renderLookup(h.word); } })
+            ])
+          ]);
+          out.appendChild(card);
+        });
+      } else {
+        out.appendChild(semanticPanel('hint', 'No close match found for "' + q + '"', 'कोई मिलता-जुलता शब्द नहीं मिला। कृपया दूसरे अक्षर आज़माएँ।', 'info'));
       }
     }
 
     goBtn.addEventListener('click', () => renderLookup(inp.value));
+    inp.addEventListener('input', debounce(() => renderLookup(inp.value), 160));
     inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') renderLookup(inp.value); });
     renderLookup(initialWord || 'abundant');
 
-    showModal({ en: 'Quick Dictionary & Word Association Web', hi: 'त्वरित शब्दकोश व शब्द-संबंध जाल' }, body, [
+    showModal({ en: 'Quick Dictionary & Word Association Web', hi: 'स्मार्ट द्विभाषी शब्दकोश व शब्द-संबंध जाल' }, body, [
       { label: 'Close / बंद करें', className: 'btn-primary' }
     ]);
   }
@@ -2494,6 +2847,7 @@
     launchCelebrationConfetti,
     openWordWebModal,
     findWordAssociationWeb,
+    smartDictionaryLookup,
     getAvailableVoices,
     createAudioBar,
     createSpeakButton,
