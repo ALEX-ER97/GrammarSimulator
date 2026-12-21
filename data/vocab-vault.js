@@ -458,6 +458,17 @@
       });
     }
 
+    if (typeof global.GrammarData.expandVocabV30Balance === 'function') {
+      global.GrammarData.expandVocabV30Balance({
+        words: words,
+        wordMap: wordMap,
+        verbs: verbs,
+        phrases: phrases,
+        idioms: idioms,
+        synonyms: synonyms
+      });
+    }
+
     const antonyms = typeof global.GrammarData.buildAntonymBank === 'function'
       ? global.GrammarData.buildAntonymBank(synonyms)
       : [];

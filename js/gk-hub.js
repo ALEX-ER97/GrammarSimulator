@@ -25,12 +25,20 @@
 
     const validTabs = ['study', 'quiz', 'games'];
     let activeTab = validTabs.includes(params && params.tab) ? params.tab : 'study';
-    let selectedCat = (params && params.cat) ? params.cat : 'ALL';
-    let selectedExamTarget = 'ALL';
+    const splitCsv = (raw) => String(raw || '').split(',').map((s) => s.trim()).filter((s) => s && s !== 'ALL');
+    let selectedCats = new Set(splitCsv(params && params.cat));
+    let selectedExamTargets = new Set();
     let radioLoop = false;
     let query = (params && params.q) ? params.q : '';
     let currentPage = 1;
     let catsExpanded = false;
+
+    function toggleSet(s, v) {
+      if (s.has(v)) s.delete(v);
+      else s.add(v);
+      currentPage = 1;
+      stopPlaylist();
+    }
 
     let playlistState = 'stopped';
     let playlistRate = 0.9;
@@ -105,10 +113,9 @@
         value: query
       });
       const catSel = U.el('select', { id: 'gk-cat-select', class: 'select-field' });
-      catSel.appendChild(U.el('option', { value: 'ALL', text: 'All GK Categories (' + gk.categories.length + ')' }));
+      catSel.appendChild(U.el('option', { value: 'ALL', text: 'All GK Categories (' + gk.categories.length + ') / जोड़ने के लिए चुनें' }));
       gk.categories.forEach((c) => {
-        const o = U.el('option', { value: c, text: c });
-        if (c === selectedCat) o.selected = true;
+        const o = U.el('option', { value: c, text: (selectedCats.has(c) ? '✓ ' : '') + c });
         catSel.appendChild(o);
       });
 
@@ -119,22 +126,48 @@
         current: ['india', 'world', 'sport', 'culture', 'art', 'day', 'organization', 'summit']
       };
       fBar.appendChild(U.el('div', { class: 'filter-group' }, [U.el('label', { for: 'gk-search-input', text: 'Search GK / खोजें' }), searchIn]));
-      fBar.appendChild(U.el('div', { class: 'filter-group' }, [U.el('label', { for: 'gk-cat-select', text: 'GK Category / श्रेणी' }), catSel]));
+      fBar.appendChild(U.el('div', { class: 'filter-group' }, [U.el('label', { for: 'gk-cat-select', text: '+ Add GK Category (Multi-Select)' }), catSel]));
 
-      const examTargetSel = U.el('select', { id: 'gk-exam-target-select', class: 'select-field' });
-      [['ALL', 'All Exams / सभी परीक्षाएँ'], ['ssc', 'SSC / UPSC Target'], ['railway', 'Railway / Banking Target'], ['olympiad', 'School Olympiad Target'], ['current', 'India & World / खेल-संस्कृति']].forEach(([val, lbl]) => {
-        const opt = U.el('option', { value: val, text: lbl });
-        if (val === selectedExamTarget) opt.selected = true;
-        examTargetSel.appendChild(opt);
+      const examWrap = U.el('div', { class: 'filter-group' });
+      examWrap.appendChild(U.el('label', { text: 'Exam Targets (Multi-Select) / परीक्षा लक्ष्य' }));
+      const examPills = U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:5px;', id: 'gk-exam-target-pills' });
+      [['ALL', 'All'], ['ssc', 'SSC/UPSC'], ['railway', 'Rail/Bank'], ['olympiad', 'Olympiad'], ['current', 'India/World']].forEach(([val, lbl]) => {
+        const isAct = val === 'ALL' ? selectedExamTargets.size === 0 : selectedExamTargets.has(val);
+        const eb = U.el('button', { type: 'button', class: 'az-pill' + (isAct ? ' is-active' : ''), 'data-gkexam': val, text: lbl });
+        eb.addEventListener('click', () => {
+          if (val === 'ALL') selectedExamTargets.clear();
+          else toggleSet(selectedExamTargets, val);
+          currentPage = 1;
+          stopPlaylist();
+          renderStudy();
+        });
+        examPills.appendChild(eb);
       });
-      examTargetSel.addEventListener('change', () => {
-        selectedExamTarget = examTargetSel.value;
-        currentPage = 1;
-        stopPlaylist();
-        paintList();
-      });
-      fBar.appendChild(U.el('div', { class: 'filter-group' }, [U.el('label', { for: 'gk-exam-target-select', text: 'Exam Target / परीक्षा लक्ष्य' }), examTargetSel]));
+      examWrap.appendChild(examPills);
+      fBar.appendChild(examWrap);
       filterCard.appendChild(fBar);
+
+      // Active Multi-Select Chips Strip
+      if (selectedCats.size || selectedExamTargets.size) {
+        const chipBar = U.el('div', { class: 'vault-active-chips', id: 'gk-active-chips', style: 'margin-bottom:8px;' });
+        selectedCats.forEach((c) => {
+          const cb = U.el('button', { type: 'button', class: 'vault-filter-chip', text: 'Cat: ' + c + ' ×' });
+          cb.addEventListener('click', () => { selectedCats.delete(c); currentPage = 1; stopPlaylist(); renderStudy(); });
+          chipBar.appendChild(cb);
+        });
+        selectedExamTargets.forEach((t) => {
+          const cb = U.el('button', { type: 'button', class: 'vault-filter-chip', text: 'Exam: ' + t.toUpperCase() + ' ×' });
+          cb.addEventListener('click', () => { selectedExamTargets.delete(t); currentPage = 1; stopPlaylist(); renderStudy(); });
+          chipBar.appendChild(cb);
+        });
+        chipBar.appendChild(U.el('button', {
+          type: 'button',
+          class: 'btn btn-sm btn-outline vault-clear-all-chip',
+          text: 'Clear All',
+          onClick: () => { selectedCats.clear(); selectedExamTargets.clear(); currentPage = 1; stopPlaylist(); renderStudy(); }
+        }));
+        filterCard.appendChild(chipBar);
+      }
 
       // Collapsible Single-Row Horizontal Category Pills
       const catBarHead = U.el('div', { class: 'topic-bar-header' });
@@ -161,15 +194,17 @@
       });
 
       [['ALL', 'All Categories']].concat(gk.categories.map((c) => [c, c])).forEach(([ck, cl]) => {
+        const isAct = ck === 'ALL' ? selectedCats.size === 0 : selectedCats.has(ck);
         const p = U.el('button', {
           type: 'button',
-          class: 'az-pill' + (selectedCat === ck ? ' is-active' : ''),
+          class: 'az-pill' + (isAct ? ' is-active' : ''),
           'data-cat': ck,
           text: cl
         });
         p.addEventListener('click', () => {
           stopPlaylist();
-          selectedCat = ck;
+          if (ck === 'ALL') selectedCats.clear();
+          else toggleSet(selectedCats, ck);
           currentPage = 1;
           renderStudy();
         });
@@ -272,11 +307,15 @@
         playlistItems = [];
         const q = query.trim().toLowerCase();
         const items = gk.questions.filter((item) => {
-          if (selectedCat !== 'ALL' && item.category !== selectedCat) return false;
-          if (selectedExamTarget !== 'ALL') {
-            const kws = EXAM_TARGET_MATCH[selectedExamTarget] || [];
+          if (selectedCats.size && !selectedCats.has(item.category)) return false;
+          if (selectedExamTargets.size) {
             const catLc = String(item.category || '').toLowerCase();
-            if (!kws.some((k) => catLc.includes(k))) return false;
+            let hit = false;
+            selectedExamTargets.forEach((et) => {
+              const kws = EXAM_TARGET_MATCH[et] || [];
+              if (kws.some((k) => catLc.includes(k))) hit = true;
+            });
+            if (!hit) return false;
           }
           if (!q) return true;
           if (!item._search) {
@@ -390,7 +429,13 @@
       }
 
       searchIn.addEventListener('input', U.debounce(() => { query = searchIn.value; currentPage = 1; stopPlaylist(); paintList(); }, 150));
-      catSel.addEventListener('change', () => { selectedCat = catSel.value; currentPage = 1; stopPlaylist(); renderStudy(); });
+      catSel.addEventListener('change', () => {
+        stopPlaylist();
+        if (catSel.value === 'ALL') selectedCats.clear();
+        else toggleSet(selectedCats, catSel.value);
+        currentPage = 1;
+        renderStudy();
+      });
       paintList();
     }
 

@@ -96,7 +96,7 @@ def main():
         # v2.6.0 Mega Lab Tools (6 new tools -> 20 total)
         mp.goto(base + "#/lab?tab=syntax-tree")
         mp.wait_for_selector("#syntax-tree-svg-wrap svg")
-        assert mp.locator("#power-lab-tabs button").count() == 24, "Expected 24 Lab tools!"
+        assert mp.locator("#power-lab-tabs button").count() == 27, "Expected 27 Lab tools!"
         assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
 
         mp.goto(base + "#/lab?tab=typing")
@@ -133,7 +133,7 @@ def main():
         assert mp.locator("#deck-qr-host svg.gs-qr-svg").count() == 1, "Offline SVG QR Code not generated for deck!"
         assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
         report["v26_mega_tools_ok"] = True
-        report["lab_tools_count"] = 24
+        report["lab_tools_count"] = 27
         report["podcast_days"] = pod_days
 
         # v2.8.0 Pro Tools (Recorder, Timetable, Essay Writer, Challenge PNG + GSCHAL1, CSV export)
@@ -179,9 +179,53 @@ def main():
         assert mp.locator("#app-clear-update-cache-btn").count() == 1
         mp.click("#app-history-toggle-btn")
         hist_n = mp.locator("#app-version-history-list .us-ver-card").count()
-        assert hist_n >= 16, f"Expected >= 16 versions in history, got {hist_n}"
+        assert hist_n >= 17, f"Expected >= 17 versions in history, got {hist_n}"
         assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
         report["update_history_count"] = hist_n
+
+        # v3.0.0 Lab Tools (SM-2 Hub, Debate Upgrade Coach, 75-Ch SVG Mind-Map)
+        mp.goto(base + "#/lab?tab=sm2")
+        mp.wait_for_selector("#v30-sm2-card #sm2-reveal-btn")
+        mp.click("#sm2-reveal-btn")
+        mp.wait_for_selector("[data-sm2-grade='3']")
+        mp.click("[data-sm2-grade='3']")
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+
+        mp.goto(base + "#/lab?tab=debate")
+        mp.wait_for_selector("#v30-debate-card #debate-feedback-box")
+        assert "Upgrade" in mp.inner_text("#debate-feedback-box") or "Score:" in mp.inner_text("#debate-feedback-box")
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+
+        mp.goto(base + "#/lab?tab=mindmap")
+        mp.wait_for_selector("#mindmap-svg-wrap svg g[data-mm-ch]")
+        mm_nodes = mp.locator("#mindmap-svg-wrap svg g[data-mm-ch]").count()
+        assert mm_nodes == 75, f"Expected 75 chapter nodes in Mind-Map, got {mm_nodes}"
+        mp.locator("#mindmap-svg-wrap svg g[data-mm-ch]").first.click()
+        assert "Open Chapter" in mp.inner_text("#mindmap-node-info")
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+
+        # v3.0.0 Multi-Select in #/tenses & #/gk + Settings Auto-Backup Snapshots
+        mp.goto(base + "#/tenses")
+        mp.wait_for_selector("#tense-time-pills")
+        mp.click("#tense-time-pills [data-time='Present']")
+        mp.click("#tense-time-pills [data-time='Past']")
+        mp.wait_for_selector("#tenses-active-chips .vault-filter-chip")
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+
+        mp.goto(base + "#/gk")
+        mp.wait_for_selector("#gk-exam-target-pills")
+        mp.click("#gk-exam-target-pills [data-gkexam='ssc']")
+        mp.click("#gk-exam-target-pills [data-gkexam='railway']")
+        mp.wait_for_selector("#gk-active-chips .vault-filter-chip")
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+
+        mp.goto(base + "#/settings")
+        mp.wait_for_selector("#settings-auto-snapshots")
+        mp.click("#settings-take-snapshot-btn")
+        assert "1/3" in mp.inner_text("#settings-auto-snapshots") or "Restore" in mp.inner_text("#settings-auto-snapshots")
+
+        report["v30_mindmap_nodes"] = mm_nodes
+        report["v30_all_packs_ok"] = True
 
         # v2.9.0 2.5L+ Vocabulary Vault & Multi-Select Filters checks
         mp.goto(base + "#/vocab?tab=words")

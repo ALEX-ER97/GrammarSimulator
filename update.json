@@ -1,35 +1,50 @@
 {
-  "versionCode": 27,
-  "versionName": "2.9.0",
-  "sizeMb": "1.97",
-  "sha256": "c7ad8568bd1a7b966d5bcf883c92aec17daade7315e1d6b05615e9fdc79aa3f1",
+  "versionCode": 28,
+  "versionName": "3.0.0",
+  "sizeMb": "2.01",
+  "sha256": "702cb155bb07530836fd3dd11cc820ac19d9beca201a3c192cdeacdda1b8e74d",
   "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
   "releasePage": "https://github.com/ALEX-ER97/GrammarSimulator/releases",
-  "notes": "2.5 Lakh+ Vocabulary & Multi-Select Release (v2.9.0): Expanded Verbs & Vocabulary Vault from 87,553 to 265,092 bilingual EN+HI entries (2,303 Verbs V1–V5 including modern & prefixed irregulars, 108,000 Words across 135 categories with 10 fresh 2020s domains, 152,000 natural spoken phrases, 1,111 One-Word Substitutions & 991 Antonyms). Added true Multi-Select Categories, Letters, Flags, POS & Verb Patterns with OR/AND mode, 6 Smart Preset Combos, removable filter chips, Sort/Shuffle, Saved-Only filter, Export Filtered CSV & NCERT Multi-Select Classes/Subjects.",
-  "notesHi": "मेगा अपडेट v2.9.0: शब्दावली व क्रियाएँ 87,553 से बढ़ाकर 2,65,092 (2.65 लाख+) द्विभाषी EN+HI प्रविष्टियाँ की गईं (2,303 क्रियाएँ V1–V5, 1,08,000 शब्द, 1,52,000 बोलचाल वाक्य, 1,111 One-Word व 991 विलोम)! साथ ही Multi-Select फ़िल्टर (एक साथ कई श्रेणियाँ, अक्षर, फ़्लैग, POS व Verb Pattern चुनें), OR/AND मोड, 6 प्रीसेट कॉम्बो, फ़िल्टर चिप्स, Sort/Shuffle, Saved Only, CSV एक्सपोर्ट और NCERT मल्टी-सेलेक्ट जोड़े गए।",
+  "notes": "Major Release v3.0.0 (All 6 Packs): Multi-Select in #/tenses, #/gk & #/vocab + Custom My Decks + Swipe Filtered Bridge + Smart Hinglish & Fuzzy Search in #/vocab + Balanced Vault (>267k entries: Idioms 1,000+, Syn 1,650+, Ant 2,000+, One-Word 1,850+) + 3 New Lab Tools (#/lab → 27 Tools: SM-2 Revision Hub, Debate & Vocab Upgrade Coach, 75-Chapter SVG Mind-Map) + Modular js/view-settings.js with Auto-Backup Snapshots & Restore Preview + dead CSS cleanup + release.py 1-command automation.",
+  "notesHi": "मेगा रिलीज़ v3.0.0 (सभी 6 पैक): Tenses, GK व Vocab में Multi-Select, कस्टम My Decks, Swipe फ़िल्टर ब्रिज, Vocab में Hinglish व स्पेलिंग सुधार खोज, संतुलित वॉल्ट (Idioms 1,000+, Syn 1,650+, Ant 2,000+, One-Word 1,850+), 3 नए लैब टूल्स (27 टूल्स: SM-2 हब, डिबेट व B2/C1 वोकैब कोच, 75-अध्याय SVG माइंड-मैप), Auto-Backup Snapshots व Restore Preview और release.py ऑटोमेशन!",
   "changelog": [
     {
       "type": "add",
-      "en": "Expanded Vocabulary & Verbs Vault to 265,092 bilingual EN+HI entries (+177,539 new): 2,303 Verbs (V1–V5, modern & prefixed), 108,000 Words across 135 categories (AI/Cyber, FinTech, Green Energy, Space, Wellness, Remote Work, Creator Media, Indian Heritage, Civic Rights, IELTS/SSC), 152,000 spoken phrases, 1,111 One-Word & 991 Antonyms.",
-      "hi": "शब्दावली व क्रियाएँ 2,65,092 (2.65 लाख+) तक बढ़ाईं: 2,303 क्रियाएँ, 1,08,000 शब्द (10 नई आधुनिक श्रेणियाँ), 1,52,000 बोलचाल वाक्य, 1,111 One-Word व 991 विलोम।"
+      "en": "Multi-Select across #/tenses (Present+Past+Future, Moods, Tenses, Categories) & #/gk (Categories + Exam Targets), Custom My Decks (save/launch/delete), Swipe Filtered bridge & Smart Hinglish/Fuzzy Search inside #/vocab.",
+      "hi": "Tenses व GK में Multi-Select फ़िल्टर, कस्टम My Decks, Swipe फ़िल्टर ब्रिज और पूरे Vocab Vault में Hinglish/टाइपो सुधार खोज जोड़ी।"
     },
     {
       "type": "add",
-      "en": "Added Multi-Select Categories, A–Z Letters, Word Flags, Part of Speech (POS), Verb Types & Irregular Patterns with Any (OR) / All (AND) match toggle, searchable checkbox drawer & live category counts.",
-      "hi": "Multi-Select फ़िल्टर जोड़े: एक साथ कई श्रेणियाँ, अक्षर, फ़्लैग, POS, Verb Type व Pattern चुनें (OR/AND मोड व लाइव काउंट सहित)।"
+      "en": "Balanced smaller vault sections (data/vocab-v30-balance.js): Idioms 1,000+, Synonyms 1,650+, Antonyms 2,000+, One-Word 1,850+ & stored contextual examples for core words.",
+      "hi": "Idioms 1,000+, Synonyms 1,650+, Antonyms 2,000+, One-Word 1,850+ और मुख्य शब्दों के लिए संदर्भ उदाहरण जोड़े।"
     },
     {
       "type": "add",
-      "en": "Added 6 Smart Preset Combos, removable Active Filter Chips, Sort/Shuffle (A–Z, Z–A, Shortest, Longest, Random), Saved-Only mode, Export Filtered CSV (Excel/Anki ready) & NCERT Multi-Select Classes/Subjects.",
-      "hi": "6 स्मार्ट प्रीसेट कॉम्बो, हटाने योग्य फ़िल्टर चिप्स, Sort/Shuffle, Saved Only, CSV एक्सपोर्ट और NCERT मल्टी-सेलेक्ट कक्षा/विषय जोड़े।"
+      "en": "3 New Smart Lab Tools (#/lab → 27 Tools, js/smart-tools-v30.js): SM-2 Spaced Repetition Hub (1d/3d/7d/30d), Role-Play Debate & B2/C1 Vocab Upgrade Coach, Visual 75-Chapter SVG Mind-Map.",
+      "hi": "3 नए लैब टूल्स (SM-2 रिवीज़न हब, डिबेट व वोकैब अपग्रेड कोच, 75-अध्याय SVG माइंड-मैप) जोड़े।"
     },
     {
       "type": "fix",
-      "en": "Normalized polite Hindi imperative grammar in spoken phrases and fixed missing Hindi display on 3,577 Oxford/Newspaper phrases; removed heavy _sKey RAM duplication on mobile WebView.",
-      "hi": "बोलचाल वाक्यों में शुद्ध हिंदी क्रिया रूप व 3,577 Oxford/Newspaper वाक्यांशों का हिंदी अर्थ प्रदर्शन ठीक किया; मोबाइल RAM उपयोग घटाया।"
+      "en": "Extracted Settings (~800 lines) into modular js/view-settings.js with Auto-Backup Snapshots (3 restore points) & Side-by-Side Restore Preview Modal, removed unused css/themes-studio-backup.css, and added release.py.",
+      "hi": "Settings को अलग मॉड्यूल में बाँटकर Auto-Backup Snapshots व Restore Preview जोड़ा, अनुपयोगी CSS हटाई व release.py बनाया।"
     }
   ],
   "history": [
+    {
+      "versionCode": 28,
+      "versionName": "3.0.0",
+      "date": "2026-12-22",
+      "sizeMb": "2.01",
+      "sha256": "702cb155bb07530836fd3dd11cc820ac19d9beca201a3c192cdeacdda1b8e74d",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
+      "items": [
+        {
+          "type": "add",
+          "en": "v3.0.0 All 6 Packs: Multi-Select Tenses/GK, My Decks, Hinglish/Fuzzy Search, Balanced Idioms/Syn/Ant/One-Word (>267k), SM-2/Debate/75-Ch Mind-Map (27 Lab Tools), Backup Preview & release.py.",
+          "hi": "सभी 6 पैक: Tenses/GK Multi-Select, My Decks, Hinglish खोज, Idioms/Syn/Ant/One-Word विस्तार, SM-2/डिबेट/माइंड-मैप (27 टूल्स), बैकअप प्रिव्यू व release.py।"
+        }
+      ]
+    },
     {
       "versionCode": 27,
       "versionName": "2.9.0",
@@ -38,8 +53,16 @@
       "sha256": "c7ad8568bd1a7b966d5bcf883c92aec17daade7315e1d6b05615e9fdc79aa3f1",
       "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
       "items": [
-        { "type": "add", "en": "Expanded Vocabulary & Verbs Vault to 265,092 (2.65L+) EN+HI entries (2,303 verbs, 108,000 words, 152,000 phrases, 135 categories).", "hi": "शब्दावली व क्रियाएँ 2,65,092 (2.65 लाख+) द्विभाषी प्रविष्टियों तक बढ़ाईं।" },
-        { "type": "add", "en": "Multi-Select Categories/Letters/Flags/POS/Verb Patterns (OR/AND), 6 Presets, Active Chips, Sort/Shuffle, Saved Only, CSV Export & NCERT Multi-Select.", "hi": "Multi-Select फ़िल्टर, OR/AND मोड, 6 प्रीसेट, फ़िल्टर चिप्स, Sort/Shuffle, Saved Only, CSV एक्सपोर्ट व NCERT मल्टी-सेलेक्ट।" }
+        {
+          "type": "add",
+          "en": "Expanded Vocabulary & Verbs Vault to 265,092 (2.65L+) EN+HI entries (2,303 verbs, 108,000 words, 152,000 phrases, 135 categories).",
+          "hi": "शब्दावली व क्रियाएँ 2,65,092 (2.65 लाख+) द्विभाषी प्रविष्टियों तक बढ़ाईं।"
+        },
+        {
+          "type": "add",
+          "en": "Multi-Select Categories/Letters/Flags/POS/Verb Patterns (OR/AND), 6 Presets, Active Chips, Sort/Shuffle, Saved Only, CSV Export & NCERT Multi-Select.",
+          "hi": "Multi-Select फ़िल्टर, OR/AND मोड, 6 प्रीसेट, फ़िल्टर चिप्स, Sort/Shuffle, Saved Only, CSV एक्सपोर्ट व NCERT मल्टी-सेलेक्ट।"
+        }
       ]
     },
     {
@@ -50,8 +73,16 @@
       "sha256": "51a912333035887fa1ad2c72232b6662ce8cf699a65727507e20e881584efb78",
       "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
       "items": [
-        { "type": "add", "en": "4 New Pro Lab Tools (#/lab → 24 Tools): Voice Recorder, Exam Timetable, Essay/Letter/Resume Builder & Challenge PNG Card.", "hi": "4 नए प्रो टूल्स (रिकॉर्डर, टाइमटेबल, निबंध/पत्र बिल्डर व चैलेंज PNG कार्ड) जोड़े।" },
-        { "type": "add", "en": "Offline SVG QR Code generator (js/qr-mini.js), Anki/CSV Export, Live Android Widget Sync & modular js/view-update-share.js.", "hi": "ऑफ़लाइन SVG QR कोड, Anki/CSV एक्सपोर्ट, लाइव विजेट सिंक व मॉड्यूलर view-update-share.js।" }
+        {
+          "type": "add",
+          "en": "4 New Pro Lab Tools (#/lab → 24 Tools): Voice Recorder, Exam Timetable, Essay/Letter/Resume Builder & Challenge PNG Card.",
+          "hi": "4 नए प्रो टूल्स (रिकॉर्डर, टाइमटेबल, निबंध/पत्र बिल्डर व चैलेंज PNG कार्ड) जोड़े।"
+        },
+        {
+          "type": "add",
+          "en": "Offline SVG QR Code generator (js/qr-mini.js), Anki/CSV Export, Live Android Widget Sync & modular js/view-update-share.js.",
+          "hi": "ऑफ़लाइन SVG QR कोड, Anki/CSV एक्सपोर्ट, लाइव विजेट सिंक व मॉड्यूलर view-update-share.js।"
+        }
       ]
     },
     {
@@ -62,8 +93,16 @@
       "sha256": "0cb8662d387b6d7ba583392fe4e9c3e06f86d1fbc07c966df8002105ebc6bc1d",
       "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/06f97dc/app/GrammarSimulator.apk",
       "items": [
-        { "type": "add", "en": "All 75 Chapters Easy-Learning Suite: ELI5, Formula Builder, Wrong vs Right Traps, SVG Flow Chart, 2-Min Audio Summary, Mini Story & Self-Check Checklist.", "hi": "सभी 75 अध्यायों में ELI5, Formula Builder, गलत बनाम सही चार्ट, SVG फ्लो चार्ट, 2-मिनट ऑडियो व चेकलिस्ट जोड़ी।" },
-        { "type": "fix", "en": "Expanded chapter-boost.js to 75/75 chapters + cleaned duplicate sec.appendChild(head).", "hi": "chapter-boost.js को 75/75 पूर्ण किया व डुप्लीकेट पंक्ति साफ़ की।" }
+        {
+          "type": "add",
+          "en": "All 75 Chapters Easy-Learning Suite: ELI5, Formula Builder, Wrong vs Right Traps, SVG Flow Chart, 2-Min Audio Summary, Mini Story & Self-Check Checklist.",
+          "hi": "सभी 75 अध्यायों में ELI5, Formula Builder, गलत बनाम सही चार्ट, SVG फ्लो चार्ट, 2-मिनट ऑडियो व चेकलिस्ट जोड़ी।"
+        },
+        {
+          "type": "fix",
+          "en": "Expanded chapter-boost.js to 75/75 chapters + cleaned duplicate sec.appendChild(head).",
+          "hi": "chapter-boost.js को 75/75 पूर्ण किया व डुप्लीकेट पंक्ति साफ़ की।"
+        }
       ]
     },
     {
@@ -74,8 +113,16 @@
       "sha256": "3a55d520eda8e47f05ea3dd48e2917c4679cac35fa4fde2118669045d649ef15",
       "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/d632164/app/GrammarSimulator.apk",
       "items": [
-        { "type": "add", "en": "6 Mega Lab Tools (#/lab → 20 Tools): Syntax Tree SVG, WPM Typing Trainer, 30-Day Podcast, Pocket Cheat-Cards, Idioms Mini-Stories & Offline .gsdeck Share.", "hi": "6 नए लैब टूल्स (Syntax Tree, WPM टेस्ट, 30-दिन पॉडकास्ट, चीट-कार्ड्स, मुहावरा कहानियाँ व .gsdeck शेयर) जोड़े।" },
-        { "type": "add", "en": "Android Home Screen Daily Word Widget, rotating 30-word daily notifications & Shift+? Keyboard Shortcuts modal.", "hi": "Android होम स्क्रीन विजेट, स्मार्ट डेली नोटिफ़िकेशन व Shift+? शॉर्टकट शीट।" }
+        {
+          "type": "add",
+          "en": "6 Mega Lab Tools (#/lab → 20 Tools): Syntax Tree SVG, WPM Typing Trainer, 30-Day Podcast, Pocket Cheat-Cards, Idioms Mini-Stories & Offline .gsdeck Share.",
+          "hi": "6 नए लैब टूल्स (Syntax Tree, WPM टेस्ट, 30-दिन पॉडकास्ट, चीट-कार्ड्स, मुहावरा कहानियाँ व .gsdeck शेयर) जोड़े।"
+        },
+        {
+          "type": "add",
+          "en": "Android Home Screen Daily Word Widget, rotating 30-word daily notifications & Shift+? Keyboard Shortcuts modal.",
+          "hi": "Android होम स्क्रीन विजेट, स्मार्ट डेली नोटिफ़िकेशन व Shift+? शॉर्टकट शीट।"
+        }
       ]
     },
     {
@@ -86,8 +133,16 @@
       "sha256": "662e5bde81ceaa40794b59b2457c7c760499abc150e483aac8b26c669cdceaa9",
       "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/10883ee/app/GrammarSimulator.apk",
       "items": [
-        { "type": "fix", "en": "70/70 sw.js offline cache, Android animator/.tmp cleanup & exact counts (87k+/14/32/29).", "hi": "sw.js कैश पूरा किया, Android लीक ठीक किए व सही काउंट लगाए।" },
-        { "type": "add", "en": "SHA-256 verification, Clear Update Cache, Ctrl+K Smart Actions, Unseen Passage Lab, 44 Phonics & Trace Board, Weekly Share & Streak Rescue Quiz.", "hi": "SHA-256, कैश सफ़ाई, स्मार्ट Ctrl+K, अनसीन पैसेज, 44 फ़ोनिक्स ट्रेसिंग, साप्ताहिक शेयर व स्ट्रीक रेस्क्यू जोड़ा।" }
+        {
+          "type": "fix",
+          "en": "70/70 sw.js offline cache, Android animator/.tmp cleanup & exact counts (87k+/14/32/29).",
+          "hi": "sw.js कैश पूरा किया, Android लीक ठीक किए व सही काउंट लगाए।"
+        },
+        {
+          "type": "add",
+          "en": "SHA-256 verification, Clear Update Cache, Ctrl+K Smart Actions, Unseen Passage Lab, 44 Phonics & Trace Board, Weekly Share & Streak Rescue Quiz.",
+          "hi": "SHA-256, कैश सफ़ाई, स्मार्ट Ctrl+K, अनसीन पैसेज, 44 फ़ोनिक्स ट्रेसिंग, साप्ताहिक शेयर व स्ट्रीक रेस्क्यू जोड़ा।"
+        }
       ]
     },
     {
@@ -96,9 +151,21 @@
       "date": "2026-12-21",
       "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/ea7e0b3/app/GrammarSimulator.apk",
       "items": [
-        { "type": "fix", "en": "Centered splash logo & dual orbital rings cleanly above title text.", "hi": "ओपनिंग स्क्रीन पर लोगो व ऑर्बिट रिंग्स को बिल्कुल बीच में सेट किया।" },
-        { "type": "add", "en": "Live animated aurora backdrop, floating particles & shimmering animated title text.", "hi": "चलता हुआ ऑरोरा बैकग्राउंड और शिमर टेक्स्ट एनीमेशन जोड़ा।" },
-        { "type": "add", "en": "Pre-download changelog preview + Older Versions APK archive list.", "hi": "अपडेट से पहले बदलावों की सूची व पुराने वर्ज़न डाउनलोड आर्चिव जोड़ा।" }
+        {
+          "type": "fix",
+          "en": "Centered splash logo & dual orbital rings cleanly above title text.",
+          "hi": "ओपनिंग स्क्रीन पर लोगो व ऑर्बिट रिंग्स को बिल्कुल बीच में सेट किया।"
+        },
+        {
+          "type": "add",
+          "en": "Live animated aurora backdrop, floating particles & shimmering animated title text.",
+          "hi": "चलता हुआ ऑरोरा बैकग्राउंड और शिमर टेक्स्ट एनीमेशन जोड़ा।"
+        },
+        {
+          "type": "add",
+          "en": "Pre-download changelog preview + Older Versions APK archive list.",
+          "hi": "अपडेट से पहले बदलावों की सूची व पुराने वर्ज़न डाउनलोड आर्चिव जोड़ा।"
+        }
       ]
     },
     {
@@ -107,8 +174,16 @@
       "date": "2026-12-21",
       "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/6a4839b/app/GrammarSimulator.apk",
       "items": [
-        { "type": "fix", "en": "Stopped Eye-Care & Aa popovers from closing the top menu bar when clicked or scrolled.", "hi": "Eye-Care या Aa पॉपओवर दबाने/स्क्रॉल करने पर ऊपरी मेन्यू बार बंद होने की समस्या ठीक।" },
-        { "type": "fix", "en": "Smoothed bottom bar swipe down, drawer finger-drag settle & prevented two swipes from false double-tap zooming.", "hi": "बॉटम बार, साइडबार ड्रॉअर स्वाइप स्मूद किया व दो बार स्क्रॉल करने पर गलती से ज़ूम होने की समस्या हटाई।" }
+        {
+          "type": "fix",
+          "en": "Stopped Eye-Care & Aa popovers from closing the top menu bar when clicked or scrolled.",
+          "hi": "Eye-Care या Aa पॉपओवर दबाने/स्क्रॉल करने पर ऊपरी मेन्यू बार बंद होने की समस्या ठीक।"
+        },
+        {
+          "type": "fix",
+          "en": "Smoothed bottom bar swipe down, drawer finger-drag settle & prevented two swipes from false double-tap zooming.",
+          "hi": "बॉटम बार, साइडबार ड्रॉअर स्वाइप स्मूद किया व दो बार स्क्रॉल करने पर गलती से ज़ूम होने की समस्या हटाई।"
+        }
       ]
     },
     {
@@ -117,8 +192,16 @@
       "date": "2026-12-21",
       "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/95e0a71/app/GrammarSimulator.apk",
       "items": [
-        { "type": "fix", "en": "Replaced heavy FFT Convolver with Zero-FFT stereo room & peak limiter so all 29 Eye-Care sounds play crystal-clean without crackling.", "hi": "Eye-Care स्टूडियो की फटती व रुकती ध्वनियों को Zero-FFT ऑडियो इंजन से बिल्कुल साफ़ किया।" },
-        { "type": "fix", "en": "Fixed mobile home Spotlight & grid cards clipping off the right edge of 360px screens.", "hi": "मोबाइल स्क्रीन पर होम कार्ड्स के दाईं ओर बाहर कटने की समस्या ठीक की।" }
+        {
+          "type": "fix",
+          "en": "Replaced heavy FFT Convolver with Zero-FFT stereo room & peak limiter so all 29 Eye-Care sounds play crystal-clean without crackling.",
+          "hi": "Eye-Care स्टूडियो की फटती व रुकती ध्वनियों को Zero-FFT ऑडियो इंजन से बिल्कुल साफ़ किया।"
+        },
+        {
+          "type": "fix",
+          "en": "Fixed mobile home Spotlight & grid cards clipping off the right edge of 360px screens.",
+          "hi": "मोबाइल स्क्रीन पर होम कार्ड्स के दाईं ओर बाहर कटने की समस्या ठीक की।"
+        }
       ]
     },
     {
@@ -127,7 +210,11 @@
       "date": "2026-12-21",
       "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/556607d/app/GrammarSimulator.apk",
       "items": [
-        { "type": "fix", "en": "Fixed Eye-Care & Aa popovers clipping on desktop web + enabled GrammarSimulator header marquee across desktop widths.", "hi": "वेब वर्ज़न में Eye-Care/Aa पॉपओवर कटने व शीर्षक स्क्रॉल समस्या ठीक की।" }
+        {
+          "type": "fix",
+          "en": "Fixed Eye-Care & Aa popovers clipping on desktop web + enabled GrammarSimulator header marquee across desktop widths.",
+          "hi": "वेब वर्ज़न में Eye-Care/Aa पॉपओवर कटने व शीर्षक स्क्रॉल समस्या ठीक की।"
+        }
       ]
     },
     {
@@ -136,7 +223,11 @@
       "date": "2026-12-21",
       "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/a313c80/app/GrammarSimulator.apk",
       "items": [
-        { "type": "add", "en": "Individual ON/OFF switches in Settings for Top Ribbon, Bottom Bar, Sidebar & Scroll Auto-Hide gestures + sticky closed ribbons.", "hi": "Settings में हर स्वाइप जेस्चर का अलग ON/OFF स्विच और स्टिकी रिबन लॉक जोड़ा।" }
+        {
+          "type": "add",
+          "en": "Individual ON/OFF switches in Settings for Top Ribbon, Bottom Bar, Sidebar & Scroll Auto-Hide gestures + sticky closed ribbons.",
+          "hi": "Settings में हर स्वाइप जेस्चर का अलग ON/OFF स्विच और स्टिकी रिबन लॉक जोड़ा।"
+        }
       ]
     },
     {
@@ -145,7 +236,11 @@
       "date": "2026-12-21",
       "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/17de004/app/GrammarSimulator.apk",
       "items": [
-        { "type": "add", "en": "Smart Roman-Hindi ('haath' -> 'Hand') & fuzzy spelling-correction lookup in Quick Dictionary.", "hi": "Quick Dictionary में रोमन-हिंदी व गलत स्पेलिंग सुधार खोज जोड़ी।" }
+        {
+          "type": "add",
+          "en": "Smart Roman-Hindi ('haath' -> 'Hand') & fuzzy spelling-correction lookup in Quick Dictionary.",
+          "hi": "Quick Dictionary में रोमन-हिंदी व गलत स्पेलिंग सुधार खोज जोड़ी।"
+        }
       ]
     },
     {
@@ -154,7 +249,11 @@
       "date": "2026-12-21",
       "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/e7428b0/app/GrammarSimulator.apk",
       "items": [
-        { "type": "fix", "en": "1-tap OTA update auto-resume after Android permission + per-version APK caching.", "hi": "अनुमति देने के बाद अपडेट ऑटो-इंस्टॉल व कैश सुधार।" }
+        {
+          "type": "fix",
+          "en": "1-tap OTA update auto-resume after Android permission + per-version APK caching.",
+          "hi": "अनुमति देने के बाद अपडेट ऑटो-इंस्टॉल व कैश सुधार।"
+        }
       ]
     },
     {
@@ -163,7 +262,11 @@
       "date": "2026-12-21",
       "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/b58e827/app/GrammarSimulator.apk",
       "items": [
-        { "type": "add", "en": "Tinder-style Update/Share GUI cards, single-bundle fast startup & complete GrammarSimulator rebrand.", "hi": "रंगीन Tinder-स्टाइल Update/Share कार्ड्स, तेज़ स्टार्टअप व GrammarSimulator नाम।" }
+        {
+          "type": "add",
+          "en": "Tinder-style Update/Share GUI cards, single-bundle fast startup & complete GrammarSimulator rebrand.",
+          "hi": "रंगीन Tinder-स्टाइल Update/Share कार्ड्स, तेज़ स्टार्टअप व GrammarSimulator नाम।"
+        }
       ]
     },
     {
@@ -172,7 +275,11 @@
       "date": "2026-12-21",
       "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/49591cc/app/GrammarSimulator.apk",
       "items": [
-        { "type": "add", "en": "Auto-scrolling marquee for mobile GrammarSimulator header title.", "hi": "मोबाइल हेडर में चलता हुआ GrammarSimulator शीर्षक।" }
+        {
+          "type": "add",
+          "en": "Auto-scrolling marquee for mobile GrammarSimulator header title.",
+          "hi": "मोबाइल हेडर में चलता हुआ GrammarSimulator शीर्षक।"
+        }
       ]
     },
     {
@@ -181,7 +288,11 @@
       "date": "2026-12-21",
       "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/658ca03/app/GrammarSimulator.apk",
       "items": [
-        { "type": "add", "en": "Dedicated App Update & Share navigation tab (#/update-share).", "hi": "साइडबार व मोबाइल मेन्यू में अलग App Update & Share टैब।" }
+        {
+          "type": "add",
+          "en": "Dedicated App Update & Share navigation tab (#/update-share).",
+          "hi": "साइडबार व मोबाइल मेन्यू में अलग App Update & Share टैब।"
+        }
       ]
     },
     {
@@ -190,7 +301,11 @@
       "date": "2026-12-21",
       "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/192d3a4/app/GrammarSimulator.apk",
       "items": [
-        { "type": "add", "en": "Initial Internet OTA Updater + Offline Bluetooth / Quick Share & Wi-Fi Hotspot APK sharing.", "hi": "इंटरनेट अपडेट और Bluetooth व Wi-Fi/Hotspot ऑफ़लाइन APK शेयरिंग।" }
+        {
+          "type": "add",
+          "en": "Initial Internet OTA Updater + Offline Bluetooth / Quick Share & Wi-Fi Hotspot APK sharing.",
+          "hi": "इंटरनेट अपडेट और Bluetooth व Wi-Fi/Hotspot ऑफ़लाइन APK शेयरिंग।"
+        }
       ]
     }
   ]

@@ -18,13 +18,24 @@
 
     const validTabs = ['sentences', 'chart', 'quiz'];
     let activeTab = validTabs.includes(params && params.tab) ? params.tab : 'sentences';
-    let selectedTime = (params && params.time) ? params.time : 'ALL';
-    let selectedTense = (params && params.tense) ? params.tense : 'ALL';
-    let selectedCat = (params && params.cat) ? params.cat : 'ALL';
-    let selectedMood = (params && params.mood) ? params.mood : 'ALL';
+    const splitCsv = (raw) => String(raw || '').split(',').map((s) => s.trim()).filter((s) => s && s !== 'ALL');
+    let selectedTimes = new Set(splitCsv(params && params.time));
+    let selectedTenses = new Set(splitCsv(params && params.tense));
+    let selectedCats = new Set(splitCsv(params && params.cat));
+    let selectedMoods = new Set(splitCsv(params && params.mood));
     let query = (params && params.q) ? params.q : '';
     let currentPage = 1;
     let catsExpanded = false;
+
+    function toggleSet(s, v) {
+      if (s.has(v)) s.delete(v);
+      else s.add(v);
+      currentPage = 1;
+      stopPlaylist();
+    }
+    function hasAnyTenseFilter() {
+      return Boolean(selectedTimes.size || selectedTenses.size || selectedCats.size || selectedMoods.size || query.trim());
+    }
 
     let playlistState = 'stopped';
     let playlistRate = 0.9;
@@ -126,10 +137,10 @@
     function getFilteredSentences() {
       const q = query.trim().toLowerCase();
       return bank.sentences.filter((s) => {
-        if (selectedTime !== 'ALL' && s.time !== selectedTime) return false;
-        if (selectedTense !== 'ALL' && s.tenseId !== selectedTense) return false;
-        if (selectedCat !== 'ALL' && s.category !== selectedCat) return false;
-        if (selectedMood !== 'ALL' && s.mood !== selectedMood) return false;
+        if (selectedTimes.size && !selectedTimes.has(s.time)) return false;
+        if (selectedTenses.size && !selectedTenses.has(s.tenseId)) return false;
+        if (selectedCats.size && !selectedCats.has(s.category)) return false;
+        if (selectedMoods.size && !selectedMoods.has(s.mood)) return false;
         if (!q) return true;
         return [s.en, s.hi, s.pronHi, s.roman, s.tenseName, s.tenseNameHi, s.category, s.signalFlag, s.mood]
           .some((f) => String(f || '').toLowerCase().includes(q));
@@ -142,26 +153,25 @@
       // Filter Card
       const filterCard = U.el('section', { class: 'card', style: 'margin-bottom:16px;' });
 
-      // Time Period Quick Pills
-      const timeBar = U.el('div', { class: 'az-pill-bar', id: 'tense-time-pills', style: 'margin-bottom:10px;', role: 'group', 'aria-label': 'Filter by Time (Present, Past, Future)' });
+      // Time Period Multi-Select Quick Pills
+      const timeBar = U.el('div', { class: 'az-pill-bar', id: 'tense-time-pills', style: 'margin-bottom:10px;', role: 'group', 'aria-label': 'Filter by Time (Multi-Select)' });
       [
-        ['ALL', 'All Times (12 Tenses)'],
+        ['ALL', 'All Times (12)'],
         ['Present', 'Present / वर्तमान (4)'],
         ['Past', 'Past / भूतकाल (4)'],
         ['Future', 'Future / भविष्य (4)']
       ].forEach(([val, lbl]) => {
+        const isAct = val === 'ALL' ? selectedTimes.size === 0 : selectedTimes.has(val);
         const b = U.el('button', {
           type: 'button',
-          class: 'az-pill' + (selectedTime === val ? ' is-active' : ''),
+          class: 'az-pill' + (isAct ? ' is-active' : ''),
           'data-time': val,
           text: lbl
         });
         b.addEventListener('click', () => {
           stopPlaylist();
-          selectedTime = val;
-          if (selectedTense !== 'ALL' && bank.tenseMap[selectedTense] && val !== 'ALL' && bank.tenseMap[selectedTense].time !== val) {
-            selectedTense = 'ALL';
-          }
+          if (val === 'ALL') selectedTimes.clear();
+          else toggleSet(selectedTimes, val);
           currentPage = 1;
           renderSentencesTab();
         });
@@ -169,7 +179,34 @@
       });
       filterCard.appendChild(timeBar);
 
-      // Search & Dropdown Row
+      // Mood Multi-Select Pills
+      const moodPillBar = U.el('div', { class: 'az-pill-bar', id: 'tense-mood-pills', style: 'margin-bottom:10px;', role: 'group', 'aria-label': 'Filter by Mood (Multi-Select)' });
+      [
+        ['ALL', 'All Moods'],
+        ['Affirmative', '+ Affirmative'],
+        ['Negative', '− Negative'],
+        ['Interrogative', '? Interrogative'],
+        ['WH-Question', 'WH-Question']
+      ].forEach(([val, lbl]) => {
+        const isAct = val === 'ALL' ? selectedMoods.size === 0 : selectedMoods.has(val);
+        const b = U.el('button', {
+          type: 'button',
+          class: 'az-pill' + (isAct ? ' is-active' : ''),
+          'data-mood': val,
+          text: lbl
+        });
+        b.addEventListener('click', () => {
+          stopPlaylist();
+          if (val === 'ALL') selectedMoods.clear();
+          else toggleSet(selectedMoods, val);
+          currentPage = 1;
+          renderSentencesTab();
+        });
+        moodPillBar.appendChild(b);
+      });
+      filterCard.appendChild(moodPillBar);
+
+      // Search & Add-to-Selection Dropdown Row
       const row1 = U.el('div', { class: 'vault-filter-row' });
 
       const searchWrap = U.el('div', { class: 'filter-group' });
@@ -191,20 +228,17 @@
       row1.appendChild(searchWrap);
 
       const tenseWrap = U.el('div', { class: 'filter-group' });
-      tenseWrap.appendChild(U.el('label', { for: 'tense-id-select', text: 'Tense Sub-Type / काल प्रकार (1–12)' }));
+      tenseWrap.appendChild(U.el('label', { for: 'tense-id-select', text: '+ Add Tense Sub-Type (Multi-Select 1–12)' }));
       const tenseSel = U.el('select', { id: 'tense-id-select', class: 'select-field' });
-      tenseSel.appendChild(U.el('option', { value: 'ALL', text: 'All 12 Tenses / सभी 12 काल' }));
+      tenseSel.appendChild(U.el('option', { value: 'ALL', text: 'All 12 Tenses / जोड़ने के लिए चुनें' }));
       bank.tenses.forEach((td) => {
-        const opt = U.el('option', { value: td.id, text: td.nameEn + ' (' + td.nameHi + ')' });
-        if (td.id === selectedTense) opt.selected = true;
+        const opt = U.el('option', { value: td.id, text: (selectedTenses.has(td.id) ? '✓ ' : '') + td.nameEn + ' (' + td.nameHi + ')' });
         tenseSel.appendChild(opt);
       });
       tenseSel.addEventListener('change', () => {
         stopPlaylist();
-        selectedTense = tenseSel.value;
-        if (selectedTense !== 'ALL' && bank.tenseMap[selectedTense]) {
-          selectedTime = bank.tenseMap[selectedTense].time;
-        }
+        if (tenseSel.value === 'ALL') selectedTenses.clear();
+        else toggleSet(selectedTenses, tenseSel.value);
         currentPage = 1;
         renderSentencesTab();
       });
@@ -212,47 +246,46 @@
       row1.appendChild(tenseWrap);
 
       const catWrap = U.el('div', { class: 'filter-group' });
-      catWrap.appendChild(U.el('label', { for: 'tense-cat-select', text: 'Situation / श्रेणी (Daily, Hospital, Law, etc.)' }));
+      catWrap.appendChild(U.el('label', { for: 'tense-cat-select', text: '+ Add Situation Category (Multi-Select)' }));
       const catSel = U.el('select', { id: 'tense-cat-select', class: 'select-field' });
-      catSel.appendChild(U.el('option', { value: 'ALL', text: 'All Categories / सभी श्रेणियाँ' }));
+      catSel.appendChild(U.el('option', { value: 'ALL', text: 'All Categories / जोड़ने के लिए चुनें' }));
       bank.categories.forEach((c) => {
-        const opt = U.el('option', { value: c, text: c });
-        if (c === selectedCat) opt.selected = true;
+        const opt = U.el('option', { value: c, text: (selectedCats.has(c) ? '✓ ' : '') + c });
         catSel.appendChild(opt);
       });
       catSel.addEventListener('change', () => {
         stopPlaylist();
-        selectedCat = catSel.value;
+        if (catSel.value === 'ALL') selectedCats.clear();
+        else toggleSet(selectedCats, catSel.value);
         currentPage = 1;
         renderSentencesTab();
       });
       catWrap.appendChild(catSel);
       row1.appendChild(catWrap);
 
-      const moodWrap = U.el('div', { class: 'filter-group' });
-      moodWrap.appendChild(U.el('label', { for: 'tense-mood-select', text: 'Sentence Mood Flag / वाक्य प्रकार' }));
-      const moodSel = U.el('select', { id: 'tense-mood-select', class: 'select-field' });
-      [
-        ['ALL', 'All Moods (+ / - / ? / WH)'],
-        ['Affirmative', 'Affirmative (+) / सकारात्मक'],
-        ['Negative', 'Negative (-) / नकारात्मक'],
-        ['Interrogative', 'Interrogative (?) / प्रश्नवाचक'],
-        ['WH-Question', 'WH-Question (WH) / WH-प्रश्न']
-      ].forEach(([mVal, mLbl]) => {
-        const opt = U.el('option', { value: mVal, text: mLbl });
-        if (mVal === selectedMood) opt.selected = true;
-        moodSel.appendChild(opt);
-      });
-      moodSel.addEventListener('change', () => {
-        stopPlaylist();
-        selectedMood = moodSel.value;
-        currentPage = 1;
-        renderSentenceCards();
-      });
-      moodWrap.appendChild(moodSel);
-      row1.appendChild(moodWrap);
-
       filterCard.appendChild(row1);
+
+      // Active Multi-Select Chips Strip
+      const activeChips = [];
+      selectedTimes.forEach((v) => activeChips.push({ lbl: 'Time: ' + v, rm: () => selectedTimes.delete(v) }));
+      selectedTenses.forEach((v) => activeChips.push({ lbl: (bank.tenseMap[v] ? bank.tenseMap[v].nameEn : v), rm: () => selectedTenses.delete(v) }));
+      selectedCats.forEach((v) => activeChips.push({ lbl: 'Cat: ' + v, rm: () => selectedCats.delete(v) }));
+      selectedMoods.forEach((v) => activeChips.push({ lbl: 'Mood: ' + v, rm: () => selectedMoods.delete(v) }));
+      if (activeChips.length) {
+        const chipBar = U.el('div', { class: 'vault-active-chips', id: 'tenses-active-chips', style: 'margin-bottom:10px;' });
+        activeChips.forEach((ch) => {
+          const cb = U.el('button', { type: 'button', class: 'vault-filter-chip', text: ch.lbl + ' ×' });
+          cb.addEventListener('click', () => { ch.rm(); currentPage = 1; stopPlaylist(); renderSentencesTab(); });
+          chipBar.appendChild(cb);
+        });
+        chipBar.appendChild(U.el('button', {
+          type: 'button',
+          class: 'btn btn-sm btn-outline vault-clear-all-chip',
+          text: 'Clear All',
+          onClick: () => { selectedTimes.clear(); selectedTenses.clear(); selectedCats.clear(); selectedMoods.clear(); currentPage = 1; stopPlaylist(); renderSentencesTab(); }
+        }));
+        filterCard.appendChild(chipBar);
+      }
 
       const baseCatPills = [
         ['ALL', 'All Categories'],
@@ -324,15 +357,17 @@
         catToggleBtn.textContent = catsExpanded ? 'Compact Row ▴' : 'All Categories (' + (baseCatPills.length - 1) + ') ▾';
       });
       baseCatPills.forEach(([ck, cl]) => {
+        const isAct = ck === 'ALL' ? selectedCats.size === 0 : selectedCats.has(ck);
         const p = U.el('button', {
           type: 'button',
-          class: 'az-pill' + (selectedCat === ck ? ' is-active' : ''),
+          class: 'az-pill' + (isAct ? ' is-active' : ''),
           'data-cat': ck,
           text: cl
         });
         p.addEventListener('click', () => {
           stopPlaylist();
-          selectedCat = ck;
+          if (ck === 'ALL') selectedCats.clear();
+          else toggleSet(selectedCats, ck);
           currentPage = 1;
           renderSentencesTab();
         });
@@ -409,8 +444,9 @@
       filterCard.appendChild(audioGroup);
 
       // Selected Tense Formula Quick Rule Callout
-      if (selectedTense !== 'ALL' && bank.tenseMap[selectedTense]) {
-        const td = bank.tenseMap[selectedTense];
+      const singleTenseId = selectedTenses.size === 1 ? Array.from(selectedTenses)[0] : '';
+      if (singleTenseId && bank.tenseMap[singleTenseId]) {
+        const td = bank.tenseMap[singleTenseId];
         const ruleBox = U.el('div', { class: 'semantic-box semantic-rule', style: 'margin-top:12px;' });
         ruleBox.appendChild(U.el('strong', { text: td.nameEn + ' (' + td.nameHi + ') — ' + td.markerHi }));
         ruleBox.appendChild(U.el('div', { style: 'font-size:0.86rem; margin-top:4px;', text: 'Helpers: ' + td.helpers + ' • (+) ' + td.rules.affirmative + ' • (-) ' + td.rules.negative }));
@@ -460,16 +496,16 @@
             }
           }
         }));
-        if (selectedTime !== 'ALL' || selectedTense !== 'ALL' || selectedCat !== 'ALL' || selectedMood !== 'ALL' || query) {
+        if (hasAnyTenseFilter()) {
           topActionGroup.appendChild(U.el('button', {
             type: 'button',
             class: 'btn btn-sm btn-outline',
             text: 'Reset Filters / सभी दिखाएँ',
             onClick: () => {
-              selectedTime = 'ALL';
-              selectedTense = 'ALL';
-              selectedCat = 'ALL';
-              selectedMood = 'ALL';
+              selectedTimes.clear();
+              selectedTenses.clear();
+              selectedCats.clear();
+              selectedMoods.clear();
               query = '';
               currentPage = 1;
               stopPlaylist();

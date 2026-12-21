@@ -1,7 +1,7 @@
 /* ==========================================================================
    GrammarSimulator Studio — Offline Cache Service Worker (HTTP / HTTPS Only)
    ========================================================================== */
-const CACHE_NAME = 'grammarsimulator-shell-v105';
+const CACHE_NAME = 'grammarsimulator-shell-v106';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -36,6 +36,7 @@ const CORE_ASSETS = [
   './data/vocab-helping-words-plus.js',
   './data/vocab-idioms-2.js',
   './data/vocab-mega-250k.js',
+  './data/vocab-v30-balance.js',
   './data/vocab-more-categories.js',
   './data/vocab-more-categories-2.js',
   './data/vocab-newspaper-10yr.js',
@@ -77,9 +78,11 @@ const CORE_ASSETS = [
   './js/router.js',
   './js/settings.js',
   './js/simulations.js',
+  './js/smart-tools-v30.js',
   './js/storage.js',
   './js/tenses-hub.js',
   './js/utils.js',
+  './js/view-settings.js',
   './js/view-update-share.js',
   './js/views.js',
   './js/vocab-vault.js'

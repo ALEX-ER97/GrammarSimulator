@@ -10,6 +10,18 @@
     const RELEASE_DL_URL = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
     const FALLBACK_HISTORY = [
       {
+        versionCode: 28,
+        versionName: '3.0.0',
+        date: '2026-12-22',
+        apkUrl: RELEASE_DL_URL,
+        items: [
+          { type: 'add', en: 'v3.0.0 All 6 Packs: Multi-Select across #/tenses & #/gk + Custom "My Decks" + Swipe Filtered Bridge + Smart Hinglish & Typo-Tolerant Search inside #/vocab.', hi: 'Tenses व GK में Multi-Select, कस्टम "My Decks", Swipe फ़िल्टर ब्रिज और पूरे Vocab Vault में Hinglish/स्पेलिंग सुधार खोज जोड़ी।' },
+          { type: 'add', en: 'Balanced Vault (>267k entries): Idioms 1,000+, Synonyms 1,650+, Antonyms 2,000+, One-Word 1,850+ & contextual stored examples.', hi: 'छोटे अनुभाग संतुलित: Idioms 1,000+, Synonyms 1,650+, Antonyms 2,000+, One-Word 1,850+ और संदर्भ उदाहरण।' },
+          { type: 'add', en: '3 New Lab Tools (#/lab → 27 Tools): SM-2 Spaced Repetition Hub, Role-Play Debate & Vocab Upgrade Coach, Visual 75-Chapter SVG Mind-Map.', hi: '3 नए लैब टूल्स (27 टूल्स): SM-2 रिवीज़न हब, डिबेट व B2/C1 वोकैब अपग्रेड कोच, और 75-अध्याय SVG माइंड-मैप।' },
+          { type: 'fix', en: 'Modular js/view-settings.js extraction (~800 lines) with Auto-Backup Snapshots & Restore Preview Modal, removed unused backup CSS, and added release.py 1-command pipeline.', hi: 'Settings को अलग मॉड्यूल में बाँटकर Auto-Backup Snapshots व Restore Preview जोड़ा, अनुपयोगी CSS हटाई व release.py बनाया।' }
+        ]
+      },
+      {
         versionCode: 27,
         versionName: '2.9.0',
         date: '2026-12-22',
@@ -166,7 +178,7 @@
       }
     ];
 
-    let ver = { versionCode: 27, versionName: '2.9.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 28, versionName: '3.0.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -671,7 +683,7 @@
     const U = global.GrammarUtils;
     container.innerHTML = '';
 
-    let ver = { versionCode: 27, versionName: '2.9.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 28, versionName: '3.0.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());

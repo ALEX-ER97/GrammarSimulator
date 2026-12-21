@@ -42,6 +42,111 @@
     let currentPage = 1;
     let cardViewMode = (typeof window !== 'undefined' && window.innerWidth < 640);
     let topicsExpanded = false;
+    let pendingCustomSwipeDeck = null;
+    let pendingCustomSwipeLabel = '';
+
+    // Custom User Vocab Collections ("My Decks") persisted in localStorage
+    const MY_DECKS_KEY = 'gs_my_decks_v1';
+    function loadMyDecks() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(MY_DECKS_KEY) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) {
+        return [];
+      }
+    }
+    function saveMyDecks(arr) {
+      try { localStorage.setItem(MY_DECKS_KEY, JSON.stringify((arr || []).slice(0, 20))); } catch (_) {}
+    }
+    function mapAnyToSwipeCard(item, tab) {
+      if (tab === 'verbs') {
+        return {
+          uid: 'vb-' + String(item.v1 || '').toLowerCase(),
+          badge: 'Verb (' + (item.type || 'Regular') + ')',
+          cat: item.category || 'Verbs',
+          frontEn: (item.v1 || '') + ' · ' + (item.v2 || '') + ' · ' + (item.v3 || ''),
+          pronHi: item.pronHi || '',
+          meaningHi: item.meaningHi || '',
+          roman: item.roman || '',
+          backExtra: 'V4: ' + (item.v4 || '') + ' · V5: ' + (item.v5 || ''),
+          exampleEn: item.exampleEn || '',
+          exampleHi: item.exampleHi || ''
+        };
+      }
+      if (tab === 'phrases' || tab === 'idioms') {
+        return {
+          uid: (tab === 'idioms' ? 'id-' : 'ph-') + String(item.en || '').toLowerCase().slice(0, 40),
+          badge: tab === 'idioms' ? 'Idiom / Proverb' : 'Spoken Phrase',
+          cat: item.category || 'Daily Phrases',
+          frontEn: item.en || '',
+          pronHi: item.pronHi || '',
+          meaningHi: item.meaningHi || item.hi || '',
+          roman: item.roman || '',
+          exampleEn: item.exampleEn || '',
+          exampleHi: item.exampleHi || ''
+        };
+      }
+      if (tab === 'oneword') {
+        return {
+          uid: 'ows-' + String(item.word || '').toLowerCase(),
+          badge: 'One-Word Substitution',
+          cat: item.cat || 'Exam',
+          frontEn: item.word || '',
+          pronHi: item.pronHi || '',
+          meaningHi: item.meaningHi || '',
+          roman: item.phrase || '',
+          backExtra: item.phrase || '',
+          exampleEn: item.phrase || '',
+          exampleHi: item.meaningHi || ''
+        };
+      }
+      if (tab === 'antonyms') {
+        return {
+          uid: 'ant-' + String(item.word || '').toLowerCase(),
+          badge: 'Antonym Pair',
+          cat: item.category || 'Antonyms',
+          frontEn: (item.word || '') + ' ↔ ' + (item.antWord || ''),
+          pronHi: item.pronHi || '',
+          meaningHi: (item.meaningHi || '') + ' ↔ ' + (item.antMeaningHi || ''),
+          roman: '',
+          exampleEn: item.exampleEn || '',
+          exampleHi: item.exampleHi || ''
+        };
+      }
+      return {
+        uid: 'wd-' + String(item.word || '').toLowerCase(),
+        badge: item.pos || 'Word',
+        cat: item.category || 'Vocab',
+        frontEn: item.word || '',
+        pronHi: item.pronHi || '',
+        meaningHi: item.meaningHi || '',
+        roman: item.roman || '',
+        exampleEn: item.exampleEn || '',
+        exampleHi: item.exampleHi || ''
+      };
+    }
+    function enqueueSm2Card(card) {
+      if (!card || !card.frontEn) return;
+      try {
+        const key = 'gs_sm2_cards_v1';
+        const list = JSON.parse(localStorage.getItem(key) || '[]');
+        const arr = Array.isArray(list) ? list : [];
+        const id = card.uid || ('sm-' + String(card.frontEn).toLowerCase().slice(0, 36));
+        if (arr.some((x) => x.id === id)) return;
+        arr.unshift({
+          id,
+          frontEn: card.frontEn,
+          meaningHi: card.meaningHi || '',
+          pronHi: card.pronHi || '',
+          cat: card.cat || 'Vocab',
+          reps: 0,
+          interval: 0,
+          ease: 2.5,
+          dueAt: Date.now()
+        });
+        localStorage.setItem(key, JSON.stringify(arr.slice(0, 250)));
+      } catch (_) {}
+    }
 
     function clearAllFilters(resetSearch) {
       selectedLetters.clear();
@@ -821,6 +926,7 @@
         query = searchIn.value;
         currentPage = 1;
         stopPlaylist();
+        renderSmartSuggestBar();
         renderActiveChipsBar();
         renderTable();
       }, 150);
@@ -910,8 +1016,169 @@
       });
       quickToolsWrap.appendChild(csvBtn);
 
+      const swipeFilteredBtn = U.el('button', {
+        type: 'button',
+        id: 'vault-swipe-filtered-btn',
+        class: 'btn btn-sm btn-primary',
+        text: '🃏 Swipe Filtered',
+        onClick: () => {
+          const filtered = getFilteredItems();
+          if (!filtered.length) {
+            if (U.toast) U.toast('No matching entries to swipe!', 'warn');
+            return;
+          }
+          pendingCustomSwipeDeck = filtered.slice(0, 100).map((it) => mapAnyToSwipeCard(it, activeTab));
+          pendingCustomSwipeLabel = 'Active Filter (' + pendingCustomSwipeDeck.length + ' cards)';
+          stopPlaylist();
+          activeTab = 'swipe';
+          updateTabButtons();
+          headerCard.classList.add('is-swipe-compact');
+          filterArea.hidden = true;
+          renderTinderSwipeSection();
+        }
+      });
+      quickToolsWrap.appendChild(swipeFilteredBtn);
+
+      const saveDeckBtn = U.el('button', {
+        type: 'button',
+        id: 'vault-save-deck-btn',
+        class: 'btn btn-sm btn-amber',
+        text: '📂 + My Deck',
+        onClick: () => {
+          const filtered = getFilteredItems();
+          if (!filtered.length) {
+            if (U.toast) U.toast('Filter some entries first to save a deck!', 'warn');
+            return;
+          }
+          const nameIn = U.el('input', {
+            type: 'text',
+            id: 'new-deck-name-in',
+            class: 'input-field',
+            placeholder: 'e.g., SSC CGL Week 1 / Interview Verbs',
+            value: 'My ' + activeTab.toUpperCase() + ' Deck (' + Math.min(filtered.length, 60) + ')'
+          });
+          const body = U.el('div', { style: 'display:flex; flex-direction:column; gap:10px;' }, [
+            U.el('p', { style: 'margin:0; font-size:0.88rem;', text: 'Save the first ' + Math.min(filtered.length, 60) + ' matching entries into a personal offline Deck (launchable anytime in Tinder Swipe!).' }),
+            nameIn
+          ]);
+          U.showModal({ en: 'Save to My Decks', hi: 'अपना कस्टम डेक बनाएँ' }, body, [
+            { label: 'Cancel', className: 'btn-outline' },
+            {
+              label: 'Save Deck ✓',
+              className: 'btn-primary',
+              onClick: () => {
+                const nm = String(nameIn.value || '').trim() || 'Custom Deck';
+                const decks = loadMyDecks();
+                decks.unshift({
+                  id: 'dk-' + Date.now(),
+                  name: nm,
+                  tab: activeTab,
+                  createdAt: new Date().toISOString().slice(0, 10),
+                  cards: filtered.slice(0, 60).map((it) => mapAnyToSwipeCard(it, activeTab))
+                });
+                saveMyDecks(decks);
+                if (U.toast) U.toast('Saved deck "' + nm + '" (' + Math.min(filtered.length, 60) + ' cards)!', 'success');
+                renderFilters();
+              }
+            }
+          ]);
+        }
+      });
+      quickToolsWrap.appendChild(saveDeckBtn);
+
       row1.appendChild(quickToolsWrap);
       filterArea.appendChild(row1);
+
+      // Smart Hinglish + Fuzzy Typo-Tolerant Search Suggestions (reuses U.smartDictionaryLookup!)
+      const smartSuggestBar = U.el('div', { class: 'vault-smart-suggest', id: 'vault-smart-suggest', hidden: true });
+      function renderSmartSuggestBar() {
+        smartSuggestBar.innerHTML = '';
+        const qClean = String(query || '').trim();
+        if (!qClean || qClean.length < 3 || typeof U.smartDictionaryLookup !== 'function') {
+          smartSuggestBar.hidden = true;
+          return;
+        }
+        let info = null;
+        try { info = U.smartDictionaryLookup(qClean, 5); } catch (_) { info = null; }
+        if (!info || !Array.isArray(info.matches) || !info.matches.length) {
+          smartSuggestBar.hidden = true;
+          return;
+        }
+        const topHits = info.matches.filter((m) => {
+          const w = (m && (m.word || (m.rec && m.rec.en))) || '';
+          return w && w.toLowerCase() !== qClean.toLowerCase();
+        }).slice(0, 5);
+        if (!topHits.length) {
+          smartSuggestBar.hidden = true;
+          return;
+        }
+        smartSuggestBar.hidden = false;
+        const kindLabel = info.matchKind === 'roman-hindi'
+          ? '🇮🇳 Hinglish Match / क्या आपका मतलब:'
+          : '💡 Did you mean / स्मार्ट सुझाव:';
+        smartSuggestBar.appendChild(U.el('span', { class: 'vault-preset-lbl', text: kindLabel }));
+        topHits.forEach((m) => {
+          const enWord = m.word || (m.rec && m.rec.en) || '';
+          const rawHi = m.hi || (m.rec && m.rec.hi) || '';
+          const hiSub = rawHi ? ' (' + String(rawHi).split('/')[0].trim() + ')' : '';
+          const b = U.el('button', {
+            type: 'button',
+            class: 'az-pill vault-suggest-pill',
+            text: enWord + hiSub
+          });
+          b.addEventListener('click', () => {
+            query = enWord;
+            searchIn.value = enWord;
+            currentPage = 1;
+            stopPlaylist();
+            renderSmartSuggestBar();
+            renderActiveChipsBar();
+            renderTable();
+          });
+          smartSuggestBar.appendChild(b);
+        });
+      }
+      renderSmartSuggestBar();
+      filterArea.appendChild(smartSuggestBar);
+
+      // Saved Custom "My Decks" Bar (1-click Swipe or Delete)
+      const myDecks = loadMyDecks();
+      if (myDecks.length) {
+        const decksBar = U.el('div', { class: 'az-pill-scroll vault-my-decks-bar', id: 'vault-my-decks-bar' });
+        decksBar.appendChild(U.el('span', { class: 'vault-preset-lbl', text: '📂 My Decks:' }));
+        myDecks.forEach((dk) => {
+          const wrap = U.el('span', { class: 'vault-deck-chip-wrap' });
+          const launch = U.el('button', {
+            type: 'button',
+            class: 'az-pill vault-preset-pill',
+            text: '🃏 ' + dk.name + ' (' + (dk.cards ? dk.cards.length : 0) + ')',
+            onClick: () => {
+              pendingCustomSwipeDeck = (dk.cards || []).slice();
+              pendingCustomSwipeLabel = dk.name;
+              stopPlaylist();
+              activeTab = 'swipe';
+              updateTabButtons();
+              headerCard.classList.add('is-swipe-compact');
+              filterArea.hidden = true;
+              renderTinderSwipeSection();
+            }
+          });
+          const del = U.el('button', {
+            type: 'button',
+            class: 'vault-deck-del-btn',
+            title: 'Delete deck',
+            text: '×',
+            onClick: () => {
+              saveMyDecks(loadMyDecks().filter((x) => x.id !== dk.id));
+              renderFilters();
+            }
+          });
+          wrap.appendChild(launch);
+          wrap.appendChild(del);
+          decksBar.appendChild(wrap);
+        });
+        filterArea.appendChild(decksBar);
+      }
 
       // Multi-Select Preset Combos Strip (Words / Phrases / Verbs)
       if (activeTab === 'words' || activeTab === 'phrases' || activeTab === 'verbs') {
@@ -3495,6 +3762,7 @@
             state.reviewCount += 1;
             state.streak = 0;
             if (!state.reviewQueue.includes(item)) state.reviewQueue.push(item);
+            enqueueSm2Card(item);
           } else if (dir === 'up') {
             state.starredCount += 1;
             if (global.GrammarProgress && typeof global.GrammarProgress.toggleBookmark === 'function') {
@@ -3939,7 +4207,33 @@
       document.addEventListener('keydown', onSwipeKeyDown);
 
       populateCategorySelect();
-      rebuildDeck(true);
+      if (Array.isArray(pendingCustomSwipeDeck) && pendingCustomSwipeDeck.length) {
+        const customBanner = U.el('div', {
+          class: 'badge badge-success',
+          id: 'swipe-custom-deck-banner',
+          style: 'display:inline-flex; align-items:center; gap:8px; margin-bottom:8px; padding:6px 12px;'
+        }, [
+          U.el('span', { text: '📂 Playing Custom Deck: ' + (pendingCustomSwipeLabel || 'My Deck') + ' (' + pendingCustomSwipeDeck.length + ')' }),
+          U.el('button', {
+            type: 'button',
+            class: 'btn btn-sm btn-outline',
+            style: 'padding:2px 8px; font-size:0.72rem;',
+            text: 'Exit Deck ×',
+            onClick: () => {
+              pendingCustomSwipeDeck = null;
+              pendingCustomSwipeLabel = '';
+              customBanner.remove();
+              rebuildDeck(true);
+            }
+          })
+        ]);
+        shell.insertBefore(customBanner, shell.children[1] || null);
+        const loaded = pendingCustomSwipeDeck.slice();
+        pendingCustomSwipeDeck = null;
+        rebuildDeck(true, loaded);
+      } else {
+        rebuildDeck(true);
+      }
     }
 
     /* ----------------------------------------------------------------------
