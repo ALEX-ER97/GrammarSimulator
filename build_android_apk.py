@@ -34,8 +34,8 @@ OUT_APK = os.path.join(ROOT, "app", "GrammarSimulator.apk")
 MANIFEST_XML = """<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.rajkumar.grammarsimulator"
-    android:versionCode="22"
-    android:versionName="2.4.10">
+    android:versionCode="23"
+    android:versionName="2.5.0">
 
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -359,6 +359,7 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.Calendar;
 import java.util.Enumeration;
 import java.util.Locale;
@@ -375,6 +376,8 @@ public class MainActivity extends Activity {
     private ValueAnimator splashLogoSpin1;
     private ValueAnimator splashLogoSpin2;
     private ValueAnimator splashLogoSpin3;
+    private AnimatorSet splashRingAnim;
+    private ValueAnimator splashTrackAnim;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private boolean minSplashDone = false;
     private boolean webAppReady = false;
@@ -546,6 +549,29 @@ public class MainActivity extends Activity {
         return Math.round(v * getResources().getDisplayMetrics().density);
     }
 
+    private void cancelSplashAnimators() {
+        if (splashBackdropAnim != null) { try { splashBackdropAnim.cancel(); } catch (Exception ignored) {} splashBackdropAnim = null; }
+        if (splashShimmerAnim != null) { try { splashShimmerAnim.cancel(); } catch (Exception ignored) {} splashShimmerAnim = null; }
+        if (splashLogoSpin1 != null) { try { splashLogoSpin1.cancel(); } catch (Exception ignored) {} splashLogoSpin1 = null; }
+        if (splashLogoSpin2 != null) { try { splashLogoSpin2.cancel(); } catch (Exception ignored) {} splashLogoSpin2 = null; }
+        if (splashLogoSpin3 != null) { try { splashLogoSpin3.cancel(); } catch (Exception ignored) {} splashLogoSpin3 = null; }
+        if (splashRingAnim != null) { try { splashRingAnim.cancel(); } catch (Exception ignored) {} splashRingAnim = null; }
+        if (splashTrackAnim != null) { try { splashTrackAnim.cancel(); } catch (Exception ignored) {} splashTrackAnim = null; }
+    }
+
+    private static String computeSha256Hex(File file) throws Exception {
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        byte[] buf = new byte[16384];
+        try (InputStream in = new FileInputStream(file)) {
+            int n;
+            while ((n = in.read(buf)) > 0) md.update(buf, 0, n);
+        }
+        byte[] digest = md.digest();
+        StringBuilder sb = new StringBuilder(digest.length * 2);
+        for (byte b : digest) sb.append(String.format(Locale.US, "%02x", b & 0xff));
+        return sb.toString();
+    }
+
     private void tryDismissSplash() {
         runOnUiThread(() -> {
             if (splashHidden || splashOverlay == null || !minSplashDone || !webAppReady) return;
@@ -564,11 +590,7 @@ public class MainActivity extends Activity {
                 .setListener(new AnimatorListenerAdapter() {
                     @Override
                     public void onAnimationEnd(Animator animation) {
-                        if (splashBackdropAnim != null) { try { splashBackdropAnim.cancel(); } catch (Exception ignored) {} }
-                        if (splashShimmerAnim != null) { try { splashShimmerAnim.cancel(); } catch (Exception ignored) {} }
-                        if (splashLogoSpin1 != null) { try { splashLogoSpin1.cancel(); } catch (Exception ignored) {} }
-                        if (splashLogoSpin2 != null) { try { splashLogoSpin2.cancel(); } catch (Exception ignored) {} }
-                        if (splashLogoSpin3 != null) { try { splashLogoSpin3.cancel(); } catch (Exception ignored) {} }
+                        cancelSplashAnimators();
                         if (splashOverlay != null) splashOverlay.setVisibility(View.GONE);
                     }
                 })
@@ -890,13 +912,13 @@ public class MainActivity extends Activity {
         public String getAppVersionInfo() {
             try {
                 JSONObject o = new JSONObject();
-                o.put("versionCode", 22);
-                o.put("versionName", "2.4.10");
+                o.put("versionCode", 23);
+                o.put("versionName", "2.5.0");
                 o.put("isNativeApk", true);
                 o.put("repo", "ALEX-ER97/GrammarSimulator");
                 return o.toString();
             } catch (Exception e) {
-                return "{\\"versionCode\\":22,\\"versionName\\":\\"2.4.10\\",\\"isNativeApk\\":true}";
+                return "{\\"versionCode\\":23,\\"versionName\\":\\"2.5.0\\",\\"isNativeApk\\":true}";
             }
         }
 
@@ -974,7 +996,7 @@ public class MainActivity extends Activity {
                                         String html = "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
                                             + "<title>GrammarSimulator APK Share</title>"
                                             + "<style>body{font-family:sans-serif;background:#0b2152;color:#fff;text-align:center;padding:32px 16px;} .card{max-width:420px;margin:auto;background:#fff;color:#0f172a;padding:24px;border-radius:18px;} .btn{display:inline-block;margin-top:16px;padding:14px 24px;border-radius:999px;background:#16a34a;color:#fff;font-weight:800;text-decoration:none;font-size:1.05rem;}</style></head>"
-                                            + "<body><div class='card'><h2>GrammarSimulator v2.4.10</h2><p>Offline English + हिंदी Grammar, 87k+ Vocab &amp; GK<br><b>Developer: RAJ KUMAR</b></p>"
+                                            + "<body><div class='card'><h2>GrammarSimulator v2.5.0</h2><p>Offline English + हिंदी Grammar, 87k+ Vocab &amp; GK<br><b>Developer: RAJ KUMAR</b></p>"
                                             + "<p>APK Size: " + sizeStr + "</p>"
                                             + "<a class='btn' href='/GrammarSimulator.apk'>Download GrammarSimulator.apk</a>"
                                             + "</div></body></html>";
@@ -1072,25 +1094,71 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public long getUpdateCacheSizeBytes() {
+            long total = 0L;
+            File dir = new File(getFilesDir(), "updates");
+            if (dir.exists() && dir.isDirectory()) {
+                File[] files = dir.listFiles();
+                if (files != null) {
+                    for (File f : files) {
+                        if (f.isFile()) total += f.length();
+                    }
+                }
+            }
+            return total;
+        }
+
+        @JavascriptInterface
+        public int clearUpdateCache() {
+            int removed = 0;
+            File dir = new File(getFilesDir(), "updates");
+            if (dir.exists() && dir.isDirectory()) {
+                File[] files = dir.listFiles();
+                if (files != null) {
+                    for (File f : files) {
+                        if (f.isFile() && f.delete()) removed++;
+                    }
+                }
+            }
+            return removed;
+        }
+
+        @JavascriptInterface
         public void downloadAndInstallUpdateVersion(final String apkUrl, final int targetVersion) {
+            downloadAndInstallUpdateVersionSha(apkUrl, targetVersion, "");
+        }
+
+        @JavascriptInterface
+        public void downloadAndInstallUpdateVersionSha(final String apkUrl, final int targetVersion, final String expectedSha256) {
             if (updateDownloading) return;
             final File cachedApk = getCachedUpdateFile(targetVersion);
             if (cachedApk.exists() && cachedApk.length() > 500000L) {
-                runOnUiThread(() -> {
-                    if (webView != null) {
-                        webView.evaluateJavascript("window.__onAppUpdateDownloadProgress && window.__onAppUpdateDownloadProgress(100)", null);
-                        webView.evaluateJavascript("window.__onAppUpdateDownloadDone && window.__onAppUpdateDownloadDone(true,'CACHED')", null);
+                boolean shaOk = true;
+                if (expectedSha256 != null && !expectedSha256.trim().isEmpty()) {
+                    try {
+                        shaOk = computeSha256Hex(cachedApk).equalsIgnoreCase(expectedSha256.trim());
+                    } catch (Exception ignored) { shaOk = false; }
+                    if (!shaOk) {
+                        try { cachedApk.delete(); } catch (Exception ignored) {}
                     }
-                    launchApkInstaller(cachedApk);
-                });
-                return;
+                }
+                if (shaOk) {
+                    runOnUiThread(() -> {
+                        if (webView != null) {
+                            webView.evaluateJavascript("window.__onAppUpdateDownloadProgress && window.__onAppUpdateDownloadProgress(100)", null);
+                            webView.evaluateJavascript("window.__onAppUpdateDownloadDone && window.__onAppUpdateDownloadDone(true,'CACHED')", null);
+                        }
+                        launchApkInstaller(cachedApk);
+                    });
+                    return;
+                }
             }
             updateDownloading = true;
             Thread t = new Thread(() -> {
                 HttpURLConnection conn = null;
+                File tmp = new File(cachedApk.getParentFile(), cachedApk.getName() + ".tmp");
                 try {
                     if (apkUrl == null || apkUrl.trim().isEmpty()) throw new Exception("Missing APK URL");
-                    File tmp = new File(cachedApk.getParentFile(), cachedApk.getName() + ".tmp");
 
                     conn = openFollowingRedirects(apkUrl.trim());
                     int code = conn.getResponseCode();
@@ -1117,14 +1185,24 @@ public class MainActivity extends Activity {
                         }
                     }
                     if (readBytes < 500000L) throw new Exception("Downloaded file too small");
+                    if (expectedSha256 != null && !expectedSha256.trim().isEmpty()) {
+                        String actualSha = computeSha256Hex(tmp);
+                        if (!actualSha.equalsIgnoreCase(expectedSha256.trim())) {
+                            throw new Exception("SHA-256 checksum mismatch");
+                        }
+                    }
                     if (cachedApk.exists()) cachedApk.delete();
-                    if (!tmp.renameTo(cachedApk)) copyStreamToFile(tmp, cachedApk);
+                    if (!tmp.renameTo(cachedApk)) {
+                        copyStreamToFile(tmp, cachedApk);
+                        try { tmp.delete(); } catch (Exception ignored) {}
+                    }
                     runOnUiThread(() -> {
                         updateDownloading = false;
                         if (webView != null) webView.evaluateJavascript("window.__onAppUpdateDownloadDone && window.__onAppUpdateDownloadDone(true,'OK')", null);
                         launchApkInstaller(cachedApk);
                     });
                 } catch (Exception e) {
+                    try { if (tmp.exists()) tmp.delete(); } catch (Exception ignored) {}
                     updateDownloading = false;
                     final String errQ = JSONObject.quote(String.valueOf(e.getMessage()));
                     runOnUiThread(() -> {
@@ -1326,7 +1404,7 @@ public class MainActivity extends Activity {
         centerBox.addView(pillTv, pillLp);
 
         TextView subTv = new TextView(this);
-        subTv.setText("75 Chapters  •  87k+ Vocab  •  21k+ GK  •  28 Games");
+        subTv.setText("75 Chapters  •  87k+ Vocab  •  21k+ GK  •  32 Games");
         subTv.setTextColor(Color.parseColor("#BAE6FD"));
         subTv.setTextSize(12.5f);
         subTv.setGravity(Gravity.CENTER);
@@ -1402,17 +1480,17 @@ public class MainActivity extends Activity {
         splashLogoSpin3.setInterpolator(new LinearInterpolator());
         splashLogoSpin3.start();
 
-        AnimatorSet ringAnim = new AnimatorSet();
+        splashRingAnim = new AnimatorSet();
         ObjectAnimator oSx = ObjectAnimator.ofFloat(outerRing, "scaleX", 0.90f, 1.08f);
         ObjectAnimator oSy = ObjectAnimator.ofFloat(outerRing, "scaleY", 0.90f, 1.08f);
         ObjectAnimator oAl = ObjectAnimator.ofFloat(outerRing, "alpha", 0.9f, 0.32f);
         oSx.setRepeatCount(ValueAnimator.INFINITE); oSx.setRepeatMode(ValueAnimator.REVERSE);
         oSy.setRepeatCount(ValueAnimator.INFINITE); oSy.setRepeatMode(ValueAnimator.REVERSE);
         oAl.setRepeatCount(ValueAnimator.INFINITE); oAl.setRepeatMode(ValueAnimator.REVERSE);
-        ringAnim.playTogether(oSx, oSy, oAl);
-        ringAnim.setDuration(1100);
-        ringAnim.setInterpolator(new AccelerateDecelerateInterpolator());
-        ringAnim.start();
+        splashRingAnim.playTogether(oSx, oSy, oAl);
+        splashRingAnim.setDuration(1100);
+        splashRingAnim.setInterpolator(new AccelerateDecelerateInterpolator());
+        splashRingAnim.start();
 
         // 3) Title Shimmer + Letter-Spacing Tighten + Staggered Text Reveals
         titleTv.setAlpha(0f);
@@ -1421,12 +1499,12 @@ public class MainActivity extends Activity {
         titleTv.setScaleY(0.9f);
         titleTv.animate().alpha(1f).translationY(0f).scaleX(1f).scaleY(1f).setStartDelay(90).setDuration(420).setInterpolator(new OvershootInterpolator(1.18f)).start();
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            ValueAnimator trackAnim = ValueAnimator.ofFloat(0.14f, 0.01f);
-            trackAnim.setDuration(520);
-            trackAnim.setStartDelay(90);
-            trackAnim.setInterpolator(new AccelerateDecelerateInterpolator());
-            trackAnim.addUpdateListener(anim -> titleTv.setLetterSpacing((Float) anim.getAnimatedValue()));
-            trackAnim.start();
+            splashTrackAnim = ValueAnimator.ofFloat(0.14f, 0.01f);
+            splashTrackAnim.setDuration(520);
+            splashTrackAnim.setStartDelay(90);
+            splashTrackAnim.setInterpolator(new AccelerateDecelerateInterpolator());
+            splashTrackAnim.addUpdateListener(anim -> titleTv.setLetterSpacing((Float) anim.getAnimatedValue()));
+            splashTrackAnim.start();
         }
         splashShimmerAnim = ValueAnimator.ofFloat(-0.2f, 1.35f);
         splashShimmerAnim.setDuration(1550);
@@ -1548,6 +1626,8 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
+        cancelSplashAnimators();
+        mainHandler.removeCallbacksAndMessages(null);
         stopWifiServerInternal();
         if (tts != null) {
             try { tts.stop(); tts.shutdown(); } catch (Exception ignored) {}

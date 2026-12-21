@@ -571,7 +571,7 @@
           class: 'btn btn-sm btn-primary',
           text: '▶ Resume Exact Spot →'
         }),
-        U.el('a', { href: '#/lab', id: 'home-open-lab-btn', class: 'btn btn-sm btn-amber', text: '🔬 Interactive Lab (9 Tools) →' })
+        U.el('a', { href: '#/lab', id: 'home-open-lab-btn', class: 'btn btn-sm btn-amber', text: '🔬 Interactive Lab (14 Tools) →' })
       ])
     ]);
     container.appendChild(smartStrip);
@@ -1907,7 +1907,7 @@
             if (hasVocab || hasTenses || hasMaster) {
               const cRow = U.el('div', { class: 'cur-cross-row' });
               if (hasTenses) cRow.appendChild(U.el('a', { href: '#/tenses', class: 'cur-cross-link', text: 'Tenses Hub (7,400+) →' }));
-              if (hasVocab) cRow.appendChild(U.el('a', { href: '#/vocab', class: 'cur-cross-link', text: 'Vocab Vault (33k+) →' }));
+              if (hasVocab) cRow.appendChild(U.el('a', { href: '#/vocab', class: 'cur-cross-link', text: 'Vocab Vault (87k+) →' }));
               if (hasMaster) cRow.appendChild(U.el('a', { href: '#/vocab?tab=master', class: 'cur-cross-link', text: 'Grammar Master List →' }));
               cardBody.appendChild(cRow);
             }
@@ -3502,6 +3502,115 @@
       });
       heatCard.appendChild(hGrid);
       container.appendChild(heatCard);
+
+      // Weekly Study Summary Share Card (WhatsApp / Email / Copy) + Streak Rescue 5-Q Challenge
+      const weeklyCard = U.el('section', { class: 'card', id: 'progress-weekly-share-card', style: 'margin-top:16px; border-top:4px solid #10B981;' });
+      weeklyCard.appendChild(U.bilingualHeading('h2', {
+        en: 'Weekly Study Report & Streak Rescue Challenge',
+        hi: 'साप्ताहिक प्रगति शेयर (WhatsApp / Email) और स्ट्रीक रेस्क्यू क्विज़'
+      }));
+      const weakName = weakest ? weakest.labelEn : 'Tenses';
+      const studentLbl = (global.GrammarSettings && global.GrammarSettings.getSettings().studentName) || 'Student';
+      const weeklyText = [
+        '📚 GrammarSimulator Weekly Report — ' + studentLbl,
+        '• Chapters Completed: ' + stats.completed + ' / ' + stats.totalChapters + ' (' + stats.pct + '%)',
+        '• Quiz Accuracy: ' + stats.accuracy + '%',
+        '• XP & Rank: ' + xpInfo.xp + ' XP (' + xpInfo.rank.title + ')',
+        '• Current Streak: ' + (p.streakDays || 0) + ' day(s)',
+        '• Focus Next: ' + weakName,
+        '— Built offline with GrammarSimulator (Dev: RAJ KUMAR)'
+      ].join('\n');
+
+      const summaryPre = U.el('pre', {
+        id: 'weekly-summary-text',
+        style: 'margin:10px 0; padding:12px; border-radius:12px; background:var(--bg-surface-2); border:1px solid var(--border-subtle); white-space:pre-wrap; font-family:inherit; font-size:0.84rem; line-height:1.5;'
+      }, [document.createTextNode(weeklyText)]);
+      weeklyCard.appendChild(summaryPre);
+
+      const waUrl = 'https://wa.me/?text=' + encodeURIComponent(weeklyText);
+      const mailUrl = 'mailto:?subject=' + encodeURIComponent('GrammarSimulator Weekly Study Report') + '&body=' + encodeURIComponent(weeklyText);
+
+      const shareBtns = U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px; align-items:center;' }, [
+        U.el('button', {
+          type: 'button',
+          id: 'weekly-copy-btn',
+          class: 'btn btn-sm btn-primary',
+          text: '📋 Copy Summary',
+          onClick: () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(weeklyText).then(() => U.toast('Weekly report copied!', 'success')).catch(() => U.toast('Select text above to copy.', 'info'));
+            } else {
+              U.toast('Select text above to copy.', 'info');
+            }
+          }
+        }),
+        U.el('a', { href: waUrl, target: '_blank', rel: 'noopener', id: 'weekly-wa-btn', class: 'btn btn-sm us-btn-emerald', text: '💬 WhatsApp Share' }),
+        U.el('a', { href: mailUrl, id: 'weekly-email-btn', class: 'btn btn-sm btn-outline', text: '✉️ Email Summary' }),
+        U.el('button', {
+          type: 'button',
+          id: 'streak-rescue-btn',
+          class: 'btn btn-sm btn-amber',
+          text: '🛡️ Streak Rescue (5-Q Quiz)',
+          onClick: () => openStreakRescueQuiz()
+        })
+      ]);
+      weeklyCard.appendChild(shareBtns);
+
+      const rescueHost = U.el('div', { id: 'streak-rescue-host', style: 'margin-top:12px;' });
+      weeklyCard.appendChild(rescueHost);
+
+      function openStreakRescueQuiz() {
+        const RESCUE_QS = [
+          { q: 'She ___ to school every day.', opts: ['go', 'goes', 'going', 'gone'], ans: 1, exp: 'Third-person singular (She) takes V5 (goes) in Simple Present.' },
+          { q: 'I have been waiting ___ two hours.', opts: ['since', 'for', 'from', 'by'], ans: 1, exp: 'Use "for" with a duration of time (two hours).' },
+          { q: 'He is ___ honest officer.', opts: ['a', 'an', 'the', 'no article'], ans: 1, exp: '"honest" starts with a vowel sound (/ɒ/), so use "an".' },
+          { q: 'Neither Ravi nor his friends ___ late.', opts: ['was', 'is', 'were', 'has'], ans: 2, exp: 'With neither...nor, the verb agrees with the nearer subject ("friends" → were).' },
+          { q: 'The passive form of "Riya wrote a letter" is:', opts: ['A letter is written by Riya.', 'A letter was written by Riya.', 'A letter wrote by Riya.', 'A letter has written by Riya.'], ans: 1, exp: 'Simple Past active (wrote) → passive "was/were + V3 (was written)".' }
+        ];
+        let qIdx = 0;
+        let qScore = 0;
+        function drawRescue() {
+          rescueHost.innerHTML = '';
+          if (qIdx >= RESCUE_QS.length) {
+            const passed = qScore >= 4;
+            if (passed && global.GrammarStorage) {
+              global.GrammarStorage.update((st) => {
+                st.progress = st.progress || {};
+                st.progress.streakShields = Math.min(5, (Number(st.progress.streakShields) || 0) + 1);
+                st.progress.xp = (Number(st.progress.xp) || 0) + 30;
+              });
+            }
+            rescueHost.appendChild(U.el('div', { class: 'us-status-callout ' + (passed ? 'is-tip' : 'is-warn') }, [
+              U.el('strong', { text: passed ? ('🎉 Streak Rescued! Score ' + qScore + '/5 — +1 Shield & +30 XP') : ('Score ' + qScore + '/5 — Get 4/5 to earn a Streak Shield!') }),
+              U.el('div', { lang: 'hi', style: 'font-size:0.82rem;', text: passed ? 'शाबाश! आपको +1 स्ट्रीक शील्ड व +30 XP मिले।' : 'फिर कोशिश करें — 4/5 सही उत्तर पर स्ट्रीक शील्ड मिलेगी!' }),
+              U.el('button', { type: 'button', class: 'btn btn-xs btn-outline', style: 'align-self:flex-start; margin-top:4px;', text: '↺ Retry Quiz', onClick: () => { qIdx = 0; qScore = 0; drawRescue(); } })
+            ]));
+            return;
+          }
+          const item = RESCUE_QS[qIdx];
+          const box = U.el('div', { class: 'subtopic-card', style: 'margin:0;' });
+          box.appendChild(U.el('div', { style: 'font-weight:800; font-size:0.88rem; margin-bottom:8px;', text: '🛡️ Rescue Q' + (qIdx + 1) + '/5: ' + item.q }));
+          const optsEl = U.el('div', { class: 'grid-2', style: 'gap:6px;' });
+          item.opts.forEach((optTxt, oi) => {
+            optsEl.appendChild(U.el('button', {
+              type: 'button',
+              class: 'btn btn-sm btn-outline',
+              style: 'justify-content:flex-start;',
+              text: optTxt,
+              onClick: () => {
+                if (oi === item.ans) qScore++;
+                U.toast((oi === item.ans ? '✅ Correct! ' : '❌ ' + item.exp), oi === item.ans ? 'success' : 'warn');
+                qIdx++;
+                drawRescue();
+              }
+            }));
+          });
+          box.appendChild(optsEl);
+          rescueHost.appendChild(box);
+        }
+        drawRescue();
+      }
+      container.appendChild(weeklyCard);
     }
 
     if (global.GrammarProgress && global.GrammarProgress.getAchievements) {
@@ -4976,10 +5085,20 @@
     const RELEASE_DL_URL = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
     const FALLBACK_HISTORY = [
       {
+        versionCode: 23,
+        versionName: '2.5.0',
+        date: '2026-12-21',
+        apkUrl: RELEASE_DL_URL,
+        items: [
+          { type: 'fix', en: 'Fixed sw.js offline cache (added all 29 missing core data files), Android splash animator leaks & stale counts (87k+ Vocab, 14 Tools, 32 Games, 29 Sounds).', hi: 'sw.js ऑफ़लाइन कैश में छूटी सभी 29 डेटा फ़ाइलें जोड़ीं, Android स्प्लैश लीक व पुराने काउंट ठीक किए।' },
+          { type: 'add', en: 'Added SHA-256 verification + Clear Update Cache, Ctrl+K Smart Action Launcher, Unseen Passage Comprehension Lab, Phonics & Letter-Trace Board, Weekly Report Share & Streak Rescue Quiz.', hi: 'SHA-256 सुरक्षा जाँच, कैश सफ़ाई, Ctrl+K स्मार्ट कमांड, अनसीन पैसेज लैब, 44 फ़ोनिक्स व ट्रेसिंग बोर्ड, साप्ताहिक रिपोर्ट शेयर और स्ट्रीक रेस्क्यू क्विज़ जोड़ा।' }
+        ]
+      },
+      {
         versionCode: 22,
         versionName: '2.4.10',
         date: '2026-12-21',
-        apkUrl: RELEASE_DL_URL,
+        apkUrl: 'https://github.com/ALEX-ER97/GrammarSimulator/raw/ea7e0b3/app/GrammarSimulator.apk',
         items: [
           { type: 'fix', en: 'Fixed splash logo & orbital rings alignment — rings now orbit dead-center around the app icon cleanly above the title text.', hi: 'ओपनिंग स्क्रीन पर लोगो और गोल रिंग्स बिल्कुल केंद्र में सेट किए — अब टेक्स्ट से नहीं टकराते।' },
           { type: 'add', en: 'Added 60fps cosmic aurora animated background, twinkling stars & shimmering animated GrammarSimulator title text.', hi: 'चलता हुआ कॉस्मिक ऑरोरा बैकग्राउंड, चमकते कण और झिलमिलाता टेक्स्ट एनीमेशन जोड़ा।' },
@@ -5080,7 +5199,7 @@
       }
     ];
 
-    let ver = { versionCode: 22, versionName: '2.4.10', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 23, versionName: '2.5.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -5113,13 +5232,13 @@
       return ul;
     }
 
-    function triggerApkDownloadOrInstall(targetApkUrl, targetCode, targetName, btnEl, statusEl) {
-      if (global.AndroidBridge && typeof global.AndroidBridge.isUpdateDownloaded === 'function' && global.AndroidBridge.isUpdateDownloaded(targetCode) && typeof global.AndroidBridge.installDownloadedUpdate === 'function') {
+    function triggerApkDownloadOrInstall(targetApkUrl, targetCode, targetName, btnEl, statusEl, expectedSha256) {
+      if (global.AndroidBridge && typeof global.AndroidBridge.isUpdateDownloaded === 'function' && global.AndroidBridge.isUpdateDownloaded(targetCode) && typeof global.AndroidBridge.installDownloadedUpdate === 'function' && !expectedSha256) {
         global.AndroidBridge.installDownloadedUpdate(targetCode);
         if (statusEl) statusEl.textContent = '📦 Opening Android Installer for v' + targetName + '...';
         return;
       }
-      if (global.AndroidBridge && (typeof global.AndroidBridge.downloadAndInstallUpdateVersion === 'function' || typeof global.AndroidBridge.downloadAndInstallUpdate === 'function')) {
+      if (global.AndroidBridge && (typeof global.AndroidBridge.downloadAndInstallUpdateVersionSha === 'function' || typeof global.AndroidBridge.downloadAndInstallUpdateVersion === 'function' || typeof global.AndroidBridge.downloadAndInstallUpdate === 'function')) {
         if (btnEl) {
           btnEl.disabled = true;
           btnEl.textContent = '⏳ Downloading v' + targetName + '...';
@@ -5137,10 +5256,12 @@
             btnEl.textContent = cachedNow ? ('📦 Install Downloaded v' + targetName) : ('⬇️ Download & Install v' + targetName);
           }
           if (statusEl) {
-            statusEl.textContent = dlOk ? ('✅ v' + targetName + ' ready — opening Android Installer...') : ('❌ Download error: ' + dlMsg);
+            statusEl.textContent = dlOk ? ('✅ v' + targetName + ' verified & ready — opening Android Installer...') : ('❌ Download error: ' + dlMsg);
           }
         };
-        if (typeof global.AndroidBridge.downloadAndInstallUpdateVersion === 'function') {
+        if (typeof global.AndroidBridge.downloadAndInstallUpdateVersionSha === 'function') {
+          global.AndroidBridge.downloadAndInstallUpdateVersionSha(targetApkUrl, targetCode, expectedSha256 || '');
+        } else if (typeof global.AndroidBridge.downloadAndInstallUpdateVersion === 'function') {
           global.AndroidBridge.downloadAndInstallUpdateVersion(targetApkUrl, targetCode);
         } else {
           global.AndroidBridge.downloadAndInstallUpdate(targetApkUrl);
@@ -5205,6 +5326,23 @@
         try { localStorage.setItem('gs_update_manifest_url', DEFAULT_UPDATE_URL); } catch (_) {}
       }
     });
+    const clearCacheBtn = U.el('button', {
+      type: 'button',
+      id: 'app-clear-update-cache-btn',
+      class: 'btn btn-sm btn-outline',
+      text: '🧹 Clear Update Cache',
+      onClick: () => {
+        if (global.AndroidBridge && typeof global.AndroidBridge.clearUpdateCache === 'function') {
+          const removed = global.AndroidBridge.clearUpdateCache();
+          U.toast('Cleared ' + removed + ' cached update file(s).', 'success');
+          renderVersionHistory();
+        } else if (typeof caches !== 'undefined') {
+          U.toast('Update APK cache is managed inside the Android app.', 'info');
+        } else {
+          U.toast('No cached APK files to clear.', 'info');
+        }
+      }
+    });
     const statusBox = U.el('div', { id: 'app-update-status-box', style: 'font-size:0.84rem;' });
     const installedEntry = FALLBACK_HISTORY.find((h) => Number(h.versionCode) === Number(ver.versionCode)) || FALLBACK_HISTORY[0];
     const currentPreview = U.el('div', { class: 'us-changelog-box', id: 'app-current-changelog-box' }, [
@@ -5264,7 +5402,7 @@
           type: 'button',
           class: 'btn btn-xs ' + (isNewer ? 'us-btn-emerald' : (isInstalled ? 'btn-outline' : 'us-btn-ocean')),
           text: cached ? ('📦 Install v' + name) : (isInstalled ? ('⬇️ Re-download v' + name) : ('⬇️ Download APK v' + name)),
-          onClick: () => triggerApkDownloadOrInstall(dlUrl, code, name, dlBtn, verProg)
+          onClick: () => triggerApkDownloadOrInstall(dlUrl, code, name, dlBtn, verProg, entry.sha256 || '')
         });
         const openBrowserLink = U.el('a', {
           href: dlUrl,
@@ -5334,6 +5472,12 @@
           ]);
           panel.appendChild(chgBox);
         }
+        if (data && (data.sizeMb || data.sha256)) {
+          const metaStrip = U.el('div', { class: 'us-feature-chips', style: 'margin-top:6px;' });
+          if (data.sizeMb) metaStrip.appendChild(U.el('span', { class: 'us-mini-chip', text: '📦 Size: ' + data.sizeMb + ' MB' }));
+          if (data.sha256) metaStrip.appendChild(U.el('span', { class: 'us-mini-chip', title: 'SHA-256: ' + data.sha256, text: '🔒 SHA-256: ' + String(data.sha256).slice(0, 12) + '…' }));
+          panel.appendChild(metaStrip);
+        }
         const progEl = U.el('div', { id: 'app-update-dl-progress', style: 'margin-top:6px; font-weight:700; font-size:0.8rem;' });
         const alreadyCached = Boolean(global.AndroidBridge && typeof global.AndroidBridge.isUpdateDownloaded === 'function' && global.AndroidBridge.isUpdateDownloaded(remoteCode));
         const installBtn = U.el('button', {
@@ -5342,7 +5486,7 @@
           class: 'btn btn-sm us-btn-emerald',
           style: 'margin-top:8px;',
           text: alreadyCached ? ('📦 Install Downloaded v' + remoteName) : ('⬇️ Download & Install v' + remoteName),
-          onClick: () => triggerApkDownloadOrInstall(apkUrl, remoteCode, remoteName, installBtn, progEl)
+          onClick: () => triggerApkDownloadOrInstall(apkUrl, remoteCode, remoteName, installBtn, progEl, (data && data.sha256) || '')
         });
         panel.appendChild(installBtn);
         panel.appendChild(progEl);
@@ -5384,7 +5528,7 @@
 
     updBody.appendChild(currentPreview);
     updBody.appendChild(urlIn);
-    updBody.appendChild(U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px; align-items:center;' }, [checkBtn, resetUrlBtn]));
+    updBody.appendChild(U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px; align-items:center;' }, [checkBtn, resetUrlBtn, clearCacheBtn]));
     updBody.appendChild(statusBox);
     updCard.appendChild(updBody);
     cardsGrid.appendChild(updCard);
@@ -5559,7 +5703,7 @@
     const U = global.GrammarUtils;
     container.innerHTML = '';
 
-    let ver = { versionCode: 22, versionName: '2.4.10', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 23, versionName: '2.5.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -5690,7 +5834,7 @@
       ['75 Bilingual Chapters', 'Stages 0–5 (Phonics to Academic Syntax), 225+ SVG Infographics, 60-Second Glance Cards & Chapter Tests.'],
       ['87,550+ Vocabulary & Verbs', 'V1–V5 Verb Forms, NCERT Class 1–12 Science/Maths/English, Engineering & Agri Terms, 7,170+ Silent Words, Tinder Card Swipe.'],
       ['7,404+ Tense Sentences', 'All 12 Tenses across 35 daily-life categories with time/type flags and EN+HI audio playback.'],
-      ['21,600+ GK & 21+ Games', '28 GK categories, Hangman, Word Search, PQRS Para-Jumble, Picture Quiz, Dictation, Mock Exam Arena & Essay Checker.'],
+      ['21,600+ GK & 32 Games', '28 GK categories, Crossword, Word Ladder, Spin Wheel, Hangman, Word Search, PQRS Para-Jumble, Picture Quiz, Dictation & Mock Exam Arena.'],
       ['Eye-Care & Study Audio', '29 Offline Ambient Focus Sounds + Dual Mixer, Auto Voice Ducking, Pomodoro Timer & 9 UI Themes.'],
       ['100% Private & Offline', 'Progress saves locally on your device (localStorage + IndexedDB + GS1 Code + JSON backup). Zero internet needed.']
     ];

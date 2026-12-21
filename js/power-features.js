@@ -1513,6 +1513,368 @@
     container.appendChild(card);
   }
 
+  /* ---------- Tool 13: Smart Bilingual Comprehension & Listening Lab ---------- */
+  function renderComprehensionLab(container) {
+    const U = global.GrammarUtils;
+    container.innerHTML = '';
+
+    const PASSAGES = [
+      {
+        id: 'solar-village',
+        level: 'Board / SSC Easy–Medium',
+        title: 'Sunlight Powers a Rural School',
+        hiTitle: 'सौर ऊर्जा से रोशन हुआ ग्रामीण विद्यालय',
+        text: 'Last summer, a small village school in Rajasthan installed twelve solar panels on its flat roof. Before this change, frequent power cuts stopped students from using ceiling fans and computers during hot afternoons. Within two weeks, the school generated clean electricity for six hours every day. Attendance improved rapidly because the classrooms stayed cool and bright. The headmistress noted that students also learned to save energy by switching off lights whenever a room was empty. Inspired by their success, nearby panchayats are now planning similar green projects.',
+        vocab: [
+          ['installed', 'स्थापित किया (लगाया)'],
+          ['frequent', 'बार-बार होने वाला'],
+          ['attendance', 'उपस्थिति'],
+          ['inspired', 'प्रेरित होकर']
+        ],
+        qs: [
+          { q: 'Where were the twelve solar panels installed?', opts: ['In a nearby city', 'On the school roof', 'Inside the library', 'Near the river'], ans: 1, exp: 'Passage says: "installed twelve solar panels on its flat roof."' },
+          { q: 'Why did attendance improve rapidly?', opts: ['Free lunches started', 'Classrooms stayed cool and bright', 'Holidays were extended', 'Exams were cancelled'], ans: 1, exp: 'Passage says: "because the classrooms stayed cool and bright."' },
+          { q: 'How many hours of clean electricity did the school generate daily?', opts: ['Two hours', 'Four hours', 'Six hours', 'Twelve hours'], ans: 2, exp: 'Passage says: "for six hours every day."' },
+          { q: 'Which word in the passage is closest in meaning to "often happening"?', opts: ['empty', 'frequent', 'similar', 'clean'], ans: 1, exp: '"frequent" means happening often (बार-बार होने वाला).' },
+          { q: 'What habit did students learn along with solar power?', opts: ['Buying generators', 'Saving energy by switching off lights', 'Skipping afternoon class', 'Painting walls'], ans: 1, exp: 'Passage says: "learned to save energy by switching off lights."' }
+        ]
+      },
+      {
+        id: 'reading-habit',
+        level: 'Class 9–12 / Competitive',
+        title: 'The Quiet Power of Daily Reading',
+        hiTitle: 'प्रतिदिन पढ़ने की शांत शक्ति',
+        text: 'People often believe that strong vocabulary comes only from memorizing thick dictionaries. However, linguists find that reading just fifteen minutes of well-written prose each day builds natural grammar intuition far better than rote lists. When you encounter a word inside a story or newspaper, your brain links its meaning, tone, and exact preposition automatically. Over a single year, daily readers meet thousands of fresh expressions without feeling tired. Consistency, rather than sudden intensity, is the secret behind effortless communication.',
+        vocab: [
+          ['intuition', 'सहज समझ (अंतर्ज्ञान)'],
+          ['rote', 'रटकर याद करना'],
+          ['encounter', 'सामना होना / मिलना'],
+          ['consistency', 'निरंतरता']
+        ],
+        qs: [
+          { q: 'What do linguists recommend instead of memorizing thick dictionaries?', opts: ['Watching movies without subtitles', 'Reading fifteen minutes daily', 'Writing only essays', 'Learning only grammar formulas'], ans: 1, exp: 'Passage states reading fifteen minutes of prose each day builds natural intuition.' },
+          { q: 'What does encountering a word in a story help your brain link?', opts: ['Font color only', 'Meaning, tone, and exact preposition', 'Page number', 'Author age'], ans: 1, exp: 'Passage: "links its meaning, tone, and exact preposition automatically."' },
+          { q: 'What is the opposite of "consistency" in this passage?', opts: ['habit', 'sudden intensity', 'daily reading', 'clarity'], ans: 1, exp: 'Passage contrasts "Consistency, rather than sudden intensity."' },
+          { q: 'What is the tone of the author?', opts: ['Angry', 'Encouraging & informative', 'Sarcastic', 'Fearful'], ans: 1, exp: 'The author politely guides readers with practical research.' },
+          { q: 'What does "rote" mean?', opts: ['Mechanical memorization without context', 'Fast typing', 'Loud speaking', 'Creative drawing'], ans: 0, exp: '"rote" means memorizing blindly (रटना).' }
+        ]
+      },
+      {
+        id: 'digital-safety',
+        level: 'Banking / NDA / Real Life',
+        title: 'Thinking Twice Before You Click',
+        hiTitle: 'क्लिक करने से पहले दो बार सोचें',
+        text: 'As online banking and instant payments grow across India, cyber scammers increasingly rely on urgency rather than technical tricks. A typical fake message claims that a bank account will be blocked within thirty minutes unless the user shares a one-time password. Genuine banks never ask for passwords, PINs, or OTPs over phone calls or links. Whenever an unexpected alert arrives, pausing for two minutes and checking the official app directly prevents almost every financial fraud.',
+        vocab: [
+          ['urgency', 'जल्दबाज़ी / तात्कालिकता'],
+          ['genuine', 'असली / वास्तविक'],
+          ['unexpected', 'अप्रत्याशित / अचानक'],
+          ['fraud', 'धोखाधड़ी']
+        ],
+        qs: [
+          { q: 'What do cyber scammers mostly rely on?', opts: ['Slow internet', 'Creating urgency', 'Paper letters', 'School teachers'], ans: 1, exp: 'Passage says: "rely on urgency rather than technical tricks."' },
+          { q: 'What do genuine banks NEVER ask for?', opts: ['Account name for deposit', 'Passwords, PINs, or OTPs', 'Branch city', 'Email receipt'], ans: 1, exp: 'Passage clearly says genuine banks never ask for passwords, PINs, or OTPs.' },
+          { q: 'What should you do when an unexpected alert arrives?', opts: ['Call the sender number immediately', 'Pause and check the official app directly', 'Share the OTP quickly', 'Forward it to friends'], ans: 1, exp: 'Check the official app directly after pausing.' },
+          { q: 'Find the synonym for "authentic" from the passage:', opts: ['typical', 'fake', 'genuine', 'instant'], ans: 2, exp: '"genuine" means authentic/real (असली).' },
+          { q: 'Why do fake messages mention "within thirty minutes"?', opts: ['To help the bank close early', 'To make users panic and act without thinking', 'To give useful reminders', 'To check network speed'], ans: 1, exp: 'Urgency pushes victims to click without verifying.' }
+        ]
+      }
+    ];
+
+    let curIdx = 0;
+    let timerSec = 180;
+    let timerId = null;
+
+    const card = U.el('section', { class: 'card', id: 'lab-comprehension-card' });
+    card.appendChild(U.bilingualHeading('h2', {
+      en: 'Smart Unseen Passage & Listening Lab (5 MCQs)',
+      hi: 'अनसीन पैसेज व श्रवण अभ्यास लैब (SSC / बोर्ड पैटर्न)'
+    }));
+
+    const pickBar = U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0;' });
+    const stage = U.el('div', { id: 'lab-comp-stage' });
+    card.appendChild(pickBar);
+    card.appendChild(stage);
+    container.appendChild(card);
+
+    function stopTimer() {
+      if (timerId) { clearInterval(timerId); timerId = null; }
+    }
+
+    function drawPassage() {
+      stopTimer();
+      timerSec = 180;
+      pickBar.innerHTML = '';
+      PASSAGES.forEach((ps, i) => {
+        pickBar.appendChild(U.el('button', {
+          type: 'button',
+          class: 'btn btn-xs ' + (i === curIdx ? 'btn-primary' : 'btn-outline'),
+          text: (i + 1) + '. ' + ps.title,
+          onClick: () => { curIdx = i; drawPassage(); }
+        }));
+      });
+
+      const ps = PASSAGES[curIdx];
+      stage.innerHTML = '';
+      const timerBadge = U.el('span', { class: 'badge badge-primary', id: 'comp-timer-badge', text: '⏱️ 03:00' });
+      const topRow = U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:8px;' }, [
+        U.el('div', {}, [
+          U.el('strong', { style: 'font-size:1rem;', text: ps.title }),
+          U.el('div', { lang: 'hi', style: 'font-size:0.8rem; color:var(--text-secondary);', text: ps.hiTitle + ' · ' + ps.level })
+        ]),
+        U.el('div', { style: 'display:flex; gap:6px; flex-wrap:wrap; align-items:center;' }, [
+          timerBadge,
+          U.el('button', {
+            type: 'button',
+            class: 'btn btn-xs btn-amber',
+            text: '▶ Start Timer',
+            onClick: () => {
+              stopTimer();
+              timerId = setInterval(() => {
+                if (!document.body.contains(timerBadge)) { stopTimer(); return; }
+                timerSec = Math.max(0, timerSec - 1);
+                const m = String(Math.floor(timerSec / 60)).padStart(2, '0');
+                const s = String(timerSec % 60).padStart(2, '0');
+                timerBadge.textContent = '⏱️ ' + m + ':' + s;
+                if (timerSec === 0) stopTimer();
+              }, 1000);
+            }
+          }),
+          U.el('button', {
+            type: 'button',
+            class: 'btn btn-xs btn-outline',
+            text: '🔊 Listen EN',
+            onClick: () => U.speak(ps.text, 'en', 0.92)
+          }),
+          U.el('button', {
+            type: 'button',
+            class: 'btn btn-xs btn-outline',
+            text: '■ Stop',
+            onClick: () => U.stopSpeech && U.stopSpeech()
+          })
+        ])
+      ]);
+      stage.appendChild(topRow);
+
+      stage.appendChild(U.el('div', {
+        style: 'padding:14px; border-radius:14px; background:var(--bg-surface-2); border:1px solid var(--border-subtle); line-height:1.72; font-size:0.95rem; margin-bottom:10px;',
+        text: ps.text
+      }));
+
+      const vocabRow = U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;' });
+      ps.vocab.forEach(([w, hi]) => {
+        vocabRow.appendChild(U.el('button', {
+          type: 'button',
+          class: 'btn btn-xs btn-outline',
+          text: '💡 ' + w + ' = ' + hi,
+          onClick: () => U.speak(w, 'en', 0.9)
+        }));
+      });
+      stage.appendChild(vocabRow);
+
+      const qBox = U.el('div', { class: 'grid-2', style: 'gap:10px;' });
+      const chosen = {};
+      ps.qs.forEach((q, qi) => {
+        const cardQ = U.el('div', { class: 'subtopic-card', style: 'margin:0;' });
+        cardQ.appendChild(U.el('div', { style: 'font-weight:800; font-size:0.86rem; margin-bottom:6px;', text: 'Q' + (qi + 1) + '. ' + q.q }));
+        const fb = U.el('div', { style: 'font-size:0.78rem; margin-top:6px; font-weight:700;' });
+        const oWrap = U.el('div', { style: 'display:flex; flex-direction:column; gap:4px;' });
+        q.opts.forEach((op, oi) => {
+          const btn = U.el('button', {
+            type: 'button',
+            class: 'btn btn-xs btn-outline',
+            style: 'justify-content:flex-start; text-align:left;',
+            text: String.fromCharCode(65 + oi) + '. ' + op,
+            onClick: () => {
+              chosen[qi] = oi;
+              Array.from(oWrap.children).forEach((c, ci) => {
+                c.className = 'btn btn-xs ' + (ci === oi ? (oi === q.ans ? 'us-btn-emerald' : 'btn-danger') : 'btn-outline');
+              });
+              fb.style.color = oi === q.ans ? 'var(--success-text)' : 'var(--error-text)';
+              fb.textContent = (oi === q.ans ? '✅ Correct! ' : '❌ Answer: ' + String.fromCharCode(65 + q.ans) + '. ') + q.exp;
+            }
+          });
+          oWrap.appendChild(btn);
+        });
+        cardQ.appendChild(oWrap);
+        cardQ.appendChild(fb);
+        qBox.appendChild(cardQ);
+      });
+      stage.appendChild(qBox);
+    }
+    drawPassage();
+  }
+
+  /* ---------- Tool 14: Handwriting Letter-Trace Canvas & 44 Phonics Board ---------- */
+  function renderPhonicsTraceLab(container) {
+    const U = global.GrammarUtils;
+    container.innerHTML = '';
+
+    const card = U.el('section', { class: 'card', id: 'lab-phonics-card' });
+    card.appendChild(U.bilingualHeading('h2', {
+      en: 'Handwriting Letter Trace & 44 Phonics Soundboard',
+      hi: 'अक्षर लेखन ट्रेसिंग कैनवास और 44 अंग्रेज़ी फ़ोनिक्स ध्वनि बोर्ड'
+    }));
+
+    // Part A: Interactive Canvas Tracing Pad
+    const traceBox = U.el('div', { class: 'subtopic-card', style: 'margin:10px 0 14px;' });
+    let curLetter = 'A';
+    let inkColor = '#1D4ED8';
+    let guideStyle = 'print';
+
+    const alphaBar = U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:4px; margin-bottom:10px;' });
+    const canvas = document.createElement('canvas');
+    canvas.id = 'phonics-trace-canvas';
+    canvas.width = 360;
+    canvas.height = 200;
+    canvas.style.cssText = 'width:100%; max-width:460px; height:auto; aspect-ratio:360/200; background:#FFFFFF; border:2px dashed var(--primary-border); border-radius:14px; touch-action:none; cursor:crosshair; display:block;';
+    const ctx = canvas.getContext('2d');
+
+    function drawGuide() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      // Four-line notebook guide
+      ctx.strokeStyle = '#E2E8F0';
+      ctx.lineWidth = 1.5;
+      [38, 92, 146, 178].forEach((y, i) => {
+        ctx.beginPath();
+        ctx.setLineDash(i === 1 ? [6, 5] : []);
+        ctx.strokeStyle = (i === 0 || i === 2) ? '#94A3B8' : '#CBD5E1';
+        ctx.moveTo(16, y);
+        ctx.lineTo(canvas.width - 16, y);
+        ctx.stroke();
+      });
+      ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.34)';
+      ctx.font = (guideStyle === 'cursive' ? 'italic 600 120px Georgia, serif' : '800 122px system-ui, sans-serif');
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillText(curLetter + '  ' + curLetter.toLowerCase(), canvas.width / 2, 144);
+    }
+
+    let drawing = false;
+    let lastPt = null;
+    function getPos(e) {
+      const r = canvas.getBoundingClientRect();
+      const cx = (e.touches ? e.touches[0].clientX : e.clientX);
+      const cy = (e.touches ? e.touches[0].clientY : e.clientY);
+      return {
+        x: (cx - r.left) * (canvas.width / r.width),
+        y: (cy - r.top) * (canvas.height / r.height)
+      };
+    }
+    function startDraw(e) {
+      drawing = true;
+      lastPt = getPos(e);
+    }
+    function moveDraw(e) {
+      if (!drawing || !lastPt) return;
+      const pt = getPos(e);
+      ctx.strokeStyle = inkColor;
+      ctx.lineWidth = 8;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(lastPt.x, lastPt.y);
+      ctx.lineTo(pt.x, pt.y);
+      ctx.stroke();
+      lastPt = pt;
+    }
+    function endDraw() { drawing = false; lastPt = null; }
+
+    canvas.addEventListener('pointerdown', startDraw);
+    canvas.addEventListener('pointermove', moveDraw);
+    canvas.addEventListener('pointerup', endDraw);
+    canvas.addEventListener('pointercancel', endDraw);
+    canvas.addEventListener('pointerleave', endDraw);
+
+    'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach((ch) => {
+      const b = U.el('button', {
+        type: 'button',
+        class: 'btn btn-xs ' + (ch === curLetter ? 'btn-primary' : 'btn-outline'),
+        style: 'min-width:28px; padding:3px 6px;',
+        text: ch,
+        onClick: () => {
+          curLetter = ch;
+          Array.from(alphaBar.children).forEach((btn) => btn.className = 'btn btn-xs ' + (btn.textContent === ch ? 'btn-primary' : 'btn-outline'));
+          drawGuide();
+          U.speak(ch, 'en', 0.85);
+        }
+      });
+      alphaBar.appendChild(b);
+    });
+
+    const ctrlRow = U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px;' }, [
+      U.el('button', { type: 'button', class: 'btn btn-xs btn-outline', text: '🔊 Speak "' + curLetter + '"', id: 'trace-speak-btn', onClick: () => U.speak(curLetter, 'en', 0.85) }),
+      U.el('button', {
+        type: 'button',
+        class: 'btn btn-xs btn-outline',
+        text: '✒️ Toggle Cursive / Print',
+        onClick: () => { guideStyle = guideStyle === 'print' ? 'cursive' : 'print'; drawGuide(); }
+      }),
+      U.el('button', { type: 'button', class: 'btn btn-xs btn-amber', text: '🧹 Clear Pad', onClick: drawGuide }),
+      U.el('span', { style: 'font-size:0.75rem; font-weight:700; color:var(--text-muted);', text: 'Ink:' }),
+      ...[['#1D4ED8', 'Blue'], ['#DC2626', 'Red'], ['#059669', 'Green'], ['#7C3AED', 'Purple']].map(([col, nm]) =>
+        U.el('button', {
+          type: 'button',
+          'aria-label': nm + ' ink',
+          style: 'width:22px; height:22px; border-radius:50%; border:2px solid var(--bg-surface); box-shadow:0 0 0 1px var(--border-strong); background:' + col + '; cursor:pointer;',
+          onClick: () => { inkColor = col; }
+        })
+      )
+    ]);
+
+    traceBox.appendChild(U.el('div', { style: 'font-weight:800; font-size:0.9rem; margin-bottom:6px;', text: '✍️ Trace A–Z on Four-Line Notebook (चार-लाइन कॉपी पर उँगली/माउस से लिखें)' }));
+    traceBox.appendChild(alphaBar);
+    traceBox.appendChild(canvas);
+    traceBox.appendChild(ctrlRow);
+    drawGuide();
+    card.appendChild(traceBox);
+
+    // Part B: 44 English Phonics Soundboard
+    const PHONICS_44 = [
+      ['Short Vowels', [
+        ['/æ/', 'a', 'cat', 'कैट (ऐ)'], ['/ɛ/', 'e', 'bed', 'बेड (ए)'], ['/ɪ/', 'i', 'sit', 'सिट (इ)'], ['/ɒ/', 'o', 'hot', 'हॉट (ऑ)'], ['/ʌ/', 'u', 'cup', 'कप (अ)'], ['/ʊ/', 'oo', 'book', 'बुक (उ)'], ['/ə/', 'a', 'about', 'अबाउट (अ)']
+      ]],
+      ['Long Vowels', [
+        ['/iː/', 'ee', 'see', 'सी (ई)'], ['/ɑː/', 'ar', 'car', 'कार (आ)'], ['/ɔː/', 'or', 'fork', 'फ़ॉर्क (ऑ)'], ['/uː/', 'oo', 'moon', 'मून (ऊ)'], ['/ɜː/', 'ir', 'bird', 'बर्ड (अर्)']
+      ]],
+      ['Diphthongs (Sliding Vowels)', [
+        ['/eɪ/', 'ai', 'rain', 'रेन (एइ)'], ['/aɪ/', 'igh', 'light', 'लाइट (आइ)'], ['/ɔɪ/', 'oi', 'coin', 'कॉइन (ऑइ)'], ['/aʊ/', 'ou', 'house', 'हाउस (आउ)'], ['/oʊ/', 'oa', 'boat', 'बोट (ओउ)'], ['/ɪə/', 'ear', 'near', 'निअर (इअ)'], ['/eə/', 'air', 'chair', 'चेअर (एअ)'], ['/ʊə/', 'ure', 'tour', 'टुअर (उअ)']
+      ]],
+      ['Digraphs & Special Consonants', [
+        ['/ʃ/', 'sh', 'ship', 'शिप (श)'], ['/tʃ/', 'ch', 'chat', 'चैट (च)'], ['/θ/', 'th', 'think', 'थिंक (थ)'], ['/ð/', 'th', 'this', 'दिस (द)'], ['/ŋ/', 'ng', 'ring', 'रिंग (ङ्)'], ['/ʒ/', 'si', 'vision', 'विज़न (झ़)'], ['/dʒ/', 'j/g', 'jump', 'जंप (ज)'], ['/f/', 'ph', 'phone', 'फ़ोन (फ़)']
+      ]],
+      ['Core Consonants', [
+        ['/p/', 'p', 'pen', 'प'], ['/b/', 'b', 'bat', 'ब'], ['/t/', 't', 'top', 'ट'], ['/d/', 'd', 'dog', 'ड'], ['/k/', 'k', 'kite', 'क'], ['/ɡ/', 'g', 'go', 'ग'], ['/v/', 'v', 'van', 'व'], ['/s/', 's', 'sun', 'स'], ['/z/', 'z', 'zoo', 'ज़'], ['/h/', 'h', 'hat', 'ह'], ['/m/', 'm', 'man', 'म'], ['/n/', 'n', 'net', 'न'], ['/l/', 'l', 'lamp', 'ल'], ['/r/', 'r', 'red', 'र'], ['/w/', 'w', 'web', 'व'], ['/j/', 'y', 'yes', 'य']
+      ]]
+    ];
+
+    PHONICS_44.forEach(([groupName, items]) => {
+      const grp = U.el('div', { style: 'margin-top:12px;' });
+      grp.appendChild(U.el('h3', { style: 'font-size:0.9rem; margin:0 0 6px; color:var(--primary);', text: '🔊 ' + groupName + ' (' + items.length + ')' }));
+      const pGrid = U.el('div', { style: 'display:grid; grid-template-columns:repeat(auto-fill, minmax(112px, 1fr)); gap:7px;' });
+      items.forEach(([ipa, grapheme, example, hi]) => {
+        pGrid.appendChild(U.el('button', {
+          type: 'button',
+          class: 'subtopic-card phonics-tile',
+          style: 'margin:0; padding:8px; text-align:left; cursor:pointer; border-top:3px solid var(--primary-container);',
+          onClick: () => U.speak(example, 'en', 0.85)
+        }, [
+          U.el('div', { style: 'display:flex; justify-content:space-between; align-items:center;' }, [
+            U.el('strong', { style: 'font-size:0.95rem;', text: grapheme }),
+            U.el('span', { style: 'font-size:0.7rem; color:var(--text-muted);', text: ipa })
+          ]),
+          U.el('div', { style: 'font-size:0.8rem; font-weight:700; color:var(--primary); margin-top:2px;', text: '🔊 ' + example }),
+          U.el('div', { lang: 'hi', style: 'font-size:0.71rem; color:var(--text-secondary);', text: hi })
+        ]));
+      });
+      grp.appendChild(pGrid);
+      card.appendChild(grp);
+    });
+
+    container.appendChild(card);
+  }
+
   /* ---------- Main Unified Route: #/lab ---------- */
   function renderPowerLab(container, params) {
     const U = global.GrammarUtils;
@@ -1522,8 +1884,8 @@
 
     const card = U.el('div', { class: 'card', style: 'margin-bottom:16px;' });
     card.appendChild(U.bilingualHeading('h1', {
-      en: 'Interactive Grammar & Exam Lab (12 Smart Tools)',
-      hi: 'इंटरैक्टिव व्याकरण और परीक्षा लैब (12 स्मार्ट विज़ुअल टूल्स)'
+      en: 'Interactive Grammar & Exam Lab (14 Smart Tools)',
+      hi: 'इंटरैक्टिव व्याकरण और परीक्षा लैब (14 स्मार्ट विज़ुअल टूल्स)'
     }));
 
     const tabs = [
@@ -1538,7 +1900,9 @@
       ['mic', '🎤 Mic Practice'],
       ['timetravel', '⏳ Tense Time-Travel'],
       ['voice-anim', '🔺 Active↔Passive Steps'],
-      ['degrees-articles', '📐 Degrees & Articles']
+      ['degrees-articles', '📐 Degrees & Articles'],
+      ['comprehension', '🧠 Unseen Passage Lab'],
+      ['phonics', '✍️ Trace & 44 Phonics']
     ];
     const bar = U.el('div', { class: 'game-switcher-strip', id: 'power-lab-tabs', style: 'margin-top:10px;' });
     const host = U.el('div', { id: 'power-lab-host' });
@@ -1557,6 +1921,8 @@
       else if (activeTab === 'timetravel') renderTenseTimeTravel(host);
       else if (activeTab === 'voice-anim') renderVoiceNarrationAnimator(host);
       else if (activeTab === 'degrees-articles') renderDegreesArticleMachine(host);
+      else if (activeTab === 'comprehension') renderComprehensionLab(host);
+      else if (activeTab === 'phonics') renderPhonicsTraceLab(host);
     }
 
     tabs.forEach(([tid, tlbl]) => {
@@ -1587,6 +1953,8 @@
     renderSpeakingMicGame,
     renderSpotErrorGame,
     renderPassAndPlayGame,
-    renderUnifiedSrs10
+    renderUnifiedSrs10,
+    renderComprehensionLab,
+    renderPhonicsTraceLab
   };
 })(window);

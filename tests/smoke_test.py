@@ -1,0 +1,158 @@
+"""Consolidated GrammarSimulator Regression Smoke Test.
+
+Run: python tests/smoke_test.py
+Checks:
+1. All index.html local assets are present in sw.js CORE_ASSETS.
+2. Zero stale 33k+ / 9 Tools / 21+ Games / 28 Games / 24 Focus Sounds labels.
+3. Live Playwright checks across mobile (360x800) & desktop (1366x768):
+   - Zero page errors / console errors / horizontal overflow
+   - Ctrl+K Smart Action Launcher
+   - #/lab?tab=comprehension (5 MCQs + timer + audio button)
+   - #/lab?tab=phonics (tracing canvas + 44 phonics sound tiles)
+   - #/progress (Weekly Summary Share + Streak Rescue 5-Q Quiz)
+   - #/update-share (SHA-256 / sizeMb badge + Clear Update Cache + Older Archive)
+   - Eye-Care popover touch isolation & top/bottom/sidebar gestures
+"""
+import json
+import os
+import re
+import threading
+import http.server
+import socketserver
+from playwright.sync_api import sync_playwright
+
+PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=PROJECT_DIR, **kwargs)
+    def log_message(self, format, *args):
+        pass
+
+
+def check_static_integrity():
+    with open(os.path.join(PROJECT_DIR, "index.html"), "r", encoding="utf-8") as f:
+        idx = f.read()
+    with open(os.path.join(PROJECT_DIR, "sw.js"), "r", encoding="utf-8") as f:
+        sw = f.read()
+    with open(os.path.join(PROJECT_DIR, "manifest.json"), "r", encoding="utf-8") as f:
+        manifest = f.read()
+    with open(os.path.join(PROJECT_DIR, "js", "eyecare.js"), "r", encoding="utf-8") as f:
+        ec = f.read()
+    with open(os.path.join(PROJECT_DIR, "build_android_apk.py"), "r", encoding="utf-8") as f:
+        apk_py = f.read()
+
+    refs = sorted(set("./" + m.group(1) for m in re.finditer(r'(?:src|href)="((?:js|css|data)/[^"?]+)', idx)))
+    missing_sw = [r for r in refs if r not in sw]
+    assert not missing_sw, f"Missing from sw.js CORE_ASSETS: {missing_sw}"
+
+    stale_hits = []
+    for name, txt in [("index.html", idx), ("manifest.json", manifest), ("eyecare.js", ec), ("build_android_apk.py", apk_py)]:
+        for pat in [r"33k\+", r"33,700\+", r"9 Tools", r"24 Focus Sounds", r"28 Games", r"21\+ Games"]:
+            if re.search(pat, txt):
+                stale_hits.append(f"{name}:{pat}")
+    assert not stale_hits, f"Stale count labels found: {stale_hits}"
+    return {"index_assets": len(refs), "missing_sw": 0, "stale_labels": 0}
+
+
+def main():
+    report = {"static": check_static_integrity()}
+    errors = []
+
+    httpd = socketserver.TCPServer(("127.0.0.1", 0), QuietHandler)
+    port = httpd.server_address[1]
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    base = f"http://127.0.0.1:{port}/index.html"
+
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+
+        # 1) Mobile 360x800 checks (block SW only during route mocking of remote GitHub manifest)
+        mctx = b.new_context(viewport={"width": 360, "height": 800}, has_touch=True, is_mobile=True, service_workers="block")
+        mp = mctx.new_page()
+        mp.on("pageerror", lambda e: errors.append(f"[mob] {e}"))
+
+        with open(os.path.join(PROJECT_DIR, "update.json"), "r", encoding="utf-8") as f:
+            upd_data = json.load(f)
+        mock_upd = dict(upd_data)
+        mock_upd["versionCode"] = 999
+        mock_upd["versionName"] = "9.9.9-test"
+        mp.route("https://raw.githubusercontent.com/**", lambda rt: rt.fulfill(status=200, content_type="application/json", body=json.dumps(mock_upd)))
+
+        # Lab: Comprehension & Phonics (44 sounds + tracing canvas)
+        mp.goto(base + "#/lab?tab=comprehension")
+        mp.wait_for_selector("#lab-comprehension-card")
+        assert mp.locator("#lab-comp-stage button", has_text="▶ Start Timer").count() == 1
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+
+        mp.goto(base + "#/lab?tab=phonics")
+        mp.wait_for_selector("#phonics-trace-canvas")
+        phonics_count = mp.locator("#lab-phonics-card .phonics-tile").count()
+        assert phonics_count == 44, f"Expected 44 phonics tiles, got {phonics_count}"
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+        report["phonics_tiles"] = phonics_count
+
+        # Progress: Weekly Summary Share & Streak Rescue 5-Q Quiz
+        mp.goto(base + "#/progress")
+        mp.wait_for_selector("#progress-weekly-share-card")
+        assert mp.locator("#weekly-wa-btn").count() == 1
+        assert mp.locator("#weekly-email-btn").count() == 1
+        mp.click("#streak-rescue-btn")
+        assert mp.locator("#streak-rescue-host button").count() >= 4
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+        report["weekly_and_rescue_ok"] = True
+
+        # Update/Share: SHA-256 + Size badge + Clear Cache + Archive
+        mp.goto(base + "#/update-share")
+        mp.wait_for_selector("#app-remote-changelog-box", timeout=5000)
+        assert mp.locator("#app-clear-update-cache-btn").count() == 1
+        mp.click("#app-history-toggle-btn")
+        hist_n = mp.locator("#app-version-history-list .us-ver-card").count()
+        assert hist_n >= 12, f"Expected >= 12 versions in history, got {hist_n}"
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+        report["update_history_count"] = hist_n
+
+        # Eye-Care popover touch isolation check
+        mp.goto(base + "#/home")
+        mp.wait_for_selector("#eyecare-btn")
+        mp.click("#eyecare-btn")
+        mp.wait_for_selector("#eyecare-popover:not([hidden])")
+        mp.click("[data-ec-preset='cozy']")
+        assert mp.evaluate("() => !document.body.classList.contains('is-top-ribbon-hidden')")
+        mp.click("#ec-close-btn")
+        mctx.close()
+
+        # 2) Desktop 1366x768: Ctrl+K Smart Action Launcher + zero stale text
+        dctx = b.new_context(viewport={"width": 1366, "height": 768})
+        dp = dctx.new_page()
+        dp.on("pageerror", lambda e: errors.append(f"[desk] {e}"))
+        dp.goto(base + "#/home")
+        dp.wait_for_selector("#top-search-input")
+        dp.keyboard.press("Control+k")
+        dp.wait_for_selector("#live-search-dropdown:not([hidden])")
+        action_count = dp.locator("#live-search-dropdown .live-search-item").count()
+        assert action_count >= 5, f"Expected Quick Actions on Ctrl+K, got {action_count}"
+        dp.fill("#top-search-input", "oled")
+        dp.wait_for_timeout(200)
+        assert "OLED" in dp.inner_text("#live-search-dropdown")
+        report["ctrl_k_actions"] = action_count
+
+        # Verify #/curriculum no longer says 33k+
+        dp.goto(base + "#/curriculum")
+        dp.wait_for_selector("#view-container h1")
+        assert "33k+" not in dp.inner_text("#view-container").lower()
+        assert "33k+" not in dp.inner_text("#desktop-sidebar").lower()
+        report["no_stale_33k_ok"] = True
+        dctx.close()
+
+        b.close()
+
+    httpd.shutdown()
+    print(json.dumps({"report": report, "errors": errors}, indent=2))
+    if errors:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,33 +1,62 @@
 {
-  "versionCode": 22,
-  "versionName": "2.4.10",
+  "versionCode": 23,
+  "versionName": "2.5.0",
+  "sizeMb": "1.86",
+  "sha256": "662e5bde81ceaa40794b59b2457c7c760499abc150e483aac8b26c669cdceaa9",
   "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
   "releasePage": "https://github.com/ALEX-ER97/GrammarSimulator/releases",
-  "notes": "Splash Screen Overhaul (dead-center logo orbit rings, live cosmic aurora backdrop & shimmering animated GrammarSimulator title) + Pre-download What's Fixed & Added Changelog + Full Older Versions APK Download Archive.",
-  "notesHi": "नया वर्ज़न 2.4.10: ऐप ओपनिंग एनीमेशन (लोगो के बिल्कुल केंद्र में ऑर्बिट रिंग्स, चलता हुआ बैकग्राउंड और चमकता हुआ टेक्स्ट एनीमेशन) + डाउनलोड से पहले सभी सुधारों की सूची और पुराने सभी वर्ज़न डाउनलोड करने की सुविधा।",
+  "notes": "Complete Bug-Fix & Feature Release: 100% sw.js offline cache (all 70 core assets), Android animator/tmp cleanup + SHA-256 verification & Clear Update Cache, updated counts (87k+ Vocab / 14 Tools / 32 Games / 29 Sounds), Ctrl+K Smart Action Launcher, Unseen Passage Comprehension Lab, Handwriting Trace & 44 Phonics Board, Weekly Report Share & Streak Rescue 5-Q Quiz.",
+  "notesHi": "मेगा अपडेट v2.5.0: सभी 29 छूटी हुई sw.js ऑफ़लाइन फ़ाइलें जोड़ीं, Android स्प्लैश लीक व पुराने काउंट ठीक किए (87k+ Vocab, 14 Tools, 32 Games, 29 Sounds), SHA-256 सुरक्षा जाँच व कैश सफ़ाई, Ctrl+K स्मार्ट कमांड पैलेट, अनसीन पैसेज लैब, A–Z ट्रेसिंग + 44 फ़ोनिक्स बोर्ड, साप्ताहिक रिपोर्ट शेयर और स्ट्रीक रेस्क्यू क्विज़ जोड़ा!",
   "changelog": [
     {
       "type": "fix",
-      "en": "Fixed splash logo & orbital rings alignment — rings now orbit dead-center around the app icon without overlapping GrammarSimulator text.",
-      "hi": "ओपनिंग स्क्रीन पर लोगो और घूमते हुए गोल छल्लों की स्थिति ठीक की — अब रिंग्स बिल्कुल लोगो के केंद्र में घूमती हैं और टेक्स्ट से नहीं टकरातीं।"
+      "en": "Added all 29 missing core data files to sw.js CORE_ASSETS for complete 70/70 Web/PWA offline caching.",
+      "hi": "sw.js ऑफ़लाइन कैश में छूटी हुई सभी 29 मुख्य डेटा फ़ाइलें जोड़ीं (अब 70/70 ऑफ़लाइन सुरक्षित)।"
+    },
+    {
+      "type": "fix",
+      "en": "Fixed Android splash ringAnim/trackAnim/onDestroy leaks & incomplete .tmp APK cleanup, plus fixed stale counts (87k+ Vocab, 14 Lab Tools, 32 Games, 29 Focus Sounds).",
+      "hi": "Android स्प्लैश एनिमेटर लीक व .tmp सफ़ाई ठीक की और पुराने काउंट (87k+ Vocab, 14 Tools, 32 Games, 29 Sounds) अपडेट किए।"
     },
     {
       "type": "add",
-      "en": "Added 60fps animated cosmic aurora background (drifting glow orbs, twinkling particles & light beam) + shimmering animated title & staggered pill entrance.",
-      "hi": "ऐप खुलने पर चलता हुआ कॉस्मिक ऑरोरा बैकग्राउंड (तैरती रोशनी, चमकते कण) और झिलमिलाता टेक्स्ट एनीमेशन जोड़ा।"
+      "en": "Added SHA-256 APK checksum verification, sizeMb badge & 1-tap Clear Update Cache in App Update & Share.",
+      "hi": "App Update & Share में APK SHA-256 सुरक्षा जाँच, साइज़ बैज और 1-क्लिक Clear Update Cache बटन जोड़ा।"
     },
     {
       "type": "add",
-      "en": "App Update & Share now shows What's Fixed & Added checklist before downloading + full Older Versions Archive (v2.4.0–v2.4.9) with 1-tap APK download.",
-      "hi": "App Update & Share में डाउनलोड से पहले 'इस वर्ज़न में क्या नया व ठीक हुआ' सूची और सभी पुराने वर्ज़न डाउनलोड करने की पूरी सूची जोड़ी।"
+      "en": "Upgraded Ctrl+K / / search into a Smart Action Launcher (instant Dark/OLED/Light/Sepia theme switch, Eye-Care audio toggle, 25m timer & quick route jumps).",
+      "hi": "Ctrl+K / / खोज बार को स्मार्ट एक्शन लॉन्चर बनाया (थीम बदलना, Eye-Care ध्वनि, 25m टाइमर व तुरंत पेज खोलना)।"
+    },
+    {
+      "type": "add",
+      "en": "Added Unseen Passage Comprehension Lab (3 passages, timer, audio, 15 MCQs) & Handwriting A–Z Trace Canvas + 44 English Phonics Soundboard in #/lab (14 Tools).",
+      "hi": "Interactive Lab में अनसीन पैसेज लैब (3 पैसेज + टाइमर + 15 MCQs) और चार-लाइन A–Z ट्रेसिंग + 44 फ़ोनिक्स ध्वनि बोर्ड जोड़ा।"
+    },
+    {
+      "type": "add",
+      "en": "Added Weekly Study Report Share (Copy / WhatsApp / Email) + 5-Question Streak Rescue Challenge in #/progress, plus consolidated tests/smoke_test.py.",
+      "hi": "Progress पेज में साप्ताहिक रिपोर्ट शेयर (WhatsApp / Email / कॉपी) और 5-प्रश्न स्ट्रीक रेस्क्यू क्विज़ जोड़ा।"
     }
   ],
   "history": [
     {
+      "versionCode": 23,
+      "versionName": "2.5.0",
+      "date": "2026-12-21",
+      "sizeMb": "1.86",
+      "sha256": "662e5bde81ceaa40794b59b2457c7c760499abc150e483aac8b26c669cdceaa9",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
+      "items": [
+        { "type": "fix", "en": "70/70 sw.js offline cache, Android animator/.tmp cleanup & exact counts (87k+/14/32/29).", "hi": "sw.js कैश पूरा किया, Android लीक ठीक किए व सही काउंट लगाए।" },
+        { "type": "add", "en": "SHA-256 verification, Clear Update Cache, Ctrl+K Smart Actions, Unseen Passage Lab, 44 Phonics & Trace Board, Weekly Share & Streak Rescue Quiz.", "hi": "SHA-256, कैश सफ़ाई, स्मार्ट Ctrl+K, अनसीन पैसेज, 44 फ़ोनिक्स ट्रेसिंग, साप्ताहिक शेयर व स्ट्रीक रेस्क्यू जोड़ा।" }
+      ]
+    },
+    {
       "versionCode": 22,
       "versionName": "2.4.10",
       "date": "2026-12-21",
-      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/ea7e0b3/app/GrammarSimulator.apk",
       "items": [
         { "type": "fix", "en": "Centered splash logo & dual orbital rings cleanly above title text.", "hi": "ओपनिंग स्क्रीन पर लोगो व ऑर्बिट रिंग्स को बिल्कुल बीच में सेट किया।" },
         { "type": "add", "en": "Live animated aurora backdrop, floating particles & shimmering animated title text.", "hi": "चलता हुआ ऑरोरा बैकग्राउंड और शिमर टेक्स्ट एनीमेशन जोड़ा।" },

@@ -1256,7 +1256,7 @@
       class: 'btn btn-outline ec-sound-select',
       'aria-expanded': String(listOpen),
       'aria-controls': 'ec-sound-list',
-      title: 'Show / Hide 24 Focus Sounds'
+      title: 'Show / Hide 29 Focus Sounds'
     }, [
       U.el('span', { class: 'ec-sound-select-lbl', text: activeSoundObj.icon + ' ' + activeSoundObj.nameEn }),
       U.el('span', { style: 'flex:0 0 auto; font-size:0.75rem;', text: listOpen ? '▴' : '▾' })

@@ -382,10 +382,37 @@
       }
     }
 
+    const SMART_ACTIONS = [
+      { keys: 'dark theme mode night रात्रि थीम', tag: 'Action', title: '🌙 Switch Theme: Dark Mode', sub: 'Apply Dark study theme immediately', run: () => global.GrammarSettings && global.GrammarSettings.updateSetting('theme', 'dark') },
+      { keys: 'oled black amoled theme थीम', tag: 'Action', title: '🌑 Switch Theme: OLED Black', sub: 'True black battery-saving theme', run: () => global.GrammarSettings && global.GrammarSettings.updateSetting('theme', 'oled') },
+      { keys: 'light theme day सफेद थीम', tag: 'Action', title: '☀️ Switch Theme: Light Mode', sub: 'Clean bright daylight theme', run: () => global.GrammarSettings && global.GrammarSettings.updateSetting('theme', 'light') },
+      { keys: 'sepia paper warm book theme', tag: 'Action', title: '📜 Switch Theme: Sepia Paper', sub: 'Warm eye-comfort book paper mode', run: () => global.GrammarSettings && global.GrammarSettings.updateSetting('theme', 'sepia') },
+      { keys: 'eyecare eye care sound music play stop audio ध्यान ध्वनि', tag: 'Action', title: '🕯️ Eye-Care: Play / Stop Focus Sound', sub: 'Toggle ambient focus audio instantly', run: () => global.GrammarEyeCare && global.GrammarEyeCare.toggleAmbientSound && global.GrammarEyeCare.toggleAmbientSound() },
+      { keys: 'focus timer pomodoro 25 min study टाइमर', tag: 'Action', title: '⏱️ Start 25-Min Focus Timer', sub: 'Launch Pomodoro study timer with bell', run: () => global.GrammarEyeCare && global.GrammarEyeCare.startFocusTimer && global.GrammarEyeCare.startFocusTimer(25) },
+      { keys: 'tinder swipe card vocab flashcard स्वाइप', tag: 'Jump', title: '🃏 Open Tinder-Style Card Swipe', sub: 'Swipe verbs, vocab, tenses & NCERT cards', hash: '#/vocab?tab=swipe' },
+      { keys: 'tenses 12 kaal काल', tag: 'Jump', title: '🔁 Open All 12 Tenses (7,404+)', sub: 'Explore tenses with audio & filters', hash: '#/tenses' },
+      { keys: 'comprehension unseen passage reading mcq गद्यांश', tag: 'Jump', title: '🧠 Open Comprehension & Listening Lab', sub: 'Unseen passages with audio & 5 MCQs', hash: '#/lab?tab=comprehension' },
+      { keys: 'phonics trace handwriting canvas a-z alphabet कर्सिव', tag: 'Jump', title: '✍️ Open Phonics & Letter-Trace Board', sub: 'A–Z tracing canvas + 44 phonics sounds', hash: '#/lab?tab=phonics' },
+      { keys: 'update share apk version history archive अपडेट', tag: 'Jump', title: '🚀 Open App Update & Share', sub: 'Check OTA updates & older APK archive', hash: '#/update-share' },
+      { keys: 'games arcade quiz खेल', tag: 'Jump', title: '🎮 Open All 32 Grammar Games', sub: 'Crossword, Word Ladder, Spin Wheel & more', hash: '#/games' }
+    ];
+
     function collectInstantHits(rawQ) {
       const q = String(rawQ || '').trim().toLowerCase();
+      if (!q) {
+        return SMART_ACTIONS.slice(0, 6);
+      }
       if (q.length < 2) return [];
       const hits = [];
+
+      // 0. Smart Quick Actions (up to 3)
+      for (let i = 0; i < SMART_ACTIONS.length && hits.length < 3; i++) {
+        const act = SMART_ACTIONS[i];
+        if ((act.keys + ' ' + act.title + ' ' + act.sub).toLowerCase().includes(q)) {
+          hits.push(act);
+        }
+      }
+
       const D = global.GrammarData || {};
       if (typeof D.ensureFullVocabVault === 'function') D.ensureFullVocabVault();
       const U = global.GrammarUtils;
@@ -496,7 +523,7 @@
       const U = global.GrammarUtils;
       if (!liveDrop || !topSearchInput || !U) return;
       const raw = topSearchInput.value || '';
-      if (raw.trim().length < 2) {
+      if (raw.trim().length === 1) {
         closeLiveSearch();
         return;
       }
@@ -510,6 +537,13 @@
         liveDrop.hidden = false;
         return;
       }
+      if (!raw.trim()) {
+        liveDrop.appendChild(U.el('div', {
+          class: 'live-search-footer',
+          style: 'font-size:0.72rem; font-weight:800; color:var(--primary); cursor:default;',
+          text: '⚡ Quick Actions & Instant Launch (Ctrl+K)'
+        }));
+      }
       hits.forEach((h) => {
         const item = U.el('button', { type: 'button', class: 'live-search-item', role: 'option' }, [
           U.el('div', { class: 'live-search-main' }, [
@@ -521,21 +555,27 @@
         item.addEventListener('mousedown', (ev) => {
           ev.preventDefault();
           closeLiveSearch();
-          global.location.hash = h.hash;
+          if (typeof h.run === 'function') {
+            h.run();
+          } else if (h.hash) {
+            global.location.hash = h.hash;
+          }
         });
         liveDrop.appendChild(item);
       });
-      const footer = U.el('button', {
-        type: 'button',
-        class: 'live-search-item live-search-footer',
-        text: 'See all full search results for "' + raw.trim() + '" →'
-      });
-      footer.addEventListener('mousedown', (ev) => {
-        ev.preventDefault();
-        closeLiveSearch();
-        runSearch(topSearchInput, false);
-      });
-      liveDrop.appendChild(footer);
+      if (raw.trim().length >= 2) {
+        const footer = U.el('button', {
+          type: 'button',
+          class: 'live-search-item live-search-footer',
+          text: 'See all full search results for "' + raw.trim() + '" →'
+        });
+        footer.addEventListener('mousedown', (ev) => {
+          ev.preventDefault();
+          closeLiveSearch();
+          runSearch(topSearchInput, false);
+        });
+        liveDrop.appendChild(footer);
+      }
       liveDrop.hidden = false;
     }
 
@@ -558,7 +598,7 @@
           e.preventDefault();
           topSearchInput.focus();
           if (typeof topSearchInput.select === 'function') topSearchInput.select();
-          if ((topSearchInput.value || '').trim().length >= 2) renderLiveDropdown();
+          renderLiveDropdown();
         }
       }
     });
@@ -587,7 +627,7 @@
         : renderLiveDropdown;
       topSearchInput.addEventListener('input', debouncedDrop);
       topSearchInput.addEventListener('focus', () => {
-        if ((topSearchInput.value || '').trim().length >= 2) renderLiveDropdown();
+        renderLiveDropdown();
       });
       document.addEventListener('click', (e) => {
         if (liveDrop && !liveDrop.hidden && !e.target.closest('.header-search-wrap')) {
