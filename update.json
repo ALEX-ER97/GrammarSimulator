@@ -1,52 +1,59 @@
 {
-  "versionCode": 23,
-  "versionName": "2.5.0",
-  "sizeMb": "1.86",
-  "sha256": "662e5bde81ceaa40794b59b2457c7c760499abc150e483aac8b26c669cdceaa9",
+  "versionCode": 24,
+  "versionName": "2.6.0",
+  "sizeMb": "1.88",
+  "sha256": "3a55d520eda8e47f05ea3dd48e2917c4679cac35fa4fde2118669045d649ef15",
   "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
   "releasePage": "https://github.com/ALEX-ER97/GrammarSimulator/releases",
-  "notes": "Complete Bug-Fix & Feature Release: 100% sw.js offline cache (all 70 core assets), Android animator/tmp cleanup + SHA-256 verification & Clear Update Cache, updated counts (87k+ Vocab / 14 Tools / 32 Games / 29 Sounds), Ctrl+K Smart Action Launcher, Unseen Passage Comprehension Lab, Handwriting Trace & 44 Phonics Board, Weekly Report Share & Streak Rescue 5-Q Quiz.",
-  "notesHi": "मेगा अपडेट v2.5.0: सभी 29 छूटी हुई sw.js ऑफ़लाइन फ़ाइलें जोड़ीं, Android स्प्लैश लीक व पुराने काउंट ठीक किए (87k+ Vocab, 14 Tools, 32 Games, 29 Sounds), SHA-256 सुरक्षा जाँच व कैश सफ़ाई, Ctrl+K स्मार्ट कमांड पैलेट, अनसीन पैसेज लैब, A–Z ट्रेसिंग + 44 फ़ोनिक्स बोर्ड, साप्ताहिक रिपोर्ट शेयर और स्ट्रीक रेस्क्यू क्विज़ जोड़ा!",
+  "notes": "Mega Tools v2.6.0 (#/lab → 20 Tools): SVG Sentence Syntax Tree Visualizer, WPM Typing Speed Trainer, 30-Day Walk & Listen Podcast Mode, Pocket Revision Cheat-Cards (PNG/Print), Bilingual Idioms Mini-Stories Reader, Offline .gsdeck Share Code, Android Home Screen Daily Word Widget, Smart 30-Word Daily Notifications & Laptop Shift+? Shortcuts Modal.",
+  "notesHi": "मेगा अपडेट v2.6.0: 6 नए लैब टूल्स (SVG Syntax Tree, WPM टाइपिंग टेस्ट, 30-दिन वॉक एंड लिसन पॉडकास्ट, पॉकेट चीट-कार्ड्स, मुहावरा कहानियाँ व ऑफ़लाइन .gsdeck डेक शेयर) + Android होम स्क्रीन Daily Word विजेट, रोज़ नया शब्द नोटिफ़िकेशन व Shift+? कीबोर्ड शॉर्टकट शीट!",
   "changelog": [
     {
-      "type": "fix",
-      "en": "Added all 29 missing core data files to sw.js CORE_ASSETS for complete 70/70 Web/PWA offline caching.",
-      "hi": "sw.js ऑफ़लाइन कैश में छूटी हुई सभी 29 मुख्य डेटा फ़ाइलें जोड़ीं (अब 70/70 ऑफ़लाइन सुरक्षित)।"
-    },
-    {
-      "type": "fix",
-      "en": "Fixed Android splash ringAnim/trackAnim/onDestroy leaks & incomplete .tmp APK cleanup, plus fixed stale counts (87k+ Vocab, 14 Lab Tools, 32 Games, 29 Focus Sounds).",
-      "hi": "Android स्प्लैश एनिमेटर लीक व .tmp सफ़ाई ठीक की और पुराने काउंट (87k+ Vocab, 14 Tools, 32 Games, 29 Sounds) अपडेट किए।"
+      "type": "add",
+      "en": "Interactive Sentence Syntax Tree Visualizer (#/lab?tab=syntax-tree): color-coded SVG phrase trees (S → NP + VP + PP) with click inspection & SVG export.",
+      "hi": "SVG वाक्य संरचना ट्री डायग्राम (S → NP + VP + PP) — किसी भी वाक्य का रंगीन ट्री बनाएं व एक्सपोर्ट करें।"
     },
     {
       "type": "add",
-      "en": "Added SHA-256 APK checksum verification, sizeMb badge & 1-tap Clear Update Cache in App Update & Share.",
-      "hi": "App Update & Share में APK SHA-256 सुरक्षा जाँच, साइज़ बैज और 1-क्लिक Clear Update Cache बटन जोड़ा।"
+      "en": "Grammar Typing Speed & Accuracy Trainer (#/lab?tab=typing): real-time WPM, accuracy %, red/green char highlight, 1/3/5 min modes & best WPM saved.",
+      "hi": "अंग्रेज़ी व्याकरण, Oxford 3000 व V1–V3 क्रियाओं पर लाइव WPM व सटीकता टाइपिंग टेस्ट।"
     },
     {
       "type": "add",
-      "en": "Upgraded Ctrl+K / / search into a Smart Action Launcher (instant Dark/OLED/Light/Sepia theme switch, Eye-Care audio toggle, 25m timer & quick route jumps).",
-      "hi": "Ctrl+K / / खोज बार को स्मार्ट एक्शन लॉन्चर बनाया (थीम बदलना, Eye-Care ध्वनि, 25m टाइमर व तुरंत पेज खोलना)।"
+      "en": "Spoken English 'Walk & Listen' Podcast (#/lab?tab=podcast): 30 daily auto-play lessons (EN → Hindi → Example) with speed toggle & scrolling script.",
+      "hi": "30-दिवसीय वॉक एंड लिसन पॉडकास्ट मोड (ऑटो-प्ले EN → हिंदी → उदाहरण)।"
     },
     {
       "type": "add",
-      "en": "Added Unseen Passage Comprehension Lab (3 passages, timer, audio, 15 MCQs) & Handwriting A–Z Trace Canvas + 44 English Phonics Soundboard in #/lab (14 Tools).",
-      "hi": "Interactive Lab में अनसीन पैसेज लैब (3 पैसेज + टाइमर + 15 MCQs) और चार-लाइन A–Z ट्रेसिंग + 44 फ़ोनिक्स ध्वनि बोर्ड जोड़ा।"
+      "en": "Pocket Exam Cheat-Cards (Conditionals 0–3, Causatives, Preposition Traps, Active–Passive) with PNG & A4 Print + 3 Idioms Mini-Stories (15 idioms + quiz) + Offline .gsdeck Share Code.",
+      "hi": "पॉकेट चीट-कार्ड्स (PNG/Print), मुहावरा कहानियाँ (अर्थ, उद्गम व क्विज़) और ऑफ़लाइन GSDECK1 कोड शेयरिंग।"
     },
     {
       "type": "add",
-      "en": "Added Weekly Study Report Share (Copy / WhatsApp / Email) + 5-Question Streak Rescue Challenge in #/progress, plus consolidated tests/smoke_test.py.",
-      "hi": "Progress पेज में साप्ताहिक रिपोर्ट शेयर (WhatsApp / Email / कॉपी) और 5-प्रश्न स्ट्रीक रेस्क्यू क्विज़ जोड़ा।"
+      "en": "Android Home Screen Daily Word Widget (DailyWordWidgetProvider), rotating 30-word ReminderReceiver notifications & Laptop Shift+? Keyboard Shortcuts Cheat-Sheet Modal.",
+      "hi": "Android होम स्क्रीन Daily Word विजेट, रोज़ नए शब्द वाली नोटिफ़िकेशन और लैपटॉप Shift+? शॉर्टकट ओवरले।"
     }
   ],
   "history": [
+    {
+      "versionCode": 24,
+      "versionName": "2.6.0",
+      "date": "2026-12-21",
+      "sizeMb": "1.88",
+      "sha256": "3a55d520eda8e47f05ea3dd48e2917c4679cac35fa4fde2118669045d649ef15",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
+      "items": [
+        { "type": "add", "en": "6 Mega Lab Tools (#/lab → 20 Tools): Syntax Tree SVG, WPM Typing Trainer, 30-Day Podcast, Pocket Cheat-Cards, Idioms Mini-Stories & Offline .gsdeck Share.", "hi": "6 नए लैब टूल्स (Syntax Tree, WPM टेस्ट, 30-दिन पॉडकास्ट, चीट-कार्ड्स, मुहावरा कहानियाँ व .gsdeck शेयर) जोड़े।" },
+        { "type": "add", "en": "Android Home Screen Daily Word Widget, rotating 30-word daily notifications & Shift+? Keyboard Shortcuts modal.", "hi": "Android होम स्क्रीन विजेट, स्मार्ट डेली नोटिफ़िकेशन व Shift+? शॉर्टकट शीट।" }
+      ]
+    },
     {
       "versionCode": 23,
       "versionName": "2.5.0",
       "date": "2026-12-21",
       "sizeMb": "1.86",
       "sha256": "662e5bde81ceaa40794b59b2457c7c760499abc150e483aac8b26c669cdceaa9",
-      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/10883ee/app/GrammarSimulator.apk",
       "items": [
         { "type": "fix", "en": "70/70 sw.js offline cache, Android animator/.tmp cleanup & exact counts (87k+/14/32/29).", "hi": "sw.js कैश पूरा किया, Android लीक ठीक किए व सही काउंट लगाए।" },
         { "type": "add", "en": "SHA-256 verification, Clear Update Cache, Ctrl+K Smart Actions, Unseen Passage Lab, 44 Phonics & Trace Board, Weekly Share & Streak Rescue Quiz.", "hi": "SHA-256, कैश सफ़ाई, स्मार्ट Ctrl+K, अनसीन पैसेज, 44 फ़ोनिक्स ट्रेसिंग, साप्ताहिक शेयर व स्ट्रीक रेस्क्यू जोड़ा।" }

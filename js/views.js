@@ -571,7 +571,7 @@
           class: 'btn btn-sm btn-primary',
           text: '▶ Resume Exact Spot →'
         }),
-        U.el('a', { href: '#/lab', id: 'home-open-lab-btn', class: 'btn btn-sm btn-amber', text: '🔬 Interactive Lab (14 Tools) →' })
+        U.el('a', { href: '#/lab', id: 'home-open-lab-btn', class: 'btn btn-sm btn-amber', text: '🔬 Interactive Lab (20 Tools) →' })
       ])
     ]);
     container.appendChild(smartStrip);
@@ -5085,10 +5085,20 @@
     const RELEASE_DL_URL = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
     const FALLBACK_HISTORY = [
       {
+        versionCode: 24,
+        versionName: '2.6.0',
+        date: '2026-12-21',
+        apkUrl: RELEASE_DL_URL,
+        items: [
+          { type: 'add', en: 'Added 6 Mega Lab Tools (#/lab → 20 Tools): SVG Sentence Syntax Tree, WPM Typing Speed Trainer, 30-Day Walk & Listen Podcast, Pocket Exam Cheat-Cards (PNG/Print), Idioms Mini-Stories & Offline .gsdeck Share Code.', hi: '6 नए मेगा लैब टूल्स (Syntax Tree, WPM टाइपिंग टेस्ट, 30-दिन पॉडकास्ट, पॉकेट चीट-कार्ड्स, मुहावरा कहानियाँ व ऑफ़लाइन डेक शेयर) जोड़े।' },
+          { type: 'add', en: 'Added Android Home Screen Daily Word Widget, rotating 30-Word Daily Study Notifications & Laptop Shift+? Keyboard Shortcuts Cheat-Sheet Modal.', hi: 'Android होम स्क्रीन Daily Word विजेट, रोज़ नए शब्द वाली नोटिफ़िकेशन व लैपटॉप Shift+? शॉर्टकट शीट जोड़ी।' }
+        ]
+      },
+      {
         versionCode: 23,
         versionName: '2.5.0',
         date: '2026-12-21',
-        apkUrl: RELEASE_DL_URL,
+        apkUrl: 'https://github.com/ALEX-ER97/GrammarSimulator/raw/10883ee/app/GrammarSimulator.apk',
         items: [
           { type: 'fix', en: 'Fixed sw.js offline cache (added all 29 missing core data files), Android splash animator leaks & stale counts (87k+ Vocab, 14 Tools, 32 Games, 29 Sounds).', hi: 'sw.js ऑफ़लाइन कैश में छूटी सभी 29 डेटा फ़ाइलें जोड़ीं, Android स्प्लैश लीक व पुराने काउंट ठीक किए।' },
           { type: 'add', en: 'Added SHA-256 verification + Clear Update Cache, Ctrl+K Smart Action Launcher, Unseen Passage Comprehension Lab, Phonics & Letter-Trace Board, Weekly Report Share & Streak Rescue Quiz.', hi: 'SHA-256 सुरक्षा जाँच, कैश सफ़ाई, Ctrl+K स्मार्ट कमांड, अनसीन पैसेज लैब, 44 फ़ोनिक्स व ट्रेसिंग बोर्ड, साप्ताहिक रिपोर्ट शेयर और स्ट्रीक रेस्क्यू क्विज़ जोड़ा।' }
@@ -5199,7 +5209,7 @@
       }
     ];
 
-    let ver = { versionCode: 23, versionName: '2.5.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 24, versionName: '2.6.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -5703,7 +5713,7 @@
     const U = global.GrammarUtils;
     container.innerHTML = '';
 
-    let ver = { versionCode: 23, versionName: '2.5.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 24, versionName: '2.6.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());

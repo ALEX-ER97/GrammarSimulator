@@ -1644,13 +1644,13 @@
             type: 'button',
             class: 'btn btn-xs btn-outline',
             text: '🔊 Listen EN',
-            onClick: () => U.speak(ps.text, 'en', 0.92)
+            onClick: () => U.speakEnglish(ps.text, { rate: 0.92 })
           }),
           U.el('button', {
             type: 'button',
             class: 'btn btn-xs btn-outline',
             text: '■ Stop',
-            onClick: () => U.stopSpeech && U.stopSpeech()
+            onClick: () => U.stopAllSpeech && U.stopAllSpeech()
           })
         ])
       ]);
@@ -1667,7 +1667,7 @@
           type: 'button',
           class: 'btn btn-xs btn-outline',
           text: '💡 ' + w + ' = ' + hi,
-          onClick: () => U.speak(w, 'en', 0.9)
+          onClick: () => U.speakEnglish(w, { rate: 0.9 })
         }));
       });
       stage.appendChild(vocabRow);
@@ -1797,14 +1797,14 @@
           curLetter = ch;
           Array.from(alphaBar.children).forEach((btn) => btn.className = 'btn btn-xs ' + (btn.textContent === ch ? 'btn-primary' : 'btn-outline'));
           drawGuide();
-          U.speak(ch, 'en', 0.85);
+          U.speakEnglish(ch, { rate: 0.85 });
         }
       });
       alphaBar.appendChild(b);
     });
 
     const ctrlRow = U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:10px;' }, [
-      U.el('button', { type: 'button', class: 'btn btn-xs btn-outline', text: '🔊 Speak "' + curLetter + '"', id: 'trace-speak-btn', onClick: () => U.speak(curLetter, 'en', 0.85) }),
+      U.el('button', { type: 'button', class: 'btn btn-xs btn-outline', text: '🔊 Speak "' + curLetter + '"', id: 'trace-speak-btn', onClick: () => U.speakEnglish(curLetter, { rate: 0.85 }) }),
       U.el('button', {
         type: 'button',
         class: 'btn btn-xs btn-outline',
@@ -1858,7 +1858,7 @@
           type: 'button',
           class: 'subtopic-card phonics-tile',
           style: 'margin:0; padding:8px; text-align:left; cursor:pointer; border-top:3px solid var(--primary-container);',
-          onClick: () => U.speak(example, 'en', 0.85)
+          onClick: () => U.speakEnglish(example, { rate: 0.85 })
         }, [
           U.el('div', { style: 'display:flex; justify-content:space-between; align-items:center;' }, [
             U.el('strong', { style: 'font-size:0.95rem;', text: grapheme }),
@@ -1884,8 +1884,8 @@
 
     const card = U.el('div', { class: 'card', style: 'margin-bottom:16px;' });
     card.appendChild(U.bilingualHeading('h1', {
-      en: 'Interactive Grammar & Exam Lab (14 Smart Tools)',
-      hi: 'इंटरैक्टिव व्याकरण और परीक्षा लैब (14 स्मार्ट विज़ुअल टूल्स)'
+      en: 'Interactive Grammar & Exam Lab (20 Smart Tools)',
+      hi: 'इंटरैक्टिव व्याकरण और परीक्षा लैब (20 स्मार्ट विज़ुअल टूल्स)'
     }));
 
     const tabs = [
@@ -1902,12 +1902,19 @@
       ['voice-anim', '🔺 Active↔Passive Steps'],
       ['degrees-articles', '📐 Degrees & Articles'],
       ['comprehension', '🧠 Unseen Passage Lab'],
-      ['phonics', '✍️ Trace & 44 Phonics']
+      ['phonics', '✍️ Trace & 44 Phonics'],
+      ['syntax-tree', '🌳 Syntax Tree SVG'],
+      ['typing', '⌨️ Typing WPM Test'],
+      ['podcast', '🎧 30-Day Podcast'],
+      ['cheatcards', '🃏 Pocket Cheat-Cards'],
+      ['idiom-stories', '😄 Idioms Stories'],
+      ['deck-share', '🔗 Offline Deck Share']
     ];
     const bar = U.el('div', { class: 'game-switcher-strip', id: 'power-lab-tabs', style: 'margin-top:10px;' });
     const host = U.el('div', { id: 'power-lab-host' });
 
     function paintTab() {
+      const M = global.GrammarMegaToolsV26;
       bar.querySelectorAll('button').forEach((b) => b.classList.toggle('is-active', b.dataset.pltab === activeTab));
       if (activeTab === 'analyzer') renderSentenceAnalyzer(host);
       else if (activeTab === 'prepositions') renderPrepositionRoom(host);
@@ -1923,6 +1930,12 @@
       else if (activeTab === 'degrees-articles') renderDegreesArticleMachine(host);
       else if (activeTab === 'comprehension') renderComprehensionLab(host);
       else if (activeTab === 'phonics') renderPhonicsTraceLab(host);
+      else if (activeTab === 'syntax-tree' && M) M.renderSyntaxTreeTool(host);
+      else if (activeTab === 'typing' && M) M.renderTypingTrainerTool(host);
+      else if (activeTab === 'podcast' && M) M.renderPodcastModeTool(host);
+      else if (activeTab === 'cheatcards' && M) M.renderPocketCheatCardsTool(host);
+      else if (activeTab === 'idiom-stories' && M) M.renderIdiomsStoriesTool(host);
+      else if (activeTab === 'deck-share' && M) M.renderDeckShareTool(host);
     }
 
     tabs.forEach(([tid, tlbl]) => {

@@ -3225,7 +3225,7 @@
         renderControls(curItem);
 
         if (!isFlipOnly && state.autoSpeak && U.speak) {
-          U.speak(curItem.speakEn || curItem.frontEn, 'en-US', 0.9);
+          U.speakEnglish(curItem.speakEn || curItem.frontEn, { rate: 0.9 });
         }
       }
 

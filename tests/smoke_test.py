@@ -93,6 +93,48 @@ def main():
         assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
         report["phonics_tiles"] = phonics_count
 
+        # v2.6.0 Mega Lab Tools (6 new tools -> 20 total)
+        mp.goto(base + "#/lab?tab=syntax-tree")
+        mp.wait_for_selector("#syntax-tree-svg-wrap svg")
+        assert mp.locator("#power-lab-tabs button").count() == 20, "Expected 20 Lab tools!"
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+
+        mp.goto(base + "#/lab?tab=typing")
+        mp.wait_for_selector("#typing-input")
+        mp.fill("#typing-input", "Cons")
+        assert "WPM:" in mp.inner_text("#typing-wpm")
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+
+        mp.goto(base + "#/lab?tab=podcast")
+        mp.wait_for_selector("#pod-playlist button")
+        pod_days = mp.locator("#pod-playlist button").count()
+        assert pod_days == 30, f"Expected 30 podcast lessons, got {pod_days}"
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+
+        mp.goto(base + "#/lab?tab=cheatcards")
+        mp.wait_for_selector("#v26-cheatcards-card")
+        assert mp.locator("#v26-cheatcards-card article").count() == 4
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+
+        mp.goto(base + "#/lab?tab=idiom-stories")
+        mp.wait_for_selector(".idiom-story-pill")
+        assert mp.locator(".idiom-story-pill").count() == 5
+        mp.locator(".idiom-story-pill").first.click()
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+
+        mp.goto(base + "#/lab?tab=deck-share")
+        mp.wait_for_selector("#deck-generate-btn")
+        mp.click("#deck-generate-btn")
+        code = mp.input_value("#deck-code-out")
+        assert code.startswith("GSDECK1:"), "GSDECK1 share code not generated!"
+        mp.fill("#deck-code-import", code)
+        mp.click("#deck-import-btn")
+        assert "Active Deck:" in mp.inner_text("#deck-play-host")
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+        report["v26_mega_tools_ok"] = True
+        report["lab_tools_count"] = 20
+        report["podcast_days"] = pod_days
+
         # Progress: Weekly Summary Share & Streak Rescue 5-Q Quiz
         mp.goto(base + "#/progress")
         mp.wait_for_selector("#progress-weekly-share-card")
@@ -109,7 +151,7 @@ def main():
         assert mp.locator("#app-clear-update-cache-btn").count() == 1
         mp.click("#app-history-toggle-btn")
         hist_n = mp.locator("#app-version-history-list .us-ver-card").count()
-        assert hist_n >= 12, f"Expected >= 12 versions in history, got {hist_n}"
+        assert hist_n >= 13, f"Expected >= 13 versions in history, got {hist_n}"
         assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
         report["update_history_count"] = hist_n
 
@@ -137,6 +179,16 @@ def main():
         dp.wait_for_timeout(200)
         assert "OLED" in dp.inner_text("#live-search-dropdown")
         report["ctrl_k_actions"] = action_count
+
+        # Verify Shift + ? Keyboard Shortcuts Modal opens cleanly
+        dp.goto(base + "#/home")
+        dp.wait_for_selector("#view-container h1")
+        dp.evaluate("() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }")
+        dp.keyboard.press("Shift+?")
+        dp.wait_for_selector("#modal-root:not([hidden])")
+        assert "Ctrl + K" in dp.inner_text("#modal-root")
+        dp.keyboard.press("Escape")
+        report["shortcuts_modal_ok"] = True
 
         # Verify #/curriculum no longer says 33k+
         dp.goto(base + "#/curriculum")

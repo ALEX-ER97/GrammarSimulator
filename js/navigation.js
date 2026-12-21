@@ -394,6 +394,13 @@
       { keys: 'comprehension unseen passage reading mcq गद्यांश', tag: 'Jump', title: '🧠 Open Comprehension & Listening Lab', sub: 'Unseen passages with audio & 5 MCQs', hash: '#/lab?tab=comprehension' },
       { keys: 'phonics trace handwriting canvas a-z alphabet कर्सिव', tag: 'Jump', title: '✍️ Open Phonics & Letter-Trace Board', sub: 'A–Z tracing canvas + 44 phonics sounds', hash: '#/lab?tab=phonics' },
       { keys: 'update share apk version history archive अपडेट', tag: 'Jump', title: '🚀 Open App Update & Share', sub: 'Check OTA updates & older APK archive', hash: '#/update-share' },
+      { keys: 'syntax tree diagram np vp svg वाक्य', tag: 'Jump', title: '🌳 Open Syntax Tree Visualizer', sub: 'Color-coded SVG phrase structure diagram', hash: '#/lab?tab=syntax-tree' },
+      { keys: 'typing wpm speed test accuracy टाइपिंग', tag: 'Jump', title: '⌨️ Open Typing Speed (WPM) Test', sub: '1/3/5 min grammar & Oxford 3000 typing', hash: '#/lab?tab=typing' },
+      { keys: 'podcast walk listen audio 30 day पॉडकास्ट', tag: 'Jump', title: '🎧 Open 30-Day Walk & Listen Podcast', sub: 'Hands-free auto-play EN→HI speaking lessons', hash: '#/lab?tab=podcast' },
+      { keys: 'cheat card pocket exam conditionals causative', tag: 'Jump', title: '🃏 Open Pocket Exam Cheat-Cards', sub: 'Conditionals, Causatives, Preposition Traps PNG', hash: '#/lab?tab=cheatcards' },
+      { keys: 'idioms phrasal story मुहावरे कहानी', tag: 'Jump', title: '😄 Open Idioms Mini-Stories Reader', sub: 'Funny stories with clickable idioms & quiz', hash: '#/lab?tab=idiom-stories' },
+      { keys: 'deck share code gsdeck export import शिक्षक', tag: 'Jump', title: '🔗 Open Offline Deck Share (.gsdeck)', sub: 'Share custom word decks via GSDECK1 code', hash: '#/lab?tab=deck-share' },
+      { keys: 'keyboard shortcuts help keybindings शॉर्टकट', tag: 'Action', title: '⌨️ Show Keyboard Shortcuts (Shift + ?)', sub: 'Open quick laptop shortcut cheat-sheet', run: () => openShortcutsModal() },
       { keys: 'games arcade quiz खेल', tag: 'Jump', title: '🎮 Open All 32 Grammar Games', sub: 'Crossword, Word Ladder, Spin Wheel & more', hash: '#/games' }
     ];
 
@@ -579,7 +586,37 @@
       liveDrop.hidden = false;
     }
 
+    function openShortcutsModal() {
+      const U = global.GrammarUtils;
+      if (!U || typeof U.showModal !== 'function') return;
+      const body = U.el('div', { style: 'display:flex; flex-direction:column; gap:8px;' });
+      const rows = [
+        ['Ctrl + K  or  /', 'Open Smart Command Palette & Instant Search'],
+        ['Shift + ?', 'Open this Keyboard Shortcuts Cheat-Sheet'],
+        ['Esc', 'Close active modal, popover, or mobile drawer'],
+        ['N / P', 'Next / Previous Chapter (while reading a chapter)'],
+        ['S', 'Speak current lesson rule / example audio'],
+        ['B', 'Toggle Bookmark on current chapter']
+      ];
+      rows.forEach(([key, desc]) => {
+        body.appendChild(U.el('div', { style: 'display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 10px; border-radius:10px; background:var(--bg-surface-2); border:1px solid var(--border-subtle);' }, [
+          U.el('kbd', { style: 'padding:3px 8px; border-radius:6px; background:var(--bg-surface); border:1px solid var(--border-strong); font-family:var(--font-mono, monospace); font-weight:800; font-size:0.8rem;', text: key }),
+          U.el('span', { style: 'font-size:0.84rem; color:var(--text-secondary); text-align:right;', text: desc })
+        ]));
+      });
+      U.showModal({ en: 'Keyboard Shortcuts', hi: 'कीबोर्ड शॉर्टकट्स' }, body);
+    }
+
     document.addEventListener('keydown', (e) => {
+      if (e.key === '?' && e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        const tag = (document.activeElement && document.activeElement.tagName || '').toLowerCase();
+        const isEditable = tag === 'input' || tag === 'textarea' || tag === 'select' || (document.activeElement && document.activeElement.isContentEditable);
+        if (!isEditable) {
+          e.preventDefault();
+          openShortcutsModal();
+          return;
+        }
+      }
       if (e.key === 'Escape') {
         if (drawer && !drawer.hidden) closeDrawer(true);
         if (displayPop && !displayPop.hidden) {

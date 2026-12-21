@@ -34,8 +34,8 @@ OUT_APK = os.path.join(ROOT, "app", "GrammarSimulator.apk")
 MANIFEST_XML = """<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.rajkumar.grammarsimulator"
-    android:versionCode="23"
-    android:versionName="2.5.0">
+    android:versionCode="24"
+    android:versionName="2.6.0">
 
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -75,6 +75,18 @@ MANIFEST_XML = """<?xml version="1.0" encoding="utf-8"?>
         <receiver
             android:name=".ReminderReceiver"
             android:exported="false" />
+
+        <receiver
+            android:name=".DailyWordWidgetProvider"
+            android:exported="true"
+            android:label="GrammarSimulator Daily Word">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/daily_word_widget_info" />
+        </receiver>
 
         <provider
             android:name=".ApkFileProvider"
@@ -158,9 +170,28 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
+import java.util.Calendar;
 
 public class ReminderReceiver extends BroadcastReceiver {
     public static final String CHANNEL_ID = "grammarsimulator_study_reminder";
+    public static final String[] DAILY_WORDS_EN = {
+        "Resilient", "Diligent", "Concise", "Abundant", "Candid", "Eloquence",
+        "Pragmatic", "Ambitious", "Curious", "Versatile", "Integrity", "Empathy",
+        "Grateful", "Patience", "Precision", "Courage", "Clarity", "Harmony",
+        "Persistent", "Eloquent", "Benevolent", "Innovate", "Lucid", "Steadfast",
+        "Mindful", "Vibrant", "Serene", "Astute", "Thrive", "Excellence"
+    };
+    public static final String[] DAILY_WORDS_HI = {
+        "लचीला / संघर्षशील (रिज़िलिएंट)", "मेहनती (डिलिजेंट)", "संक्षिप्त व स्पष्ट (कंसाइज़)", "प्रचुर (अबंडेंट)", "स्पष्टवादी (कैंडिड)", "वाक्पटुता (एलोकेंस)",
+        "व्यावहारिक (प्रैग्मैटिक)", "महत्वाकांक्षी (एम्बिशियस)", "जिज्ञासु (क्यूरियस)", "बहुमुखी (वर्सटाइल)", "ईमानदारी / निष्ठा (इंटीग्रिटी)", "सहानुभूति (एम्पैथी)",
+        "आभारी (ग्रेटफ़ुल)", "धैर्य (पेशेंस)", "सटीकता (प्रिसिज़न)", "साहस (करेज)", "स्पष्टता (क्लैरिटी)", "सामंजस्य (हार्मनी)",
+        "दृढ़ निश्चयी (पर्सिस्टेंट)", "प्रभावशाली वक्ता (एलोकेंट)", "दयालु / परोपकारी (बेनेवोलेंट)", "नवाचार करना (इनोवेट)", "सुबोध / साफ़ (लूसिड)", "अडिग (स्टेडफास्ट)",
+        "सजग (माइंडफुल)", "ऊर्जावान (वाइब्रेंट)", "शांत (सेरीन)", "चतुर / सूक्ष्मदर्शी (एस्ट्यूट)", "प्रगति करना (थ्राइव)", "उत्कृष्टता (एक्सीलेंस)"
+    };
+
+    public static int todayIndex() {
+        return Math.abs(Calendar.getInstance().get(Calendar.DAY_OF_YEAR)) % DAILY_WORDS_EN.length;
+    }
 
     @Override
     public void onReceive(Context context, Intent intent) {
@@ -181,17 +212,148 @@ public class ReminderReceiver extends BroadcastReceiver {
         int piFlags = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT : PendingIntent.FLAG_UPDATE_CURRENT;
         PendingIntent pi = PendingIntent.getActivity(context, 101, openApp, piFlags);
 
+        int idx = todayIndex();
+        String wEn = DAILY_WORDS_EN[idx];
+        String wHi = DAILY_WORDS_HI[idx];
+
         Notification.Builder builder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
             ? new Notification.Builder(context, CHANNEL_ID)
             : new Notification.Builder(context);
 
         builder.setSmallIcon(R.mipmap.ic_launcher)
-            .setContentTitle("GrammarSimulator Study Time")
-            .setContentText("Practice 10 minutes today: Tenses, Vocab & Grammar! (Dev: RAJ KUMAR)")
+            .setContentTitle("Word of the Day: " + wEn)
+            .setContentText(wHi + " — Tap to practice 10 min! (GrammarSimulator)")
+            .setStyle(new Notification.BigTextStyle().bigText(wEn + " = " + wHi + "\\nPractice Tenses, Vocab & Grammar 10 min today!"))
             .setAutoCancel(true)
             .setContentIntent(pi);
 
         nm.notify(7001, builder.build());
+    }
+}
+"""
+
+WIDGET_BG_XML = """<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient android:startColor="#0B2152" android:endColor="#312E81" android:angle="135" />
+    <corners android:radius="18dp" />
+    <stroke android:width="1.5dp" android:color="#38BDF8" />
+</shape>
+"""
+
+WIDGET_LAYOUT_XML = """<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="14dp"
+    android:background="@drawable/widget_bg"
+    android:gravity="center_vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <TextView
+            android:id="@+id/widget_brand"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="GrammarSimulator • Word of the Day"
+            android:textColor="#BAE6FD"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+        <TextView
+            android:id="@+id/widget_streak"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Daily"
+            android:textColor="#FDE047"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_word_en"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Resilient"
+        android:textColor="#FFFFFF"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/widget_word_hi"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="लचीला / संघर्षशील"
+        android:textColor="#E2E8F0"
+        android:textSize="13sp" />
+</LinearLayout>
+"""
+
+WIDGET_INFO_XML = """<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="250dp"
+    android:minHeight="90dp"
+    android:updatePeriodMillis="86400000"
+    android:initialLayout="@layout/widget_daily_word"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen" />
+"""
+
+DAILY_WORD_WIDGET_JAVA = """package com.rajkumar.grammarsimulator;
+
+import android.app.PendingIntent;
+import android.appwidget.AppWidgetManager;
+import android.appwidget.AppWidgetProvider;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Build;
+import android.widget.RemoteViews;
+
+public class DailyWordWidgetProvider extends AppWidgetProvider {
+    public static final String PREFS_NAME = "gs_widget_prefs";
+
+    public static void updateAllWidgets(Context context) {
+        AppWidgetManager mgr = AppWidgetManager.getInstance(context);
+        if (mgr == null) return;
+        int[] ids = mgr.getAppWidgetIds(new ComponentName(context, DailyWordWidgetProvider.class));
+        if (ids != null && ids.length > 0) {
+            for (int id : ids) updateSingleWidget(context, mgr, id);
+        }
+    }
+
+    private static void updateSingleWidget(Context context, AppWidgetManager mgr, int widgetId) {
+        SharedPreferences prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        int idx = ReminderReceiver.todayIndex();
+        String wEn = prefs.getString("word_en", ReminderReceiver.DAILY_WORDS_EN[idx]);
+        String wHi = prefs.getString("word_hi", ReminderReceiver.DAILY_WORDS_HI[idx]);
+        int streak = prefs.getInt("streak_days", 0);
+
+        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_daily_word);
+        views.setTextViewText(R.id.widget_word_en, wEn);
+        views.setTextViewText(R.id.widget_word_hi, wHi);
+        views.setTextViewText(R.id.widget_streak, streak > 0 ? ("🔥 " + streak + "d") : "Tap to Study →");
+
+        Intent openApp = new Intent(context, MainActivity.class);
+        openApp.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        int piFlags = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT : PendingIntent.FLAG_UPDATE_CURRENT;
+        PendingIntent pi = PendingIntent.getActivity(context, 202, openApp, piFlags);
+        views.setOnClickPendingIntent(R.id.widget_root, pi);
+        mgr.updateAppWidget(widgetId, views);
+    }
+
+    @Override
+    public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
+        for (int id : appWidgetIds) {
+            updateSingleWidget(context, appWidgetManager, id);
+        }
     }
 }
 """
@@ -912,13 +1074,13 @@ public class MainActivity extends Activity {
         public String getAppVersionInfo() {
             try {
                 JSONObject o = new JSONObject();
-                o.put("versionCode", 23);
-                o.put("versionName", "2.5.0");
+                o.put("versionCode", 24);
+                o.put("versionName", "2.6.0");
                 o.put("isNativeApk", true);
                 o.put("repo", "ALEX-ER97/GrammarSimulator");
                 return o.toString();
             } catch (Exception e) {
-                return "{\\"versionCode\\":23,\\"versionName\\":\\"2.5.0\\",\\"isNativeApk\\":true}";
+                return "{\\"versionCode\\":24,\\"versionName\\":\\"2.6.0\\",\\"isNativeApk\\":true}";
             }
         }
 
@@ -996,7 +1158,7 @@ public class MainActivity extends Activity {
                                         String html = "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
                                             + "<title>GrammarSimulator APK Share</title>"
                                             + "<style>body{font-family:sans-serif;background:#0b2152;color:#fff;text-align:center;padding:32px 16px;} .card{max-width:420px;margin:auto;background:#fff;color:#0f172a;padding:24px;border-radius:18px;} .btn{display:inline-block;margin-top:16px;padding:14px 24px;border-radius:999px;background:#16a34a;color:#fff;font-weight:800;text-decoration:none;font-size:1.05rem;}</style></head>"
-                                            + "<body><div class='card'><h2>GrammarSimulator v2.5.0</h2><p>Offline English + हिंदी Grammar, 87k+ Vocab &amp; GK<br><b>Developer: RAJ KUMAR</b></p>"
+                                            + "<body><div class='card'><h2>GrammarSimulator v2.6.0</h2><p>Offline English + हिंदी Grammar, 87k+ Vocab &amp; GK<br><b>Developer: RAJ KUMAR</b></p>"
                                             + "<p>APK Size: " + sizeStr + "</p>"
                                             + "<a class='btn' href='/GrammarSimulator.apk'>Download GrammarSimulator.apk</a>"
                                             + "</div></body></html>";
@@ -1091,6 +1253,19 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void downloadAndInstallUpdate(final String apkUrl) {
             downloadAndInstallUpdateVersion(apkUrl, 0);
+        }
+
+        @JavascriptInterface
+        public void syncWidgetData(final String wordEn, final String wordHi, final int streakDays) {
+            try {
+                getSharedPreferences(DailyWordWidgetProvider.PREFS_NAME, Context.MODE_PRIVATE)
+                    .edit()
+                    .putString("word_en", wordEn != null ? wordEn : "")
+                    .putString("word_hi", wordHi != null ? wordHi : "")
+                    .putInt("streak_days", Math.max(0, streakDays))
+                    .apply();
+                DailyWordWidgetProvider.updateAllWidgets(MainActivity.this);
+            } catch (Exception ignored) {}
         }
 
         @JavascriptInterface
@@ -1728,28 +1903,39 @@ def main():
     main_java_path = os.path.join(java_src_dir, "MainActivity.java")
     receiver_java_path = os.path.join(java_src_dir, "ReminderReceiver.java")
     provider_java_path = os.path.join(java_src_dir, "ApkFileProvider.java")
+    widget_java_path = os.path.join(java_src_dir, "DailyWordWidgetProvider.java")
     with open(main_java_path, "w", encoding="utf-8") as f:
         f.write(MAIN_ACTIVITY_JAVA)
     with open(receiver_java_path, "w", encoding="utf-8") as f:
         f.write(REMINDER_RECEIVER_JAVA)
     with open(provider_java_path, "w", encoding="utf-8") as f:
         f.write(APK_PROVIDER_JAVA)
+    with open(widget_java_path, "w", encoding="utf-8") as f:
+        f.write(DAILY_WORD_WIDGET_JAVA)
 
     res_dir = os.path.join(WORK_DIR, "res")
     values_dir = os.path.join(res_dir, "values")
     xml_dir = os.path.join(res_dir, "xml")
+    layout_dir = os.path.join(res_dir, "layout")
+    drawable_dir = os.path.join(res_dir, "drawable")
     assets_dir = os.path.join(WORK_DIR, "assets")
     compiled_dir = os.path.join(WORK_DIR, "compiled")
     gen_dir = os.path.join(WORK_DIR, "gen")
     classes_dir = os.path.join(WORK_DIR, "classes")
     dex_dir = os.path.join(WORK_DIR, "dex")
-    for d in [res_dir, values_dir, xml_dir, compiled_dir, gen_dir, classes_dir, dex_dir]:
+    for d in [res_dir, values_dir, xml_dir, layout_dir, drawable_dir, compiled_dir, gen_dir, classes_dir, dex_dir]:
         os.makedirs(d, exist_ok=True)
 
     with open(os.path.join(values_dir, "strings.xml"), "w", encoding="utf-8") as f:
         f.write(STRINGS_XML)
     with open(os.path.join(xml_dir, "shortcuts.xml"), "w", encoding="utf-8") as f:
         f.write(SHORTCUTS_XML)
+    with open(os.path.join(xml_dir, "daily_word_widget_info.xml"), "w", encoding="utf-8") as f:
+        f.write(WIDGET_INFO_XML)
+    with open(os.path.join(layout_dir, "widget_daily_word.xml"), "w", encoding="utf-8") as f:
+        f.write(WIDGET_LAYOUT_XML)
+    with open(os.path.join(drawable_dir, "widget_bg.xml"), "w", encoding="utf-8") as f:
+        f.write(WIDGET_BG_XML)
 
     print("1/7 Generating launcher icons from assets/icon.svg...")
     generate_launcher_icons(res_dir)
@@ -1785,6 +1971,7 @@ def main():
         main_java_path,
         receiver_java_path,
         provider_java_path,
+        widget_java_path,
         r_java,
     ])
 
