@@ -1,8 +1,8 @@
 {
-  "versionCode": 20,
-  "versionName": "2.4.8",
+  "versionCode": 21,
+  "versionName": "2.4.9",
   "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
   "releasePage": "https://github.com/ALEX-ER97/GrammarSimulator/releases",
-  "notes": "Crystal-Clean Zero-Glitch Eye-Care Audio Engine (replaces heavy FFT Convolver with zero-GC stereo room & peak limiter) + Fix Spotlight Cards Mobile Right-Edge Clipping.",
-  "notesHi": "नया वर्ज़न 2.4.8: Eye-Care & Focus Studio की सभी ध्वनियाँ अब बिना फटे व बिना रुके बिल्कुल साफ़ चलेंगी + मोबाइल पर Spotlight व अन्य कार्ड्स अब स्क्रीन से बाहर नहीं कटेंगे।"
+  "notes": "Fix Eye-Care popover auto-closing top bar + Smooth glitch-free Top Bar, Bottom Menu Bar & Sidebar swipe gestures.",
+  "notesHi": "नया वर्ज़न 2.4.9: Eye-Care विकल्प दबाते समय ऊपरी बार अपने-आप बंद होने की समस्या ठीक + बॉटम बार, टॉप बार व साइडबार स्वाइप जेस्चर अब बिल्कुल स्मूद हैं।"
 }

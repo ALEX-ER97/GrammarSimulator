@@ -1817,6 +1817,9 @@
 
     pop.addEventListener('pointerdown', unlockAudio, { passive: true });
     pop.addEventListener('click', (e) => e.stopPropagation());
+    ['touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach((evtName) => {
+      pop.addEventListener(evtName, (e) => e.stopPropagation(), { passive: true });
+    });
 
     document.addEventListener('click', (e) => {
       if (!pop.hidden) {
