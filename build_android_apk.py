@@ -33,8 +33,8 @@ OUT_APK = os.path.join(ROOT, "app", "GrammarSimulator.apk")
 MANIFEST_XML = """<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.rajkumar.grammarsimulator"
-    android:versionCode="13"
-    android:versionName="2.4.1">
+    android:versionCode="14"
+    android:versionName="2.4.2">
 
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -658,13 +658,13 @@ public class MainActivity extends Activity {
         public String getAppVersionInfo() {
             try {
                 JSONObject o = new JSONObject();
-                o.put("versionCode", 13);
-                o.put("versionName", "2.4.1");
+                o.put("versionCode", 14);
+                o.put("versionName", "2.4.2");
                 o.put("isNativeApk", true);
                 o.put("repo", "ALEX-ER97/GrammarSimulator");
                 return o.toString();
             } catch (Exception e) {
-                return "{\\"versionCode\\":13,\\"versionName\\":\\"2.4.1\\",\\"isNativeApk\\":true}";
+                return "{\\"versionCode\\":14,\\"versionName\\":\\"2.4.2\\",\\"isNativeApk\\":true}";
             }
         }
 
