@@ -399,7 +399,12 @@
       { keys: 'podcast walk listen audio 30 day पॉडकास्ट', tag: 'Jump', title: '🎧 Open 30-Day Walk & Listen Podcast', sub: 'Hands-free auto-play EN→HI speaking lessons', hash: '#/lab?tab=podcast' },
       { keys: 'cheat card pocket exam conditionals causative', tag: 'Jump', title: '🃏 Open Pocket Exam Cheat-Cards', sub: 'Conditionals, Causatives, Preposition Traps PNG', hash: '#/lab?tab=cheatcards' },
       { keys: 'idioms phrasal story मुहावरे कहानी', tag: 'Jump', title: '😄 Open Idioms Mini-Stories Reader', sub: 'Funny stories with clickable idioms & quiz', hash: '#/lab?tab=idiom-stories' },
-      { keys: 'deck share code gsdeck export import शिक्षक', tag: 'Jump', title: '🔗 Open Offline Deck Share (.gsdeck)', sub: 'Share custom word decks via GSDECK1 code', hash: '#/lab?tab=deck-share' },
+      { keys: 'deck share code gsdeck export import qr शिक्षक', tag: 'Jump', title: '🔗 Open Offline Deck + QR Share', sub: 'Share custom word decks via GSDECK1 & QR SVG', hash: '#/lab?tab=deck-share' },
+      { keys: 'voice recorder record audio pronunciation आवाज़ रिकॉर्ड', tag: 'Jump', title: '🎙️ Open Self-Voice Recorder Lab', sub: 'Record & compare your voice vs Model Audio', hash: '#/lab?tab=recorder' },
+      { keys: 'exam countdown timetable schedule परीक्षा टाइमटेबल', tag: 'Jump', title: '📅 Open Exam Countdown & Timetable', sub: 'Auto daily study plan & missed-day reschedule', hash: '#/lab?tab=timetable' },
+      { keys: 'essay letter notice resume writer निबंध पत्र रिज़्यूमे', tag: 'Jump', title: '✍️ Open Essay / Letter / Resume Builder', sub: 'Guided templates + live Word Count & CEFR', hash: '#/lab?tab=writer' },
+      { keys: 'challenge score card league friend png चैलेंज', tag: 'Jump', title: '🏅 Open Friend Challenge Card PNG', sub: 'Export PNG score card & GSCHAL1 compare code', hash: '#/lab?tab=challenge' },
+      { keys: 'anki csv export flashcards bookmarks डाउनलोड', tag: 'Action', title: '📤 Export Bookmarks to Anki / CSV', sub: 'Download saved words, verbs & notes as .csv', run: () => global.GrammarProToolsV28 && global.GrammarProToolsV28.exportBookmarksCsv && global.GrammarProToolsV28.exportBookmarksCsv() },
       { keys: 'keyboard shortcuts help keybindings शॉर्टकट', tag: 'Action', title: '⌨️ Show Keyboard Shortcuts (Shift + ?)', sub: 'Open quick laptop shortcut cheat-sheet', run: () => openShortcutsModal() },
       { keys: 'games arcade quiz खेल', tag: 'Jump', title: '🎮 Open All 32 Grammar Games', sub: 'Crossword, Word Ladder, Spin Wheel & more', hash: '#/games' }
     ];

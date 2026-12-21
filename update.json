@@ -1,42 +1,54 @@
 {
-  "versionCode": 25,
-  "versionName": "2.7.0",
-  "sizeMb": "1.92",
-  "sha256": "0cb8662d387b6d7ba583392fe4e9c3e06f86d1fbc07c966df8002105ebc6bc1d",
+  "versionCode": 26,
+  "versionName": "2.8.0",
+  "sizeMb": "1.93",
+  "sha256": "51a912333035887fa1ad2c72232b6662ce8cf699a65727507e20e881584efb78",
   "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
   "releasePage": "https://github.com/ALEX-ER97/GrammarSimulator/releases",
-  "notes": "All 75 Chapters Easy-Learning Overhaul (v2.7.0): ELI5 plain-language toggle, interactive color-coded Formula Builder, Wrong vs Right Trap Matrix + Exam Trap alert, Interactive Mastery Flow Chart SVG, 2-Min Audio Summary lecture, 3-line highlighted Mini Story, Self-Check Checklist + inline Personal Trick note, Prerequisite/Next connection bar, full 75/75 chapter-boost.js expansion (Stage 0–5), and lesson-renderer.js cleanup.",
-  "notesHi": "मेगा अपग्रेड v2.7.0: सभी 75 अध्यायों में ELI5 सरल मोड, रंगीन Formula Builder, गलत बनाम सही चार्ट + Exam Trap अलर्ट, क्लिक करने योग्य SVG फ्लो चार्ट, 2-मिनट ऑडियो लेक्चर, 3-लाइन मिनी स्टोरी, Self-Check चेकलिस्ट, मेरी अपनी ट्रिक नोट और सभी 43 शेष अध्यायों का chapter-boost.js विस्तार (अब 75/75 पूर्ण)!",
+  "notes": "Pro Tools & Modularity Release (v2.8.0): 4 New Lab Tools (#/lab → 24 Tools — Self-Voice Recorder MediaRecorder Lab, Smart Exam Countdown & Auto Daily Timetable, Guided Essay/Letter/Notice/Resume Builder, Friend Challenge Score Card PNG + GSCHAL1 compare code), Zero-Dependency Offline SVG QR Code Engine (js/qr-mini.js) for .gsdeck decks & Hotspot APK links, Anki/CSV Flashcard Export, Live Android Widget Streak Sync & modular js/view-update-share.js extraction.",
+  "notesHi": "मेगा अपडेट v2.8.0: 4 नए प्रो टूल्स (#/lab → 24 टूल्स: अपनी आवाज़ रिकॉर्डर तुलना लैब, परीक्षा काउंटडाउन व ऑटो टाइमटेबल, निबंध/पत्र/नोटिस/रिज़्यूमे बिल्डर व दोस्त चैलेंज PNG कार्ड), ऑफ़लाइन SVG QR कोड (.gsdeck व Hotspot APK लिंक के लिए), 1-क्लिक Anki/CSV एक्सपोर्ट, Android विजेट लाइव स्ट्रीक सिंक और views.js मॉड्यूलर सफ़ाई!",
   "changelog": [
     {
       "type": "add",
-      "en": "Added ELI5 ('Explain Like I'm 10') plain-language toggle & continuous 2-Minute Audio Summary lecture (EN → Hindi) at the top of every chapter.",
-      "hi": "हर अध्याय के ऊपर 1-क्लिक ELI5 सरल भाषा टॉगल और 2-मिनट लगातार EN → हिंदी ऑडियो लेक्चर जोड़ा।"
+      "en": "Added Self-Voice Recorder & Side-by-Side Comparison Lab (#/lab?tab=recorder, MediaRecorder) + Guided Essay, Formal Letter, Notice & Resume Builder (#/lab?tab=writer) with live word count & CEFR level.",
+      "hi": "अपनी आवाज़ रिकॉर्ड करके Model Audio से तुलना करने की लैब और निबंध/पत्र/नोटिस/रिज़्यूमे बिल्डर (वर्ड काउंट व CEFR लेवल) जोड़ा।"
     },
     {
       "type": "add",
-      "en": "Added interactive color-coded Formula Builder ([Subject] + [Helper] + [Verb] + [Object]), click-to-explain SVG Mastery Flow Chart, 3-line highlighted Mini Story & Prerequisite/Next Connection Bar.",
-      "hi": "रंगीन Formula Builder, क्लिक करने योग्य SVG फ्लो चार्ट, 3-लाइन मिनी स्टोरी और 'पहले यह पढ़ें → आगे पढ़ें' बार जोड़ा।"
+      "en": "Added Smart Exam Countdown & Auto Daily Timetable (#/lab?tab=timetable) + Daily Mini-League Challenge Score Card PNG & GSCHAL1 compare code (#/lab?tab=challenge).",
+      "hi": "परीक्षा काउंटडाउन व ऑटो दैनिक टाइमटेबल और रंगीन दोस्त चैलेंज स्कोर कार्ड PNG (GSCHAL1 कोड मुकाबला) जोड़ा।"
     },
     {
       "type": "add",
-      "en": "Added Wrong ❌ vs Right ✅ Side-by-Side Comparison Matrix + Exam Trap Alert, Self-Check Concept Checklist (localStorage) & inline 'My Own Trick' note synced with chapter notes.",
-      "hi": "गलत बनाम सही तुलना चार्ट + Exam Trap अलर्ट, 'क्या मुझे समझ आ गया?' चेकलिस्ट और मेरी अपनी ट्रिक नोट बॉक्स जोड़ा।"
+      "en": "Added pure-JS zero-dependency Offline SVG QR Code Engine (js/qr-mini.js) inside .gsdeck Share & Wi-Fi Hotspot APK share cards + 1-click Anki/CSV Export button in #/progress & Ctrl+K.",
+      "hi": "बिना इंटरनेट चलने वाला SVG QR कोड जनरेटर (.gsdeck डेक व Hotspot लिंक के लिए) और 1-क्लिक Anki/CSV एक्सपोर्ट बटन जोड़ा।"
     },
     {
-      "type": "add",
-      "en": "Expanded data/chapters/chapter-boost.js from 32 to ALL 75 chapters (Stages 0–5, including all 43 missing chapters) + removed duplicate sec.appendChild(head) in lesson-renderer.js.",
-      "hi": "chapter-boost.js को 32 से बढ़ाकर सभी 75/75 अध्यायों तक फैलाया और lesson-renderer.js की डुप्लीकेट पंक्ति साफ़ की।"
+      "type": "fix",
+      "en": "Wired live AndroidBridge.syncWidgetData() on startup so the Home Screen Widget shows real Streak & Word of the Day + extracted 796 lines from views.js into modular js/view-update-share.js.",
+      "hi": "Android होम स्क्रीन विजेट को लाइव स्ट्रीक सिंक से जोड़ा और views.js से Update/Share व About को अलग मॉड्यूल में बाँटा।"
     }
   ],
   "history": [
+    {
+      "versionCode": 26,
+      "versionName": "2.8.0",
+      "date": "2026-12-22",
+      "sizeMb": "1.93",
+      "sha256": "51a912333035887fa1ad2c72232b6662ce8cf699a65727507e20e881584efb78",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
+      "items": [
+        { "type": "add", "en": "4 New Pro Lab Tools (#/lab → 24 Tools): Voice Recorder, Exam Timetable, Essay/Letter/Resume Builder & Challenge PNG Card.", "hi": "4 नए प्रो टूल्स (रिकॉर्डर, टाइमटेबल, निबंध/पत्र बिल्डर व चैलेंज PNG कार्ड) जोड़े।" },
+        { "type": "add", "en": "Offline SVG QR Code generator (js/qr-mini.js), Anki/CSV Export, Live Android Widget Sync & modular js/view-update-share.js.", "hi": "ऑफ़लाइन SVG QR कोड, Anki/CSV एक्सपोर्ट, लाइव विजेट सिंक व मॉड्यूलर view-update-share.js।" }
+      ]
+    },
     {
       "versionCode": 25,
       "versionName": "2.7.0",
       "date": "2026-12-22",
       "sizeMb": "1.92",
       "sha256": "0cb8662d387b6d7ba583392fe4e9c3e06f86d1fbc07c966df8002105ebc6bc1d",
-      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/06f97dc/app/GrammarSimulator.apk",
       "items": [
         { "type": "add", "en": "All 75 Chapters Easy-Learning Suite: ELI5, Formula Builder, Wrong vs Right Traps, SVG Flow Chart, 2-Min Audio Summary, Mini Story & Self-Check Checklist.", "hi": "सभी 75 अध्यायों में ELI5, Formula Builder, गलत बनाम सही चार्ट, SVG फ्लो चार्ट, 2-मिनट ऑडियो व चेकलिस्ट जोड़ी।" },
         { "type": "fix", "en": "Expanded chapter-boost.js to 75/75 chapters + cleaned duplicate sec.appendChild(head).", "hi": "chapter-boost.js को 75/75 पूर्ण किया व डुप्लीकेट पंक्ति साफ़ की।" }

@@ -1884,8 +1884,8 @@
 
     const card = U.el('div', { class: 'card', style: 'margin-bottom:16px;' });
     card.appendChild(U.bilingualHeading('h1', {
-      en: 'Interactive Grammar & Exam Lab (20 Smart Tools)',
-      hi: 'इंटरैक्टिव व्याकरण और परीक्षा लैब (20 स्मार्ट विज़ुअल टूल्स)'
+      en: 'Interactive Grammar & Exam Lab (24 Smart Tools)',
+      hi: 'इंटरैक्टिव व्याकरण और परीक्षा लैब (24 स्मार्ट विज़ुअल टूल्स)'
     }));
 
     const tabs = [
@@ -1908,13 +1908,18 @@
       ['podcast', '🎧 30-Day Podcast'],
       ['cheatcards', '🃏 Pocket Cheat-Cards'],
       ['idiom-stories', '😄 Idioms Stories'],
-      ['deck-share', '🔗 Offline Deck Share']
+      ['deck-share', '🔗 Offline Deck + QR'],
+      ['recorder', '🎙️ Voice Recorder Lab'],
+      ['timetable', '📅 Exam Timetable'],
+      ['writer', '✍️ Essay & Letter Builder'],
+      ['challenge', '🏅 Challenge Card PNG']
     ];
     const bar = U.el('div', { class: 'game-switcher-strip', id: 'power-lab-tabs', style: 'margin-top:10px;' });
     const host = U.el('div', { id: 'power-lab-host' });
 
     function paintTab() {
       const M = global.GrammarMegaToolsV26;
+      const P = global.GrammarProToolsV28;
       bar.querySelectorAll('button').forEach((b) => b.classList.toggle('is-active', b.dataset.pltab === activeTab));
       if (activeTab === 'analyzer') renderSentenceAnalyzer(host);
       else if (activeTab === 'prepositions') renderPrepositionRoom(host);
@@ -1936,6 +1941,10 @@
       else if (activeTab === 'cheatcards' && M) M.renderPocketCheatCardsTool(host);
       else if (activeTab === 'idiom-stories' && M) M.renderIdiomsStoriesTool(host);
       else if (activeTab === 'deck-share' && M) M.renderDeckShareTool(host);
+      else if (activeTab === 'recorder' && P) P.renderVoiceRecorderTool(host);
+      else if (activeTab === 'timetable' && P) P.renderExamTimetableTool(host);
+      else if (activeTab === 'writer' && P) P.renderEssayWriterTool(host);
+      else if (activeTab === 'challenge' && P) P.renderChallengeCardTool(host);
     }
 
     tabs.forEach(([tid, tlbl]) => {

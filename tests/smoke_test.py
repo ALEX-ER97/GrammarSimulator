@@ -96,7 +96,7 @@ def main():
         # v2.6.0 Mega Lab Tools (6 new tools -> 20 total)
         mp.goto(base + "#/lab?tab=syntax-tree")
         mp.wait_for_selector("#syntax-tree-svg-wrap svg")
-        assert mp.locator("#power-lab-tabs button").count() == 20, "Expected 20 Lab tools!"
+        assert mp.locator("#power-lab-tabs button").count() == 24, "Expected 24 Lab tools!"
         assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
 
         mp.goto(base + "#/lab?tab=typing")
@@ -130,14 +130,42 @@ def main():
         mp.fill("#deck-code-import", code)
         mp.click("#deck-import-btn")
         assert "Active Deck:" in mp.inner_text("#deck-play-host")
+        assert mp.locator("#deck-qr-host svg.gs-qr-svg").count() == 1, "Offline SVG QR Code not generated for deck!"
         assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
         report["v26_mega_tools_ok"] = True
-        report["lab_tools_count"] = 20
+        report["lab_tools_count"] = 24
         report["podcast_days"] = pod_days
+
+        # v2.8.0 Pro Tools (Recorder, Timetable, Essay Writer, Challenge PNG + GSCHAL1, CSV export)
+        mp.goto(base + "#/lab?tab=recorder")
+        mp.wait_for_selector("#v28-recorder-card")
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+
+        mp.goto(base + "#/lab?tab=timetable")
+        mp.wait_for_selector("#tt-days-list .subtopic-card")
+        assert mp.locator("#tt-days-list .subtopic-card").count() >= 5
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+
+        mp.goto(base + "#/lab?tab=writer")
+        mp.wait_for_selector("#writer-textarea")
+        assert "Words:" in mp.inner_text("#writer-wc")
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+
+        mp.goto(base + "#/lab?tab=challenge")
+        mp.wait_for_selector("#challenge-score-canvas")
+        ch_code = mp.input_value("#chal-code-out")
+        assert ch_code.startswith("GSCHAL1:"), "Challenge code missing!"
+        mp.fill("#chal-code-in", ch_code)
+        mp.click("#chal-compare-btn")
+        assert "You Lead!" in mp.inner_text("#chal-compare-result")
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+        report["v28_pro_tools_ok"] = True
+        report["qr_svg_ok"] = True
 
         # Progress: Weekly Summary Share & Streak Rescue 5-Q Quiz
         mp.goto(base + "#/progress")
         mp.wait_for_selector("#progress-weekly-share-card")
+        assert mp.locator("#export-anki-csv-btn").count() == 1
         assert mp.locator("#weekly-wa-btn").count() == 1
         assert mp.locator("#weekly-email-btn").count() == 1
         mp.click("#streak-rescue-btn")
@@ -151,7 +179,7 @@ def main():
         assert mp.locator("#app-clear-update-cache-btn").count() == 1
         mp.click("#app-history-toggle-btn")
         hist_n = mp.locator("#app-version-history-list .us-ver-card").count()
-        assert hist_n >= 14, f"Expected >= 14 versions in history, got {hist_n}"
+        assert hist_n >= 15, f"Expected >= 15 versions in history, got {hist_n}"
         assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
         report["update_history_count"] = hist_n
 

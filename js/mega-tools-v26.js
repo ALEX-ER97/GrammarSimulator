@@ -1005,6 +1005,7 @@
       placeholder: 'Paste a received GSDECK1:... code here to import & practice...'
     });
     const playHost = U.el('div', { id: 'deck-play-host', style: 'margin-top:12px;' });
+    const qrHost = U.el('div', { id: 'deck-qr-host', style: 'margin-top:8px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;' });
 
     function buildDeckObject() {
       const items = (linesIn.value || '').split('\n').map((l) => l.trim()).filter(Boolean).map((l) => {
@@ -1046,6 +1047,16 @@
         if (!deck.items.length) { U.toast('Add at least one Word = Meaning line.', 'warn'); return; }
         const code = encodeDeckCode(deck);
         outCode.value = code;
+        qrHost.innerHTML = '';
+        if (global.GrammarQR && typeof global.GrammarQR.createSvgElement === 'function') {
+          const qrEl = global.GrammarQR.createSvgElement(code, 160);
+          if (qrEl) {
+            qrHost.appendChild(qrEl);
+            qrHost.appendChild(U.el('div', { style: 'font-size:0.78rem; color:var(--text-secondary); max-width:220px;', text: '📱 Scan this offline SVG QR code with any phone camera to share this deck instantly!' }));
+          } else {
+            qrHost.appendChild(U.el('span', { style: 'font-size:0.76rem; color:var(--text-muted);', text: 'Deck exceeds QR capacity (~455 bytes). Use Copy Code or .gsdeck.json instead!' }));
+          }
+        }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(code).catch(() => {});
         }
@@ -1087,7 +1098,8 @@
         U.el('strong', { text: '1. Create & Export Deck' }),
         titleIn, linesIn,
         U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:6px;' }, [genBtn, dlBtn]),
-        outCode
+        outCode,
+        qrHost
       ]),
       U.el('div', { class: 'subtopic-card', style: 'margin:0; display:flex; flex-direction:column; gap:8px;' }, [
         U.el('strong', { text: '2. Import Shared Code' }),

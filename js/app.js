@@ -11,6 +11,9 @@
     if (global.GrammarEyeCare && global.GrammarEyeCare.init) global.GrammarEyeCare.init();
     global.GrammarProgress.refreshHeaderBadge();
     global.GrammarRouter.init();
+    if (global.GrammarProToolsV28 && typeof global.GrammarProToolsV28.syncAndroidWidget === 'function') {
+      global.GrammarProToolsV28.syncAndroidWidget();
+    }
 
     // Signal native Android splash once initial dashboard frame is painted (zero post-splash wait)
     const signalReady = () => {
