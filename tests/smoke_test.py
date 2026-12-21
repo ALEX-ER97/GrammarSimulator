@@ -49,7 +49,7 @@ def check_static_integrity():
 
     stale_hits = []
     for name, txt in [("index.html", idx), ("manifest.json", manifest), ("eyecare.js", ec), ("build_android_apk.py", apk_py)]:
-        for pat in [r"33k\+", r"33,700\+", r"9 Tools", r"24 Focus Sounds", r"28 Games", r"21\+ Games"]:
+        for pat in [r"33k\+", r"33,700\+", r"87k\+", r"87,550\+", r"9 Tools", r"24 Focus Sounds", r"28 Games", r"21\+ Games"]:
             if re.search(pat, txt):
                 stale_hits.append(f"{name}:{pat}")
     assert not stale_hits, f"Stale count labels found: {stale_hits}"
@@ -179,9 +179,48 @@ def main():
         assert mp.locator("#app-clear-update-cache-btn").count() == 1
         mp.click("#app-history-toggle-btn")
         hist_n = mp.locator("#app-version-history-list .us-ver-card").count()
-        assert hist_n >= 15, f"Expected >= 15 versions in history, got {hist_n}"
+        assert hist_n >= 16, f"Expected >= 16 versions in history, got {hist_n}"
         assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
         report["update_history_count"] = hist_n
+
+        # v2.9.0 2.5L+ Vocabulary Vault & Multi-Select Filters checks
+        mp.goto(base + "#/vocab?tab=words")
+        mp.wait_for_selector("#vault-multi-picker-btn")
+        total_v = mp.evaluate("() => window.GrammarData.ensureFullVocabVault().totalCount")
+        assert total_v >= 250000, f"Expected >= 250000 vocab entries, got {total_v}"
+        mp.click("#vault-multi-picker-btn")
+        mp.wait_for_selector("#vault-multi-picker")
+        mp.fill("#vault-cat-picker-search", "AI")
+        mp.wait_for_timeout(120)
+        cb_count = mp.locator("#vault-cat-check-grid input[type='checkbox']").count()
+        assert cb_count >= 2, f"Expected >= 2 AI categories, got {cb_count}"
+        mp.locator("#vault-cat-check-grid input[type='checkbox']").nth(0).check()
+        mp.locator("#vault-cat-check-grid input[type='checkbox']").nth(1).check()
+        mp.wait_for_selector("#vault-active-chips .vault-filter-chip")
+        assert mp.locator("#vault-active-chips .vault-mode-toggle-chip").count() == 1
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+        # Test Smart Preset Combo + verbs tab pattern multi-select
+        mp.click("[data-preset='tech-ai-eng']")
+        mp.wait_for_selector("#vault-analytics-strip")
+        mp.goto(base + "#/vocab?tab=verbs")
+        mp.wait_for_selector("#vault-multi-picker-btn")
+        verbs_n = mp.evaluate("() => window.GrammarData.ensureFullVocabVault().verbs.length")
+        assert verbs_n >= 2200, f"Expected >= 2200 verbs, got {verbs_n}"
+        mp.click("#vault-multi-picker-btn")
+        mp.click("[data-vtype='Irregular']")
+        mp.click("[data-vtype='Prefixed']")
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+        # Test NCERT multi-select Classes + Subjects
+        mp.goto(base + "#/vocab?tab=ncert")
+        mp.wait_for_selector("#ncert-class-pills")
+        mp.click("#ncert-class-pills [data-nclass='Class 9']")
+        mp.click("#ncert-class-pills [data-nclass='Class 10']")
+        mp.click("#ncert-subject-pills [data-nsubject='Physics']")
+        mp.click("#ncert-subject-pills [data-nsubject='Chemistry']")
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+        report["v29_vocab_total"] = total_v
+        report["v29_verbs_count"] = verbs_n
+        report["v29_multi_select_ok"] = True
 
         # v2.7.0 All-75 Chapters Easy-Learning Suite & Interactive Chart checks
         mp.goto(base + "#/chapter/ch-10-articles")

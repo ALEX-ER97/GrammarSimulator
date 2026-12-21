@@ -1907,7 +1907,7 @@
             if (hasVocab || hasTenses || hasMaster) {
               const cRow = U.el('div', { class: 'cur-cross-row' });
               if (hasTenses) cRow.appendChild(U.el('a', { href: '#/tenses', class: 'cur-cross-link', text: 'Tenses Hub (7,400+) →' }));
-              if (hasVocab) cRow.appendChild(U.el('a', { href: '#/vocab', class: 'cur-cross-link', text: 'Vocab Vault (87k+) →' }));
+              if (hasVocab) cRow.appendChild(U.el('a', { href: '#/vocab', class: 'cur-cross-link', text: 'Vocab Vault (2.5L+) →' }));
               if (hasMaster) cRow.appendChild(U.el('a', { href: '#/vocab?tab=master', class: 'cur-cross-link', text: 'Grammar Master List →' }));
               cardBody.appendChild(cRow);
             }
@@ -3269,7 +3269,7 @@
 
         ctx.fillStyle = '#E2E8F0';
         ctx.font = '20px sans-serif';
-        ctx.fillText('87,553+ Vocab · 7,404+ Tenses · 21,600+ GK · 75 Chapters · Developer: RAJ KUMAR', 56, 548);
+        ctx.fillText('265,000+ Vocab · 7,404+ Tenses · 21,600+ GK · 75 Chapters · Developer: RAJ KUMAR', 56, 548);
 
         const pngUrl = cvs.toDataURL('image/png');
         U.downloadDataUrl('grammarsimulator-report-card.png', pngUrl, 'image/png');

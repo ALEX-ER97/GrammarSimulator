@@ -10,6 +10,17 @@
     const RELEASE_DL_URL = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
     const FALLBACK_HISTORY = [
       {
+        versionCode: 27,
+        versionName: '2.9.0',
+        date: '2026-12-22',
+        apkUrl: RELEASE_DL_URL,
+        items: [
+          { type: 'add', en: 'Expanded Verbs & Vocabulary Vault from 87,553 to 265,000+ (2.65 Lakh+) bilingual EN+HI entries: 2,303 verbs (modern + prefixed V1–V5 preserving irregulars), 108,000 words (10 fresh 2020s categories), 152,000 spoken phrases, 1,111 one-word substitutions & 991 antonyms.', hi: 'शब्दावली व क्रियाएँ 87,553 से बढ़ाकर 2,65,000+ (2.65 लाख+) द्विभाषी प्रविष्टियाँ कीं: 2,303 क्रियाएँ, 1,08,000 शब्द (10 नई आधुनिक श्रेणियाँ), 1,52,000 वाक्य व 1,111 One-Word।' },
+          { type: 'add', en: 'Multi-Select Categories, Letters, Flags, POS & Verb Patterns: select multiple filters at once with OR/AND match mode, 6 Smart Preset Combos, removable filter chips, Sort/Shuffle, Saved-Only mode, CSV export & NCERT Multi-Select Classes/Subjects.', hi: 'Multi-Select फ़िल्टर: एक साथ कई श्रेणियाँ, अक्षर, फ़्लैग, POS व Verb Pattern चुनें (OR/AND मोड, 6 प्रीसेट कॉम्बो, फ़िल्टर चिप्स, Sort/Shuffle, Saved Only, CSV एक्सपोर्ट व NCERT मल्टी-सेलेक्ट)।' },
+          { type: 'fix', en: 'Normalized polite Hindi imperative forms in spoken phrases and fixed missing Hindi display for 3,577 Oxford/Newspaper phrases.', hi: 'बोलचाल वाक्यों में स्वाभाविक हिंदी व्याकरण और 3,577 Oxford/Newspaper वाक्यांशों का हिंदी अर्थ प्रदर्शन ठीक किया।' }
+        ]
+      },
+      {
         versionCode: 26,
         versionName: '2.8.0',
         date: '2026-12-22',
@@ -155,7 +166,7 @@
       }
     ];
 
-    let ver = { versionCode: 26, versionName: '2.8.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 27, versionName: '2.9.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -660,7 +671,7 @@
     const U = global.GrammarUtils;
     container.innerHTML = '';
 
-    let ver = { versionCode: 26, versionName: '2.8.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 27, versionName: '2.9.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());

@@ -29,7 +29,7 @@
       signalReady();
     }
 
-    // Warm up full 87k+ Vocab/NCERT/Newspaper index cleanly in idle time well after opening animation
+    // Warm up full 2.5L+ Vocab/NCERT/Newspaper index cleanly in idle time well after opening animation
     if (global.GrammarData && typeof global.GrammarData.ensureFullVocabVault === 'function') {
       const warmVault = () => {
         try { global.GrammarData.ensureFullVocabVault(); } catch (e) {}

@@ -24,14 +24,104 @@
 
     const validTabs = ['verbs', 'words', 'phrases', 'idioms', 'synonyms', 'antonyms', 'oneword', 'ncert', 'swipe', 'roots', 'collocations', 'master', 'practice'];
     let activeTab = validTabs.includes(params && params.tab) ? params.tab : 'verbs';
-    let selectedLetter = (params && params.letter) ? String(params.letter).toUpperCase() : 'ALL';
-    let selectedCategory = (params && params.cat) ? String(params.cat) : 'ALL';
-    let selectedFlag = (params && params.flag) ? String(params.flag) : 'ALL';
-    let verbTypeFilter = 'ALL';
+    const splitCsvParam = (raw) => String(raw || '').split(',').map((s) => s.trim()).filter((s) => s && s.toUpperCase() !== 'ALL');
+    let selectedLetters = new Set(splitCsvParam(params && params.letter).map((s) => s.toUpperCase()));
+    let selectedCategories = new Set(splitCsvParam(params && params.cat));
+    let selectedFlags = new Set(splitCsvParam(params && params.flag));
+    let selectedPos = new Set();
+    let selectedVerbTypes = new Set();
+    let selectedVerbPatterns = new Set();
+    let categoryMatchMode = 'OR'; // 'OR' (any selected) | 'AND' (all selected)
+    let flagMatchMode = 'OR';     // 'OR' | 'AND'
+    let sortOrder = 'default';    // 'default' | 'az' | 'za' | 'short' | 'long' | 'random'
+    let savedOnly = false;
+    let multiPickerOpen = false;
+    let pickerSearchQuery = '';
+    let randomSeed = 1;
     let query = (params && params.q) ? String(params.q) : '';
     let currentPage = 1;
     let cardViewMode = (typeof window !== 'undefined' && window.innerWidth < 640);
     let topicsExpanded = false;
+
+    function clearAllFilters(resetSearch) {
+      selectedLetters.clear();
+      selectedCategories.clear();
+      selectedFlags.clear();
+      selectedPos.clear();
+      selectedVerbTypes.clear();
+      selectedVerbPatterns.clear();
+      savedOnly = false;
+      sortOrder = 'default';
+      if (resetSearch !== false) query = '';
+      currentPage = 1;
+    }
+
+    function countActiveFilters() {
+      return selectedLetters.size + selectedCategories.size + selectedFlags.size +
+        selectedPos.size + selectedVerbTypes.size + selectedVerbPatterns.size +
+        (savedOnly ? 1 : 0) + (sortOrder !== 'default' ? 1 : 0) + (query.trim() ? 1 : 0);
+    }
+
+    function getBookmarkIdSet() {
+      try {
+        const st = global.GrammarStorage && global.GrammarStorage.getState ? global.GrammarStorage.getState() : null;
+        const bms = (st && st.progress && Array.isArray(st.progress.bookmarks)) ? st.progress.bookmarks : [];
+        return new Set(bms.map((b) => String(b.id || '')));
+      } catch (_) {
+        return new Set();
+      }
+    }
+
+    function getItemBookmarkKey(item, tab) {
+      if (tab === 'verbs') return 'vb-' + String(item.v1 || '').toLowerCase();
+      if (tab === 'words') return 'wd-' + String(item.word || '').toLowerCase();
+      if (tab === 'phrases') return 'ph-' + String(item.en || '').toLowerCase().slice(0, 48);
+      if (tab === 'idioms') return 'id-' + String(item.en || '').toLowerCase().slice(0, 48);
+      if (tab === 'antonyms') return 'ant-' + String(item.word || '').toLowerCase().slice(0, 40);
+      if (tab === 'oneword') return 'ows-' + (item.id || String(item.word || '').toLowerCase().slice(0, 40));
+      return 'sy-' + String(item.word || '').toLowerCase();
+    }
+
+    function matchCategorySet(primaryCat, topicsArr) {
+      if (!selectedCategories.size) return true;
+      if (categoryMatchMode === 'AND') {
+        for (const cat of selectedCategories) {
+          if (primaryCat !== cat && !(Array.isArray(topicsArr) && topicsArr.includes(cat))) return false;
+        }
+        return true;
+      }
+      if (selectedCategories.has(primaryCat)) return true;
+      if (Array.isArray(topicsArr)) {
+        for (let i = 0; i < topicsArr.length; i += 1) {
+          if (selectedCategories.has(topicsArr[i])) return true;
+        }
+      }
+      return false;
+    }
+
+    function matchFlagSet(flagsArr) {
+      if (!selectedFlags.size) return true;
+      if (!Array.isArray(flagsArr) || !flagsArr.length) return false;
+      if (flagMatchMode === 'AND') {
+        for (const fl of selectedFlags) {
+          if (!flagsArr.includes(fl)) return false;
+        }
+        return true;
+      }
+      for (let i = 0; i < flagsArr.length; i += 1) {
+        if (selectedFlags.has(flagsArr[i])) return true;
+      }
+      return false;
+    }
+
+    function matchPosSet(posVal) {
+      if (!selectedPos.size) return true;
+      const p = String(posVal || '').toLowerCase();
+      for (const want of selectedPos) {
+        if (p.includes(want.toLowerCase())) return true;
+      }
+      return false;
+    }
 
     // Sequential playlist state for current filtered page
     let playlistState = 'stopped';
@@ -429,11 +519,9 @@
       btn.addEventListener('click', () => {
         stopPlaylist();
         activeTab = t.id;
-        selectedLetter = 'ALL';
-        selectedCategory = 'ALL';
-        selectedFlag = 'ALL';
-        verbTypeFilter = 'ALL';
-        currentPage = 1;
+        clearAllFilters(false);
+        multiPickerOpen = false;
+        pickerSearchQuery = '';
         updateTabButtons();
         if (activeTab === 'practice') {
           filterArea.hidden = true;
@@ -474,149 +562,701 @@
     container.appendChild(filterArea);
     container.appendChild(listArea);
 
-    function getFilteredItems() {
-      const q = query.trim().toLowerCase();
-      const matchText = (fields) => !q || fields.some((f) => String(f || '').toLowerCase().includes(q));
+    function getPrimaryText(item, tab) {
+      if (tab === 'verbs') return String(item.v1 || '');
+      if (tab === 'phrases' || tab === 'idioms') return String(item.en || '');
+      return String(item.word || '');
+    }
 
+    function getSourceArray(tab) {
+      if (tab === 'oneword') return oneWordList;
+      if (tab === 'antonyms') return vault.antonyms || [];
+      return vault[tab] || [];
+    }
+
+    function getFilteredItems() {
+      const src = getSourceArray(activeTab);
+      const q = query.trim().toLowerCase();
+      const hasFilters = Boolean(
+        q || savedOnly || selectedLetters.size || selectedCategories.size ||
+        selectedFlags.size || selectedPos.size || selectedVerbTypes.size || selectedVerbPatterns.size
+      );
+
+      let out;
+      if (!hasFilters) {
+        out = src;
+      } else {
+        const bmSet = savedOnly ? getBookmarkIdSet() : null;
+        out = [];
+        for (let i = 0; i < src.length; i += 1) {
+          const item = src[i];
+          if (bmSet && !bmSet.has(getItemBookmarkKey(item, activeTab))) continue;
+
+          if (activeTab === 'verbs') {
+            const v1 = String(item.v1 || '');
+            if (selectedLetters.size && !selectedLetters.has(v1.charAt(0).toUpperCase())) continue;
+            if (selectedCategories.size && !matchCategorySet(item.category || 'Daily & Action Verbs', null)) continue;
+            if (selectedVerbTypes.size) {
+              let vtOk = false;
+              if (selectedVerbTypes.has('Prefixed') && item.prefixed) vtOk = true;
+              if (selectedVerbTypes.has(item.type)) vtOk = true;
+              if (!vtOk) continue;
+            }
+            if (selectedVerbPatterns.size && !selectedVerbPatterns.has(item.pattern || '')) continue;
+            if (q && !(
+              v1.toLowerCase().includes(q) ||
+              String(item.v2 || '').toLowerCase().includes(q) ||
+              String(item.v3 || '').toLowerCase().includes(q) ||
+              String(item.v4 || '').toLowerCase().includes(q) ||
+              String(item.pronHi || '').toLowerCase().includes(q) ||
+              String(item.meaningHi || '').toLowerCase().includes(q) ||
+              String(item.roman || '').toLowerCase().includes(q) ||
+              String(item.category || '').toLowerCase().includes(q) ||
+              String(item.exampleEn || '').toLowerCase().includes(q)
+            )) continue;
+          } else if (activeTab === 'words') {
+            if (selectedLetters.size && !selectedLetters.has(item.letter)) continue;
+            if (selectedCategories.size && !matchCategorySet(item.category, item.topics)) continue;
+            if (selectedFlags.size && !matchFlagSet(item.flags)) continue;
+            if (selectedPos.size && !matchPosSet(item.pos)) continue;
+            if (q && !(
+              String(item.word || '').toLowerCase().includes(q) ||
+              String(item.meaningHi || '').toLowerCase().includes(q) ||
+              String(item.pronHi || '').toLowerCase().includes(q) ||
+              String(item.roman || '').toLowerCase().includes(q) ||
+              String(item.category || '').toLowerCase().includes(q) ||
+              String(item.pos || '').toLowerCase().includes(q) ||
+              (Array.isArray(item.topics) && item.topics.some((t) => String(t).toLowerCase().includes(q))) ||
+              (Array.isArray(item.flags) && item.flags.some((f) => String(f).toLowerCase().includes(q)))
+            )) continue;
+          } else if (activeTab === 'phrases') {
+            const en = String(item.en || '');
+            if (selectedLetters.size && !selectedLetters.has(en.charAt(0).toUpperCase())) continue;
+            if (selectedCategories.size && !matchCategorySet(item.category, null)) continue;
+            if (q && !(
+              en.toLowerCase().includes(q) ||
+              String(item.category || '').toLowerCase().includes(q) ||
+              String(item.pronHi || '').toLowerCase().includes(q) ||
+              String(item.meaningHi || item.hi || '').toLowerCase().includes(q) ||
+              String(item.roman || '').toLowerCase().includes(q)
+            )) continue;
+          } else if (activeTab === 'idioms') {
+            if (selectedLetters.size && !selectedLetters.has(item.letter)) continue;
+            if (selectedCategories.size && !matchCategorySet(item.category, null)) continue;
+            if (q && !(
+              String(item.en || '').toLowerCase().includes(q) ||
+              String(item.pronHi || '').toLowerCase().includes(q) ||
+              String(item.meaningHi || '').toLowerCase().includes(q) ||
+              String(item.roman || '').toLowerCase().includes(q) ||
+              String(item.exampleEn || '').toLowerCase().includes(q)
+            )) continue;
+          } else if (activeTab === 'antonyms') {
+            if (selectedLetters.size && !selectedLetters.has(item.letter)) continue;
+            if (selectedCategories.size && !matchCategorySet(item.category, null)) continue;
+            if (q && !(
+              String(item.word || '').toLowerCase().includes(q) ||
+              String(item.antWord || '').toLowerCase().includes(q) ||
+              String(item.meaningHi || '').toLowerCase().includes(q) ||
+              String(item.antMeaningHi || '').toLowerCase().includes(q) ||
+              String(item.pronHi || '').toLowerCase().includes(q) ||
+              String(item.antPronHi || '').toLowerCase().includes(q) ||
+              String(item.category || '').toLowerCase().includes(q)
+            )) continue;
+          } else if (activeTab === 'oneword') {
+            const ltr = String(item.word || '').charAt(0).toUpperCase();
+            if (selectedLetters.size && !selectedLetters.has(ltr)) continue;
+            if (selectedCategories.size && !matchCategorySet(item.cat, null)) continue;
+            if (q && !(
+              String(item.word || '').toLowerCase().includes(q) ||
+              String(item.phrase || '').toLowerCase().includes(q) ||
+              String(item.pronHi || '').toLowerCase().includes(q) ||
+              String(item.meaningHi || '').toLowerCase().includes(q) ||
+              String(item.cat || '').toLowerCase().includes(q)
+            )) continue;
+          } else {
+            if (selectedLetters.size && !selectedLetters.has(item.letter)) continue;
+            if (q && !(
+              String(item.word || '').toLowerCase().includes(q) ||
+              String(item.pronHi || '').toLowerCase().includes(q) ||
+              String(item.meaningHi || '').toLowerCase().includes(q) ||
+              String(item.roman || '').toLowerCase().includes(q) ||
+              (Array.isArray(item.synonyms) && item.synonyms.some((x) => String(x).toLowerCase().includes(q))) ||
+              (Array.isArray(item.antonyms) && item.antonyms.some((x) => String(x).toLowerCase().includes(q)))
+            )) continue;
+          }
+          out.push(item);
+        }
+      }
+
+      if (sortOrder === 'default') return out;
+
+      // Avoid mutating original vault arrays when sorting
+      const sortable = out === src ? src.slice() : out;
+      if (sortOrder === 'az') {
+        sortable.sort((a, b) => getPrimaryText(a, activeTab).localeCompare(getPrimaryText(b, activeTab)));
+      } else if (sortOrder === 'za') {
+        sortable.sort((a, b) => getPrimaryText(b, activeTab).localeCompare(getPrimaryText(a, activeTab)));
+      } else if (sortOrder === 'short') {
+        sortable.sort((a, b) => getPrimaryText(a, activeTab).length - getPrimaryText(b, activeTab).length);
+      } else if (sortOrder === 'long') {
+        sortable.sort((a, b) => getPrimaryText(b, activeTab).length - getPrimaryText(a, activeTab).length);
+      } else if (sortOrder === 'random') {
+        const hash = (idx) => {
+          let x = Math.imul(idx + 1, 2654435761) ^ Math.imul(randomSeed + 17, 1597334677);
+          x = Math.imul(x ^ (x >>> 15), 2246822507);
+          return (x >>> 0);
+        };
+        const keyed = sortable.map((item, i) => ({ item, k: hash(i) }));
+        keyed.sort((a, b) => a.k - b.k);
+        return keyed.map((x) => x.item);
+      }
+      return sortable;
+    }
+
+    function exportFilteredCsv(rows) {
+      const cap = Math.min(rows.length, 5000);
+      if (!cap) {
+        if (U.toast) U.toast('No matching items to export!', 'warn');
+        return;
+      }
+      const esc = (v) => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+      let header = [];
+      const lines = [];
       if (activeTab === 'verbs') {
-        return vault.verbs.filter((v) => {
-          if (selectedLetter !== 'ALL' && !v.v1.toUpperCase().startsWith(selectedLetter)) return false;
-          if (verbTypeFilter !== 'ALL' && v.type !== verbTypeFilter) return false;
-          return matchText([v.v1, v.v2, v.v3, v.v4, v.pronHi, v.meaningHi, v.roman, v.exampleEn]);
-        });
+        header = ['V1', 'V2', 'V3', 'V4', 'V5', 'Type', 'Pattern', 'Category', 'Pronunciation_Hi', 'Meaning_Hi'];
+        for (let i = 0; i < cap; i += 1) {
+          const v = rows[i];
+          lines.push([v.v1, v.v2, v.v3, v.v4, v.v5, v.type, v.pattern || '', v.category || '', v.pronHi, v.meaningHi].map(esc).join(','));
+        }
+      } else if (activeTab === 'phrases' || activeTab === 'idioms') {
+        header = ['English', 'Pronunciation_Hi', 'Meaning_Hi', 'Roman', 'Category'];
+        for (let i = 0; i < cap; i += 1) {
+          const p = rows[i];
+          lines.push([p.en, p.pronHi, p.meaningHi || p.hi || '', p.roman, p.category].map(esc).join(','));
+        }
+      } else if (activeTab === 'oneword') {
+        header = ['OneWord', 'Phrase', 'Pronunciation_Hi', 'Meaning_Hi', 'Category'];
+        for (let i = 0; i < cap; i += 1) {
+          const o = rows[i];
+          lines.push([o.word, o.phrase, o.pronHi, o.meaningHi, o.cat].map(esc).join(','));
+        }
+      } else if (activeTab === 'antonyms') {
+        header = ['Word', 'Meaning_Hi', 'Antonym', 'Antonym_Meaning_Hi', 'Category'];
+        for (let i = 0; i < cap; i += 1) {
+          const a = rows[i];
+          lines.push([a.word, a.meaningHi, a.antWord, a.antMeaningHi, a.category].map(esc).join(','));
+        }
+      } else {
+        header = ['Word', 'POS', 'Category', 'Flags', 'Pronunciation_Hi', 'Meaning_Hi', 'Roman'];
+        for (let i = 0; i < cap; i += 1) {
+          const w = rows[i];
+          lines.push([w.word, w.pos || '', w.category || '', (w.flags || w.synonyms || []).join(' | '), w.pronHi, w.meaningHi, w.roman].map(esc).join(','));
+        }
       }
-      if (activeTab === 'words') {
-        return vault.words.filter((w) => {
-          if (selectedLetter !== 'ALL' && w.letter !== selectedLetter) return false;
-          if (selectedCategory !== 'ALL' && w.category !== selectedCategory && !(w.topics && w.topics.includes(selectedCategory))) return false;
-          if (selectedFlag !== 'ALL' && !(Array.isArray(w.flags) && w.flags.includes(selectedFlag))) return false;
-          return matchText([w.word, w.pos, w.category].concat(w.topics || []).concat(w.flags || []).concat([w.pronHi, w.meaningHi, w.roman]));
-        });
+      const csvContent = '\uFEFF' + header.map(esc).join(',') + '\n' + lines.join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const filename = 'GrammarSimulator-' + activeTab + '-filtered-' + cap + '.csv';
+      try {
+        if (global.AndroidBridge && typeof global.AndroidBridge.saveBase64File === 'function') {
+          const rd = new FileReader();
+          rd.onload = () => {
+            const b64 = String(rd.result || '').split(',')[1] || '';
+            global.AndroidBridge.saveBase64File(filename, 'text/csv', b64);
+          };
+          rd.readAsDataURL(blob);
+          return;
+        }
+      } catch (_) {}
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      if (U.toast) U.toast('Exported ' + cap + ' entries to ' + filename + (rows.length > 5000 ? ' (first 5,000 capped)' : ''), 'success');
+    }
+
+    function getCategoryCountsForActiveTab() {
+      const counts = new Map();
+      const src = getSourceArray(activeTab);
+      for (let i = 0; i < src.length; i += 1) {
+        const x = src[i];
+        const cVal = x.category || x.cat || (activeTab === 'verbs' ? 'Daily & Action Verbs' : '');
+        if (cVal) counts.set(cVal, (counts.get(cVal) || 0) + 1);
+        if (Array.isArray(x.topics)) {
+          for (let j = 0; j < x.topics.length; j += 1) {
+            const tc = x.topics[j];
+            if (tc && tc !== cVal) counts.set(tc, (counts.get(tc) || 0) + 1);
+          }
+        }
       }
-      if (activeTab === 'phrases') {
-        return vault.phrases.filter((p) => {
-          if (selectedLetter !== 'ALL' && !p.en.toUpperCase().startsWith(selectedLetter)) return false;
-          if (selectedCategory !== 'ALL' && p.category !== selectedCategory) return false;
-          return matchText([p.en, p.category, p.pronHi, p.meaningHi, p.roman]);
-        });
-      }
-      if (activeTab === 'idioms') {
-        return vault.idioms.filter((idItem) => {
-          if (selectedLetter !== 'ALL' && idItem.letter !== selectedLetter) return false;
-          if (selectedCategory !== 'ALL' && idItem.category !== selectedCategory) return false;
-          return matchText([idItem.en, idItem.pronHi, idItem.meaningHi, idItem.roman, idItem.exampleEn]);
-        });
-      }
-      if (activeTab === 'antonyms') {
-        return (vault.antonyms || []).filter((a) => {
-          if (selectedLetter !== 'ALL' && a.letter !== selectedLetter) return false;
-          if (selectedCategory !== 'ALL' && a.category !== selectedCategory) return false;
-          return matchText([a.word, a.pronHi, a.meaningHi, a.antWord, a.antPronHi, a.antMeaningHi, a.category]);
-        });
-      }
-      if (activeTab === 'oneword') {
-        return oneWordList.filter((o) => {
-          const ltr = (o.word || '')[0] ? o.word[0].toUpperCase() : '';
-          if (selectedLetter !== 'ALL' && ltr !== selectedLetter) return false;
-          if (selectedCategory !== 'ALL' && o.cat !== selectedCategory) return false;
-          return matchText([o.word, o.phrase, o.pronHi, o.meaningHi, o.cat]);
-        });
-      }
-      return vault.synonyms.filter((s) => {
-        if (selectedLetter !== 'ALL' && s.letter !== selectedLetter) return false;
-        return matchText([s.word, s.pronHi, s.meaningHi, s.roman].concat(s.synonyms || []).concat(s.antonyms || []));
-      });
+      return counts;
+    }
+
+    function toggleSetValue(setObj, val) {
+      if (setObj.has(val)) setObj.delete(val);
+      else setObj.add(val);
+      currentPage = 1;
+      stopPlaylist();
     }
 
     function renderFilters() {
       filterArea.innerHTML = '';
 
-      const row1 = U.el('div', { class: 'vault-filter-row' });
+      // Top Control Row: Search + Multi-Select Picker Button + Sort + Saved Only
+      const row1 = U.el('div', { class: 'vault-filter-row vault-filter-row-enhanced' });
 
-      const searchWrap = U.el('div', { class: 'filter-group' });
+      const searchWrap = U.el('div', { class: 'filter-group', style: 'flex:1 1 240px; min-width:190px;' });
       searchWrap.appendChild(U.el('label', { for: 'vault-search-input', text: 'Search English, Devanagari, Hindi or Romanized' }));
       const searchIn = U.el('input', {
         type: 'search',
         id: 'vault-search-input',
         class: 'input-field',
-        placeholder: 'Search traveling, shopping, interview, programming, verb or हिंदी शब्द...',
+        placeholder: 'Search AI, agriculture, verb, idiom or हिंदी शब्द...',
         value: query
       });
       const handleSearchInput = U.debounce(() => {
         query = searchIn.value;
         currentPage = 1;
         stopPlaylist();
+        renderActiveChipsBar();
         renderTable();
       }, 150);
       searchIn.addEventListener('input', handleSearchInput);
       searchWrap.appendChild(searchIn);
       row1.appendChild(searchWrap);
 
-      if (activeTab === 'verbs') {
-        const typeWrap = U.el('div', { class: 'filter-group' });
-        typeWrap.appendChild(U.el('label', { for: 'vault-verb-type', text: 'Verb Type / क्रिया प्रकार' }));
-        const sel = U.el('select', { id: 'vault-verb-type', class: 'select-field' });
-        [['ALL', 'All Verbs (Regular + Irregular)'], ['Irregular', 'Irregular Verbs (अनियमित)'], ['Regular', 'Regular Verbs (नियमित)']].forEach(([val, lbl]) => {
-          const opt = U.el('option', { value: val, text: lbl });
-          if (val === verbTypeFilter) opt.selected = true;
-          sel.appendChild(opt);
-        });
-        sel.addEventListener('change', () => { verbTypeFilter = sel.value; currentPage = 1; stopPlaylist(); renderTable(); });
-        typeWrap.appendChild(sel);
-        row1.appendChild(typeWrap);
-      } else if (activeTab === 'words' || activeTab === 'phrases' || activeTab === 'idioms' || activeTab === 'antonyms' || activeTab === 'oneword') {
-        const catWrap = U.el('div', { class: 'filter-group' });
-        catWrap.appendChild(U.el('label', { for: 'vault-cat-select', text: 'Category / श्रेणी (Engineering, IT, Farming, People, etc.)' }));
-        const sel = U.el('select', { id: 'vault-cat-select', class: 'select-field' });
-        sel.appendChild(U.el('option', { value: 'ALL', text: 'All Categories / सभी श्रेणियाँ' }));
-        const catSet = new Set();
-        const srcList = activeTab === 'oneword' ? oneWordList : (vault[activeTab] || []);
-        srcList.forEach((x) => {
-          const cVal = x.category || x.cat;
-          if (cVal) catSet.add(cVal);
-          if (Array.isArray(x.topics)) x.topics.forEach((tc) => catSet.add(tc));
-        });
-        const cats = Array.from(catSet).sort();
-        cats.forEach((c) => {
-          const opt = U.el('option', { value: c, text: c });
-          if (c === selectedCategory) opt.selected = true;
-          sel.appendChild(opt);
-        });
-        sel.addEventListener('change', () => {
-          selectedCategory = sel.value;
-          currentPage = 1;
-          const tBar = filterArea.querySelector('#vault-topic-pills');
-          if (tBar) tBar.querySelectorAll('.az-pill').forEach((x) => x.classList.toggle('is-active', x.dataset.topic === selectedCategory));
-          stopPlaylist();
-          renderTable();
-        });
-        catWrap.appendChild(sel);
-        row1.appendChild(catWrap);
+      const sortWrap = U.el('div', { class: 'filter-group', style: 'flex:0 1 170px; min-width:140px;' });
+      sortWrap.appendChild(U.el('label', { for: 'vault-sort-select', text: 'Sort / क्रम' }));
+      const sortSel = U.el('select', { id: 'vault-sort-select', class: 'select-field' });
+      [
+        ['default', 'Default Order'],
+        ['az', 'A → Z'],
+        ['za', 'Z → A'],
+        ['short', 'Shortest First'],
+        ['long', 'Longest First'],
+        ['random', 'Random Shuffle']
+      ].forEach(([val, lbl]) => {
+        const opt = U.el('option', { value: val, text: lbl });
+        if (val === sortOrder) opt.selected = true;
+        sortSel.appendChild(opt);
+      });
+      sortSel.addEventListener('change', () => {
+        sortOrder = sortSel.value;
+        if (sortOrder === 'random') randomSeed += 1;
+        currentPage = 1;
+        stopPlaylist();
+        renderActiveChipsBar();
+        renderTable();
+      });
+      sortWrap.appendChild(sortSel);
+      row1.appendChild(sortWrap);
 
-        if (activeTab === 'words') {
-          const flagWrap = U.el('div', { class: 'filter-group' });
-          flagWrap.appendChild(U.el('label', { for: 'vault-flag-select', text: 'Word Flag / शब्द फ़्लैग (Regular, Irregular, Daily Use)' }));
-          const flagSel = U.el('select', { id: 'vault-flag-select', class: 'select-field' });
-          flagSel.appendChild(U.el('option', { value: 'ALL', text: 'All Flags / सभी फ़्लैग' }));
-          const flagOpts = (vault.wordFlags && vault.wordFlags.length)
-            ? vault.wordFlags
-            : ['Daily Use', 'Regular', 'Irregular', 'Silent Letter', 'Formal / Academic', 'Exam Essential', 'Countable', 'Uncountable', 'Word Family'];
-          flagOpts.forEach((fl) => {
-            const opt = U.el('option', { value: fl, text: fl });
-            if (fl === selectedFlag) opt.selected = true;
-            flagSel.appendChild(opt);
-          });
-          flagSel.addEventListener('change', () => {
-            selectedFlag = flagSel.value;
-            currentPage = 1;
-            const fBar = filterArea.querySelector('#vault-flag-pills');
-            if (fBar) fBar.querySelectorAll('.az-pill').forEach((x) => x.classList.toggle('is-active', x.dataset.flag === selectedFlag));
+      const quickToolsWrap = U.el('div', { class: 'vault-multi-tools-row' });
+
+      const multiBtn = U.el('button', {
+        type: 'button',
+        id: 'vault-multi-picker-btn',
+        class: 'btn btn-sm ' + (multiPickerOpen ? 'btn-primary' : 'btn-outline'),
+        'aria-expanded': String(multiPickerOpen),
+        text: '☑️ Multi-Select Filters' + (countActiveFilters() ? ' (' + countActiveFilters() + ')' : '')
+      });
+      multiBtn.addEventListener('click', () => {
+        multiPickerOpen = !multiPickerOpen;
+        renderFilters();
+      });
+      quickToolsWrap.appendChild(multiBtn);
+
+      const savedBtn = U.el('button', {
+        type: 'button',
+        id: 'vault-saved-only-btn',
+        class: 'btn btn-sm ' + (savedOnly ? 'btn-amber' : 'btn-outline'),
+        'aria-pressed': String(savedOnly),
+        text: savedOnly ? '★ Saved Only: ON' : '☆ Saved Only'
+      });
+      savedBtn.addEventListener('click', () => {
+        savedOnly = !savedOnly;
+        currentPage = 1;
+        stopPlaylist();
+        renderFilters();
+        renderTable();
+      });
+      quickToolsWrap.appendChild(savedBtn);
+
+      const shuffleBtn = U.el('button', {
+        type: 'button',
+        id: 'vault-shuffle-btn',
+        class: 'btn btn-sm btn-outline',
+        text: '🔀 Shuffle',
+        onClick: () => {
+          sortOrder = 'random';
+          randomSeed += 1;
+          currentPage = 1;
+          stopPlaylist();
+          renderFilters();
+          renderTable();
+        }
+      });
+      quickToolsWrap.appendChild(shuffleBtn);
+
+      const csvBtn = U.el('button', {
+        type: 'button',
+        id: 'vault-export-csv-btn',
+        class: 'btn btn-sm btn-outline',
+        text: '📥 Export CSV',
+        onClick: () => exportFilteredCsv(getFilteredItems())
+      });
+      quickToolsWrap.appendChild(csvBtn);
+
+      row1.appendChild(quickToolsWrap);
+      filterArea.appendChild(row1);
+
+      // Multi-Select Preset Combos Strip (Words / Phrases / Verbs)
+      if (activeTab === 'words' || activeTab === 'phrases' || activeTab === 'verbs') {
+        const presetBar = U.el('div', { class: 'az-pill-scroll vault-presets-bar', id: 'vault-presets-bar', role: 'group', 'aria-label': 'Smart multi-filter presets' });
+        presetBar.appendChild(U.el('span', { class: 'vault-preset-lbl', text: '⚡ Combos:' }));
+        const presets = [
+          {
+            id: 'exam-news', label: '🎯 Exam + Editorial',
+            apply: () => {
+              clearAllFilters(true);
+              if (activeTab === 'words') {
+                selectedFlags.add('Exam Essential');
+                selectedFlags.add('Newspaper & Editorial');
+                flagMatchMode = 'OR';
+              } else {
+                selectedCategories.add('IELTS / GRE / SSC Exam Core');
+                selectedCategories.add('Academic & Exams');
+              }
+            }
+          },
+          {
+            id: 'tech-ai-eng', label: '💻 Tech · AI · Eng',
+            apply: () => {
+              clearAllFilters(true);
+              ['AI, Data & Cybersecurity', 'Computer Science & AI', 'Civil Engineering', 'Electronics & Embedded', 'Robotics & Automation', 'IT & Corporate Sector'].forEach((c) => selectedCategories.add(c));
+              categoryMatchMode = 'OR';
+            }
+          },
+          {
+            id: 'daily-talk', label: '🗣️ Daily Speaking',
+            apply: () => {
+              clearAllFilters(true);
+              ['Daily Life & Home', 'Daily Talking & Conversation', 'Greetings & Courtesy', 'Shopping & Market', 'Food & Kitchen'].forEach((c) => selectedCategories.add(c));
+              categoryMatchMode = 'OR';
+            }
+          },
+          {
+            id: 'silent-irreg', label: '🤫 Silent + Irregular',
+            apply: () => {
+              clearAllFilters(true);
+              if (activeTab === 'verbs') {
+                selectedVerbTypes.add('Irregular');
+                selectedVerbTypes.add('Prefixed');
+              } else {
+                selectedFlags.add('Silent Letter');
+                selectedFlags.add('Irregular');
+                flagMatchMode = 'AND';
+              }
+            }
+          },
+          {
+            id: 'farming-rural', label: '🌾 Farming & Spices',
+            apply: () => {
+              clearAllFilters(true);
+              ['Agriculture & Farming', 'Agriculture & Rural Life', 'Spices, Pulses & Grains', 'Green Energy & Sustainability'].forEach((c) => selectedCategories.add(c));
+              categoryMatchMode = 'OR';
+            }
+          },
+          {
+            id: 'ncert-all', label: '🎓 NCERT 1–12 All',
+            apply: () => {
+              clearAllFilters(true);
+              ['NCERT Class 1–5 (Primary)', 'NCERT Class 6–8 (Middle)', 'NCERT Class 9–10 (Secondary)', 'NCERT Class 11–12 (Senior Secondary)', 'NCERT Full Forms & Acronyms'].forEach((c) => selectedCategories.add(c));
+              categoryMatchMode = 'OR';
+            }
+          }
+        ];
+        presets.forEach((pr) => {
+          const pb = U.el('button', { type: 'button', class: 'az-pill vault-preset-pill', 'data-preset': pr.id, text: pr.label });
+          pb.addEventListener('click', () => {
+            pr.apply();
             stopPlaylist();
+            renderFilters();
             renderTable();
           });
-          flagWrap.appendChild(flagSel);
-          row1.appendChild(flagWrap);
+          presetBar.appendChild(pb);
+        });
+        filterArea.appendChild(presetBar);
+      }
+
+      // Active Filter Chips Bar (removable individually!)
+      const activeChipsWrap = U.el('div', { class: 'vault-active-chips', id: 'vault-active-chips' });
+      function renderActiveChipsBar() {
+        activeChipsWrap.innerHTML = '';
+        const chips = [];
+        selectedLetters.forEach((ltr) => chips.push({ lbl: 'Letter: ' + ltr, rm: () => selectedLetters.delete(ltr) }));
+        selectedCategories.forEach((cat) => chips.push({ lbl: 'Cat: ' + cat, rm: () => selectedCategories.delete(cat) }));
+        selectedFlags.forEach((fl) => chips.push({ lbl: 'Flag: ' + fl, rm: () => selectedFlags.delete(fl) }));
+        selectedPos.forEach((ps) => chips.push({ lbl: 'POS: ' + ps, rm: () => selectedPos.delete(ps) }));
+        selectedVerbTypes.forEach((vt) => chips.push({ lbl: 'Type: ' + vt, rm: () => selectedVerbTypes.delete(vt) }));
+        selectedVerbPatterns.forEach((vp) => chips.push({ lbl: 'Pattern: ' + vp, rm: () => selectedVerbPatterns.delete(vp) }));
+        if (savedOnly) chips.push({ lbl: '★ Saved Only', rm: () => { savedOnly = false; } });
+        if (sortOrder !== 'default') chips.push({ lbl: 'Sort: ' + sortOrder.toUpperCase(), rm: () => { sortOrder = 'default'; } });
+        if (query.trim()) chips.push({ lbl: 'Search: "' + query.trim() + '"', rm: () => { query = ''; } });
+
+        if (!chips.length) {
+          activeChipsWrap.hidden = true;
+          return;
         }
+        activeChipsWrap.hidden = false;
+        if (selectedCategories.size > 1) {
+          activeChipsWrap.appendChild(U.el('button', {
+            type: 'button',
+            class: 'badge badge-primary vault-mode-toggle-chip',
+            title: 'Toggle OR / AND category match mode',
+            text: 'Cat Mode: ' + categoryMatchMode + ' ⇄',
+            onClick: () => {
+              categoryMatchMode = categoryMatchMode === 'OR' ? 'AND' : 'OR';
+              currentPage = 1;
+              renderActiveChipsBar();
+              renderTable();
+            }
+          }));
+        }
+        if (selectedFlags.size > 1) {
+          activeChipsWrap.appendChild(U.el('button', {
+            type: 'button',
+            class: 'badge badge-success vault-mode-toggle-chip',
+            title: 'Toggle OR / AND flag match mode',
+            text: 'Flag Mode: ' + flagMatchMode + ' ⇄',
+            onClick: () => {
+              flagMatchMode = flagMatchMode === 'OR' ? 'AND' : 'OR';
+              currentPage = 1;
+              renderActiveChipsBar();
+              renderTable();
+            }
+          }));
+        }
+        chips.forEach((ch) => {
+          const b = U.el('button', {
+            type: 'button',
+            class: 'vault-filter-chip',
+            text: ch.lbl + ' ×'
+          });
+          b.addEventListener('click', () => {
+            ch.rm();
+            currentPage = 1;
+            stopPlaylist();
+            renderFilters();
+            renderTable();
+          });
+          activeChipsWrap.appendChild(b);
+        });
+        activeChipsWrap.appendChild(U.el('button', {
+          type: 'button',
+          class: 'btn btn-sm btn-outline vault-clear-all-chip',
+          text: 'Clear All',
+          onClick: () => {
+            clearAllFilters(true);
+            stopPlaylist();
+            renderFilters();
+            renderTable();
+          }
+        }));
+      }
+      renderActiveChipsBar();
+      filterArea.appendChild(activeChipsWrap);
+
+      // Expandable Multi-Select Category / Flags / POS / Verb Pattern Picker Drawer
+      if (multiPickerOpen) {
+        const drawer = U.el('div', { class: 'vault-multi-drawer', id: 'vault-multi-picker' });
+        const dHead = U.el('div', { class: 'vault-multi-drawer-head' });
+        dHead.appendChild(U.el('strong', { text: '☑️ Multi-Select Categories, Flags, POS & Patterns (Select multiple at once)' }));
+        const dActions = U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:6px; align-items:center;' });
+        if (activeTab === 'words' || activeTab === 'phrases' || activeTab === 'verbs') {
+          dActions.appendChild(U.el('button', {
+            type: 'button',
+            id: 'vault-cat-mode-btn',
+            class: 'btn btn-sm ' + (categoryMatchMode === 'AND' ? 'btn-amber' : 'btn-outline'),
+            text: 'Match: ' + (categoryMatchMode === 'OR' ? 'Any Selected (OR)' : 'All Selected (AND)'),
+            onClick: () => {
+              categoryMatchMode = categoryMatchMode === 'OR' ? 'AND' : 'OR';
+              currentPage = 1;
+              renderFilters();
+              renderTable();
+            }
+          }));
+        }
+        dActions.appendChild(U.el('button', {
+          type: 'button',
+          class: 'btn btn-sm btn-outline',
+          text: 'Close ✕',
+          onClick: () => {
+            multiPickerOpen = false;
+            renderFilters();
+          }
+        }));
+        dHead.appendChild(dActions);
+        drawer.appendChild(dHead);
+
+        // Verbs: Multi-Select Verb Types & Patterns
+        if (activeTab === 'verbs') {
+          const vtRow = U.el('div', { class: 'vault-multi-subrow' });
+          vtRow.appendChild(U.el('span', { class: 'vault-multi-sublabel', text: 'Verb Types:' }));
+          ['Regular', 'Irregular', 'Prefixed'].forEach((vt) => {
+            const on = selectedVerbTypes.has(vt);
+            const btn = U.el('button', {
+              type: 'button',
+              class: 'az-pill' + (on ? ' is-active' : ''),
+              'data-vtype': vt,
+              text: (on ? '✓ ' : '') + vt
+            });
+            btn.addEventListener('click', () => {
+              toggleSetValue(selectedVerbTypes, vt);
+              renderFilters();
+              renderTable();
+            });
+            vtRow.appendChild(btn);
+          });
+          drawer.appendChild(vtRow);
+
+          const vpRow = U.el('div', { class: 'vault-multi-subrow' });
+          vpRow.appendChild(U.el('span', { class: 'vault-multi-sublabel', text: 'Verb Patterns:' }));
+          ['AAA (Same)', 'ABB Pattern', 'ABA Pattern', 'ABC Pattern'].forEach((vp) => {
+            const on = selectedVerbPatterns.has(vp);
+            const btn = U.el('button', {
+              type: 'button',
+              class: 'az-pill' + (on ? ' is-active' : ''),
+              'data-vpattern': vp,
+              text: (on ? '✓ ' : '') + vp
+            });
+            btn.addEventListener('click', () => {
+              toggleSetValue(selectedVerbPatterns, vp);
+              renderFilters();
+              renderTable();
+            });
+            vpRow.appendChild(btn);
+          });
+          drawer.appendChild(vpRow);
+        }
+
+        // Words: Multi-Select Flags & POS
+        if (activeTab === 'words') {
+          const flRow = U.el('div', { class: 'vault-multi-subrow' });
+          flRow.appendChild(U.el('span', { class: 'vault-multi-sublabel', text: 'Word Flags (' + flagMatchMode + '):' }));
+          const allFlags = (vault.wordFlags && vault.wordFlags.length) ? vault.wordFlags : ['Daily Use', 'Regular', 'Irregular', 'Silent Letter', 'Formal / Academic', 'Exam Essential', 'Countable', 'Uncountable', 'Word Family', 'Oxford 3000', 'Newspaper & Editorial', 'Modern 2020s', 'Prefixed Form'];
+          allFlags.forEach((fl) => {
+            const on = selectedFlags.has(fl);
+            const btn = U.el('button', {
+              type: 'button',
+              class: 'az-pill' + (on ? ' is-active' : ''),
+              text: (on ? '✓ ' : '') + fl
+            });
+            btn.addEventListener('click', () => {
+              toggleSetValue(selectedFlags, fl);
+              renderFilters();
+              renderTable();
+            });
+            flRow.appendChild(btn);
+          });
+          drawer.appendChild(flRow);
+
+          const posRow = U.el('div', { class: 'vault-multi-subrow' });
+          posRow.appendChild(U.el('span', { class: 'vault-multi-sublabel', text: 'Part of Speech (POS):' }));
+          ['Noun', 'Verb', 'Adjective', 'Adverb', 'Collocation', 'Gerund', 'Plural', 'Acronym'].forEach((ps) => {
+            const on = selectedPos.has(ps);
+            const btn = U.el('button', {
+              type: 'button',
+              class: 'az-pill' + (on ? ' is-active' : ''),
+              'data-pos': ps,
+              text: (on ? '✓ ' : '') + ps
+            });
+            btn.addEventListener('click', () => {
+              toggleSetValue(selectedPos, ps);
+              renderFilters();
+              renderTable();
+            });
+            posRow.appendChild(btn);
+          });
+          drawer.appendChild(posRow);
+        }
+
+        // Multi-Select Categories Checklist with Search & Item Counts
+        if (activeTab !== 'synonyms') {
+          const catCounts = getCategoryCountsForActiveTab();
+          const allCats = Array.from(catCounts.keys()).sort();
+          const pickerTop = U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px;' });
+          const pSearch = U.el('input', {
+            type: 'search',
+            id: 'vault-cat-picker-search',
+            class: 'input-field',
+            style: 'flex:1 1 200px; min-width:160px; padding:6px 10px;',
+            placeholder: 'Filter ' + allCats.length + ' categories (e.g., AI, Civil, NCERT)...',
+            value: pickerSearchQuery
+          });
+          const selVisBtn = U.el('button', { type: 'button', class: 'btn btn-sm btn-outline', text: 'Select Visible' });
+          const clrCatBtn = U.el('button', { type: 'button', class: 'btn btn-sm btn-outline', text: 'Clear Cats (' + selectedCategories.size + ')' });
+          pickerTop.appendChild(pSearch);
+          pickerTop.appendChild(selVisBtn);
+          pickerTop.appendChild(clrCatBtn);
+          drawer.appendChild(pickerTop);
+
+          const checkGrid = U.el('div', { class: 'vault-cat-check-grid', id: 'vault-cat-check-grid' });
+          const drawCatChecks = () => {
+            checkGrid.innerHTML = '';
+            const pq = pickerSearchQuery.trim().toLowerCase();
+            const vis = pq ? allCats.filter((c) => c.toLowerCase().includes(pq)) : allCats;
+            vis.forEach((c) => {
+              const lbl = U.el('label', { class: 'vault-cat-check-item' + (selectedCategories.has(c) ? ' is-checked' : '') });
+              const cb = U.el('input', { type: 'checkbox', value: c });
+              cb.checked = selectedCategories.has(c);
+              cb.addEventListener('change', () => {
+                if (cb.checked) selectedCategories.add(c);
+                else selectedCategories.delete(c);
+                lbl.classList.toggle('is-checked', cb.checked);
+                clrCatBtn.textContent = 'Clear Cats (' + selectedCategories.size + ')';
+                currentPage = 1;
+                stopPlaylist();
+                renderActiveChipsBar();
+                renderTable();
+              });
+              lbl.appendChild(cb);
+              lbl.appendChild(U.el('span', { class: 'vault-cat-name', text: c }));
+              lbl.appendChild(U.el('span', { class: 'vault-cat-cnt', text: String(catCounts.get(c) || 0) }));
+              checkGrid.appendChild(lbl);
+            });
+            return vis;
+          };
+          let lastVisible = drawCatChecks();
+          pSearch.addEventListener('input', () => {
+            pickerSearchQuery = pSearch.value;
+            lastVisible = drawCatChecks();
+          });
+          selVisBtn.addEventListener('click', () => {
+            lastVisible.slice(0, 30).forEach((c) => selectedCategories.add(c));
+            currentPage = 1;
+            stopPlaylist();
+            drawCatChecks();
+            clrCatBtn.textContent = 'Clear Cats (' + selectedCategories.size + ')';
+            renderActiveChipsBar();
+            renderTable();
+          });
+          clrCatBtn.addEventListener('click', () => {
+            selectedCategories.clear();
+            currentPage = 1;
+            stopPlaylist();
+            drawCatChecks();
+            clrCatBtn.textContent = 'Clear Cats (0)';
+            renderActiveChipsBar();
+            renderTable();
+          });
+          drawer.appendChild(checkGrid);
+        }
+
+        filterArea.appendChild(drawer);
       }
 
       // Sequential Playlist Bar
@@ -709,24 +1349,31 @@
       audioGroup.appendChild(btnSpeed);
       audioGroup.appendChild(btnLoop);
       audioGroup.appendChild(statusBadge);
-
-      filterArea.appendChild(row1);
       filterArea.appendChild(audioGroup);
 
-      // A-Z Alphabet Pill Strip
-      const azBar = U.el('div', { class: 'az-pill-bar', role: 'group', 'aria-label': 'Filter alphabetically A to Z' });
+      // Multi-Select A-Z Alphabet Pill Strip (click multiple letters!)
+      const azBar = U.el('div', { class: 'az-pill-bar', role: 'group', 'aria-label': 'Filter alphabetically A to Z (multi-select)' });
+      const syncAzPills = () => {
+        azBar.querySelectorAll('.az-pill').forEach((x) => {
+          const code = x.dataset.letter;
+          x.classList.toggle('is-active', code === 'ALL' ? selectedLetters.size === 0 : selectedLetters.has(code));
+        });
+      };
       const makeAzBtn = (code, label) => {
+        const isAct = code === 'ALL' ? selectedLetters.size === 0 : selectedLetters.has(code);
         const b = U.el('button', {
           type: 'button',
-          class: 'az-pill' + (selectedLetter === code ? ' is-active' : ''),
+          class: 'az-pill' + (isAct ? ' is-active' : ''),
           'data-letter': code,
           text: label
         });
         b.addEventListener('click', () => {
-          selectedLetter = code;
+          if (code === 'ALL') selectedLetters.clear();
+          else toggleSetValue(selectedLetters, code);
           currentPage = 1;
-          azBar.querySelectorAll('.az-pill').forEach((x) => x.classList.toggle('is-active', x.dataset.letter === code));
+          syncAzPills();
           stopPlaylist();
+          renderActiveChipsBar();
           renderTable();
         });
         return b;
@@ -735,95 +1382,101 @@
       ALPHABET.forEach((ltr) => azBar.appendChild(makeAzBtn(ltr, ltr)));
       filterArea.appendChild(azBar);
 
-      // Situational Quick-Topic Pills (Single-row horizontal strip + Show All drawer toggle)
-      if (activeTab === 'words' || activeTab === 'phrases') {
+      // Quick Multi-Select Topic Pills (tap multiple topics at once!)
+      if (activeTab === 'words' || activeTab === 'phrases' || activeTab === 'verbs') {
         const quickTopics = [
           ['ALL', 'All Topics'],
+          ['AI, Data & Cybersecurity', 'AI & Cyber'],
+          ['FinTech, Crypto & Digital Economy', 'FinTech'],
+          ['Green Energy & Sustainability', 'Green Energy'],
+          ['Space, Aviation & Drones', 'Space & Drones'],
+          ['Mental Wellness & Healthcare', 'Wellness & Health'],
+          ['Remote Work & Productivity', 'Remote Work'],
+          ['Digital Media & Creator Economy', 'Creator Media'],
+          ['Indian Heritage & Culture', 'Indian Heritage'],
+          ['Civic Rights & Governance', 'Civic & Law'],
+          ['IELTS / GRE / SSC Exam Core', 'IELTS/SSC Core'],
           ['NCERT Class 1–5 (Primary)', 'NCERT 1–5'],
           ['NCERT Class 6–8 (Middle)', 'NCERT 6–8'],
           ['NCERT Class 9–10 (Secondary)', 'NCERT 9–10'],
           ['NCERT Class 11–12 (Senior Secondary)', 'NCERT 11–12'],
           ['NCERT Full Forms & Acronyms', 'NCERT Full Forms'],
-          ['Civil Engineering', 'Civil Engineering'],
+          ['Civil Engineering', 'Civil Eng.'],
           ['Mechanical Engineering', 'Mechanical Eng.'],
           ['Electrical & Power Engineering', 'Electrical Eng.'],
-          ['Electronics & Embedded', 'Electronics & Embedded'],
+          ['Electronics & Embedded', 'Electronics'],
           ['Computer Science & AI', 'CS & AI'],
-          ['Robotics & Automation', 'Robotics & Automation'],
-          ['Chemical & Aerospace Engineering', 'Chem & Aerospace'],
+          ['Robotics & Automation', 'Robotics'],
           ['IT & Corporate Sector', 'IT & Corporate'],
-          ['Agriculture & Farming', 'Agriculture & Farming'],
-          activeTab === 'words' ? ['Helping & Modal Verbs', 'Helping & Modal Verbs'] : ['Helping Verbs in Daily Talk', 'Helping Verbs in Talk'],
-          ['Spices, Pulses & Grains', 'Spices, Daal & Grains'],
-          ['Silent Letters & Words', 'Silent Letters & Words'],
+          ['Agriculture & Farming', 'Agriculture'],
+          activeTab === 'words' ? ['Helping & Modal Verbs', 'Helping & Modals'] : ['Helping Verbs in Daily Talk', 'Helping Verbs'],
+          ['Spices, Pulses & Grains', 'Spices & Grains'],
+          ['Silent Letters & Words', 'Silent Letters'],
           ['Traveling & Tourism', 'Traveling'],
           ['Shopping & Market', 'Shopping'],
           ['Daily Talking & Conversation', 'Daily Talking'],
           ['Job Interview & Career', 'Interview'],
           ['Programming & Software', 'Programming'],
-          ['Self Introduction & Bio', 'Introduction'],
-          ['Letter & Application Writing', 'Letter Writing'],
-          ['Essay & Paragraph Writing', 'Essay & Paragraph'],
           ['Office, Email & Phone', 'Office & Email'],
-          ['Restaurant, Bank & Hospital', 'Restaurant · Bank · Health'],
-          ['Police, Emergency & Safety', 'Police & Safety'],
           ['Banking, Tax & Finance', 'Banking & Tax'],
-          ['Agriculture & Rural Life', 'Agriculture'],
-          ['Science, Physics & Space', 'Science & Space'],
-          ['Festivals, Culture & Traditions', 'Festivals & Culture'],
-          ['Social Media & Cyber Safety', 'Cyber & Social Media'],
-          ['Hotel, Dining & Hospitality', 'Hotel & Dining'],
-          ['Driving, Traffic & Road Rules', 'Traffic & Driving'],
           ['Sports, Fitness & Yoga', 'Sports & Yoga'],
-          ['Mathematics & Economics', 'Math & Economics'],
-          ['Real Estate, Renting & Housing', 'Real Estate & Rent'],
-          ['Environment, Climate & Recycling', 'Environment & Climate'],
-          ['Psychology, Habits & Self-Growth', 'Psychology & Habits'],
-          ['Journalism, News & Public Speaking', 'Journalism & Speaking'],
-          ['History, Civics & Constitution', 'History & Civics'],
-          ['Photography, Video & Design', 'Photo & Design'],
-          ['Home Repairs, Tailoring & Crafts', 'Repairs & Tailoring'],
-          ['Parenting, Childcare & Elder Care', 'Parenting & Elders'],
-          ['Business, Startups & Marketing', 'Business & Startups'],
-          ['Books, Theatre & Fine Arts', 'Books & Fine Arts']
+          ['Business, Startups & Marketing', 'Business & Startups']
         ];
 
         const barHead = U.el('div', { class: 'topic-bar-header' });
-        barHead.appendChild(U.el('span', { style: 'font-size:0.78rem; font-weight:700; color:var(--text-secondary);', text: 'Real-Life Topics / जीवन-स्थितियाँ:' }));
+        barHead.appendChild(U.el('span', { style: 'font-size:0.78rem; font-weight:700; color:var(--text-secondary);', text: 'Topics (tap multiple / एक साथ कई चुनें):' }));
+        const barRight = U.el('div', { style: 'display:flex; gap:6px; flex-wrap:wrap;' });
+        barRight.appendChild(U.el('button', {
+          type: 'button',
+          class: 'btn btn-sm btn-outline',
+          text: 'All ' + vault.categories.length + ' Cats ▾',
+          onClick: () => {
+            multiPickerOpen = true;
+            renderFilters();
+          }
+        }));
         const expBtn = U.el('button', {
           type: 'button',
           class: 'btn btn-sm btn-outline',
           id: 'vault-topics-toggle',
-          text: topicsExpanded ? 'Compact Row ▴' : 'All Topics (' + (quickTopics.length - 1) + ') ▾'
+          text: topicsExpanded ? 'Compact Row ▴' : 'Expand Row ▾'
         });
-        barHead.appendChild(expBtn);
+        barRight.appendChild(expBtn);
+        barHead.appendChild(barRight);
         filterArea.appendChild(barHead);
 
         const topicBar = U.el('div', {
           class: 'az-pill-scroll' + (topicsExpanded ? ' is-expanded' : ''),
           id: 'vault-topic-pills',
           role: 'group',
-          'aria-label': 'Real-life situational topics'
+          'aria-label': 'Real-life situational topics (multi-select)'
         });
         expBtn.addEventListener('click', () => {
           topicsExpanded = !topicsExpanded;
           topicBar.classList.toggle('is-expanded', topicsExpanded);
-          expBtn.textContent = topicsExpanded ? 'Compact Row ▴' : 'All Topics (' + (quickTopics.length - 1) + ') ▾';
+          expBtn.textContent = topicsExpanded ? 'Compact Row ▴' : 'Expand Row ▾';
         });
+        const syncTopicPills = () => {
+          topicBar.querySelectorAll('.az-pill').forEach((x) => {
+            const k = x.dataset.topic;
+            x.classList.toggle('is-active', k === 'ALL' ? selectedCategories.size === 0 : selectedCategories.has(k));
+          });
+        };
         quickTopics.forEach(([catKey, catLabel]) => {
+          const isAct = catKey === 'ALL' ? selectedCategories.size === 0 : selectedCategories.has(catKey);
           const pill = U.el('button', {
             type: 'button',
-            class: 'az-pill' + (selectedCategory === catKey ? ' is-active' : ''),
+            class: 'az-pill' + (isAct ? ' is-active' : ''),
             'data-topic': catKey,
             text: catLabel
           });
           pill.addEventListener('click', () => {
-            selectedCategory = catKey;
+            if (catKey === 'ALL') selectedCategories.clear();
+            else toggleSetValue(selectedCategories, catKey);
             currentPage = 1;
-            const catSel = filterArea.querySelector('#vault-cat-select');
-            if (catSel) catSel.value = catKey;
-            topicBar.querySelectorAll('.az-pill').forEach((x) => x.classList.toggle('is-active', x.dataset.topic === catKey));
+            syncTopicPills();
             stopPlaylist();
+            renderActiveChipsBar();
             renderTable();
           });
           topicBar.appendChild(pill);
@@ -836,23 +1489,30 @@
             id: 'vault-flag-pills',
             style: 'margin-top:8px;',
             role: 'group',
-            'aria-label': 'Filter words by usage and grammar flag'
+            'aria-label': 'Filter words by multiple usage flags'
           });
-          const quickFlags = ['ALL', 'Daily Use', 'Regular', 'Irregular', 'Silent Letter', 'Formal / Academic', 'Exam Essential', 'Countable', 'Uncountable', 'Word Family'];
+          const quickFlags = ['ALL', 'Modern 2020s', 'Daily Use', 'Regular', 'Irregular', 'Silent Letter', 'Formal / Academic', 'Exam Essential', 'Prefixed Form', 'Countable', 'Uncountable', 'Word Family'];
+          const syncFlagPills = () => {
+            flagBar.querySelectorAll('.az-pill').forEach((x) => {
+              const fl = x.dataset.flag;
+              x.classList.toggle('is-active', fl === 'ALL' ? selectedFlags.size === 0 : selectedFlags.has(fl));
+            });
+          };
           quickFlags.forEach((fl) => {
+            const isAct = fl === 'ALL' ? selectedFlags.size === 0 : selectedFlags.has(fl);
             const fBtn = U.el('button', {
               type: 'button',
-              class: 'az-pill' + (selectedFlag === fl ? ' is-active' : ''),
+              class: 'az-pill' + (isAct ? ' is-active' : ''),
               'data-flag': fl,
               text: fl === 'ALL' ? 'All Flags' : fl
             });
             fBtn.addEventListener('click', () => {
-              selectedFlag = fl;
+              if (fl === 'ALL') selectedFlags.clear();
+              else toggleSetValue(selectedFlags, fl);
               currentPage = 1;
-              const fSel = filterArea.querySelector('#vault-flag-select');
-              if (fSel) fSel.value = fl;
-              flagBar.querySelectorAll('.az-pill').forEach((x) => x.classList.toggle('is-active', x.dataset.flag === fl));
+              syncFlagPills();
               stopPlaylist();
+              renderActiveChipsBar();
               renderTable();
             });
             flagBar.appendChild(fBtn);
@@ -872,11 +1532,20 @@
       playlistItems = [];
       listArea.innerHTML = '';
 
-      const summary = U.el('div', { style: 'display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;' });
-      summary.appendChild(U.el('h2', {
-        style: 'margin:0; font-size:1.12rem;',
-        text: 'Showing ' + (allRows.length ? (startIdx + 1) + '–' + (startIdx + rows.length) : 0) + ' of ' + allRows.length + ' matching items'
+      const totalSrcLen = getSourceArray(activeTab).length || 1;
+      const pctMatch = ((allRows.length / totalSrcLen) * 100).toFixed(allRows.length && (allRows.length / totalSrcLen) < 0.01 ? 2 : 1);
+      const summary = U.el('div', { style: 'display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;' });
+      const sumLeft = U.el('div');
+      sumLeft.appendChild(U.el('h2', {
+        style: 'margin:0; font-size:1.1rem;',
+        text: 'Showing ' + (allRows.length ? (startIdx + 1) + '–' + (startIdx + rows.length) : 0) + ' of ' + allRows.length.toLocaleString() + ' matching items'
       }));
+      sumLeft.appendChild(U.el('div', {
+        id: 'vault-analytics-strip',
+        class: 'vault-analytics-strip',
+        text: pctMatch + '% of ' + totalSrcLen.toLocaleString() + ' in this tab · Active Filters: ' + countActiveFilters() + (selectedCategories.size > 1 ? ' · Cat Mode: ' + categoryMatchMode : '')
+      }));
+      summary.appendChild(sumLeft);
       const summaryRight = U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px; align-items:center;' });
       summaryRight.appendChild(U.el('button', {
         type: 'button',
@@ -889,18 +1558,13 @@
           renderTable();
         }
       }));
-      if (selectedLetter !== 'ALL' || selectedCategory !== 'ALL' || selectedFlag !== 'ALL' || query || verbTypeFilter !== 'ALL') {
+      if (countActiveFilters() > 0) {
         summaryRight.appendChild(U.el('button', {
           type: 'button',
           class: 'btn btn-sm btn-outline',
           text: 'Reset Filters / सभी दिखाएँ',
           onClick: () => {
-            selectedLetter = 'ALL';
-            selectedCategory = 'ALL';
-            selectedFlag = 'ALL';
-            verbTypeFilter = 'ALL';
-            query = '';
-            currentPage = 1;
+            clearAllFilters(true);
             stopPlaylist();
             renderFilters();
             renderTable();
@@ -1046,8 +1710,9 @@
           if (item.pronHi) {
             card.appendChild(U.el('div', { lang: 'hi', style: 'font-size:0.84rem; color:var(--text-secondary); margin-top:4px;', text: 'उच्चारण: ' + item.pronHi }));
           }
-          if (item.meaningHi) {
-            card.appendChild(U.el('div', { lang: 'hi', style: 'font-weight:700; font-size:0.96rem; margin-top:2px;', text: item.meaningHi }));
+          const cardMeaning = item.meaningHi || item.hi || '';
+          if (cardMeaning) {
+            card.appendChild(U.el('div', { lang: 'hi', style: 'font-weight:700; font-size:0.96rem; margin-top:2px;', text: cardMeaning }));
           }
           if (activeTab === 'antonyms' && item.antMeaningHi) {
             card.appendChild(U.el('div', { lang: 'hi', style: 'font-size:0.82rem; font-weight:700; color:var(--tertiary); margin-bottom:6px;', text: 'विलोम (' + item.antWord + '): ' + item.antMeaningHi }));
@@ -1203,20 +1868,21 @@
           tr.appendChild(tdAud);
           playlistItems.push({ enText: item.word, hiText: item.meaningHi, rowEl: tr });
         } else if (activeTab === 'phrases') {
+          const pMeaning = item.meaningHi || item.hi || '';
           const tdP = U.el('td');
           tdP.appendChild(U.el('strong', { text: item.en }));
           tdP.appendChild(U.el('div', { style: 'font-size:0.75rem; color:var(--text-muted); margin-top:2px;', text: item.category }));
           tr.appendChild(tdP);
           tr.appendChild(U.el('td', { lang: 'hi', text: item.pronHi }));
-          tr.appendChild(U.el('td', { lang: 'hi', style: 'font-weight:700;', text: item.meaningHi }));
+          tr.appendChild(U.el('td', { lang: 'hi', style: 'font-weight:700;', text: pMeaning }));
           tr.appendChild(U.el('td', { text: item.roman }));
           const tdAud = U.el('td');
           const actRow = U.el('div', { style: 'display:flex; flex-wrap:wrap; align-items:center; gap:6px;' });
-          actRow.appendChild(U.createBilingualAudioCell(item.en, item.meaningHi));
+          actRow.appendChild(U.createBilingualAudioCell(item.en, pMeaning));
           actRow.appendChild(U.createBookmarkBtn(buildBookmarkForItem(item)));
           tdAud.appendChild(actRow);
           tr.appendChild(tdAud);
-          playlistItems.push({ enText: item.en, hiText: item.meaningHi, rowEl: tr });
+          playlistItems.push({ enText: item.en, hiText: pMeaning, rowEl: tr });
         } else if (activeTab === 'idioms') {
           const tdI = U.el('td');
           tdI.appendChild(U.el('strong', { text: item.en }));
@@ -3290,11 +3956,11 @@
       const metaSubjects = ['ALL', 'English', 'Mathematics', 'EVS', 'Science', 'Physics', 'Chemistry', 'Biology'];
       const metaTypes = ['ALL', 'Vocabulary', 'Concept / Formula', 'Full Form', 'Chapter Key Term'];
 
-      let nClass = 'ALL';
+      let nClasses = new Set();
       let nStageBand = 'ALL'; // 'ALL' | '1-5' | '6-8' | '9-10' | '11-12'
-      let nSubject = 'ALL';
+      let nSubjects = new Set();
       let nChapter = 'ALL';
-      let nType = 'ALL';
+      let nTypes = new Set();
       let nQuery = '';
       let nPage = 1;
       const N_PAGE_SIZE = 30;
@@ -3306,11 +3972,11 @@
         hi: 'NCERT कक्षा 1 से 12 तक अंग्रेज़ी, गणित, पर्यावरण, विज्ञान, भौतिकी, रसायन व जीवविज्ञान अध्याय-वार शब्द व Full Forms'
       }));
       shell.appendChild(U.bilingualPair({
-        en: 'Filter by Class (1–12), Stage, Subject (English, Maths, EVS, Science, Physics, Chemistry, Biology), exact Chapter, or Entry Type (Vocabulary, Formula, Full Form).',
-        hi: 'कक्षा (1–12), स्तर, विषय (अंग्रेज़ी, गणित, विज्ञान, भौतिकी, रसायन, जीवविज्ञान), अध्याय और प्रकार (शब्द, सूत्र, Full Form) से तुरंत छानें।'
+        en: 'Multi-select Classes (e.g., Class 9 + 10), Subjects (e.g., Physics + Chemistry), exact Chapter, or Entry Types (Vocabulary, Formula, Full Form) at the same time.',
+        hi: 'एक साथ कई कक्षाएँ (जैसे 9 + 10), कई विषय (जैसे Physics + Chemistry), अध्याय और प्रकार चुनकर तुरंत छानें।'
       }, { noExpand: true }));
 
-      // Stage quick pills + Exact Class 1..12 pills
+      // Stage quick pills + Multi-Select Class 1..12 pills
       const stageBar = U.el('div', { class: 'az-pill-scroll', id: 'ncert-stage-pills', style: 'margin-top:10px;' });
       [
         ['ALL', 'All Classes (1–12)'],
@@ -3327,7 +3993,7 @@
         });
         b.addEventListener('click', () => {
           nStageBand = code;
-          nClass = 'ALL';
+          nClasses.clear();
           nChapter = 'ALL';
           nPage = 1;
           stageBar.querySelectorAll('.az-pill').forEach((x) => x.classList.toggle('is-active', x.dataset.nband === code));
@@ -3343,25 +4009,59 @@
       ['ALL'].concat(metaClasses).forEach((cls) => {
         const b = U.el('button', {
           type: 'button',
-          class: 'az-pill' + (nClass === cls ? ' is-active' : ''),
+          class: 'az-pill' + ((cls === 'ALL' ? nClasses.size === 0 : nClasses.has(cls)) ? ' is-active' : ''),
           'data-nclass': cls,
           text: cls === 'ALL' ? 'All Classes' : cls
         });
         b.addEventListener('click', () => {
-          nClass = cls;
-          if (cls !== 'ALL') {
-            nStageBand = 'ALL';
-            stageBar.querySelectorAll('.az-pill').forEach((x) => x.classList.toggle('is-active', x.dataset.nband === 'ALL'));
+          if (cls === 'ALL') {
+            nClasses.clear();
+          } else {
+            if (nClasses.has(cls)) nClasses.delete(cls);
+            else nClasses.add(cls);
+            if (nClasses.size) {
+              nStageBand = 'ALL';
+              stageBar.querySelectorAll('.az-pill').forEach((x) => x.classList.toggle('is-active', x.dataset.nband === 'ALL'));
+            }
           }
           nChapter = 'ALL';
           nPage = 1;
-          classBar.querySelectorAll('.az-pill').forEach((x) => x.classList.toggle('is-active', x.dataset.nclass === cls));
+          classBar.querySelectorAll('.az-pill').forEach((x) => {
+            const dc = x.dataset.nclass;
+            x.classList.toggle('is-active', dc === 'ALL' ? nClasses.size === 0 : nClasses.has(dc));
+          });
           refreshChapterOptions();
           renderNcertList();
         });
         classBar.appendChild(b);
       });
       shell.appendChild(classBar);
+
+      // Multi-Select Subject Pills
+      const subjBar = U.el('div', { class: 'az-pill-scroll', id: 'ncert-subject-pills', style: 'margin-top:6px;' });
+      metaSubjects.forEach((s) => {
+        const b = U.el('button', {
+          type: 'button',
+          class: 'az-pill' + ((s === 'ALL' ? nSubjects.size === 0 : nSubjects.has(s)) ? ' is-active' : ''),
+          'data-nsubject': s,
+          text: s === 'ALL' ? 'All Subjects' : s
+        });
+        b.addEventListener('click', () => {
+          if (s === 'ALL') nSubjects.clear();
+          else if (nSubjects.has(s)) nSubjects.delete(s);
+          else nSubjects.add(s);
+          nChapter = 'ALL';
+          nPage = 1;
+          subjBar.querySelectorAll('.az-pill').forEach((x) => {
+            const ds = x.dataset.nsubject;
+            x.classList.toggle('is-active', ds === 'ALL' ? nSubjects.size === 0 : nSubjects.has(ds));
+          });
+          refreshChapterOptions();
+          renderNcertList();
+        });
+        subjBar.appendChild(b);
+      });
+      shell.appendChild(subjBar);
 
       // Filter Selects + Search Grid
       const filterGrid = U.el('div', { class: 'tinder-settings-grid', style: 'margin:12px 0;' });
@@ -3377,13 +4077,6 @@
       sWrap.appendChild(searchIn);
       filterGrid.appendChild(sWrap);
 
-      const subjWrap = U.el('div', { class: 'filter-group' });
-      subjWrap.appendChild(U.el('label', { for: 'ncert-subject-sel', text: 'Subject / विषय' }));
-      const subjSel = U.el('select', { id: 'ncert-subject-sel', class: 'select-field' });
-      metaSubjects.forEach((s) => subjSel.appendChild(U.el('option', { value: s, text: s === 'ALL' ? 'All Subjects (Eng, Math, Sci, PCB)' : s })));
-      subjWrap.appendChild(subjSel);
-      filterGrid.appendChild(subjWrap);
-
       const chWrap = U.el('div', { class: 'filter-group' });
       chWrap.appendChild(U.el('label', { for: 'ncert-chapter-sel', text: 'NCERT Chapter / अध्याय' }));
       const chSel = U.el('select', { id: 'ncert-chapter-sel', class: 'select-field' });
@@ -3391,10 +4084,29 @@
       filterGrid.appendChild(chWrap);
 
       const typeWrap = U.el('div', { class: 'filter-group' });
-      typeWrap.appendChild(U.el('label', { for: 'ncert-type-sel', text: 'Entry Type / सामग्री प्रकार' }));
-      const typeSel = U.el('select', { id: 'ncert-type-sel', class: 'select-field' });
-      metaTypes.forEach((tp) => typeSel.appendChild(U.el('option', { value: tp, text: tp === 'ALL' ? 'All (Words + Concepts + Full Forms)' : tp })));
-      typeWrap.appendChild(typeSel);
+      typeWrap.appendChild(U.el('label', { text: 'Entry Types (Multi-Select) / प्रकार' }));
+      const typePills = U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:5px;', id: 'ncert-type-pills' });
+      metaTypes.forEach((tp) => {
+        const b = U.el('button', {
+          type: 'button',
+          class: 'az-pill' + ((tp === 'ALL' ? nTypes.size === 0 : nTypes.has(tp)) ? ' is-active' : ''),
+          'data-ntype': tp,
+          text: tp === 'ALL' ? 'All' : tp
+        });
+        b.addEventListener('click', () => {
+          if (tp === 'ALL') nTypes.clear();
+          else if (nTypes.has(tp)) nTypes.delete(tp);
+          else nTypes.add(tp);
+          nPage = 1;
+          typePills.querySelectorAll('.az-pill').forEach((x) => {
+            const dt = x.dataset.ntype;
+            x.classList.toggle('is-active', dt === 'ALL' ? nTypes.size === 0 : nTypes.has(dt));
+          });
+          renderNcertList();
+        });
+        typePills.appendChild(b);
+      });
+      typeWrap.appendChild(typePills);
       filterGrid.appendChild(typeWrap);
 
       shell.appendChild(filterGrid);
@@ -3414,28 +4126,14 @@
       }
 
       function refreshChapterOptions() {
-        const cMap = ncertVault._chaptersMap;
-        let sortedCh = null;
-        if (cMap) {
-          let bandKey = nClass;
-          if (nClass === 'ALL' && nStageBand !== 'ALL') {
-            if (nStageBand === '1-5') bandKey = 'NCERT Class 1–5 (Primary)';
-            else if (nStageBand === '6-8') bandKey = 'NCERT Class 6–8 (Middle)';
-            else if (nStageBand === '9-10') bandKey = 'NCERT Class 9–10 (Secondary)';
-            else if (nStageBand === '11-12') bandKey = 'NCERT Class 11–12 (Senior Secondary)';
-          }
-          sortedCh = cMap[bandKey + '|' + nSubject] || null;
-        }
-        if (!sortedCh) {
-          const chSet = new Set();
-          entries.forEach((e) => {
-            if (nClass !== 'ALL' && e.ncertClass !== nClass) return;
-            if (!matchesBand(e.ncertClass)) return;
-            if (nSubject !== 'ALL' && e.ncertSubject !== nSubject) return;
-            if (e.ncertChapter) chSet.add(e.ncertChapter);
-          });
-          sortedCh = Array.from(chSet).sort();
-        }
+        const chSet = new Set();
+        entries.forEach((e) => {
+          if (nClasses.size && !nClasses.has(e.ncertClass)) return;
+          if (!matchesBand(e.ncertClass)) return;
+          if (nSubjects.size && !nSubjects.has(e.ncertSubject)) return;
+          if (e.ncertChapter) chSet.add(e.ncertChapter);
+        });
+        const sortedCh = Array.from(chSet).sort();
         chSel.innerHTML = '';
         chSel.appendChild(U.el('option', { value: 'ALL', text: 'All Chapters (' + sortedCh.length + ')' }));
         sortedCh.forEach((c) => {
@@ -3448,11 +4146,11 @@
       function getNcertFiltered() {
         const q = nQuery.trim().toLowerCase();
         return entries.filter((e) => {
-          if (nClass !== 'ALL' && e.ncertClass !== nClass) return false;
+          if (nClasses.size && !nClasses.has(e.ncertClass)) return false;
           if (!matchesBand(e.ncertClass)) return false;
-          if (nSubject !== 'ALL' && e.ncertSubject !== nSubject) return false;
+          if (nSubjects.size && !nSubjects.has(e.ncertSubject)) return false;
           if (nChapter !== 'ALL' && e.ncertChapter !== nChapter) return false;
-          if (nType !== 'ALL' && e.entryType !== nType) return false;
+          if (nTypes.size && !nTypes.has(e.entryType)) return false;
           if (!q) return true;
           if (!e._sKey) {
             e._sKey = (e.word + ' ' + e.pronHi + ' ' + e.meaningHi + ' ' + e.ncertClass + ' ' + e.ncertSubject + ' ' + e.ncertBook + ' ' + e.ncertChapter + ' ' + (e.exampleEn || '')).toLowerCase();
@@ -3478,16 +4176,18 @@
           text: nCardMode ? 'Table View / तालिका' : 'Card View / कार्ड',
           onClick: () => { nCardMode = !nCardMode; renderNcertList(); }
         }));
-        if (nClass !== 'ALL' || nStageBand !== 'ALL' || nSubject !== 'ALL' || nChapter !== 'ALL' || nType !== 'ALL' || nQuery) {
+        if (nClasses.size || nStageBand !== 'ALL' || nSubjects.size || nChapter !== 'ALL' || nTypes.size || nQuery) {
           barBtns.appendChild(U.el('button', {
             type: 'button',
             class: 'btn btn-sm btn-outline',
             text: 'Reset NCERT Filters',
             onClick: () => {
-              nClass = 'ALL'; nStageBand = 'ALL'; nSubject = 'ALL'; nChapter = 'ALL'; nType = 'ALL'; nQuery = ''; nPage = 1;
-              searchIn.value = ''; subjSel.value = 'ALL'; typeSel.value = 'ALL';
+              nClasses.clear(); nStageBand = 'ALL'; nSubjects.clear(); nChapter = 'ALL'; nTypes.clear(); nQuery = ''; nPage = 1;
+              searchIn.value = '';
               stageBar.querySelectorAll('.az-pill').forEach((x) => x.classList.toggle('is-active', x.dataset.nband === 'ALL'));
               classBar.querySelectorAll('.az-pill').forEach((x) => x.classList.toggle('is-active', x.dataset.nclass === 'ALL'));
+              subjBar.querySelectorAll('.az-pill').forEach((x) => x.classList.toggle('is-active', x.dataset.nsubject === 'ALL'));
+              typePills.querySelectorAll('.az-pill').forEach((x) => x.classList.toggle('is-active', x.dataset.ntype === 'ALL'));
               refreshChapterOptions();
               renderNcertList();
             }
@@ -3602,32 +4302,14 @@
       }
 
       searchIn.addEventListener('input', U.debounce(() => { nQuery = searchIn.value; nPage = 1; renderNcertList(); }, 150));
-      subjSel.addEventListener('change', () => { nSubject = subjSel.value; nChapter = 'ALL'; nPage = 1; refreshChapterOptions(); renderNcertList(); });
       chSel.addEventListener('change', () => { nChapter = chSel.value; nPage = 1; renderNcertList(); });
-      typeSel.addEventListener('change', () => { nType = typeSel.value; nPage = 1; renderNcertList(); });
 
       refreshChapterOptions();
       renderNcertList();
     }
 
-    // Idle-Time Background Indexing Warmup for low-RAM devices (pre-warms search strings smoothly)
-    if (U.runWhenIdle && !vault._idleWarmed) {
-      U.runWhenIdle(() => {
-        if (vault._idleWarmed) return;
-        let idx = 0;
-        const words = vault.words || [];
-        function warmChunk() {
-          const end = Math.min(words.length, idx + 4000);
-          for (; idx < end; idx++) {
-            const w = words[idx];
-            if (w && !w._sKey) w._sKey = ((w.word || '') + ' ' + (w.meaningHi || '') + ' ' + (w.category || '')).toLowerCase();
-          }
-          if (idx < words.length) U.runWhenIdle(warmChunk);
-          else vault._idleWarmed = true;
-        }
-        warmChunk();
-      });
-    }
+    // Memory-lean note: direct tight-loop filtering avoids duplicating 108k+ _sKey strings on mobile RAM
+    vault._idleWarmed = true;
 
     if (activeTab === 'practice') {
       filterArea.hidden = true;

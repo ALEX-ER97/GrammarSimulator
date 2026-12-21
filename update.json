@@ -1,35 +1,47 @@
 {
-  "versionCode": 26,
-  "versionName": "2.8.0",
-  "sizeMb": "1.93",
-  "sha256": "51a912333035887fa1ad2c72232b6662ce8cf699a65727507e20e881584efb78",
+  "versionCode": 27,
+  "versionName": "2.9.0",
+  "sizeMb": "1.97",
+  "sha256": "c7ad8568bd1a7b966d5bcf883c92aec17daade7315e1d6b05615e9fdc79aa3f1",
   "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
   "releasePage": "https://github.com/ALEX-ER97/GrammarSimulator/releases",
-  "notes": "Pro Tools & Modularity Release (v2.8.0): 4 New Lab Tools (#/lab → 24 Tools — Self-Voice Recorder MediaRecorder Lab, Smart Exam Countdown & Auto Daily Timetable, Guided Essay/Letter/Notice/Resume Builder, Friend Challenge Score Card PNG + GSCHAL1 compare code), Zero-Dependency Offline SVG QR Code Engine (js/qr-mini.js) for .gsdeck decks & Hotspot APK links, Anki/CSV Flashcard Export, Live Android Widget Streak Sync & modular js/view-update-share.js extraction.",
-  "notesHi": "मेगा अपडेट v2.8.0: 4 नए प्रो टूल्स (#/lab → 24 टूल्स: अपनी आवाज़ रिकॉर्डर तुलना लैब, परीक्षा काउंटडाउन व ऑटो टाइमटेबल, निबंध/पत्र/नोटिस/रिज़्यूमे बिल्डर व दोस्त चैलेंज PNG कार्ड), ऑफ़लाइन SVG QR कोड (.gsdeck व Hotspot APK लिंक के लिए), 1-क्लिक Anki/CSV एक्सपोर्ट, Android विजेट लाइव स्ट्रीक सिंक और views.js मॉड्यूलर सफ़ाई!",
+  "notes": "2.5 Lakh+ Vocabulary & Multi-Select Release (v2.9.0): Expanded Verbs & Vocabulary Vault from 87,553 to 265,092 bilingual EN+HI entries (2,303 Verbs V1–V5 including modern & prefixed irregulars, 108,000 Words across 135 categories with 10 fresh 2020s domains, 152,000 natural spoken phrases, 1,111 One-Word Substitutions & 991 Antonyms). Added true Multi-Select Categories, Letters, Flags, POS & Verb Patterns with OR/AND mode, 6 Smart Preset Combos, removable filter chips, Sort/Shuffle, Saved-Only filter, Export Filtered CSV & NCERT Multi-Select Classes/Subjects.",
+  "notesHi": "मेगा अपडेट v2.9.0: शब्दावली व क्रियाएँ 87,553 से बढ़ाकर 2,65,092 (2.65 लाख+) द्विभाषी EN+HI प्रविष्टियाँ की गईं (2,303 क्रियाएँ V1–V5, 1,08,000 शब्द, 1,52,000 बोलचाल वाक्य, 1,111 One-Word व 991 विलोम)! साथ ही Multi-Select फ़िल्टर (एक साथ कई श्रेणियाँ, अक्षर, फ़्लैग, POS व Verb Pattern चुनें), OR/AND मोड, 6 प्रीसेट कॉम्बो, फ़िल्टर चिप्स, Sort/Shuffle, Saved Only, CSV एक्सपोर्ट और NCERT मल्टी-सेलेक्ट जोड़े गए।",
   "changelog": [
     {
       "type": "add",
-      "en": "Added Self-Voice Recorder & Side-by-Side Comparison Lab (#/lab?tab=recorder, MediaRecorder) + Guided Essay, Formal Letter, Notice & Resume Builder (#/lab?tab=writer) with live word count & CEFR level.",
-      "hi": "अपनी आवाज़ रिकॉर्ड करके Model Audio से तुलना करने की लैब और निबंध/पत्र/नोटिस/रिज़्यूमे बिल्डर (वर्ड काउंट व CEFR लेवल) जोड़ा।"
+      "en": "Expanded Vocabulary & Verbs Vault to 265,092 bilingual EN+HI entries (+177,539 new): 2,303 Verbs (V1–V5, modern & prefixed), 108,000 Words across 135 categories (AI/Cyber, FinTech, Green Energy, Space, Wellness, Remote Work, Creator Media, Indian Heritage, Civic Rights, IELTS/SSC), 152,000 spoken phrases, 1,111 One-Word & 991 Antonyms.",
+      "hi": "शब्दावली व क्रियाएँ 2,65,092 (2.65 लाख+) तक बढ़ाईं: 2,303 क्रियाएँ, 1,08,000 शब्द (10 नई आधुनिक श्रेणियाँ), 1,52,000 बोलचाल वाक्य, 1,111 One-Word व 991 विलोम।"
     },
     {
       "type": "add",
-      "en": "Added Smart Exam Countdown & Auto Daily Timetable (#/lab?tab=timetable) + Daily Mini-League Challenge Score Card PNG & GSCHAL1 compare code (#/lab?tab=challenge).",
-      "hi": "परीक्षा काउंटडाउन व ऑटो दैनिक टाइमटेबल और रंगीन दोस्त चैलेंज स्कोर कार्ड PNG (GSCHAL1 कोड मुकाबला) जोड़ा।"
+      "en": "Added Multi-Select Categories, A–Z Letters, Word Flags, Part of Speech (POS), Verb Types & Irregular Patterns with Any (OR) / All (AND) match toggle, searchable checkbox drawer & live category counts.",
+      "hi": "Multi-Select फ़िल्टर जोड़े: एक साथ कई श्रेणियाँ, अक्षर, फ़्लैग, POS, Verb Type व Pattern चुनें (OR/AND मोड व लाइव काउंट सहित)।"
     },
     {
       "type": "add",
-      "en": "Added pure-JS zero-dependency Offline SVG QR Code Engine (js/qr-mini.js) inside .gsdeck Share & Wi-Fi Hotspot APK share cards + 1-click Anki/CSV Export button in #/progress & Ctrl+K.",
-      "hi": "बिना इंटरनेट चलने वाला SVG QR कोड जनरेटर (.gsdeck डेक व Hotspot लिंक के लिए) और 1-क्लिक Anki/CSV एक्सपोर्ट बटन जोड़ा।"
+      "en": "Added 6 Smart Preset Combos, removable Active Filter Chips, Sort/Shuffle (A–Z, Z–A, Shortest, Longest, Random), Saved-Only mode, Export Filtered CSV (Excel/Anki ready) & NCERT Multi-Select Classes/Subjects.",
+      "hi": "6 स्मार्ट प्रीसेट कॉम्बो, हटाने योग्य फ़िल्टर चिप्स, Sort/Shuffle, Saved Only, CSV एक्सपोर्ट और NCERT मल्टी-सेलेक्ट कक्षा/विषय जोड़े।"
     },
     {
       "type": "fix",
-      "en": "Wired live AndroidBridge.syncWidgetData() on startup so the Home Screen Widget shows real Streak & Word of the Day + extracted 796 lines from views.js into modular js/view-update-share.js.",
-      "hi": "Android होम स्क्रीन विजेट को लाइव स्ट्रीक सिंक से जोड़ा और views.js से Update/Share व About को अलग मॉड्यूल में बाँटा।"
+      "en": "Normalized polite Hindi imperative grammar in spoken phrases and fixed missing Hindi display on 3,577 Oxford/Newspaper phrases; removed heavy _sKey RAM duplication on mobile WebView.",
+      "hi": "बोलचाल वाक्यों में शुद्ध हिंदी क्रिया रूप व 3,577 Oxford/Newspaper वाक्यांशों का हिंदी अर्थ प्रदर्शन ठीक किया; मोबाइल RAM उपयोग घटाया।"
     }
   ],
   "history": [
+    {
+      "versionCode": 27,
+      "versionName": "2.9.0",
+      "date": "2026-12-22",
+      "sizeMb": "1.97",
+      "sha256": "c7ad8568bd1a7b966d5bcf883c92aec17daade7315e1d6b05615e9fdc79aa3f1",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
+      "items": [
+        { "type": "add", "en": "Expanded Vocabulary & Verbs Vault to 265,092 (2.65L+) EN+HI entries (2,303 verbs, 108,000 words, 152,000 phrases, 135 categories).", "hi": "शब्दावली व क्रियाएँ 2,65,092 (2.65 लाख+) द्विभाषी प्रविष्टियों तक बढ़ाईं।" },
+        { "type": "add", "en": "Multi-Select Categories/Letters/Flags/POS/Verb Patterns (OR/AND), 6 Presets, Active Chips, Sort/Shuffle, Saved Only, CSV Export & NCERT Multi-Select.", "hi": "Multi-Select फ़िल्टर, OR/AND मोड, 6 प्रीसेट, फ़िल्टर चिप्स, Sort/Shuffle, Saved Only, CSV एक्सपोर्ट व NCERT मल्टी-सेलेक्ट।" }
+      ]
+    },
     {
       "versionCode": 26,
       "versionName": "2.8.0",

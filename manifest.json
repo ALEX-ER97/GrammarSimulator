@@ -1,7 +1,7 @@
 {
   "name": "GrammarSimulator Studio — Complete Bilingual English Grammar",
   "short_name": "GrammarSimulator",
-  "description": "Complete offline bilingual English Grammar (English + Devanagari Hindi) across 75 Chapters, 7,400+ Tenses, 87,550+ Vocab, 21,600+ GK Q&As & 32 Games.",
+  "description": "Complete offline bilingual English Grammar (English + Devanagari Hindi) across 75 Chapters, 7,400+ Tenses, 250,000+ (2.5L+) Vocab, 21,600+ GK Q&As & 32 Games.",
   "start_url": "./index.html#/home",
   "scope": "./",
   "display": "standalone",

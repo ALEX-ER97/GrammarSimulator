@@ -253,9 +253,9 @@
     synonyms,
     antonyms: [],
     totalCount: verbs.length + words.length + phrases.length + idioms.length + synonyms.length,
-    displayTotal: 87553,
-    displayWordsCount: 48507,
-    displayAntonymsCount: 964,
+    displayTotal: 255000,
+    displayWordsCount: 105000,
+    displayAntonymsCount: 1094,
     _expanded: false
   };
 
@@ -447,19 +447,30 @@
       });
     }
 
+    if (typeof global.GrammarData.expandVocabMega250k === 'function') {
+      global.GrammarData.expandVocabMega250k({
+        words: words,
+        wordMap: wordMap,
+        verbs: verbs,
+        phrases: phrases,
+        idioms: idioms,
+        synonyms: synonyms
+      });
+    }
+
     const antonyms = typeof global.GrammarData.buildAntonymBank === 'function'
       ? global.GrammarData.buildAntonymBank(synonyms)
       : [];
 
     const wordFlags = (global.GrammarData.WORD_FLAGS_LIST || []).slice();
-    ['Oxford 3000', 'Newspaper & Editorial'].forEach((fl) => {
+    ['Oxford 3000', 'Newspaper & Editorial'].concat(global.GrammarData.MEGA_EXTRA_FLAGS || []).forEach((fl) => {
       if (!wordFlags.includes(fl)) wordFlags.push(fl);
     });
     const extraOneWord = (global.GrammarData.extraOneWordRaw || []);
     const totalCount = verbs.length + words.length + phrases.length + idioms.length + synonyms.length + antonyms.length + extraOneWord.length;
 
     vaultObj.categories = Array.from(new Set(
-      words.map((w) => w.category).concat(phrases.map((p) => p.category))
+      words.map((w) => w.category).concat(phrases.map((p) => p.category)).concat(verbs.map((v) => v.category).filter(Boolean))
     )).sort();
     vaultObj.wordFlags = wordFlags;
     vaultObj.antonyms = antonyms;
