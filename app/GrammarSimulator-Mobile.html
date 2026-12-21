@@ -166,6 +166,7 @@ html[data-theme="light"] {
 
   --shadow-sm: 0 1px 3px rgba(11, 28, 48, 0.06);
   --shadow-md: 0 8px 22px rgba(11, 33, 82, 0.10);
+  --shadow-lg: 0 16px 38px rgba(11, 33, 82, 0.18);
   --focus-ring: 0 0 0 3px rgba(29, 78, 216, 0.34);
 }
 
@@ -255,6 +256,7 @@ html[data-theme="dark"] {
 
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 18px 42px rgba(0, 0, 0, 0.65);
   --focus-ring: 0 0 0 3px rgba(183, 196, 255, 0.42);
 }
 
@@ -701,6 +703,7 @@ html[data-theme="motorsport"] {
 
   --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.45);
   --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.62);
+  --shadow-lg: 0 20px 46px rgba(0, 0, 0, 0.78);
   --focus-ring: 0 0 0 3px rgba(225, 6, 0, 0.42);
 }
 
@@ -797,6 +800,7 @@ html[data-theme="oled"] {
 
   --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.7);
   --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.85);
+  --shadow-lg: 0 20px 46px rgba(0, 0, 0, 0.92);
   --focus-ring: 0 0 0 3px rgba(56, 189, 248, 0.42);
 }
 
@@ -2236,7 +2240,7 @@ body.is-sidebar-collapsed .mobile-brand-link {
   padding: 3px 8px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
-  background: var(--bg-subtle);
+  background: var(--bg-surface-2);
   color: var(--text-primary);
   font-family: inherit;
   font-size: 0.72rem;
@@ -2281,7 +2285,7 @@ body.is-sidebar-collapsed .mobile-brand-link {
   height: 22px;
   padding: 0 5px;
   border-radius: 6px;
-  background: var(--bg-subtle);
+  background: var(--bg-surface-2);
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   font-size: 0.71rem;
@@ -5719,9 +5723,9 @@ html[data-theme="dark"] .word-flag-chip[data-flag="Exam Essential"], html[data-t
 }
 
 .cur-prereq-chip.is-pending {
-  background: var(--warning-bg);
-  border-color: var(--warning-border);
-  color: var(--warning-text);
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-text);
 }
 
 .cur-cross-row {
@@ -8420,8 +8424,15 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
 }
 
 /* ==========================================================================
-   Vocabulary Vault v2.9.0 — Multi-Select Categories, Presets & Chips
+   Vocabulary Vault v2.9.0 / v3.0.0 — Multi-Select Categories, Presets & Chips
+   Fully theme-aware across ALL 9 themes (Light, Dark, Sepia, OLED, Race, Glass, Frost, Bento, Sage)
    ========================================================================== */
+.vault-active-chips[hidden],
+.vault-smart-suggest[hidden],
+.vault-multi-drawer[hidden] {
+  display: none !important;
+}
+
 .vault-filter-row-enhanced {
   display: flex;
   flex-wrap: wrap;
@@ -8452,9 +8463,16 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
 }
 
 .vault-preset-pill {
-  background: var(--surface-variant, rgba(29, 78, 216, 0.08));
-  border-color: rgba(29, 78, 216, 0.25);
+  background: var(--bg-surface-2);
+  border-color: var(--primary-border);
+  color: var(--text-primary);
   font-weight: 700;
+}
+
+.vault-preset-pill:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
 .vault-active-chips {
@@ -8465,27 +8483,28 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   margin-top: 8px;
   padding: 8px 10px;
   border-radius: 12px;
-  background: rgba(29, 78, 216, 0.06);
-  border: 1px dashed rgba(29, 78, 216, 0.3);
+  background: var(--primary-soft);
+  border: 1px dashed var(--primary-border);
 }
 
 .vault-filter-chip {
   appearance: none;
-  border: 1px solid rgba(29, 78, 216, 0.35);
-  background: var(--surface-card, #ffffff);
-  color: var(--primary, #1d4ed8);
+  border: 1px solid var(--primary-border);
+  background: var(--bg-surface);
+  color: var(--primary);
   border-radius: 999px;
   padding: 4px 10px;
   font-size: 0.76rem;
   font-weight: 700;
   cursor: pointer;
   line-height: 1.2;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
 
 .vault-filter-chip:hover {
-  background: rgba(239, 68, 68, 0.12);
-  border-color: rgba(239, 68, 68, 0.5);
-  color: #dc2626;
+  background: var(--tertiary-soft);
+  border-color: var(--error-border, var(--tertiary));
+  color: var(--error-text, var(--tertiary));
 }
 
 .vault-mode-toggle-chip {
@@ -8500,11 +8519,12 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
 
 .vault-multi-drawer {
   margin-top: 10px;
-  padding: 12px;
+  padding: 14px;
   border-radius: 14px;
-  background: var(--surface-card, #ffffff);
-  border: 1.5px solid rgba(29, 78, 216, 0.28);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  background: var(--bg-surface-2);
+  color: var(--text-primary);
+  border: 1.5px solid var(--primary-border);
+  box-shadow: var(--shadow-md);
 }
 
 .vault-multi-drawer-head {
@@ -8514,6 +8534,12 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   align-items: center;
   gap: 8px;
   margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.vault-multi-drawer-head strong {
+  color: var(--text-primary);
+  font-size: 0.92rem;
 }
 
 .vault-multi-subrow {
@@ -8537,7 +8563,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
 .vault-cat-check-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-  gap: 6px;
+  gap: 7px;
   margin-top: 10px;
   max-height: 270px;
   overflow-y: auto;
@@ -8549,24 +8575,26 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   display: flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 9px;
+  padding: 7px 10px;
   border-radius: 10px;
   border: 1px solid var(--border-subtle);
-  background: var(--surface-page, transparent);
+  background: var(--bg-surface);
   cursor: pointer;
-  font-size: 0.78rem;
+  font-size: 0.79rem;
   color: var(--text-primary);
   min-width: 0;
-  transition: border-color 0.14s ease, background 0.14s ease;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
 }
 
 .vault-cat-check-item:hover {
-  border-color: var(--primary, #1d4ed8);
+  border-color: var(--primary);
+  background: var(--primary-soft);
 }
 
 .vault-cat-check-item.is-checked {
-  border-color: var(--primary, #1d4ed8);
-  background: rgba(29, 78, 216, 0.11);
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
   font-weight: 700;
 }
 
@@ -8574,7 +8602,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   flex: 0 0 auto;
   width: 15px;
   height: 15px;
-  accent-color: var(--primary, #1d4ed8);
+  accent-color: var(--primary-container);
 }
 
 .vault-cat-name {
@@ -8583,16 +8611,24 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  color: inherit;
 }
 
 .vault-cat-cnt {
   flex: 0 0 auto;
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--text-secondary);
-  background: rgba(148, 163, 184, 0.18);
+  background: var(--bg-surface-3, var(--bg-surface-2));
+  border: 1px solid var(--border-subtle);
   padding: 1px 6px;
   border-radius: 999px;
+}
+
+.vault-cat-check-item.is-checked .vault-cat-cnt {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: transparent;
 }
 
 .vault-analytics-strip {
@@ -8621,15 +8657,20 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   margin-top: 8px;
   padding: 7px 10px;
   border-radius: 10px;
-  background: rgba(16, 185, 129, 0.09);
-  border: 1px dashed rgba(16, 185, 129, 0.45);
+  background: var(--secondary-soft);
+  border: 1px dashed var(--secondary-border);
 }
 
 .vault-suggest-pill {
-  background: var(--surface-card, #fff);
-  border-color: rgba(16, 185, 129, 0.45);
+  background: var(--bg-surface);
+  border-color: var(--secondary-border);
   color: var(--text-primary);
   font-weight: 700;
+}
+
+.vault-suggest-pill:hover {
+  background: var(--secondary-soft);
+  color: var(--secondary);
 }
 
 .vault-my-decks-bar {
@@ -8640,15 +8681,15 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
 .vault-deck-chip-wrap {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: 3px;
   flex: 0 0 auto;
 }
 
 .vault-deck-del-btn {
   appearance: none;
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  background: rgba(239, 68, 68, 0.1);
-  color: #dc2626;
+  border: 1px solid var(--error-border, var(--tertiary));
+  background: var(--tertiary-soft);
+  color: var(--error-text, var(--tertiary));
   border-radius: 999px;
   width: 22px;
   height: 22px;
@@ -8656,6 +8697,34 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   font-size: 0.78rem;
   font-weight: 800;
   cursor: pointer;
+}
+
+/* Global Theme Polish: crisp transitions, dark-mode inputs & select readability */
+html[data-theme="dark"] .vault-multi-drawer .select-field,
+html[data-theme="dark"] .vault-multi-drawer .input-field,
+html[data-theme="oled"] .vault-multi-drawer .select-field,
+html[data-theme="oled"] .vault-multi-drawer .input-field,
+html[data-theme="motorsport"] .vault-multi-drawer .select-field,
+html[data-theme="motorsport"] .vault-multi-drawer .input-field {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.select-field option {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+/* Subtle polish on theme switch across cards & controls (respects reduced motion) */
+body,
+.card,
+.app-header,
+.vault-multi-drawer,
+.vault-cat-check-item,
+.az-pill,
+.btn {
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
   </style>
@@ -52909,18 +52978,18 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
       ];
 
       const SENTENCE_FIX_BANK = [
-        { sentHtml: 'She gave me some useful <del style="color:var(--danger-text)">advise</del> before the exam.', answer: 'advice', options: ['advice', 'advise', 'advices', 'advising'], hi: 'सलाह (Noun) के लिए "advice" प्रयोग होता है; "advise" क्रिया है।' },
-        { sentHtml: 'Please write your notes on fresh <del style="color:var(--danger-text)">stationary</del>.', answer: 'stationery', options: ['stationery', 'stationary', 'stationry', 'stasionary'], hi: 'कागज-कलम सामग्री के लिए "stationery" (e) और स्थिर के लिए "stationary" (a) आता है।' },
-        { sentHtml: 'Do not <del style="color:var(--danger-text)">loose</del> your bus ticket!', answer: 'lose', options: ['lose', 'loose', 'losted', 'loosing'], hi: 'खो देने (Verb) के लिए "lose" (एक o) आता है; "loose" का अर्थ ढीला होता है।' },
-        { sentHtml: 'Our school <del style="color:var(--danger-text)">principle</del> announced a holiday.', answer: 'principal', options: ['principal', 'principle', 'princple', 'principel'], hi: 'प्रधानाचार्य के लिए "principal" और सिद्धांत के लिए "principle" आता है।' },
-        { sentHtml: 'Everyone came <del style="color:var(--danger-text)">accept</del> Rohan.', answer: 'except', options: ['except', 'accept', 'exsept', 'acsept'], hi: '"को छोड़कर" के लिए "except" आता है; "accept" का अर्थ स्वीकार करना है।' },
-        { sentHtml: 'The heavy rain had a bad <del style="color:var(--danger-text)">affect</del> on crops.', answer: 'effect', options: ['effect', 'affect', 'efects', 'affact'], hi: 'Noun ("असर") के लिए "effect" और Verb ("प्रभावित करना") के लिए "affect" आता है।' },
-        { sentHtml: 'She is <del style="color:var(--danger-text)">quiet</del> confident about her speech.', answer: 'quite', options: ['quite', 'quiet', 'quate', 'quit'], hi: '"काफ़ी / बहुत हद तक" के लिए "quite" और "शांत" के लिए "quiet" आता है।' },
-        { sentHtml: 'I will check the <del style="color:var(--danger-text)">calender</del> for next Monday.', answer: 'calendar', options: ['calendar', 'calender', 'calandar', 'callendar'], hi: 'सही वर्तनी "calendar" (-ar) होती है।' },
-        { sentHtml: 'He wants to improve his English <del style="color:var(--danger-text)">grammer</del>.', answer: 'grammar', options: ['grammar', 'grammer', 'gramar', 'grammarr'], hi: 'सही वर्तनी "grammar" (-ar) है।' },
-        { sentHtml: 'Did you <del style="color:var(--danger-text)">recieve</del> my formal email yesterday?', answer: 'receive', options: ['receive', 'recieve', 'receve', 'receeve'], hi: '"c" के बाद "ei" आता है: receive।' },
-        { sentHtml: 'We should <del style="color:var(--danger-text)">seperate</del> dry and wet waste.', answer: 'separate', options: ['separate', 'seperate', 'seprate', 'separete'], hi: 'सही वर्तनी sep-a-rate है।' },
-        { sentHtml: 'The desert wind blew across the Sahara <del style="color:var(--danger-text)">dessert</del>.', answer: 'desert', options: ['desert', 'dessert', 'desart', 'dezert'], hi: 'रेगिस्तान के लिए "desert" (एक s) और मिठाई के लिए "dessert" (दो s) आता है।' }
+        { sentHtml: 'She gave me some useful <del style="color:var(--error-text)">advise</del> before the exam.', answer: 'advice', options: ['advice', 'advise', 'advices', 'advising'], hi: 'सलाह (Noun) के लिए "advice" प्रयोग होता है; "advise" क्रिया है।' },
+        { sentHtml: 'Please write your notes on fresh <del style="color:var(--error-text)">stationary</del>.', answer: 'stationery', options: ['stationery', 'stationary', 'stationry', 'stasionary'], hi: 'कागज-कलम सामग्री के लिए "stationery" (e) और स्थिर के लिए "stationary" (a) आता है।' },
+        { sentHtml: 'Do not <del style="color:var(--error-text)">loose</del> your bus ticket!', answer: 'lose', options: ['lose', 'loose', 'losted', 'loosing'], hi: 'खो देने (Verb) के लिए "lose" (एक o) आता है; "loose" का अर्थ ढीला होता है।' },
+        { sentHtml: 'Our school <del style="color:var(--error-text)">principle</del> announced a holiday.', answer: 'principal', options: ['principal', 'principle', 'princple', 'principel'], hi: 'प्रधानाचार्य के लिए "principal" और सिद्धांत के लिए "principle" आता है।' },
+        { sentHtml: 'Everyone came <del style="color:var(--error-text)">accept</del> Rohan.', answer: 'except', options: ['except', 'accept', 'exsept', 'acsept'], hi: '"को छोड़कर" के लिए "except" आता है; "accept" का अर्थ स्वीकार करना है।' },
+        { sentHtml: 'The heavy rain had a bad <del style="color:var(--error-text)">affect</del> on crops.', answer: 'effect', options: ['effect', 'affect', 'efects', 'affact'], hi: 'Noun ("असर") के लिए "effect" और Verb ("प्रभावित करना") के लिए "affect" आता है।' },
+        { sentHtml: 'She is <del style="color:var(--error-text)">quiet</del> confident about her speech.', answer: 'quite', options: ['quite', 'quiet', 'quate', 'quit'], hi: '"काफ़ी / बहुत हद तक" के लिए "quite" और "शांत" के लिए "quiet" आता है।' },
+        { sentHtml: 'I will check the <del style="color:var(--error-text)">calender</del> for next Monday.', answer: 'calendar', options: ['calendar', 'calender', 'calandar', 'callendar'], hi: 'सही वर्तनी "calendar" (-ar) होती है।' },
+        { sentHtml: 'He wants to improve his English <del style="color:var(--error-text)">grammer</del>.', answer: 'grammar', options: ['grammar', 'grammer', 'gramar', 'grammarr'], hi: 'सही वर्तनी "grammar" (-ar) है।' },
+        { sentHtml: 'Did you <del style="color:var(--error-text)">recieve</del> my formal email yesterday?', answer: 'receive', options: ['receive', 'recieve', 'receve', 'receeve'], hi: '"c" के बाद "ei" आता है: receive।' },
+        { sentHtml: 'We should <del style="color:var(--error-text)">seperate</del> dry and wet waste.', answer: 'separate', options: ['separate', 'seperate', 'seprate', 'separete'], hi: 'सही वर्तनी sep-a-rate है।' },
+        { sentHtml: 'The desert wind blew across the Sahara <del style="color:var(--error-text)">dessert</del>.', answer: 'desert', options: ['desert', 'dessert', 'desart', 'dezert'], hi: 'रेगिस्तान के लिए "desert" (एक s) और मिठाई के लिए "dessert" (दो s) आता है।' }
       ];
 
       // Add extra shuffled multi-letter words (incl. Oxford 3000 & Newspaper) for endless variety in Mode 1 & 2
@@ -56396,7 +56465,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
         cardsWrap.appendChild(frag);
 
         if (totalPages > 1) {
-          const bar = U.el('div', { style: 'display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; background:var(--bg-surface-alt); border:1px solid var(--border-subtle); border-radius:var(--radius-md);' });
+          const bar = U.el('div', { style: 'display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; background:var(--bg-surface-2); border:1px solid var(--border-subtle); border-radius:var(--radius-md);' });
           bar.appendChild(U.el('span', {
             style: 'font-weight:700; font-size:0.9rem;',
             text: 'Showing ' + (startIdx + 1) + '–' + (startIdx + pageSlice.length) + ' of ' + filtered.length + ' grammar words (Page ' + masterPage + ' / ' + totalPages + ')'
@@ -64451,7 +64520,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
       const cur = due[0];
       const box = U.el('div', {
         id: 'sm2-active-card',
-        style: 'padding:18px; border-radius:16px; border:2px solid var(--primary); background:var(--surface-card); text-align:center; margin-top:8px;'
+        style: 'padding:18px; border-radius:16px; border:2px solid var(--primary-border); background:var(--bg-surface); text-align:center; margin-top:8px;'
       });
       box.appendChild(U.el('span', { class: 'badge badge-primary', text: cur.cat || 'SM-2 Review' }));
       box.appendChild(U.el('div', { style: 'font-size:1.5rem; font-weight:900; margin:12px 0 6px; color:var(--primary);', text: cur.frontEn }));
@@ -64697,8 +64766,8 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     let stageFilter = 'ALL';
 
     const fRow = U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:6px; margin:10px 0;' });
-    const svgWrap = U.el('div', { id: 'mindmap-svg-wrap', style: 'width:100%; overflow-x:auto; border-radius:14px; border:1px solid var(--border-subtle); background:var(--surface-page); padding:6px;' });
-    const infoBox = U.el('div', { id: 'mindmap-node-info', style: 'margin-top:10px; padding:10px 12px; border-radius:12px; border:1px solid var(--border-subtle); background:var(--surface-card);' }, [
+    const svgWrap = U.el('div', { id: 'mindmap-svg-wrap', style: 'width:100%; overflow-x:auto; border-radius:14px; border:1px solid var(--border-subtle); background:var(--bg-page); padding:6px;' });
+    const infoBox = U.el('div', { id: 'mindmap-node-info', style: 'margin-top:10px; padding:10px 12px; border-radius:12px; border:1px solid var(--border-subtle); background:var(--bg-surface-2);' }, [
       U.el('span', { text: 'Tap any chapter node in the map above to inspect its Stage, status & open it directly.' })
     ]);
 
@@ -67800,6 +67869,16 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     const RELEASE_DL_URL = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
     const FALLBACK_HISTORY = [
       {
+        versionCode: 29,
+        versionName: '3.0.1',
+        date: '2026-12-22',
+        apkUrl: RELEASE_DL_URL,
+        items: [
+          { type: 'fix', en: 'Fixed Dark/Light Mode white-box glitch inside Multi-Select Filter Drawer, Category Checkboxes, Active Filter Chips & Smart Tools by replacing all undefined --surface-card/--surface-page/--surface-variant/--warning-*/--danger-text/--bg-surface-alt/--bg-subtle tokens with canonical theme variables.', hi: 'Dark/Light मोड में Multi-Select ड्रॉअर, चेकबॉक्स, फ़िल्टर चिप्स व टूल्स की सफ़ेद बॉक्स/फ़ीके टेक्स्ट गड़बड़ी सभी 9 थीम्स में ठीक की।' },
+          { type: 'fix', en: 'Fixed empty dashed #vault-active-chips bar showing when [hidden] and added smooth theme transitions + crisp contrast for all 9 themes (Light, Dark, Sepia, OLED, Race, Glass, Frost, Bento, Sage).', hi: 'खाली फ़िल्टर चिप पट्टी छुपाई और सभी 9 थीम्स में स्पष्ट रंग कंट्रास्ट व स्मूद ट्रांज़िशन जोड़े।' }
+        ]
+      },
+      {
         versionCode: 28,
         versionName: '3.0.0',
         date: '2026-12-22',
@@ -67968,7 +68047,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
       }
     ];
 
-    let ver = { versionCode: 28, versionName: '3.0.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 29, versionName: '3.0.1', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -68473,7 +68552,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     const U = global.GrammarUtils;
     container.innerHTML = '';
 
-    let ver = { versionCode: 28, versionName: '3.0.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 29, versionName: '3.0.1', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -69745,7 +69824,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
           } else {
             mqStreak = 0;
             b.className = 'btn btn-xs btn-danger';
-            fb.style.color = 'var(--danger-text)';
+            fb.style.color = 'var(--error-text)';
             fb.textContent = '✗ Correct: ' + q.options[q.answer];
           }
           if (global.GrammarProgress && global.GrammarProgress.recordDailyActivity) {

@@ -151,7 +151,7 @@
       const cur = due[0];
       const box = U.el('div', {
         id: 'sm2-active-card',
-        style: 'padding:18px; border-radius:16px; border:2px solid var(--primary); background:var(--surface-card); text-align:center; margin-top:8px;'
+        style: 'padding:18px; border-radius:16px; border:2px solid var(--primary-border); background:var(--bg-surface); text-align:center; margin-top:8px;'
       });
       box.appendChild(U.el('span', { class: 'badge badge-primary', text: cur.cat || 'SM-2 Review' }));
       box.appendChild(U.el('div', { style: 'font-size:1.5rem; font-weight:900; margin:12px 0 6px; color:var(--primary);', text: cur.frontEn }));
@@ -397,8 +397,8 @@
     let stageFilter = 'ALL';
 
     const fRow = U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:6px; margin:10px 0;' });
-    const svgWrap = U.el('div', { id: 'mindmap-svg-wrap', style: 'width:100%; overflow-x:auto; border-radius:14px; border:1px solid var(--border-subtle); background:var(--surface-page); padding:6px;' });
-    const infoBox = U.el('div', { id: 'mindmap-node-info', style: 'margin-top:10px; padding:10px 12px; border-radius:12px; border:1px solid var(--border-subtle); background:var(--surface-card);' }, [
+    const svgWrap = U.el('div', { id: 'mindmap-svg-wrap', style: 'width:100%; overflow-x:auto; border-radius:14px; border:1px solid var(--border-subtle); background:var(--bg-page); padding:6px;' });
+    const infoBox = U.el('div', { id: 'mindmap-node-info', style: 'margin-top:10px; padding:10px 12px; border-radius:12px; border:1px solid var(--border-subtle); background:var(--bg-surface-2);' }, [
       U.el('span', { text: 'Tap any chapter node in the map above to inspect its Stage, status & open it directly.' })
     ]);
 

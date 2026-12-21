@@ -10,6 +10,16 @@
     const RELEASE_DL_URL = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
     const FALLBACK_HISTORY = [
       {
+        versionCode: 29,
+        versionName: '3.0.1',
+        date: '2026-12-22',
+        apkUrl: RELEASE_DL_URL,
+        items: [
+          { type: 'fix', en: 'Fixed Dark/Light Mode white-box glitch inside Multi-Select Filter Drawer, Category Checkboxes, Active Filter Chips & Smart Tools by replacing all undefined --surface-card/--surface-page/--surface-variant/--warning-*/--danger-text/--bg-surface-alt/--bg-subtle tokens with canonical theme variables.', hi: 'Dark/Light मोड में Multi-Select ड्रॉअर, चेकबॉक्स, फ़िल्टर चिप्स व टूल्स की सफ़ेद बॉक्स/फ़ीके टेक्स्ट गड़बड़ी सभी 9 थीम्स में ठीक की।' },
+          { type: 'fix', en: 'Fixed empty dashed #vault-active-chips bar showing when [hidden] and added smooth theme transitions + crisp contrast for all 9 themes (Light, Dark, Sepia, OLED, Race, Glass, Frost, Bento, Sage).', hi: 'खाली फ़िल्टर चिप पट्टी छुपाई और सभी 9 थीम्स में स्पष्ट रंग कंट्रास्ट व स्मूद ट्रांज़िशन जोड़े।' }
+        ]
+      },
+      {
         versionCode: 28,
         versionName: '3.0.0',
         date: '2026-12-22',
@@ -178,7 +188,7 @@
       }
     ];
 
-    let ver = { versionCode: 28, versionName: '3.0.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 29, versionName: '3.0.1', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -683,7 +693,7 @@
     const U = global.GrammarUtils;
     container.innerHTML = '';
 
-    let ver = { versionCode: 28, versionName: '3.0.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 29, versionName: '3.0.1', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());

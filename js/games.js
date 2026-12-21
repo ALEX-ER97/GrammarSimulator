@@ -1249,18 +1249,18 @@
       ];
 
       const SENTENCE_FIX_BANK = [
-        { sentHtml: 'She gave me some useful <del style="color:var(--danger-text)">advise</del> before the exam.', answer: 'advice', options: ['advice', 'advise', 'advices', 'advising'], hi: 'सलाह (Noun) के लिए "advice" प्रयोग होता है; "advise" क्रिया है।' },
-        { sentHtml: 'Please write your notes on fresh <del style="color:var(--danger-text)">stationary</del>.', answer: 'stationery', options: ['stationery', 'stationary', 'stationry', 'stasionary'], hi: 'कागज-कलम सामग्री के लिए "stationery" (e) और स्थिर के लिए "stationary" (a) आता है।' },
-        { sentHtml: 'Do not <del style="color:var(--danger-text)">loose</del> your bus ticket!', answer: 'lose', options: ['lose', 'loose', 'losted', 'loosing'], hi: 'खो देने (Verb) के लिए "lose" (एक o) आता है; "loose" का अर्थ ढीला होता है।' },
-        { sentHtml: 'Our school <del style="color:var(--danger-text)">principle</del> announced a holiday.', answer: 'principal', options: ['principal', 'principle', 'princple', 'principel'], hi: 'प्रधानाचार्य के लिए "principal" और सिद्धांत के लिए "principle" आता है।' },
-        { sentHtml: 'Everyone came <del style="color:var(--danger-text)">accept</del> Rohan.', answer: 'except', options: ['except', 'accept', 'exsept', 'acsept'], hi: '"को छोड़कर" के लिए "except" आता है; "accept" का अर्थ स्वीकार करना है।' },
-        { sentHtml: 'The heavy rain had a bad <del style="color:var(--danger-text)">affect</del> on crops.', answer: 'effect', options: ['effect', 'affect', 'efects', 'affact'], hi: 'Noun ("असर") के लिए "effect" और Verb ("प्रभावित करना") के लिए "affect" आता है।' },
-        { sentHtml: 'She is <del style="color:var(--danger-text)">quiet</del> confident about her speech.', answer: 'quite', options: ['quite', 'quiet', 'quate', 'quit'], hi: '"काफ़ी / बहुत हद तक" के लिए "quite" और "शांत" के लिए "quiet" आता है।' },
-        { sentHtml: 'I will check the <del style="color:var(--danger-text)">calender</del> for next Monday.', answer: 'calendar', options: ['calendar', 'calender', 'calandar', 'callendar'], hi: 'सही वर्तनी "calendar" (-ar) होती है।' },
-        { sentHtml: 'He wants to improve his English <del style="color:var(--danger-text)">grammer</del>.', answer: 'grammar', options: ['grammar', 'grammer', 'gramar', 'grammarr'], hi: 'सही वर्तनी "grammar" (-ar) है।' },
-        { sentHtml: 'Did you <del style="color:var(--danger-text)">recieve</del> my formal email yesterday?', answer: 'receive', options: ['receive', 'recieve', 'receve', 'receeve'], hi: '"c" के बाद "ei" आता है: receive।' },
-        { sentHtml: 'We should <del style="color:var(--danger-text)">seperate</del> dry and wet waste.', answer: 'separate', options: ['separate', 'seperate', 'seprate', 'separete'], hi: 'सही वर्तनी sep-a-rate है।' },
-        { sentHtml: 'The desert wind blew across the Sahara <del style="color:var(--danger-text)">dessert</del>.', answer: 'desert', options: ['desert', 'dessert', 'desart', 'dezert'], hi: 'रेगिस्तान के लिए "desert" (एक s) और मिठाई के लिए "dessert" (दो s) आता है।' }
+        { sentHtml: 'She gave me some useful <del style="color:var(--error-text)">advise</del> before the exam.', answer: 'advice', options: ['advice', 'advise', 'advices', 'advising'], hi: 'सलाह (Noun) के लिए "advice" प्रयोग होता है; "advise" क्रिया है।' },
+        { sentHtml: 'Please write your notes on fresh <del style="color:var(--error-text)">stationary</del>.', answer: 'stationery', options: ['stationery', 'stationary', 'stationry', 'stasionary'], hi: 'कागज-कलम सामग्री के लिए "stationery" (e) और स्थिर के लिए "stationary" (a) आता है।' },
+        { sentHtml: 'Do not <del style="color:var(--error-text)">loose</del> your bus ticket!', answer: 'lose', options: ['lose', 'loose', 'losted', 'loosing'], hi: 'खो देने (Verb) के लिए "lose" (एक o) आता है; "loose" का अर्थ ढीला होता है।' },
+        { sentHtml: 'Our school <del style="color:var(--error-text)">principle</del> announced a holiday.', answer: 'principal', options: ['principal', 'principle', 'princple', 'principel'], hi: 'प्रधानाचार्य के लिए "principal" और सिद्धांत के लिए "principle" आता है।' },
+        { sentHtml: 'Everyone came <del style="color:var(--error-text)">accept</del> Rohan.', answer: 'except', options: ['except', 'accept', 'exsept', 'acsept'], hi: '"को छोड़कर" के लिए "except" आता है; "accept" का अर्थ स्वीकार करना है।' },
+        { sentHtml: 'The heavy rain had a bad <del style="color:var(--error-text)">affect</del> on crops.', answer: 'effect', options: ['effect', 'affect', 'efects', 'affact'], hi: 'Noun ("असर") के लिए "effect" और Verb ("प्रभावित करना") के लिए "affect" आता है।' },
+        { sentHtml: 'She is <del style="color:var(--error-text)">quiet</del> confident about her speech.', answer: 'quite', options: ['quite', 'quiet', 'quate', 'quit'], hi: '"काफ़ी / बहुत हद तक" के लिए "quite" और "शांत" के लिए "quiet" आता है।' },
+        { sentHtml: 'I will check the <del style="color:var(--error-text)">calender</del> for next Monday.', answer: 'calendar', options: ['calendar', 'calender', 'calandar', 'callendar'], hi: 'सही वर्तनी "calendar" (-ar) होती है।' },
+        { sentHtml: 'He wants to improve his English <del style="color:var(--error-text)">grammer</del>.', answer: 'grammar', options: ['grammar', 'grammer', 'gramar', 'grammarr'], hi: 'सही वर्तनी "grammar" (-ar) है।' },
+        { sentHtml: 'Did you <del style="color:var(--error-text)">recieve</del> my formal email yesterday?', answer: 'receive', options: ['receive', 'recieve', 'receve', 'receeve'], hi: '"c" के बाद "ei" आता है: receive।' },
+        { sentHtml: 'We should <del style="color:var(--error-text)">seperate</del> dry and wet waste.', answer: 'separate', options: ['separate', 'seperate', 'seprate', 'separete'], hi: 'सही वर्तनी sep-a-rate है।' },
+        { sentHtml: 'The desert wind blew across the Sahara <del style="color:var(--error-text)">dessert</del>.', answer: 'desert', options: ['desert', 'dessert', 'desart', 'dezert'], hi: 'रेगिस्तान के लिए "desert" (एक s) और मिठाई के लिए "dessert" (दो s) आता है।' }
       ];
 
       // Add extra shuffled multi-letter words (incl. Oxford 3000 & Newspaper) for endless variety in Mode 1 & 2

@@ -1106,7 +1106,7 @@
           } else {
             mqStreak = 0;
             b.className = 'btn btn-xs btn-danger';
-            fb.style.color = 'var(--danger-text)';
+            fb.style.color = 'var(--error-text)';
             fb.textContent = '✗ Correct: ' + q.options[q.answer];
           }
           if (global.GrammarProgress && global.GrammarProgress.recordDailyActivity) {

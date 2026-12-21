@@ -2399,9 +2399,9 @@ html[data-theme="dark"] .word-flag-chip[data-flag="Exam Essential"], html[data-t
 }
 
 .cur-prereq-chip.is-pending {
-  background: var(--warning-bg);
-  border-color: var(--warning-border);
-  color: var(--warning-text);
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-text);
 }
 
 .cur-cross-row {
@@ -5100,8 +5100,15 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
 }
 
 /* ==========================================================================
-   Vocabulary Vault v2.9.0 — Multi-Select Categories, Presets & Chips
+   Vocabulary Vault v2.9.0 / v3.0.0 — Multi-Select Categories, Presets & Chips
+   Fully theme-aware across ALL 9 themes (Light, Dark, Sepia, OLED, Race, Glass, Frost, Bento, Sage)
    ========================================================================== */
+.vault-active-chips[hidden],
+.vault-smart-suggest[hidden],
+.vault-multi-drawer[hidden] {
+  display: none !important;
+}
+
 .vault-filter-row-enhanced {
   display: flex;
   flex-wrap: wrap;
@@ -5132,9 +5139,16 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
 }
 
 .vault-preset-pill {
-  background: var(--surface-variant, rgba(29, 78, 216, 0.08));
-  border-color: rgba(29, 78, 216, 0.25);
+  background: var(--bg-surface-2);
+  border-color: var(--primary-border);
+  color: var(--text-primary);
   font-weight: 700;
+}
+
+.vault-preset-pill:hover {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
 }
 
 .vault-active-chips {
@@ -5145,27 +5159,28 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   margin-top: 8px;
   padding: 8px 10px;
   border-radius: 12px;
-  background: rgba(29, 78, 216, 0.06);
-  border: 1px dashed rgba(29, 78, 216, 0.3);
+  background: var(--primary-soft);
+  border: 1px dashed var(--primary-border);
 }
 
 .vault-filter-chip {
   appearance: none;
-  border: 1px solid rgba(29, 78, 216, 0.35);
-  background: var(--surface-card, #ffffff);
-  color: var(--primary, #1d4ed8);
+  border: 1px solid var(--primary-border);
+  background: var(--bg-surface);
+  color: var(--primary);
   border-radius: 999px;
   padding: 4px 10px;
   font-size: 0.76rem;
   font-weight: 700;
   cursor: pointer;
   line-height: 1.2;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
 
 .vault-filter-chip:hover {
-  background: rgba(239, 68, 68, 0.12);
-  border-color: rgba(239, 68, 68, 0.5);
-  color: #dc2626;
+  background: var(--tertiary-soft);
+  border-color: var(--error-border, var(--tertiary));
+  color: var(--error-text, var(--tertiary));
 }
 
 .vault-mode-toggle-chip {
@@ -5180,11 +5195,12 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
 
 .vault-multi-drawer {
   margin-top: 10px;
-  padding: 12px;
+  padding: 14px;
   border-radius: 14px;
-  background: var(--surface-card, #ffffff);
-  border: 1.5px solid rgba(29, 78, 216, 0.28);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  background: var(--bg-surface-2);
+  color: var(--text-primary);
+  border: 1.5px solid var(--primary-border);
+  box-shadow: var(--shadow-md);
 }
 
 .vault-multi-drawer-head {
@@ -5194,6 +5210,12 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   align-items: center;
   gap: 8px;
   margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.vault-multi-drawer-head strong {
+  color: var(--text-primary);
+  font-size: 0.92rem;
 }
 
 .vault-multi-subrow {
@@ -5217,7 +5239,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
 .vault-cat-check-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-  gap: 6px;
+  gap: 7px;
   margin-top: 10px;
   max-height: 270px;
   overflow-y: auto;
@@ -5229,24 +5251,26 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   display: flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 9px;
+  padding: 7px 10px;
   border-radius: 10px;
   border: 1px solid var(--border-subtle);
-  background: var(--surface-page, transparent);
+  background: var(--bg-surface);
   cursor: pointer;
-  font-size: 0.78rem;
+  font-size: 0.79rem;
   color: var(--text-primary);
   min-width: 0;
-  transition: border-color 0.14s ease, background 0.14s ease;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
 }
 
 .vault-cat-check-item:hover {
-  border-color: var(--primary, #1d4ed8);
+  border-color: var(--primary);
+  background: var(--primary-soft);
 }
 
 .vault-cat-check-item.is-checked {
-  border-color: var(--primary, #1d4ed8);
-  background: rgba(29, 78, 216, 0.11);
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
   font-weight: 700;
 }
 
@@ -5254,7 +5278,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   flex: 0 0 auto;
   width: 15px;
   height: 15px;
-  accent-color: var(--primary, #1d4ed8);
+  accent-color: var(--primary-container);
 }
 
 .vault-cat-name {
@@ -5263,16 +5287,24 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  color: inherit;
 }
 
 .vault-cat-cnt {
   flex: 0 0 auto;
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--text-secondary);
-  background: rgba(148, 163, 184, 0.18);
+  background: var(--bg-surface-3, var(--bg-surface-2));
+  border: 1px solid var(--border-subtle);
   padding: 1px 6px;
   border-radius: 999px;
+}
+
+.vault-cat-check-item.is-checked .vault-cat-cnt {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: transparent;
 }
 
 .vault-analytics-strip {
@@ -5301,15 +5333,20 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   margin-top: 8px;
   padding: 7px 10px;
   border-radius: 10px;
-  background: rgba(16, 185, 129, 0.09);
-  border: 1px dashed rgba(16, 185, 129, 0.45);
+  background: var(--secondary-soft);
+  border: 1px dashed var(--secondary-border);
 }
 
 .vault-suggest-pill {
-  background: var(--surface-card, #fff);
-  border-color: rgba(16, 185, 129, 0.45);
+  background: var(--bg-surface);
+  border-color: var(--secondary-border);
   color: var(--text-primary);
   font-weight: 700;
+}
+
+.vault-suggest-pill:hover {
+  background: var(--secondary-soft);
+  color: var(--secondary);
 }
 
 .vault-my-decks-bar {
@@ -5320,15 +5357,15 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
 .vault-deck-chip-wrap {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
+  gap: 3px;
   flex: 0 0 auto;
 }
 
 .vault-deck-del-btn {
   appearance: none;
-  border: 1px solid rgba(239, 68, 68, 0.4);
-  background: rgba(239, 68, 68, 0.1);
-  color: #dc2626;
+  border: 1px solid var(--error-border, var(--tertiary));
+  background: var(--tertiary-soft);
+  color: var(--error-text, var(--tertiary));
   border-radius: 999px;
   width: 22px;
   height: 22px;
@@ -5336,4 +5373,32 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   font-size: 0.78rem;
   font-weight: 800;
   cursor: pointer;
+}
+
+/* Global Theme Polish: crisp transitions, dark-mode inputs & select readability */
+html[data-theme="dark"] .vault-multi-drawer .select-field,
+html[data-theme="dark"] .vault-multi-drawer .input-field,
+html[data-theme="oled"] .vault-multi-drawer .select-field,
+html[data-theme="oled"] .vault-multi-drawer .input-field,
+html[data-theme="motorsport"] .vault-multi-drawer .select-field,
+html[data-theme="motorsport"] .vault-multi-drawer .input-field {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.select-field option {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+/* Subtle polish on theme switch across cards & controls (respects reduced motion) */
+body,
+.card,
+.app-header,
+.vault-multi-drawer,
+.vault-cat-check-item,
+.az-pill,
+.btn {
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }

@@ -1279,7 +1279,7 @@ body.is-sidebar-collapsed .mobile-brand-link {
   padding: 3px 8px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-subtle);
-  background: var(--bg-subtle);
+  background: var(--bg-surface-2);
   color: var(--text-primary);
   font-family: inherit;
   font-size: 0.72rem;
@@ -1324,7 +1324,7 @@ body.is-sidebar-collapsed .mobile-brand-link {
   height: 22px;
   padding: 0 5px;
   border-radius: 6px;
-  background: var(--bg-subtle);
+  background: var(--bg-surface-2);
   border: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   font-size: 0.71rem;

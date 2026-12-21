@@ -1,35 +1,40 @@
 {
-  "versionCode": 28,
-  "versionName": "3.0.0",
+  "versionCode": 29,
+  "versionName": "3.0.1",
   "sizeMb": "2.01",
-  "sha256": "702cb155bb07530836fd3dd11cc820ac19d9beca201a3c192cdeacdda1b8e74d",
+  "sha256": "180dbbe76d279121079bb23354e6a666614c03d6b97aae2f36119b4114cff7a6",
   "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
   "releasePage": "https://github.com/ALEX-ER97/GrammarSimulator/releases",
-  "notes": "Major Release v3.0.0 (All 6 Packs): Multi-Select in #/tenses, #/gk & #/vocab + Custom My Decks + Swipe Filtered Bridge + Smart Hinglish & Fuzzy Search in #/vocab + Balanced Vault (>267k entries: Idioms 1,000+, Syn 1,650+, Ant 2,000+, One-Word 1,850+) + 3 New Lab Tools (#/lab → 27 Tools: SM-2 Revision Hub, Debate & Vocab Upgrade Coach, 75-Chapter SVG Mind-Map) + Modular js/view-settings.js with Auto-Backup Snapshots & Restore Preview + dead CSS cleanup + release.py 1-command automation.",
-  "notesHi": "मेगा रिलीज़ v3.0.0 (सभी 6 पैक): Tenses, GK व Vocab में Multi-Select, कस्टम My Decks, Swipe फ़िल्टर ब्रिज, Vocab में Hinglish व स्पेलिंग सुधार खोज, संतुलित वॉल्ट (Idioms 1,000+, Syn 1,650+, Ant 2,000+, One-Word 1,850+), 3 नए लैब टूल्स (27 टूल्स: SM-2 हब, डिबेट व B2/C1 वोकैब कोच, 75-अध्याय SVG माइंड-मैप), Auto-Backup Snapshots व Restore Preview और release.py ऑटोमेशन!",
+  "notes": "Theme & Dark/Light Mode Polish Fix (v3.0.1): Fixed the white-box glitch inside Multi-Select Filter Drawer, Category Checkboxes, Active Filter Chips, SM-2 Hub & Mind-Map in Dark/OLED/Motorsport themes. Replaced all undefined CSS variables (--surface-card, --surface-page, --surface-variant, --warning-*, --danger-text, --bg-surface-alt, --bg-subtle) with canonical theme tokens, hid empty [hidden] filter-chip strips, added --shadow-lg, and improved contrast across all 9 themes.",
+  "notesHi": "डार्क/लाइट मोड व थीम फ़िक्स (v3.0.1): Multi-Select फ़िल्टर ड्रॉअर, चेकबॉक्स, फ़िल्टर चिप्स, SM-2 हब व माइंड-मैप में दिखने वाली सफ़ेद बॉक्स व फ़ीके टेक्स्ट की समस्या सभी 9 थीम्स (Light, Dark, Sepia, OLED, Race, Glass, Frost, Bento, Sage) में पूरी तरह ठीक की गई और खाली फ़िल्टर पट्टी को छिपा दिया गया।",
   "changelog": [
     {
-      "type": "add",
-      "en": "Multi-Select across #/tenses (Present+Past+Future, Moods, Tenses, Categories) & #/gk (Categories + Exam Targets), Custom My Decks (save/launch/delete), Swipe Filtered bridge & Smart Hinglish/Fuzzy Search inside #/vocab.",
-      "hi": "Tenses व GK में Multi-Select फ़िल्टर, कस्टम My Decks, Swipe फ़िल्टर ब्रिज और पूरे Vocab Vault में Hinglish/टाइपो सुधार खोज जोड़ी।"
-    },
-    {
-      "type": "add",
-      "en": "Balanced smaller vault sections (data/vocab-v30-balance.js): Idioms 1,000+, Synonyms 1,650+, Antonyms 2,000+, One-Word 1,850+ & stored contextual examples for core words.",
-      "hi": "Idioms 1,000+, Synonyms 1,650+, Antonyms 2,000+, One-Word 1,850+ और मुख्य शब्दों के लिए संदर्भ उदाहरण जोड़े।"
-    },
-    {
-      "type": "add",
-      "en": "3 New Smart Lab Tools (#/lab → 27 Tools, js/smart-tools-v30.js): SM-2 Spaced Repetition Hub (1d/3d/7d/30d), Role-Play Debate & B2/C1 Vocab Upgrade Coach, Visual 75-Chapter SVG Mind-Map.",
-      "hi": "3 नए लैब टूल्स (SM-2 रिवीज़न हब, डिबेट व वोकैब अपग्रेड कोच, 75-अध्याय SVG माइंड-मैप) जोड़े।"
+      "type": "fix",
+      "en": "Fixed Dark/Light Mode white-box glitch inside Multi-Select Filter Drawer & Category Checkboxes by mapping all components to canonical --bg-surface / --bg-surface-2 / --bg-page / --primary-border / --text-primary tokens.",
+      "hi": "Multi-Select ड्रॉअर व चेकबॉक्स की सफ़ेद बॉक्स गड़बड़ी सभी 9 थीम्स के असली वेरिएबल्स से ठीक की।"
     },
     {
       "type": "fix",
-      "en": "Extracted Settings (~800 lines) into modular js/view-settings.js with Auto-Backup Snapshots (3 restore points) & Side-by-Side Restore Preview Modal, removed unused css/themes-studio-backup.css, and added release.py.",
-      "hi": "Settings को अलग मॉड्यूल में बाँटकर Auto-Backup Snapshots व Restore Preview जोड़ा, अनुपयोगी CSS हटाई व release.py बनाया।"
+      "en": "Cleaned up ALL undefined CSS variables (--warning-* -> --warn-*, --danger-text -> --error-text, --bg-surface-alt/--bg-subtle -> --bg-surface-2) and added [hidden] override for empty chip bars.",
+      "hi": "सभी अपरिभाषित CSS वेरिएबल्स साफ़ किए और खाली [hidden] फ़िल्टर पट्टी छुपाई।"
     }
   ],
   "history": [
+    {
+      "versionCode": 29,
+      "versionName": "3.0.1",
+      "date": "2026-12-22",
+      "sizeMb": "2.01",
+      "sha256": "180dbbe76d279121079bb23354e6a666614c03d6b97aae2f36119b4114cff7a6",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
+      "items": [
+        {
+          "type": "fix",
+          "en": "Fixed Dark/Light Mode Multi-Select drawer white-box glitch & optimized all 9 themes with zero undefined CSS color tokens.",
+          "hi": "सभी 9 थीम्स में Dark/Light मोड व Multi-Select ड्रॉअर रंग कंट्रास्ट पूरी तरह ठीक किया।"
+        }
+      ]
+    },
     {
       "versionCode": 28,
       "versionName": "3.0.0",

@@ -2735,7 +2735,7 @@
         cardsWrap.appendChild(frag);
 
         if (totalPages > 1) {
-          const bar = U.el('div', { style: 'display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; background:var(--bg-surface-alt); border:1px solid var(--border-subtle); border-radius:var(--radius-md);' });
+          const bar = U.el('div', { style: 'display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 12px; background:var(--bg-surface-2); border:1px solid var(--border-subtle); border-radius:var(--radius-md);' });
           bar.appendChild(U.el('span', {
             style: 'font-weight:700; font-size:0.9rem;',
             text: 'Showing ' + (startIdx + 1) + '–' + (startIdx + pageSlice.length) + ' of ' + filtered.length + ' grammar words (Page ' + masterPage + ' / ' + totalPages + ')'
