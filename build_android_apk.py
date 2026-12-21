@@ -34,8 +34,8 @@ OUT_APK = os.path.join(ROOT, "app", "GrammarSimulator.apk")
 MANIFEST_XML = """<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.rajkumar.grammarsimulator"
-    android:versionCode="21"
-    android:versionName="2.4.9">
+    android:versionCode="22"
+    android:versionName="2.4.10">
 
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -303,8 +303,12 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.RadialGradient;
 import android.graphics.RectF;
+import android.graphics.Shader;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
@@ -366,12 +370,141 @@ public class MainActivity extends Activity {
     private WebView webView;
     private FrameLayout splashOverlay;
     private View splashProgressFill;
+    private ValueAnimator splashBackdropAnim;
+    private ValueAnimator splashShimmerAnim;
+    private ValueAnimator splashLogoSpin1;
+    private ValueAnimator splashLogoSpin2;
+    private ValueAnimator splashLogoSpin3;
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private boolean minSplashDone = false;
     private boolean webAppReady = false;
     private boolean splashHidden = false;
     private File pendingInstallApkFile = null;
     private volatile boolean updateDownloading = false;
+
+    private static class SplashBackdropView extends View {
+        private float phase = 0f;
+        private final Paint gradPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint orbPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint starPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint beamPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final float[] sx = {0.12f,0.28f,0.44f,0.62f,0.78f,0.91f,0.18f,0.36f,0.53f,0.71f,0.85f,0.08f,0.24f,0.48f,0.66f,0.82f,0.15f,0.58f};
+        private final float[] sy = {0.14f,0.22f,0.11f,0.26f,0.18f,0.34f,0.45f,0.62f,0.48f,0.58f,0.42f,0.74f,0.82f,0.72f,0.86f,0.77f,0.91f,0.93f};
+        private final float[] sr = {2.1f,1.5f,2.6f,1.8f,2.3f,1.4f,2.0f,1.6f,2.5f,1.7f,2.2f,1.9f,1.4f,2.4f,1.6f,2.1f,1.5f,2.0f};
+        private int lastW = 0, lastH = 0;
+
+        SplashBackdropView(Context ctx) {
+            super(ctx);
+        }
+
+        void setPhase(float p) {
+            phase = p;
+            invalidate();
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            super.onDraw(canvas);
+            int w = getWidth();
+            int h = getHeight();
+            if (w <= 0 || h <= 0) return;
+
+            if (w != lastW || h != lastH) {
+                lastW = w;
+                lastH = h;
+                gradPaint.setShader(new LinearGradient(
+                    0f, 0f, w * 0.8f, h,
+                    new int[]{Color.parseColor("#040D26"), Color.parseColor("#0B2152"), Color.parseColor("#1E1B4B"), Color.parseColor("#0F172A")},
+                    new float[]{0f, 0.38f, 0.72f, 1f},
+                    Shader.TileMode.CLAMP
+                ));
+            }
+            canvas.drawRect(0f, 0f, w, h, gradPaint);
+
+            double a = phase * Math.PI * 2.0;
+            // Drifting Orb 1 (Cyan-Sky)
+            float x1 = (float) (w * 0.78 + Math.cos(a) * w * 0.14);
+            float y1 = (float) (h * 0.18 + Math.sin(a) * h * 0.08);
+            float r1 = w * 0.56f;
+            orbPaint.setShader(new RadialGradient(x1, y1, r1, Color.argb(125, 14, 165, 233), Color.TRANSPARENT, Shader.TileMode.CLAMP));
+            canvas.drawCircle(x1, y1, r1, orbPaint);
+
+            // Drifting Orb 2 (Electric Violet-Magenta)
+            float x2 = (float) (w * 0.22 + Math.sin(a * 0.9 + 1.2) * w * 0.15);
+            float y2 = (float) (h * 0.80 + Math.cos(a * 0.9) * h * 0.09);
+            float r2 = w * 0.60f;
+            orbPaint.setShader(new RadialGradient(x2, y2, r2, Color.argb(118, 168, 85, 247), Color.TRANSPARENT, Shader.TileMode.CLAMP));
+            canvas.drawCircle(x2, y2, r2, orbPaint);
+
+            // Drifting Orb 3 (Subtle Emerald-Gold Aura)
+            float x3 = (float) (w * 0.50 + Math.sin(a * 1.3) * w * 0.18);
+            float y3 = (float) (h * 0.44 + Math.cos(a * 1.1) * h * 0.10);
+            float r3 = w * 0.44f;
+            orbPaint.setShader(new RadialGradient(x3, y3, r3, Color.argb(64, 52, 211, 153), Color.TRANSPARENT, Shader.TileMode.CLAMP));
+            canvas.drawCircle(x3, y3, r3, orbPaint);
+
+            // Sweeping Diagonal Aurora Light Beam
+            float sweepX = -w * 0.5f + phase * (w * 2.2f);
+            beamPaint.setShader(new LinearGradient(
+                sweepX, 0f, sweepX + w * 0.45f, h * 0.65f,
+                new int[]{Color.TRANSPARENT, Color.argb(26, 186, 230, 253), Color.TRANSPARENT},
+                null,
+                Shader.TileMode.CLAMP
+            ));
+            canvas.drawRect(0f, 0f, w, h, beamPaint);
+
+            // Twinkling & Rising Cosmic Particles
+            float dpScale = getResources().getDisplayMetrics().density;
+            for (int i = 0; i < sx.length; i++) {
+                float px = sx[i] * w + (float) Math.sin(a + i) * dpScale * 6f;
+                float pyNorm = (sy[i] - phase * (0.28f + (i % 3) * 0.10f));
+                if (pyNorm < 0f) pyNorm += 1f;
+                float py = pyNorm * h;
+                int alpha = 75 + (int) (145f * (0.5f + 0.5f * Math.sin(a * 2.0 + i * 0.85)));
+                starPaint.setColor(i % 4 == 0 ? Color.argb(alpha, 253, 224, 71) : Color.argb(alpha, 186, 230, 253));
+                canvas.drawCircle(px, py, sr[i] * dpScale, starPaint);
+            }
+        }
+    }
+
+    private static class ShimmerTextView extends TextView {
+        private LinearGradient shimmerShader;
+        private final Matrix shimmerMatrix = new Matrix();
+        private float shimmerPos = -0.5f;
+
+        ShimmerTextView(Context ctx) {
+            super(ctx);
+        }
+
+        void setShimmerProgress(float p) {
+            shimmerPos = p;
+            invalidate();
+        }
+
+        @Override
+        protected void onSizeChanged(int w, int h, int oldw, int oldh) {
+            super.onSizeChanged(w, h, oldw, oldh);
+            if (w > 0) {
+                shimmerShader = new LinearGradient(
+                    -w * 0.6f, 0f, 0f, 0f,
+                    new int[]{Color.WHITE, Color.parseColor("#7DD3FC"), Color.parseColor("#FDE047"), Color.WHITE},
+                    new float[]{0f, 0.35f, 0.58f, 1f},
+                    Shader.TileMode.CLAMP
+                );
+                getPaint().setShader(shimmerShader);
+            }
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            int w = getWidth();
+            if (shimmerShader != null && w > 0) {
+                shimmerMatrix.setTranslate(shimmerPos * w * 1.9f, 0f);
+                shimmerShader.setLocalMatrix(shimmerMatrix);
+            }
+            super.onDraw(canvas);
+        }
+    }
 
     private static class OrbitalArcView extends View {
         private final Paint arcPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -431,6 +564,11 @@ public class MainActivity extends Activity {
                 .setListener(new AnimatorListenerAdapter() {
                     @Override
                     public void onAnimationEnd(Animator animation) {
+                        if (splashBackdropAnim != null) { try { splashBackdropAnim.cancel(); } catch (Exception ignored) {} }
+                        if (splashShimmerAnim != null) { try { splashShimmerAnim.cancel(); } catch (Exception ignored) {} }
+                        if (splashLogoSpin1 != null) { try { splashLogoSpin1.cancel(); } catch (Exception ignored) {} }
+                        if (splashLogoSpin2 != null) { try { splashLogoSpin2.cancel(); } catch (Exception ignored) {} }
+                        if (splashLogoSpin3 != null) { try { splashLogoSpin3.cancel(); } catch (Exception ignored) {} }
                         if (splashOverlay != null) splashOverlay.setVisibility(View.GONE);
                     }
                 })
@@ -752,13 +890,13 @@ public class MainActivity extends Activity {
         public String getAppVersionInfo() {
             try {
                 JSONObject o = new JSONObject();
-                o.put("versionCode", 21);
-                o.put("versionName", "2.4.9");
+                o.put("versionCode", 22);
+                o.put("versionName", "2.4.10");
                 o.put("isNativeApk", true);
                 o.put("repo", "ALEX-ER97/GrammarSimulator");
                 return o.toString();
             } catch (Exception e) {
-                return "{\\"versionCode\\":21,\\"versionName\\":\\"2.4.9\\",\\"isNativeApk\\":true}";
+                return "{\\"versionCode\\":22,\\"versionName\\":\\"2.4.10\\",\\"isNativeApk\\":true}";
             }
         }
 
@@ -836,7 +974,7 @@ public class MainActivity extends Activity {
                                         String html = "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
                                             + "<title>GrammarSimulator APK Share</title>"
                                             + "<style>body{font-family:sans-serif;background:#0b2152;color:#fff;text-align:center;padding:32px 16px;} .card{max-width:420px;margin:auto;background:#fff;color:#0f172a;padding:24px;border-radius:18px;} .btn{display:inline-block;margin-top:16px;padding:14px 24px;border-radius:999px;background:#16a34a;color:#fff;font-weight:800;text-decoration:none;font-size:1.05rem;}</style></head>"
-                                            + "<body><div class='card'><h2>GrammarSimulator v2.4.9</h2><p>Offline English + हिंदी Grammar, 87k+ Vocab &amp; GK<br><b>Developer: RAJ KUMAR</b></p>"
+                                            + "<body><div class='card'><h2>GrammarSimulator v2.4.10</h2><p>Offline English + हिंदी Grammar, 87k+ Vocab &amp; GK<br><b>Developer: RAJ KUMAR</b></p>"
                                             + "<p>APK Size: " + sizeStr + "</p>"
                                             + "<a class='btn' href='/GrammarSimulator.apk'>Download GrammarSimulator.apk</a>"
                                             + "</div></body></html>";
@@ -1112,96 +1250,62 @@ public class MainActivity extends Activity {
             }
         });
 
-        // Animated Cosmic Gradient Splash Overlay (Zero-Lag Seamless Handoff)
+        // Animated Cosmic Aurora Splash Overlay (Dead-Center Logo Orbit + Animated Backdrop & Shimmer Text)
         splashOverlay = new FrameLayout(this);
-        GradientDrawable bgGrad = new GradientDrawable(
-            GradientDrawable.Orientation.TL_BR,
-            new int[]{Color.parseColor("#061233"), Color.parseColor("#0B2152"), Color.parseColor("#312E81")}
-        );
-        splashOverlay.setBackground(bgGrad);
-
-        // Decorative Orbital Counter-Rotating Neon Arcs & Pulsing Aura
-        View topGlow = new View(this);
-        GradientDrawable topGlowDr = new GradientDrawable(
-            GradientDrawable.Orientation.TL_BR,
-            new int[]{Color.argb(95, 14, 165, 233), Color.argb(0, 14, 165, 233)}
-        );
-        topGlowDr.setShape(GradientDrawable.OVAL);
-        topGlow.setBackground(topGlowDr);
-        FrameLayout.LayoutParams tgLp = new FrameLayout.LayoutParams(dp(260), dp(260), Gravity.TOP | Gravity.END);
-        tgLp.topMargin = -dp(70);
-        tgLp.rightMargin = -dp(70);
-        splashOverlay.addView(topGlow, tgLp);
-
-        View botGlow = new View(this);
-        GradientDrawable botGlowDr = new GradientDrawable(
-            GradientDrawable.Orientation.BR_TL,
-            new int[]{Color.argb(85, 168, 85, 247), Color.argb(0, 168, 85, 247)}
-        );
-        botGlowDr.setShape(GradientDrawable.OVAL);
-        botGlow.setBackground(botGlowDr);
-        FrameLayout.LayoutParams bgLp = new FrameLayout.LayoutParams(dp(280), dp(280), Gravity.BOTTOM | Gravity.START);
-        bgLp.bottomMargin = -dp(80);
-        bgLp.leftMargin = -dp(80);
-        splashOverlay.addView(botGlow, bgLp);
-
-        View outerRing = new View(this);
-        GradientDrawable ring1Dr = new GradientDrawable();
-        ring1Dr.setShape(GradientDrawable.OVAL);
-        ring1Dr.setStroke(dp(2), Color.argb(65, 56, 189, 248));
-        ring1Dr.setColor(Color.argb(18, 56, 189, 248));
-        outerRing.setBackground(ring1Dr);
-        FrameLayout.LayoutParams r1Lp = new FrameLayout.LayoutParams(dp(230), dp(230), Gravity.CENTER);
-        r1Lp.bottomMargin = dp(48);
-        splashOverlay.addView(outerRing, r1Lp);
-
-        OrbitalArcView orbit1 = new OrbitalArcView(this, Color.parseColor("#38BDF8"), dp(3), 108f);
-        FrameLayout.LayoutParams o1Lp = new FrameLayout.LayoutParams(dp(176), dp(176), Gravity.CENTER);
-        o1Lp.bottomMargin = dp(48);
-        splashOverlay.addView(orbit1, o1Lp);
-
-        OrbitalArcView orbit2 = new OrbitalArcView(this, Color.parseColor("#FBBF24"), dp(3), 92f);
-        FrameLayout.LayoutParams o2Lp = new FrameLayout.LayoutParams(dp(146), dp(146), Gravity.CENTER);
-        o2Lp.bottomMargin = dp(48);
-        splashOverlay.addView(orbit2, o2Lp);
-
-        View innerRing = new View(this);
-        GradientDrawable ring2Dr = new GradientDrawable();
-        ring2Dr.setShape(GradientDrawable.OVAL);
-        ring2Dr.setStroke(dp(2), Color.argb(95, 251, 191, 36));
-        ring2Dr.setColor(Color.argb(26, 251, 191, 36));
-        innerRing.setBackground(ring2Dr);
-        FrameLayout.LayoutParams r2Lp = new FrameLayout.LayoutParams(dp(156), dp(156), Gravity.CENTER);
-        r2Lp.bottomMargin = dp(48);
-        splashOverlay.addView(innerRing, r2Lp);
+        SplashBackdropView backdropView = new SplashBackdropView(this);
+        splashOverlay.addView(backdropView, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
         LinearLayout centerBox = new LinearLayout(this);
         centerBox.setOrientation(LinearLayout.VERTICAL);
         centerBox.setGravity(Gravity.CENTER);
         centerBox.setPadding(dp(24), dp(24), dp(24), dp(24));
 
+        // Dedicated Square Stage wrapping ONLY the Logo + Orbital Rings so rings ALWAYS stay dead-center around the logo
+        FrameLayout logoOrbitStage = new FrameLayout(this);
+        LinearLayout.LayoutParams stageLp = new LinearLayout.LayoutParams(dp(186), dp(186));
+        stageLp.bottomMargin = dp(14);
+        stageLp.gravity = Gravity.CENTER_HORIZONTAL;
+
+        View outerRing = new View(this);
+        GradientDrawable ring1Dr = new GradientDrawable();
+        ring1Dr.setShape(GradientDrawable.OVAL);
+        ring1Dr.setStroke(dp(2), Color.argb(72, 56, 189, 248));
+        ring1Dr.setColor(Color.argb(20, 56, 189, 248));
+        outerRing.setBackground(ring1Dr);
+        logoOrbitStage.addView(outerRing, new FrameLayout.LayoutParams(dp(176), dp(176), Gravity.CENTER));
+
+        OrbitalArcView orbit1 = new OrbitalArcView(this, Color.parseColor("#38BDF8"), dp(3), 112f);
+        logoOrbitStage.addView(orbit1, new FrameLayout.LayoutParams(dp(162), dp(162), Gravity.CENTER));
+
+        OrbitalArcView orbit2 = new OrbitalArcView(this, Color.parseColor("#FBBF24"), dp(3), 94f);
+        logoOrbitStage.addView(orbit2, new FrameLayout.LayoutParams(dp(138), dp(138), Gravity.CENTER));
+
+        OrbitalArcView orbit3 = new OrbitalArcView(this, Color.parseColor("#34D399"), dp(2), 76f);
+        logoOrbitStage.addView(orbit3, new FrameLayout.LayoutParams(dp(116), dp(116), Gravity.CENTER));
+
         FrameLayout logoHalo = new FrameLayout(this);
         GradientDrawable haloBg = new GradientDrawable();
         haloBg.setShape(GradientDrawable.RECTANGLE);
-        haloBg.setCornerRadius(dp(28));
-        haloBg.setColor(Color.argb(36, 255, 255, 255));
-        haloBg.setStroke(dp(2), Color.argb(115, 255, 255, 255));
+        haloBg.setCornerRadius(dp(26));
+        haloBg.setColor(Color.argb(42, 255, 255, 255));
+        haloBg.setStroke(dp(2), Color.argb(140, 255, 255, 255));
         logoHalo.setBackground(haloBg);
-        logoHalo.setPadding(dp(12), dp(12), dp(12), dp(12));
+        logoHalo.setPadding(dp(10), dp(10), dp(10), dp(10));
 
         ImageView logoIv = new ImageView(this);
         logoIv.setImageResource(R.mipmap.ic_launcher);
-        logoHalo.addView(logoIv, new FrameLayout.LayoutParams(dp(86), dp(86), Gravity.CENTER));
-        LinearLayout.LayoutParams haloLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        haloLp.bottomMargin = dp(18);
-        centerBox.addView(logoHalo, haloLp);
+        logoHalo.addView(logoIv, new FrameLayout.LayoutParams(dp(78), dp(78), Gravity.CENTER));
+        logoOrbitStage.addView(logoHalo, new FrameLayout.LayoutParams(dp(100), dp(100), Gravity.CENTER));
 
-        TextView titleTv = new TextView(this);
+        centerBox.addView(logoOrbitStage, stageLp);
+
+        ShimmerTextView titleTv = new ShimmerTextView(this);
         titleTv.setText("GrammarSimulator");
         titleTv.setTextColor(Color.WHITE);
         titleTv.setTextSize(30f);
         titleTv.setTypeface(Typeface.DEFAULT_BOLD);
         titleTv.setGravity(Gravity.CENTER);
+        titleTv.setShadowLayer(12f, 0f, 3f, Color.argb(120, 0, 0, 0));
         centerBox.addView(titleTv);
 
         TextView pillTv = new TextView(this);
@@ -1211,13 +1315,14 @@ public class MainActivity extends Activity {
         pillTv.setTypeface(Typeface.DEFAULT_BOLD);
         GradientDrawable pillBg = new GradientDrawable(
             GradientDrawable.Orientation.LEFT_RIGHT,
-            new int[]{Color.parseColor("#FDE047"), Color.parseColor("#F59E0B")}
+            new int[]{Color.parseColor("#FDE047"), Color.parseColor("#34D399"), Color.parseColor("#F59E0B")}
         );
         pillBg.setCornerRadius(dp(99));
         pillTv.setBackground(pillBg);
-        pillTv.setPadding(dp(16), dp(5), dp(16), dp(5));
+        pillTv.setPadding(dp(18), dp(6), dp(18), dp(6));
         LinearLayout.LayoutParams pillLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         pillLp.topMargin = dp(10);
+        pillLp.gravity = Gravity.CENTER_HORIZONTAL;
         centerBox.addView(pillTv, pillLp);
 
         TextView subTv = new TextView(this);
@@ -1227,6 +1332,7 @@ public class MainActivity extends Activity {
         subTv.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         subLp.topMargin = dp(14);
+        subLp.gravity = Gravity.CENTER_HORIZONTAL;
         centerBox.addView(subTv, subLp);
 
         TextView devTv = new TextView(this);
@@ -1236,7 +1342,8 @@ public class MainActivity extends Activity {
         devTv.setTypeface(Typeface.DEFAULT_BOLD);
         devTv.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams devLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        devLp.topMargin = dp(8);
+        devLp.topMargin = dp(7);
+        devLp.gravity = Gravity.CENTER_HORIZONTAL;
         centerBox.addView(devTv, devLp);
 
         // Smooth Shimmer Progress Track
@@ -1253,64 +1360,101 @@ public class MainActivity extends Activity {
         fillBg.setCornerRadius(dp(99));
         splashProgressFill.setBackground(fillBg);
         splashProgressFill.setPivotX(0f);
-        splashProgressFill.setScaleX(0.12f);
+        splashProgressFill.setScaleX(0.10f);
         progTrack.addView(splashProgressFill, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
-        LinearLayout.LayoutParams progLp = new LinearLayout.LayoutParams(dp(190), dp(6));
-        progLp.topMargin = dp(24);
+        LinearLayout.LayoutParams progLp = new LinearLayout.LayoutParams(dp(200), dp(6));
+        progLp.topMargin = dp(22);
+        progLp.gravity = Gravity.CENTER_HORIZONTAL;
         centerBox.addView(progTrack, progLp);
 
         splashOverlay.addView(centerBox, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT, Gravity.CENTER));
 
-        // Launch Entrance Animations (60fps RenderThread)
-        logoHalo.setScaleX(0.35f);
-        logoHalo.setScaleY(0.35f);
-        logoHalo.setRotation(-10f);
+        // 1) Living Aurora Background Animation (60fps)
+        splashBackdropAnim = ValueAnimator.ofFloat(0f, 1f);
+        splashBackdropAnim.setDuration(4200);
+        splashBackdropAnim.setRepeatCount(ValueAnimator.INFINITE);
+        splashBackdropAnim.setInterpolator(new LinearInterpolator());
+        splashBackdropAnim.addUpdateListener(anim -> backdropView.setPhase((Float) anim.getAnimatedValue()));
+        splashBackdropAnim.start();
+
+        // 2) Logo + Triple Concentric Orbits (centered cleanly inside logoOrbitStage)
+        logoHalo.setScaleX(0.32f);
+        logoHalo.setScaleY(0.32f);
+        logoHalo.setRotation(-12f);
         logoHalo.setAlpha(0f);
-        logoHalo.animate().scaleX(1f).scaleY(1f).rotation(0f).alpha(1f).setDuration(520).setInterpolator(new OvershootInterpolator(1.45f)).start();
+        logoHalo.animate().scaleX(1f).scaleY(1f).rotation(0f).alpha(1f).setDuration(540).setInterpolator(new OvershootInterpolator(1.38f)).start();
 
-        ObjectAnimator rot1 = ObjectAnimator.ofFloat(orbit1, "rotation", 0f, 360f);
-        rot1.setDuration(2200);
-        rot1.setRepeatCount(ValueAnimator.INFINITE);
-        rot1.setInterpolator(new LinearInterpolator());
-        rot1.start();
+        splashLogoSpin1 = ObjectAnimator.ofFloat(orbit1, "rotation", 0f, 360f);
+        splashLogoSpin1.setDuration(2200);
+        splashLogoSpin1.setRepeatCount(ValueAnimator.INFINITE);
+        splashLogoSpin1.setInterpolator(new LinearInterpolator());
+        splashLogoSpin1.start();
 
-        ObjectAnimator rot2 = ObjectAnimator.ofFloat(orbit2, "rotation", 360f, 0f);
-        rot2.setDuration(3000);
-        rot2.setRepeatCount(ValueAnimator.INFINITE);
-        rot2.setInterpolator(new LinearInterpolator());
-        rot2.start();
+        splashLogoSpin2 = ObjectAnimator.ofFloat(orbit2, "rotation", 360f, 0f);
+        splashLogoSpin2.setDuration(3000);
+        splashLogoSpin2.setRepeatCount(ValueAnimator.INFINITE);
+        splashLogoSpin2.setInterpolator(new LinearInterpolator());
+        splashLogoSpin2.start();
 
-        titleTv.setAlpha(0f);
-        titleTv.setTranslationY(dp(20));
-        titleTv.animate().alpha(1f).translationY(0f).setStartDelay(110).setDuration(380).setInterpolator(new OvershootInterpolator(1.1f)).start();
-
-        pillTv.setAlpha(0f);
-        pillTv.setTranslationY(dp(14));
-        pillTv.animate().alpha(1f).translationY(0f).setStartDelay(210).setDuration(340).start();
-
-        subTv.setAlpha(0f);
-        subTv.animate().alpha(1f).setStartDelay(280).setDuration(340).start();
-        devTv.setAlpha(0f);
-        devTv.animate().alpha(1f).setStartDelay(340).setDuration(340).start();
+        splashLogoSpin3 = ObjectAnimator.ofFloat(orbit3, "rotation", 45f, 405f);
+        splashLogoSpin3.setDuration(1800);
+        splashLogoSpin3.setRepeatCount(ValueAnimator.INFINITE);
+        splashLogoSpin3.setInterpolator(new LinearInterpolator());
+        splashLogoSpin3.start();
 
         AnimatorSet ringAnim = new AnimatorSet();
-        ObjectAnimator oSx = ObjectAnimator.ofFloat(outerRing, "scaleX", 0.85f, 1.16f);
-        ObjectAnimator oSy = ObjectAnimator.ofFloat(outerRing, "scaleY", 0.85f, 1.16f);
-        ObjectAnimator oAl = ObjectAnimator.ofFloat(outerRing, "alpha", 0.9f, 0.25f);
+        ObjectAnimator oSx = ObjectAnimator.ofFloat(outerRing, "scaleX", 0.90f, 1.08f);
+        ObjectAnimator oSy = ObjectAnimator.ofFloat(outerRing, "scaleY", 0.90f, 1.08f);
+        ObjectAnimator oAl = ObjectAnimator.ofFloat(outerRing, "alpha", 0.9f, 0.32f);
         oSx.setRepeatCount(ValueAnimator.INFINITE); oSx.setRepeatMode(ValueAnimator.REVERSE);
         oSy.setRepeatCount(ValueAnimator.INFINITE); oSy.setRepeatMode(ValueAnimator.REVERSE);
         oAl.setRepeatCount(ValueAnimator.INFINITE); oAl.setRepeatMode(ValueAnimator.REVERSE);
         ringAnim.playTogether(oSx, oSy, oAl);
-        ringAnim.setDuration(1200);
+        ringAnim.setDuration(1100);
         ringAnim.setInterpolator(new AccelerateDecelerateInterpolator());
         ringAnim.start();
 
-        splashProgressFill.animate().scaleX(0.88f).setDuration(900).setInterpolator(new AccelerateDecelerateInterpolator()).start();
+        // 3) Title Shimmer + Letter-Spacing Tighten + Staggered Text Reveals
+        titleTv.setAlpha(0f);
+        titleTv.setTranslationY(dp(22));
+        titleTv.setScaleX(0.9f);
+        titleTv.setScaleY(0.9f);
+        titleTv.animate().alpha(1f).translationY(0f).scaleX(1f).scaleY(1f).setStartDelay(90).setDuration(420).setInterpolator(new OvershootInterpolator(1.18f)).start();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            ValueAnimator trackAnim = ValueAnimator.ofFloat(0.14f, 0.01f);
+            trackAnim.setDuration(520);
+            trackAnim.setStartDelay(90);
+            trackAnim.setInterpolator(new AccelerateDecelerateInterpolator());
+            trackAnim.addUpdateListener(anim -> titleTv.setLetterSpacing((Float) anim.getAnimatedValue()));
+            trackAnim.start();
+        }
+        splashShimmerAnim = ValueAnimator.ofFloat(-0.2f, 1.35f);
+        splashShimmerAnim.setDuration(1550);
+        splashShimmerAnim.setRepeatCount(ValueAnimator.INFINITE);
+        splashShimmerAnim.setInterpolator(new LinearInterpolator());
+        splashShimmerAnim.addUpdateListener(anim -> titleTv.setShimmerProgress((Float) anim.getAnimatedValue()));
+        splashShimmerAnim.start();
+
+        pillTv.setAlpha(0f);
+        pillTv.setTranslationY(dp(16));
+        pillTv.setScaleX(0.72f);
+        pillTv.setScaleY(0.72f);
+        pillTv.animate().alpha(1f).translationY(0f).scaleX(1f).scaleY(1f).setStartDelay(190).setDuration(380).setInterpolator(new OvershootInterpolator(1.3f)).start();
+
+        subTv.setAlpha(0f);
+        subTv.setTranslationY(dp(12));
+        subTv.animate().alpha(1f).translationY(0f).setStartDelay(280).setDuration(360).start();
+
+        devTv.setAlpha(0f);
+        devTv.setTranslationY(dp(10));
+        devTv.animate().alpha(1f).translationY(0f).setStartDelay(360).setDuration(340).start();
+
+        splashProgressFill.animate().scaleX(0.90f).setDuration(920).setInterpolator(new AccelerateDecelerateInterpolator()).start();
 
         mainHandler.postDelayed(() -> {
             minSplashDone = true;
             tryDismissSplash();
-        }, 820);
+        }, 900);
         mainHandler.postDelayed(() -> {
             minSplashDone = true;
             webAppReady = true;

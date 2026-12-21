@@ -1,8 +1,130 @@
 {
-  "versionCode": 21,
-  "versionName": "2.4.9",
+  "versionCode": 22,
+  "versionName": "2.4.10",
   "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
   "releasePage": "https://github.com/ALEX-ER97/GrammarSimulator/releases",
-  "notes": "Fix Eye-Care popover auto-closing top bar + Smooth glitch-free Top Bar, Bottom Menu Bar & Sidebar swipe gestures.",
-  "notesHi": "नया वर्ज़न 2.4.9: Eye-Care विकल्प दबाते समय ऊपरी बार अपने-आप बंद होने की समस्या ठीक + बॉटम बार, टॉप बार व साइडबार स्वाइप जेस्चर अब बिल्कुल स्मूद हैं।"
+  "notes": "Splash Screen Overhaul (dead-center logo orbit rings, live cosmic aurora backdrop & shimmering animated GrammarSimulator title) + Pre-download What's Fixed & Added Changelog + Full Older Versions APK Download Archive.",
+  "notesHi": "नया वर्ज़न 2.4.10: ऐप ओपनिंग एनीमेशन (लोगो के बिल्कुल केंद्र में ऑर्बिट रिंग्स, चलता हुआ बैकग्राउंड और चमकता हुआ टेक्स्ट एनीमेशन) + डाउनलोड से पहले सभी सुधारों की सूची और पुराने सभी वर्ज़न डाउनलोड करने की सुविधा।",
+  "changelog": [
+    {
+      "type": "fix",
+      "en": "Fixed splash logo & orbital rings alignment — rings now orbit dead-center around the app icon without overlapping GrammarSimulator text.",
+      "hi": "ओपनिंग स्क्रीन पर लोगो और घूमते हुए गोल छल्लों की स्थिति ठीक की — अब रिंग्स बिल्कुल लोगो के केंद्र में घूमती हैं और टेक्स्ट से नहीं टकरातीं।"
+    },
+    {
+      "type": "add",
+      "en": "Added 60fps animated cosmic aurora background (drifting glow orbs, twinkling particles & light beam) + shimmering animated title & staggered pill entrance.",
+      "hi": "ऐप खुलने पर चलता हुआ कॉस्मिक ऑरोरा बैकग्राउंड (तैरती रोशनी, चमकते कण) और झिलमिलाता टेक्स्ट एनीमेशन जोड़ा।"
+    },
+    {
+      "type": "add",
+      "en": "App Update & Share now shows What's Fixed & Added checklist before downloading + full Older Versions Archive (v2.4.0–v2.4.9) with 1-tap APK download.",
+      "hi": "App Update & Share में डाउनलोड से पहले 'इस वर्ज़न में क्या नया व ठीक हुआ' सूची और सभी पुराने वर्ज़न डाउनलोड करने की पूरी सूची जोड़ी।"
+    }
+  ],
+  "history": [
+    {
+      "versionCode": 22,
+      "versionName": "2.4.10",
+      "date": "2026-12-21",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
+      "items": [
+        { "type": "fix", "en": "Centered splash logo & dual orbital rings cleanly above title text.", "hi": "ओपनिंग स्क्रीन पर लोगो व ऑर्बिट रिंग्स को बिल्कुल बीच में सेट किया।" },
+        { "type": "add", "en": "Live animated aurora backdrop, floating particles & shimmering animated title text.", "hi": "चलता हुआ ऑरोरा बैकग्राउंड और शिमर टेक्स्ट एनीमेशन जोड़ा।" },
+        { "type": "add", "en": "Pre-download changelog preview + Older Versions APK archive list.", "hi": "अपडेट से पहले बदलावों की सूची व पुराने वर्ज़न डाउनलोड आर्चिव जोड़ा।" }
+      ]
+    },
+    {
+      "versionCode": 21,
+      "versionName": "2.4.9",
+      "date": "2026-12-21",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/6a4839b/app/GrammarSimulator.apk",
+      "items": [
+        { "type": "fix", "en": "Stopped Eye-Care & Aa popovers from closing the top menu bar when clicked or scrolled.", "hi": "Eye-Care या Aa पॉपओवर दबाने/स्क्रॉल करने पर ऊपरी मेन्यू बार बंद होने की समस्या ठीक।" },
+        { "type": "fix", "en": "Smoothed bottom bar swipe down, drawer finger-drag settle & prevented two swipes from false double-tap zooming.", "hi": "बॉटम बार, साइडबार ड्रॉअर स्वाइप स्मूद किया व दो बार स्क्रॉल करने पर गलती से ज़ूम होने की समस्या हटाई।" }
+      ]
+    },
+    {
+      "versionCode": 20,
+      "versionName": "2.4.8",
+      "date": "2026-12-21",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/95e0a71/app/GrammarSimulator.apk",
+      "items": [
+        { "type": "fix", "en": "Replaced heavy FFT Convolver with Zero-FFT stereo room & peak limiter so all 29 Eye-Care sounds play crystal-clean without crackling.", "hi": "Eye-Care स्टूडियो की फटती व रुकती ध्वनियों को Zero-FFT ऑडियो इंजन से बिल्कुल साफ़ किया।" },
+        { "type": "fix", "en": "Fixed mobile home Spotlight & grid cards clipping off the right edge of 360px screens.", "hi": "मोबाइल स्क्रीन पर होम कार्ड्स के दाईं ओर बाहर कटने की समस्या ठीक की।" }
+      ]
+    },
+    {
+      "versionCode": 19,
+      "versionName": "2.4.7",
+      "date": "2026-12-21",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/556607d/app/GrammarSimulator.apk",
+      "items": [
+        { "type": "fix", "en": "Fixed Eye-Care & Aa popovers clipping on desktop web + enabled GrammarSimulator header marquee across desktop widths.", "hi": "वेब वर्ज़न में Eye-Care/Aa पॉपओवर कटने व शीर्षक स्क्रॉल समस्या ठीक की।" }
+      ]
+    },
+    {
+      "versionCode": 18,
+      "versionName": "2.4.6",
+      "date": "2026-12-21",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/a313c80/app/GrammarSimulator.apk",
+      "items": [
+        { "type": "add", "en": "Individual ON/OFF switches in Settings for Top Ribbon, Bottom Bar, Sidebar & Scroll Auto-Hide gestures + sticky closed ribbons.", "hi": "Settings में हर स्वाइप जेस्चर का अलग ON/OFF स्विच और स्टिकी रिबन लॉक जोड़ा।" }
+      ]
+    },
+    {
+      "versionCode": 17,
+      "versionName": "2.4.5",
+      "date": "2026-12-21",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/17de004/app/GrammarSimulator.apk",
+      "items": [
+        { "type": "add", "en": "Smart Roman-Hindi ('haath' -> 'Hand') & fuzzy spelling-correction lookup in Quick Dictionary.", "hi": "Quick Dictionary में रोमन-हिंदी व गलत स्पेलिंग सुधार खोज जोड़ी।" }
+      ]
+    },
+    {
+      "versionCode": 16,
+      "versionName": "2.4.4",
+      "date": "2026-12-21",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/e7428b0/app/GrammarSimulator.apk",
+      "items": [
+        { "type": "fix", "en": "1-tap OTA update auto-resume after Android permission + per-version APK caching.", "hi": "अनुमति देने के बाद अपडेट ऑटो-इंस्टॉल व कैश सुधार।" }
+      ]
+    },
+    {
+      "versionCode": 15,
+      "versionName": "2.4.3",
+      "date": "2026-12-21",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/b58e827/app/GrammarSimulator.apk",
+      "items": [
+        { "type": "add", "en": "Tinder-style Update/Share GUI cards, single-bundle fast startup & complete GrammarSimulator rebrand.", "hi": "रंगीन Tinder-स्टाइल Update/Share कार्ड्स, तेज़ स्टार्टअप व GrammarSimulator नाम।" }
+      ]
+    },
+    {
+      "versionCode": 14,
+      "versionName": "2.4.2",
+      "date": "2026-12-21",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/49591cc/app/GrammarSimulator.apk",
+      "items": [
+        { "type": "add", "en": "Auto-scrolling marquee for mobile GrammarSimulator header title.", "hi": "मोबाइल हेडर में चलता हुआ GrammarSimulator शीर्षक।" }
+      ]
+    },
+    {
+      "versionCode": 13,
+      "versionName": "2.4.1",
+      "date": "2026-12-21",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/658ca03/app/GrammarSimulator.apk",
+      "items": [
+        { "type": "add", "en": "Dedicated App Update & Share navigation tab (#/update-share).", "hi": "साइडबार व मोबाइल मेन्यू में अलग App Update & Share टैब।" }
+      ]
+    },
+    {
+      "versionCode": 12,
+      "versionName": "2.4.0",
+      "date": "2026-12-21",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/192d3a4/app/GrammarSimulator.apk",
+      "items": [
+        { "type": "add", "en": "Initial Internet OTA Updater + Offline Bluetooth / Quick Share & Wi-Fi Hotspot APK sharing.", "hi": "इंटरनेट अपडेट और Bluetooth व Wi-Fi/Hotspot ऑफ़लाइन APK शेयरिंग।" }
+      ]
+    }
+  ]
 }

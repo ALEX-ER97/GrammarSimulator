@@ -4974,7 +4974,113 @@
   function buildAppUpdateAndShareCard(U) {
     const DEFAULT_UPDATE_URL = 'https://raw.githubusercontent.com/ALEX-ER97/GrammarSimulator/main/update.json';
     const RELEASE_DL_URL = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
-    let ver = { versionCode: 21, versionName: '2.4.9', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    const FALLBACK_HISTORY = [
+      {
+        versionCode: 22,
+        versionName: '2.4.10',
+        date: '2026-12-21',
+        apkUrl: RELEASE_DL_URL,
+        items: [
+          { type: 'fix', en: 'Fixed splash logo & orbital rings alignment — rings now orbit dead-center around the app icon cleanly above the title text.', hi: 'ओपनिंग स्क्रीन पर लोगो और गोल रिंग्स बिल्कुल केंद्र में सेट किए — अब टेक्स्ट से नहीं टकराते।' },
+          { type: 'add', en: 'Added 60fps cosmic aurora animated background, twinkling stars & shimmering animated GrammarSimulator title text.', hi: 'चलता हुआ कॉस्मिक ऑरोरा बैकग्राउंड, चमकते कण और झिलमिलाता टेक्स्ट एनीमेशन जोड़ा।' },
+          { type: 'add', en: 'Added pre-download "What\'s Fixed & Added" checklist + Older Versions APK Download Archive (v2.4.0–v2.4.9).', hi: 'डाउनलोड से पहले नए बदलावों की सूची और पुराने सभी वर्ज़न डाउनलोड करने की सुविधा जोड़ी।' }
+        ]
+      },
+      {
+        versionCode: 21,
+        versionName: '2.4.9',
+        date: '2026-12-21',
+        apkUrl: 'https://github.com/ALEX-ER97/GrammarSimulator/raw/6a4839b/app/GrammarSimulator.apk',
+        items: [
+          { type: 'fix', en: 'Stopped Eye-Care & Aa popovers from automatically closing the top menu bar when clicked or scrolled.', hi: 'Eye-Care व Aa पॉपओवर दबाने/स्क्रॉल करने पर ऊपरी बार बंद होने की समस्या ठीक की।' },
+          { type: 'fix', en: 'Polished bottom bar swipe, drawer drag animation & prevented two quick swipes from false double-tap zoom.', hi: 'बॉटम बार, साइडबार स्वाइप स्मूद किया व दो बार स्क्रॉल करने पर गलती से ज़ूम होने की समस्या हटाई।' }
+        ]
+      },
+      {
+        versionCode: 20,
+        versionName: '2.4.8',
+        date: '2026-12-21',
+        apkUrl: 'https://github.com/ALEX-ER97/GrammarSimulator/raw/95e0a71/app/GrammarSimulator.apk',
+        items: [
+          { type: 'fix', en: 'Replaced heavy FFT Convolver with Zero-FFT stereo room & peak limiter for crystal-clear glitch-free Eye-Care sounds.', hi: 'Eye-Care की फटती व रुकती ध्वनियों को Zero-FFT ऑडियो इंजन से बिल्कुल साफ़ किया।' },
+          { type: 'fix', en: 'Fixed home Spotlight & grid cards clipping off the right edge on narrow mobile screens.', hi: 'मोबाइल पर होम कार्ड्स के दाईं ओर स्क्रीन से बाहर कटने की समस्या ठीक की।' }
+        ]
+      },
+      {
+        versionCode: 19,
+        versionName: '2.4.7',
+        date: '2026-12-21',
+        apkUrl: 'https://github.com/ALEX-ER97/GrammarSimulator/raw/556607d/app/GrammarSimulator.apk',
+        items: [
+          { type: 'fix', en: 'Fixed web Eye-Care/Aa popover clipping & enabled desktop GrammarSimulator marquee across screen sizes.', hi: 'वेब वर्ज़न में Eye-Care/Aa पॉपओवर कटने व शीर्षक स्क्रॉल समस्या ठीक की।' }
+        ]
+      },
+      {
+        versionCode: 18,
+        versionName: '2.4.6',
+        date: '2026-12-21',
+        apkUrl: 'https://github.com/ALEX-ER97/GrammarSimulator/raw/a313c80/app/GrammarSimulator.apk',
+        items: [
+          { type: 'add', en: 'Individual Settings ON/OFF switches for gestures + sticky closed ribbons.', hi: 'Settings में हर स्वाइप जेस्चर का अलग ON/OFF स्विच और स्टिकी रिबन जोड़ा।' }
+        ]
+      },
+      {
+        versionCode: 17,
+        versionName: '2.4.5',
+        date: '2026-12-21',
+        apkUrl: 'https://github.com/ALEX-ER97/GrammarSimulator/raw/17de004/app/GrammarSimulator.apk',
+        items: [
+          { type: 'add', en: 'Smart Roman-Hindi ("haath" -> "Hand") & fuzzy spell-correct Quick Dictionary.', hi: 'रोमन-हिंदी व गलत स्पेलिंग सुधार के साथ Quick Dictionary अपग्रेड।' }
+        ]
+      },
+      {
+        versionCode: 16,
+        versionName: '2.4.4',
+        date: '2026-12-21',
+        apkUrl: 'https://github.com/ALEX-ER97/GrammarSimulator/raw/e7428b0/app/GrammarSimulator.apk',
+        items: [
+          { type: 'fix', en: '1-tap OTA update auto-resume after permission + per-version APK caching.', hi: 'इंस्टॉल अनुमति के बाद अपडेट ऑटो-इंस्टॉल व कैश सुधार।' }
+        ]
+      },
+      {
+        versionCode: 15,
+        versionName: '2.4.3',
+        date: '2026-12-21',
+        apkUrl: 'https://github.com/ALEX-ER97/GrammarSimulator/raw/b58e827/app/GrammarSimulator.apk',
+        items: [
+          { type: 'add', en: 'Tinder-style Update/Share GUI cards, single-bundle fast startup & full GrammarSimulator rebrand.', hi: 'रंगीन Update/Share कार्ड्स, तेज़ स्टार्टअप व GrammarSimulator नाम।' }
+        ]
+      },
+      {
+        versionCode: 14,
+        versionName: '2.4.2',
+        date: '2026-12-21',
+        apkUrl: 'https://github.com/ALEX-ER97/GrammarSimulator/raw/49591cc/app/GrammarSimulator.apk',
+        items: [
+          { type: 'add', en: 'Smooth auto-scrolling marquee for mobile GrammarSimulator header title.', hi: 'मोबाइल हेडर में चलता हुआ GrammarSimulator शीर्षक।' }
+        ]
+      },
+      {
+        versionCode: 13,
+        versionName: '2.4.1',
+        date: '2026-12-21',
+        apkUrl: 'https://github.com/ALEX-ER97/GrammarSimulator/raw/658ca03/app/GrammarSimulator.apk',
+        items: [
+          { type: 'add', en: 'Dedicated App Update & Share navigation tab (#/update-share).', hi: 'साइडबार व मोबाइल मेन्यू में अलग App Update & Share टैब।' }
+        ]
+      },
+      {
+        versionCode: 12,
+        versionName: '2.4.0',
+        date: '2026-12-21',
+        apkUrl: 'https://github.com/ALEX-ER97/GrammarSimulator/raw/192d3a4/app/GrammarSimulator.apk',
+        items: [
+          { type: 'add', en: 'Initial Internet OTA Updater + Offline Bluetooth / Quick Share & Wi-Fi Hotspot APK sharing.', hi: 'इंटरनेट अपडेट और Bluetooth व Wi-Fi/Hotspot ऑफ़लाइन APK शेयरिंग।' }
+        ]
+      }
+    ];
+
+    let ver = { versionCode: 22, versionName: '2.4.10', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -4989,6 +5095,59 @@
         box.appendChild(U.el('div', { lang: 'hi', style: 'font-size:0.82rem; color:var(--text-secondary); line-height:1.45;', text: bodyHi }));
       }
       return box;
+    }
+
+    function buildChangelogBullets(items) {
+      const ul = U.el('ul', { class: 'us-ver-bullets' });
+      (items || []).forEach((item) => {
+        const isFix = item && item.type === 'fix';
+        const li = U.el('li', { class: 'us-ver-bullet' }, [
+          U.el('span', { class: 'us-chg-tag ' + (isFix ? 'is-fix' : 'is-add'), text: isFix ? '🛠️ Fix' : '✨ New' }),
+          U.el('div', { style: 'min-width:0;' }, [
+            U.el('span', { style: 'font-weight:600;', text: item.en || '' }),
+            item.hi ? U.el('span', { class: 'us-ver-hi', lang: 'hi', text: item.hi }) : null
+          ].filter(Boolean))
+        ]);
+        ul.appendChild(li);
+      });
+      return ul;
+    }
+
+    function triggerApkDownloadOrInstall(targetApkUrl, targetCode, targetName, btnEl, statusEl) {
+      if (global.AndroidBridge && typeof global.AndroidBridge.isUpdateDownloaded === 'function' && global.AndroidBridge.isUpdateDownloaded(targetCode) && typeof global.AndroidBridge.installDownloadedUpdate === 'function') {
+        global.AndroidBridge.installDownloadedUpdate(targetCode);
+        if (statusEl) statusEl.textContent = '📦 Opening Android Installer for v' + targetName + '...';
+        return;
+      }
+      if (global.AndroidBridge && (typeof global.AndroidBridge.downloadAndInstallUpdateVersion === 'function' || typeof global.AndroidBridge.downloadAndInstallUpdate === 'function')) {
+        if (btnEl) {
+          btnEl.disabled = true;
+          btnEl.textContent = '⏳ Downloading v' + targetName + '...';
+        }
+        global.__onAppUpdateDownloadProgress = (pct) => {
+          if (statusEl) statusEl.textContent = 'Downloading v' + targetName + ': ' + pct + '%';
+        };
+        global.__onAppUpdatePermissionNeeded = () => {
+          if (statusEl) statusEl.textContent = '🔐 Allow "Install unknown apps" — Installer will open automatically when you return!';
+        };
+        global.__onAppUpdateDownloadDone = (dlOk, dlMsg) => {
+          if (btnEl) {
+            btnEl.disabled = false;
+            const cachedNow = dlOk || Boolean(global.AndroidBridge.isUpdateDownloaded && global.AndroidBridge.isUpdateDownloaded(targetCode));
+            btnEl.textContent = cachedNow ? ('📦 Install Downloaded v' + targetName) : ('⬇️ Download & Install v' + targetName);
+          }
+          if (statusEl) {
+            statusEl.textContent = dlOk ? ('✅ v' + targetName + ' ready — opening Android Installer...') : ('❌ Download error: ' + dlMsg);
+          }
+        };
+        if (typeof global.AndroidBridge.downloadAndInstallUpdateVersion === 'function') {
+          global.AndroidBridge.downloadAndInstallUpdateVersion(targetApkUrl, targetCode);
+        } else {
+          global.AndroidBridge.downloadAndInstallUpdate(targetApkUrl);
+        }
+      } else {
+        window.open(targetApkUrl, '_blank', 'noopener');
+      }
     }
 
     const shell = U.el('section', {
@@ -5047,12 +5206,94 @@
       }
     });
     const statusBox = U.el('div', { id: 'app-update-status-box', style: 'font-size:0.84rem;' });
+    const installedEntry = FALLBACK_HISTORY.find((h) => Number(h.versionCode) === Number(ver.versionCode)) || FALLBACK_HISTORY[0];
+    const currentPreview = U.el('div', { class: 'us-changelog-box', id: 'app-current-changelog-box' }, [
+      U.el('div', { class: 'us-changelog-head' }, [
+        U.el('span', { text: '📋 Installed v' + ver.versionName + ' — Fixed & Added' }),
+        U.el('span', { lang: 'hi', style: 'font-size:0.74rem; color:var(--text-muted);', text: 'वर्तमान वर्ज़न की विशेषताएँ' })
+      ]),
+      buildChangelogBullets(installedEntry ? installedEntry.items : [])
+    ]);
 
-    function handleManifestPayload(ok, rawOrErr) {
+    let activeHistoryList = FALLBACK_HISTORY.slice();
+    let historyFilter = 'all';
+    let showAllHistory = false;
+    const historyMount = U.el('div', { id: 'app-version-history-list', class: 'us-history-list' });
+    const historyToggleBtn = U.el('button', {
+      type: 'button',
+      id: 'app-history-toggle-btn',
+      class: 'btn btn-sm btn-outline',
+      style: 'margin-top:12px;',
+      onClick: () => {
+        showAllHistory = !showAllHistory;
+        renderVersionHistory();
+      }
+    });
+
+    function renderVersionHistory() {
+      historyMount.innerHTML = '';
+      const filtered = activeHistoryList.filter((item) => {
+        const code = Number(item.versionCode) || 0;
+        if (historyFilter === 'archive') return code < ver.versionCode;
+        if (historyFilter === 'latest') return code >= ver.versionCode;
+        return true;
+      });
+      const visible = showAllHistory ? filtered : filtered.slice(0, 4);
+      visible.forEach((entry, idx) => {
+        const code = Number(entry.versionCode) || 0;
+        const name = String(entry.versionName || code);
+        const isInstalled = code === Number(ver.versionCode);
+        const isNewer = code > Number(ver.versionCode);
+        const dlUrl = String(entry.apkUrl || RELEASE_DL_URL);
+        const card = U.el('article', { class: 'us-ver-card t' + (idx % 4), 'data-ver-code': String(code) });
+
+        const stateLabel = isInstalled ? '✅ Installed' : (isNewer ? '🆕 New Update' : '⏪ Older Archive');
+        const stateCls = 'us-ver-state' + (isInstalled ? ' is-installed' : (isNewer ? ' is-newer' : ''));
+        card.appendChild(U.el('div', { class: 'us-ver-head' }, [
+          U.el('span', { class: 'us-ver-badge', text: 'v' + name + ' (Build ' + code + ')' }),
+          U.el('span', { class: stateCls, text: stateLabel })
+        ]));
+        if (entry.date) {
+          card.appendChild(U.el('div', { style: 'font-size:0.74rem; color:var(--text-muted); font-weight:700;', text: '📅 Released: ' + entry.date }));
+        }
+        card.appendChild(buildChangelogBullets(entry.items || []));
+
+        const verProg = U.el('div', { style: 'font-size:0.76rem; font-weight:700; color:var(--primary);' });
+        const cached = Boolean(global.AndroidBridge && typeof global.AndroidBridge.isUpdateDownloaded === 'function' && global.AndroidBridge.isUpdateDownloaded(code));
+        const dlBtn = U.el('button', {
+          type: 'button',
+          class: 'btn btn-xs ' + (isNewer ? 'us-btn-emerald' : (isInstalled ? 'btn-outline' : 'us-btn-ocean')),
+          text: cached ? ('📦 Install v' + name) : (isInstalled ? ('⬇️ Re-download v' + name) : ('⬇️ Download APK v' + name)),
+          onClick: () => triggerApkDownloadOrInstall(dlUrl, code, name, dlBtn, verProg)
+        });
+        const openBrowserLink = U.el('a', {
+          href: dlUrl,
+          target: '_blank',
+          rel: 'noopener',
+          class: 'btn btn-xs btn-outline',
+          text: '🌐 Direct Link'
+        });
+        card.appendChild(U.el('div', { class: 'us-ver-actions' }, [dlBtn, openBrowserLink]));
+        card.appendChild(verProg);
+        historyMount.appendChild(card);
+      });
+
+      if (filtered.length > 4) {
+        historyToggleBtn.hidden = false;
+        historyToggleBtn.textContent = showAllHistory
+          ? ('▴ Show Fewer Versions (' + filtered.length + ' total)')
+          : ('▾ Show All ' + filtered.length + ' Versions / सभी पुराने वर्ज़न देखें');
+      } else {
+        historyToggleBtn.hidden = true;
+      }
+    }
+
+    function handleManifestPayload(ok, rawOrErr, isSilent) {
       checkBtn.disabled = false;
       checkBtn.textContent = '🔄 Check for App Update';
-      statusBox.innerHTML = '';
       if (!ok) {
+        if (isSilent) return;
+        statusBox.innerHTML = '';
         statusBox.appendChild(createStatusCallout('warn', 'Could Not Reach Update Server', 'अपडेट सर्वर से संपर्क नहीं हो सका — इंटरनेट जांचें या GitHub Repo में update.json जांचें। (' + String(rawOrErr || '') + ')'));
         return;
       }
@@ -5060,87 +5301,88 @@
       try {
         data = typeof rawOrErr === 'string' ? JSON.parse(rawOrErr) : rawOrErr;
       } catch (e) {
+        if (isSilent) return;
+        statusBox.innerHTML = '';
         statusBox.appendChild(createStatusCallout('warn', 'Invalid update.json Format', 'update.json फ़ाइल सही JSON प्रारूप में नहीं है।'));
         return;
       }
+      if (Array.isArray(data && data.history) && data.history.length) {
+        activeHistoryList = data.history;
+        renderVersionHistory();
+      }
+      statusBox.innerHTML = '';
       const remoteCode = Number(data && data.versionCode) || 0;
       const remoteName = String((data && data.versionName) || remoteCode);
       const apkUrl = String((data && data.apkUrl) || RELEASE_DL_URL);
+
+      const changelogItems = Array.isArray(data && data.changelog) && data.changelog.length
+        ? data.changelog
+        : ((data && (data.notes || data.notesHi))
+            ? [{ type: 'add', en: data.notes || '', hi: data.notesHi || '' }]
+            : []);
+
       if (remoteCode > ver.versionCode) {
         const panel = U.el('div', { class: 'us-status-callout is-tip' });
-        panel.appendChild(U.el('div', { style: 'font-weight:800; color:var(--success-text);', text: '🆕 New Update Available: v' + remoteName + ' (Build ' + remoteCode + ')' }));
-        if (data.notes) panel.appendChild(U.el('div', { style: 'font-size:0.82rem; margin-top:2px;', text: data.notes }));
-        if (data.notesHi) panel.appendChild(U.el('div', { lang: 'hi', style: 'font-size:0.82rem; color:var(--text-secondary);', text: data.notesHi }));
+        panel.appendChild(U.el('div', { style: 'font-weight:900; color:var(--success-text); font-size:0.92rem;', text: '🆕 New Update Available: v' + remoteName + ' (Build ' + remoteCode + ')' }));
+        if (changelogItems.length) {
+          const chgBox = U.el('div', { class: 'us-changelog-box', id: 'app-remote-changelog-box' }, [
+            U.el('div', { class: 'us-changelog-head' }, [
+              U.el('span', { text: '🔍 What\'s Fixed & Added in v' + remoteName + ' (Before Download)' }),
+              U.el('span', { lang: 'hi', style: 'font-size:0.74rem; color:var(--text-muted);', text: 'डाउनलोड से पहले नए सुधार देखें' })
+            ]),
+            buildChangelogBullets(changelogItems)
+          ]);
+          panel.appendChild(chgBox);
+        }
         const progEl = U.el('div', { id: 'app-update-dl-progress', style: 'margin-top:6px; font-weight:700; font-size:0.8rem;' });
         const alreadyCached = Boolean(global.AndroidBridge && typeof global.AndroidBridge.isUpdateDownloaded === 'function' && global.AndroidBridge.isUpdateDownloaded(remoteCode));
-        let isDownloading = false;
         const installBtn = U.el('button', {
           type: 'button',
           id: 'app-install-update-btn',
           class: 'btn btn-sm us-btn-emerald',
           style: 'margin-top:8px;',
           text: alreadyCached ? ('📦 Install Downloaded v' + remoteName) : ('⬇️ Download & Install v' + remoteName),
-          onClick: () => {
-            if (isDownloading) return;
-            if (global.AndroidBridge && typeof global.AndroidBridge.isUpdateDownloaded === 'function' && global.AndroidBridge.isUpdateDownloaded(remoteCode) && typeof global.AndroidBridge.installDownloadedUpdate === 'function') {
-              global.AndroidBridge.installDownloadedUpdate(remoteCode);
-              progEl.textContent = '📦 Opening Android Installer for v' + remoteName + '...';
-              return;
-            }
-            if (global.AndroidBridge && (typeof global.AndroidBridge.downloadAndInstallUpdateVersion === 'function' || typeof global.AndroidBridge.downloadAndInstallUpdate === 'function')) {
-              isDownloading = true;
-              installBtn.disabled = true;
-              installBtn.textContent = '⏳ Downloading v' + remoteName + '...';
-              global.__onAppUpdateDownloadProgress = (pct) => {
-                progEl.textContent = 'Downloading update: ' + pct + '%';
-              };
-              global.__onAppUpdatePermissionNeeded = () => {
-                progEl.textContent = '🔐 Allow "Install unknown apps" — Installer will open automatically as soon as you come back!';
-              };
-              global.__onAppUpdateDownloadDone = (dlOk, dlMsg) => {
-                isDownloading = false;
-                installBtn.disabled = false;
-                const cachedNow = dlOk || Boolean(global.AndroidBridge.isUpdateDownloaded && global.AndroidBridge.isUpdateDownloaded(remoteCode));
-                installBtn.textContent = cachedNow ? ('📦 Install Downloaded v' + remoteName) : ('⬇️ Download & Install v' + remoteName);
-                progEl.textContent = dlOk ? '✅ Ready — opening Android Installer...' : ('❌ Download error: ' + dlMsg);
-              };
-              if (typeof global.AndroidBridge.downloadAndInstallUpdateVersion === 'function') {
-                global.AndroidBridge.downloadAndInstallUpdateVersion(apkUrl, remoteCode);
-              } else {
-                global.AndroidBridge.downloadAndInstallUpdate(apkUrl);
-              }
-            } else {
-              window.open(apkUrl, '_blank', 'noopener');
-            }
-          }
+          onClick: () => triggerApkDownloadOrInstall(apkUrl, remoteCode, remoteName, installBtn, progEl)
         });
         panel.appendChild(installBtn);
         panel.appendChild(progEl);
         statusBox.appendChild(panel);
       } else {
-        statusBox.appendChild(createStatusCallout('tip', 'App is Up to Date! (v' + ver.versionName + ')', 'आपका GrammarSimulator ऐप पहले से नवीनतम वर्ज़न (v' + ver.versionName + ') पर है।'));
+        const upBox = createStatusCallout('tip', 'App is Up to Date! (v' + ver.versionName + ')', 'आपका GrammarSimulator ऐप पहले से नवीनतम वर्ज़न (v' + ver.versionName + ') पर है।');
+        if (changelogItems.length) {
+          upBox.appendChild(U.el('div', { style: 'margin-top:4px; font-size:0.78rem; font-weight:800; color:var(--text-primary);', text: '✨ Latest Release Notes (v' + remoteName + '):' }));
+          upBox.appendChild(buildChangelogBullets(changelogItems));
+        }
+        statusBox.appendChild(upBox);
       }
     }
 
-    checkBtn.addEventListener('click', () => {
+    function runUpdateCheck(isSilent) {
       const targetUrl = (urlIn.value || DEFAULT_UPDATE_URL).trim();
-      try { localStorage.setItem('gs_update_manifest_url', targetUrl); } catch (_) {}
-      checkBtn.disabled = true;
-      checkBtn.textContent = '⏳ Checking...';
-      statusBox.textContent = 'Checking ' + targetUrl + ' ...';
+      if (!isSilent) {
+        try { localStorage.setItem('gs_update_manifest_url', targetUrl); } catch (_) {}
+        checkBtn.disabled = true;
+        checkBtn.textContent = '⏳ Checking...';
+        statusBox.textContent = 'Checking ' + targetUrl + ' ...';
+      }
       if (global.AndroidBridge && typeof global.AndroidBridge.checkForAppUpdate === 'function') {
-        global.__onAppUpdateCheckResult = handleManifestPayload;
+        global.__onAppUpdateCheckResult = (ok, rawOrErr) => handleManifestPayload(ok, rawOrErr, isSilent);
         global.AndroidBridge.checkForAppUpdate(targetUrl);
       } else if (typeof fetch === 'function') {
         fetch(targetUrl, { cache: 'no-store' })
           .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-          .then((txt) => handleManifestPayload(true, txt))
-          .catch((err) => handleManifestPayload(false, err && err.message ? err.message : 'Network error'));
+          .then((txt) => handleManifestPayload(true, txt, isSilent))
+          .catch((err) => handleManifestPayload(false, err && err.message ? err.message : 'Network error', isSilent));
       } else {
-        handleManifestPayload(false, 'Fetch API unavailable');
+        handleManifestPayload(false, 'Fetch API unavailable', isSilent);
       }
-    });
+    }
 
+    checkBtn.addEventListener('click', () => runUpdateCheck(false));
+    renderVersionHistory();
+    setTimeout(() => runUpdateCheck(true), 120);
+
+    updBody.appendChild(currentPreview);
     updBody.appendChild(urlIn);
     updBody.appendChild(U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px; align-items:center;' }, [checkBtn, resetUrlBtn]));
     updBody.appendChild(statusBox);
@@ -5279,6 +5521,37 @@
     cardsGrid.appendChild(wifiCard);
 
     shell.appendChild(cardsGrid);
+
+    // Older Versions Archive & Changelog Section
+    const historySec = U.el('section', { class: 'us-history-section', id: 'app-version-history-section' });
+    const filterBar = U.el('div', { class: 'us-history-filters' });
+    [['all', 'All Versions'], ['latest', 'Latest / New'], ['archive', 'Older Archive']].forEach(([fKey, fLbl]) => {
+      const fBtn = U.el('button', {
+        type: 'button',
+        class: 'btn btn-xs ' + (historyFilter === fKey ? 'btn-primary' : 'btn-outline'),
+        'data-history-filter': fKey,
+        text: fLbl,
+        onClick: () => {
+          historyFilter = fKey;
+          filterBar.querySelectorAll('[data-history-filter]').forEach((b) => {
+            b.className = 'btn btn-xs ' + (b.dataset.historyFilter === historyFilter ? 'btn-primary' : 'btn-outline');
+          });
+          renderVersionHistory();
+        }
+      });
+      filterBar.appendChild(fBtn);
+    });
+    historySec.appendChild(U.el('div', { class: 'us-history-header' }, [
+      U.bilingualHeading('h3', {
+        en: 'Version History & Older APK Downloads',
+        hi: 'सभी पुराने व नए वर्ज़न — बदलाव देखें व .apk डाउनलोड करें'
+      }),
+      filterBar
+    ]));
+    historySec.appendChild(historyMount);
+    historySec.appendChild(historyToggleBtn);
+    shell.appendChild(historySec);
+
     return shell;
   }
 
@@ -5286,7 +5559,7 @@
     const U = global.GrammarUtils;
     container.innerHTML = '';
 
-    let ver = { versionCode: 21, versionName: '2.4.9', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 22, versionName: '2.4.10', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
