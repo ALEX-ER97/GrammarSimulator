@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Extended 2,000+ Silent Letters & Words Expansion Pack
+   GrammarSimulator Studio — Extended 2,000+ Silent Letters & Words Expansion Pack
    Provides 200+ rare/exam Silent Letter tuples + GrammarData.classifySilentLetter()
    so 2,500+ authentic Silent Words carry EN+HI Rule, Reason & Example panels.
    ========================================================================== */
@@ -268,7 +268,7 @@
     ['Beret','बरे / बेरे','गोल फ़्रेंच टोपी','Gol topi','Noun','T_MUTE','NCC parade officers wear a crisp dark green beret neatly.','एनसीसी परेड अधिकारी सलीके से गहरी हरी टोपी पहनते हैं।'],
     ['Sorbet','सॉर्बे','फलों की ठंडी बर्फ़ीली मिठाई','Phalon ki barf mithaai','Noun','T_MUTE','Cool lemon mint sorbet refreshes guests on hot May afternoons.','मई की गर्मी में ठंडा नींबू-पुदीना सॉर्बे ताज़गी देता है।'],
     ['Chasten','चेसन','सुधारना / नम्र बनाना','Sudhaarna','Verb','T_MUTE','Honest feedback can chasten pride and sharpen careful thinking.','सच्ची प्रतिक्रिया अहंकार कम करके सोच को निखारती है।'],
-    ['Christen','क्रिसन','नामकरण करना','Naamkaran karna','Verb','T_MUTE','They decided to christen the new study club "GrammarSetu".','उन्होंने नए अध्ययन क्लब का नाम "GrammarSetu" रखने का निर्णय लिया।'],
+    ['Christen','क्रिसन','नामकरण करना','Naamkaran karna','Verb','T_MUTE','They decided to christen the new study club "GrammarSimulator".','उन्होंने नए अध्ययन क्लब का नाम "GrammarSimulator" रखने का निर्णय लिया।'],
     ['Epistle','इपिसल','औपचारिक पत्र / पत्री','Patra / Chithhi','Noun','T_MUTE','Ancient scholars exchanged thoughtful epistles across cities.','प्राचीन विद्वान शहरों के बीच विचारपूर्ण पत्रों का आदान-प्रदान करते थे।'],
     ['Apostle','अपॉसल','दूत / प्रमुख प्रचारक','Doot / Prachaarak','Noun','T_MUTE','Every dedicated educator acts as an apostle of clear literacy.','प्रत्येक समर्पित शिक्षक स्पष्ट साक्षरता का संवाहक होता है।'],
     ['Bustle','बसल','चहल-पहल / भागदौड़','Chahal-pahal','Noun','T_MUTE','Morning vegetable markets hum with lively shopping bustle.','सुबह की सब्ज़ी मंडियों में जीवंत चहल-पहल रहती है।'],

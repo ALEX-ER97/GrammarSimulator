@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — 8 New Arcade Games Module (100% Offline, EN + हिंदी)
+   GrammarSimulator — 8 New Arcade Games Module (100% Offline, EN + हिंदी)
    1) Hangman / Word Rescue
    2) Word Search 8x8 Grid
    3) 60-Second Rapid Fire Blitz

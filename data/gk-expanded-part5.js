@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — GK Expansion Part 5 (+4,600 Bilingual Q&As & Games Data)
+   GrammarSimulator Studio — GK Expansion Part 5 (+4,600 Bilingual Q&As & Games Data)
    Adds 5 Brand-New Categories (Categories 19–23):
    19) Indian Freedom Fighters & Personalities
    20) Astronomy, Planets, Moons & Satellites

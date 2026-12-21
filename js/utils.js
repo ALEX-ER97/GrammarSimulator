@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Utilities, Safe DOM Builders, Bilingual Helpers & SVG Icons
+   GrammarSimulator — Utilities, Safe DOM Builders, Bilingual Helpers & SVG Icons
    ========================================================================== */
 (function (global) {
   'use strict';

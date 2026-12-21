@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Stage 3 Chapters (Ch 40–50: Phrases, Clauses & Complex Grammar)
+   GrammarSimulator — Stage 3 Chapters (Ch 40–50: Phrases, Clauses & Complex Grammar)
    ========================================================================== */
 (function (global) {
   'use strict';

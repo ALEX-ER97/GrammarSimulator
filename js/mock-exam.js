@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Full Mock Exam Arena (25 / 50 Questions: Grammar + Tenses + Vocab + GK)
+   GrammarSimulator — Full Mock Exam Arena (25 / 50 Questions: Grammar + Tenses + Vocab + GK)
    ========================================================================== */
 (function (global) {
   'use strict';

@@ -1,7 +1,7 @@
 /* ==========================================================================
-   GrammarSetu Studio — Offline Cache Service Worker (HTTP / HTTPS Only)
+   GrammarSimulator Studio — Offline Cache Service Worker (HTTP / HTTPS Only)
    ========================================================================== */
-const CACHE_NAME = 'grammarsimulator-shell-v90';
+const CACHE_NAME = 'grammarsimulator-shell-v91';
 const CORE_ASSETS = [
   './',
   './index.html',

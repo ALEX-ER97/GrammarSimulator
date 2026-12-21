@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Complete Spices, Pulses (Daal), Flours & Dry Fruits
+   GrammarSimulator Studio — Complete Spices, Pulses (Daal), Flours & Dry Fruits
    Category: "Spices, Pulses & Grains" (मसाले, दालें, आटा व सूखे मेवे)
    Includes Devanagari Pronunciation, Hindi Meaning, Romanized, Usage, Examples + 4-Col Phrases
    ========================================================================== */

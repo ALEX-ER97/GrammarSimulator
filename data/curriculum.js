@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Master Curriculum Index (Stages 0–5, Bands 0–8, 75 Chapters)
+   GrammarSimulator — Master Curriculum Index (Stages 0–5, Bands 0–8, 75 Chapters)
    ========================================================================== */
 (function (global) {
   'use strict';

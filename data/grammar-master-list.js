@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Complete English Grammar Vocabulary Master List (Parts 1–6)
+   GrammarSimulator Studio — Complete English Grammar Vocabulary Master List (Parts 1–6)
    Covers 26 Grammar Categories (WH, How, Demonstratives, Pronouns, Auxiliaries,
    Modals/Semi-Modals, Articles, Determiners, Prepositions, Conjunctions, Adverbs,
    Question Tags, Negatives, Responses, Time, Frequency, Linking, Interjections),
@@ -237,7 +237,7 @@
     ['As soon as','12. Conjunctions','ऐज़ सून ऐज़','जैसे ही','Jaise hi','Immediate sequence of actions','As soon as the bell rang, students stood up.','जैसे ही घंटी बजी, छात्र खड़े हो गए।'],
     ['Either ... or','12. Conjunctions','आइदर ... ऑर','या तो ... या','Ya to ... ya','Correlative pair offering choice of two','Either Aman or his friends are coming.','या तो अमन या उसके मित्र आ रहे हैं।'],
     ['Neither ... nor','12. Conjunctions','नाइदर ... नॉर','न ... न','Na ... na','Correlative pair negating both','Neither noise nor delay stopped our study.','न शोर ने और न ही देरी ने हमारी पढ़ाई रोकी।'],
-    ['Not only ... but also','12. Conjunctions','नॉट ओनली ... बट ऑल्सो','न केवल ... बल्कि यह भी','Na keval ... balki','Correlative emphasis pair','GrammarSetu teaches not only rules but also speaking.','GrammarSetu न केवल नियम बल्कि बोलना भी सिखाता है।'],
+    ['Not only ... but also','12. Conjunctions','नॉट ओनली ... बट ऑल्सो','न केवल ... बल्कि यह भी','Na keval ... balki','Correlative emphasis pair','GrammarSimulator teaches not only rules but also speaking.','GrammarSimulator न केवल नियम बल्कि बोलना भी सिखाता है।'],
     ['No sooner ... than','12. Conjunctions','नो सूनर ... दैन','ज्यों ही ... त्यों ही','Jyon hi ... tyon hi','Immediate succession (inversion after No sooner)','No sooner did she arrive than the class began.','ज्यों ही वह पहुँची त्यों ही कक्षा शुरू हो गई।'],
 
     // 13-18. Adverbs, Negative Words, Agreement/Response, Time & Frequency, Linking, Comparison, Interjections
@@ -296,7 +296,7 @@
     ['Hey!','25. Interjections','हे!','अरे! / सुनो!','Suno!','Friendly greeting or getting attention','Hey! Did you try the General Knowledge game?','सुनो! क्या तुमने सामान्य ज्ञान गेम खेला?']
   ];
 
-  // Part 3: 50 Essential Grammar Topics mapped directly to GrammarSetu Chapters
+  // Part 3: 50 Essential Grammar Topics mapped directly to GrammarSimulator Chapters
   const topics50 = [
     { no: 1, title: 'Parts of Speech', hi: 'शब्द-भेद (8 मुख्य वर्ग)', chId: 'ch-05-words-word-classes' },
     { no: 2, title: 'Nouns and Their Types', hi: 'संज्ञा और उसके भेद', chId: 'ch-08-nouns' },

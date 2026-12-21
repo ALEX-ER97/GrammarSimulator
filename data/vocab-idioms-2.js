@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Expanded Idioms & Proverbs Part 2 (+260+ Idioms A–Z)
+   GrammarSimulator Studio — Expanded Idioms & Proverbs Part 2 (+260+ Idioms A–Z)
    Tuple: [Idiom, Category, PronHi, MeaningHi, Romanized, ExEn, ExHi]
    ========================================================================== */
 (function (global) {
@@ -94,7 +94,7 @@
     ['Fit as a fiddle','Body Parts & Health','फ़िट ऐज़ अ फ़िडल','पूरी तरह स्वस्थ और तंदुरुस्त','Poori tarah swasth','Daily yoga keeps my grandfather fit as a fiddle.','रोज़ योग करने से मेरे दादाजी बिल्कुल स्वस्थ रहते हैं।'],
     ['Food for thought','Wisdom','फ़ूड फ़ॉर थॉट','सोचने-विचारने योग्य गंभीर बात','Vichaar karne yogya baat','The lecture gave students rich food for thought.','व्याख्यान ने छात्रों को सोचने के लिए गंभीर विषय दिया।'],
     ['Fortune favours the brave','Wisdom','फ़ॉर्च्यून फ़ेवर्स द ब्रेव','साहसी व्यक्ति का ही भाग्य साथ देता है','Saahasi ka bhaagya saath deta hai','Take thoughtful risks; fortune favours the brave.','सोच-समझकर साहस दिखाएँ; भाग्य भी बहादुरों का साथ देता है।'],
-    ['From scratch','Work & Study','फ़्रॉम स्क्रैच','बिल्कुल शून्य या शुरुआत से','Shuruat se','We built GrammarSetu from scratch.','हमने GrammarSetu को बिल्कुल शुरुआत से तैयार किया।'],
+    ['From scratch','Work & Study','फ़्रॉम स्क्रैच','बिल्कुल शून्य या शुरुआत से','Shuruat se','We built GrammarSimulator from scratch.','हमने GrammarSimulator को बिल्कुल शुरुआत से तैयार किया।'],
     ['Gain ground','Effort & Success','गेन ग्राउंड','लोकप्रिय होना / प्रगति करना','Pragati karna','Clean solar power is gaining ground rapidly.','सौर ऊर्जा का उपयोग तेज़ी से बढ़ रहा है।'],
     ['Get a taste of your own medicine','Wisdom','गेट अ टेस्ट ऑफ़ योर ओन मेडिसिन','जैसा दूसरों के साथ किया वैसा स्वयं भुगतना','Karne ka phal bhugatna','The bully got a taste of his own medicine.','दूसरों को तंग करने वाले को वैसा ही जवाब मिला।'],
     ['Get the hang of','Ease & Clarity','गेट द हैंग ऑफ़','तरीका समझ में आ जाना','Tareeka samajh aana','Soon you will get the hang of passive voice.','जल्द ही आपको कर्मवाच्य का तरीका समझ आ जाएगा।'],
@@ -391,7 +391,7 @@
     ['Throw light on','Clarity & Honesty','थ्रो लाइट ऑन','किसी विषय को स्पष्ट करना / प्रकाश डालना','Spasht karna','Examples throw light on tricky grammar rules.','उदाहरण कठिन व्याकरण नियमों पर प्रकाश डालते हैं।'],
     ['Turn deaf ear','Communication','टर्न डेफ़ इयर','जानबूझकर बात अनसुनी कर देना','Ansuna karna','Do not turn a deaf ear to good advice.','अच्छी सलाह को कभी अनसुना न करें।'],
     ['Under lock and key','Daily Life & Home','अंडर लॉक एंड की','ताले-चाबी में पूरी तरह सुरक्षित','Taale mein surakshit','Keep important certificates under lock and key.','महत्वपूर्ण प्रमाणपत्र ताले में सुरक्षित रखें।'],
-    ['Walk of life','Work & Study','वॉक ऑफ़ लाइफ़','विभिन्न पेशे और जीवन क्षेत्र','Vibhinn kshetra','Learners from every walk of life use GrammarSetu.','हर क्षेत्र के लोग GrammarSetu से सीखते हैं।'],
+    ['Walk of life','Work & Study','वॉक ऑफ़ लाइफ़','विभिन्न पेशे और जीवन क्षेत्र','Vibhinn kshetra','Learners from every walk of life use GrammarSimulator.','हर क्षेत्र के लोग GrammarSimulator से सीखते हैं।'],
     ['Wash one’s hands of','Work & Study','वॉश वन्स हैंड्स ऑफ़','किसी जिम्मेदारी से हाथ झाड़ लेना','Zimmedaari se hatna','Honest teammates never wash their hands of shared duties.','ईमानदार साथी कभी साझा जिम्मेदारी से पीछे नहीं हटते।'],
     ['Watch your step','Conflict & Caution','वॉच योर स्टेप','संभलकर चलना / सावधानी बरतना','Sambhal kar chalna','Watch your step on slippery stairs.','फिसलन भरी सीढ़ियों पर संभलकर चलें।'],
     ['Word for word','Academic & Exams','वर्ड फ़ॉर वर्ड','शब्दशः / ज्यों का त्यों','Shabdashah','Understand concepts instead of cramming word for word.','शब्दशः रटने के बजाय अवधारणा समझें।'],

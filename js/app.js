@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Application Bootstrap
+   GrammarSimulator — Application Bootstrap
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -12,15 +12,29 @@
     global.GrammarProgress.refreshHeaderBadge();
     global.GrammarRouter.init();
 
-    // Warm up full 87k+ Vocab/NCERT/Newspaper index smoothly after initial view paints
+    // Signal native Android splash once initial dashboard frame is painted (zero post-splash wait)
+    const signalReady = () => {
+      try {
+        if (global.AndroidBridge && typeof global.AndroidBridge.notifyAppReady === 'function') {
+          global.AndroidBridge.notifyAppReady();
+        }
+      } catch (e) {}
+    };
+    if (typeof window.requestAnimationFrame === 'function') {
+      window.requestAnimationFrame(() => window.requestAnimationFrame(signalReady));
+    } else {
+      signalReady();
+    }
+
+    // Warm up full 87k+ Vocab/NCERT/Newspaper index cleanly in idle time well after opening animation
     if (global.GrammarData && typeof global.GrammarData.ensureFullVocabVault === 'function') {
       const warmVault = () => {
         try { global.GrammarData.ensureFullVocabVault(); } catch (e) {}
       };
       if (typeof window.requestIdleCallback === 'function') {
-        window.requestIdleCallback(warmVault, { timeout: 900 });
+        window.requestIdleCallback(warmVault, { timeout: 3600 });
       } else {
-        window.setTimeout(warmVault, 220);
+        window.setTimeout(warmVault, 2400);
       }
     }
 

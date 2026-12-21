@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Engineering (All Branches), IT & Corporate Sector,
+   GrammarSimulator — Engineering (All Branches), IT & Corporate Sector,
    Agriculture & Farming, 700+ Extra One-Word Substitutions,
    350+ Extra Antonyms, and 120+ Extended Bilingual Grammar Glossary
    ========================================================================== */

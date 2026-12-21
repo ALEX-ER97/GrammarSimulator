@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — 20,000+ A–Z Word Meanings + Word Flags Expander
+   GrammarSimulator Studio — 20,000+ A–Z Word Meanings + Word Flags Expander
    Generates authentic Regular/Irregular inflections, Plurals, Degrees,
    Adverbs, Prefixed Opposites, Verb Derivations, Collocations & Compounds
    across A–Z with Devanagari pronunciation, Hindi meaning, and Usage Flags.

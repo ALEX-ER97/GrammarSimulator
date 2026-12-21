@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Eye-Care Warmth, Brightness & 24 Offline Focus Sounds + Mixer
+   GrammarSimulator — Eye-Care Warmth, Brightness & 24 Offline Focus Sounds + Mixer
    Works 100% offline via CSS Overlay + Procedural Web Audio API Synthesis
    ========================================================================== */
 (function (global) {

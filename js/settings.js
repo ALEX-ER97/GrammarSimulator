@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Learner Settings & Theme Controller
+   GrammarSimulator — Learner Settings & Theme Controller
    ========================================================================== */
 (function (global) {
   'use strict';

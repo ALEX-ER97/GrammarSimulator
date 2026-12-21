@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Extended 12 Tenses Sentences for Spices, Daal & Cooking
+   GrammarSimulator Studio — Extended 12 Tenses Sentences for Spices, Daal & Cooking
    Adds 12 Flagged Sentences (1 across all 12 Tenses) under "Spices, Pulses & Cooking"
    ========================================================================== */
 (function (global) {

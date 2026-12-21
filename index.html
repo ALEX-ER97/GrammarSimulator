@@ -16,7 +16,7 @@
   </script>
   <link rel="stylesheet" href="css/themes.css?v=64">
   <link rel="stylesheet" href="css/styles.css?v=90">
-  <link rel="stylesheet" href="css/components.css?v=87">
+  <link rel="stylesheet" href="css/components.css?v=91">
   <link rel="stylesheet" href="css/responsive.css?v=90">
 </head>
 <body>
@@ -239,9 +239,10 @@
       <!-- Main Content Region -->
       <main id="main-content" class="main-content" tabindex="-1">
         <div id="view-container" class="view-container">
-          <section class="card loading-state" aria-live="polite">
-            <h1>Loading GrammarSimulator...</h1>
-            <p lang="hi">पाठ्यक्रम लोड हो रहा है...</p>
+          <section class="card gs-boot-loader" aria-live="polite">
+            <div class="gs-boot-spinner" aria-hidden="true"></div>
+            <h1 style="margin:0; font-size:1.25rem;">GrammarSimulator Studio</h1>
+            <p lang="hi" style="margin:0; font-size:0.88rem; color:var(--text-secondary);">तैयार हो रहा है...</p>
           </section>
         </div>
       </main>
@@ -433,10 +434,10 @@
   <script defer src="js/gk-hub.js?v=81"></script>
   <script defer src="js/language-studio.js?v=81"></script>
   <script defer src="js/power-features.js?v=81"></script>
-  <script defer src="js/views.js?v=89"></script>
+  <script defer src="js/views.js?v=91"></script>
   <script defer src="js/navigation.js?v=81"></script>
   <script defer src="js/eyecare.js?v=68"></script>
   <script defer src="js/router.js?v=89"></script>
-  <script defer src="js/app.js?v=70"></script>
+  <script defer src="js/app.js?v=91"></script>
 </body>
 </html>

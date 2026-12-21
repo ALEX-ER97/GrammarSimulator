@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — LocalStorage Data-Access Layer (Schema Validated & Safe)
+   GrammarSimulator — LocalStorage Data-Access Layer (Schema Validated & Safe)
    ========================================================================== */
 (function (global) {
   'use strict';

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Mega 12-Tenses Expansion (+5,100 Flagged Sentences)
+   GrammarSimulator Studio — Mega 12-Tenses Expansion (+5,100 Flagged Sentences)
    425 Distinct Real-Life Scenarios × All 12 Tenses = 5,100 New Sentences
    Combined with existing 2,244 sentences -> 7,344+ Total Flagged Sentences
    Covers: Affirmative (+), Negative (-), Interrogative (?), & WH-Question (WH)

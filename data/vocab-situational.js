@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Real-Life Situational Vocabulary & Spoken Phrases
+   GrammarSimulator Studio — Real-Life Situational Vocabulary & Spoken Phrases
    Categories:
    1. Traveling & Tourism (यात्रा व पर्यटन)
    2. Shopping & Market (खरीदारी व बाज़ार)

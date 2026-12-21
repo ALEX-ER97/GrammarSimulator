@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Massive 12-Tenses Sentence Expansion (+1,800 Flagged Sentences)
+   GrammarSimulator Studio — Massive 12-Tenses Sentence Expansion (+1,800 Flagged Sentences)
    150 Real-Life Scenarios (5 per Category × 30 Domains) × All 12 Tenses = 1,800 Sentences
    Combined with existing 444 curated sentences -> 2,244+ Total Flagged Sentences
    Covers Present / Past / Future × Indefinite / Continuous / Perfect / Perfect Continuous

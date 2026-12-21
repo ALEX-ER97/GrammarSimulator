@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Hash Router (Back/Forward, Direct Reload & Section Scroll)
+   GrammarSimulator — Hash Router (Back/Forward, Direct Reload & Section Scroll)
    ========================================================================== */
 (function (global) {
   'use strict';

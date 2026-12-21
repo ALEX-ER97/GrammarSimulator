@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — General Knowledge Hub & 5 GK Games (#/gk)
+   GrammarSimulator Studio — General Knowledge Hub & 5 GK Games (#/gk)
    Features:
    - 7,600+ Bilingual GK Q&As across 18 Categories
    - Collapsible Horizontal Category Pills + Search + Page-Jump Pagination

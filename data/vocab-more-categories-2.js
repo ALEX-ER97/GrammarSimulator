@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Additional Missing Categories Batch 2 (10 Domains)
+   GrammarSimulator Studio — Additional Missing Categories Batch 2 (10 Domains)
    11. Real Estate, Renting & Housing
    12. Environment, Climate & Recycling
    13. Psychology, Habits & Self-Growth
@@ -211,7 +211,7 @@
     ['Vendor Partnership','वेंडर पार्टनरशिप','आपूर्तिकर्ता के साथ दीर्घकालिक साझेदारी','Saajhedaari','Business, Startups & Marketing','Noun','Fair transparent tie-up with reliable packaging or raw material makers.','Long-term vendor partnerships ensure steady raw cotton quality.','दीर्घकालिक विक्रेता साझेदारी कच्चे कपास की स्थिर गुणवत्ता सुनिश्चित करती है।'],
     ['Cash Flow','कैश फ़्लो','व्यापार में नकदी का आना-जाना','Nakadi pravaah','Business, Startups & Marketing','Noun','Healthy balance ensuring incoming cash covers salaries and rent on time.','Track weekly cash flow carefully so supplier bills stay paid.','आपूर्तिकर्ताओं के बिल समय पर चुकाने के लिए साप्ताहिक नकदी प्रवाह देखें।'],
     ['Invoice Discounting','इनवॉइस डिस्काउंटिंग','तुरंत नकदी हेतु बिल आधारित कार्यशील पूंजी','Bill poonji','Business, Startups & Marketing','Noun','Financial bridge helping small suppliers receive cash before 60-day terms.','Invoice discounting keeps small garment workshops running steadily.','इनवॉइस डिस्काउंटिंग छोटी कपड़ा इकाइयों को बिना रुके चलाने में मदद करती है।'],
-    ['Scalable','स्केलेबल','बिना अधिक लागत बढ़ाए बड़ा करने योग्य','Vistaar yogya','Business, Startups & Marketing','Adjective','System able to serve ten thousand users cleanly as well as ten.','Offline static files make GrammarSetu effortlessly scalable.','ऑफ़लाइन स्टैटिक फ़ाइलें GrammarSetu को सहज विस्तार योग्य बनाती हैं।'],
+    ['Scalable','स्केलेबल','बिना अधिक लागत बढ़ाए बड़ा करने योग्य','Vistaar yogya','Business, Startups & Marketing','Adjective','System able to serve ten thousand users cleanly as well as ten.','Offline static files make GrammarSimulator effortlessly scalable.','ऑफ़लाइन स्टैटिक फ़ाइलें GrammarSimulator को सहज विस्तार योग्य बनाती हैं।'],
     ['Customer Review','कस्टमर रिव्यू','ग्राहक द्वारा दी गई ईमानदार प्रतिक्रिया','Graahak sameeksha','Business, Startups & Marketing','Noun','Star rating and written note sharing real post-purchase experience.','Read verified customer reviews checking battery life carefully.','बैटरी लाइफ जाँचने के लिए सत्यापित ग्राहक समीक्षाएँ ध्यान से पढ़ें।'],
     ['Inventory','इन्वेंटरी','दुकान या गोदाम में उपलब्ध माल स्टॉक','Maal stock','Business, Startups & Marketing','Noun','Detailed count of ready goods stored inside warehouse shelves.','Count fast-moving festival inventory before Diwali week starts.','दिवाली सप्ताह शुरू होने से पहले तेज़ी से बिकने वाले सामान का स्टॉक गिन लें।'],
     ['B2B / B2C','बी-टू-बी / बी-टू-सी','व्यापार-से-व्यापार व व्यापार-से-ग्राहक','Vyapaar model','Business, Startups & Marketing','Noun','Selling wholesale to businesses (B2B) vs directly to shoppers (B2C).','Stationery factories run both B2B school contracts and B2C online packs.','स्टेशनरी कारखाने B2B स्कूल अनुबंध और B2C पैक दोनों चलाते हैं।'],

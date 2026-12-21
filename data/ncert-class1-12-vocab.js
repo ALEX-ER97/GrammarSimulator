@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — NCERT Class 1 to Class 12 Comprehensive Vocabulary Vault
+   GrammarSimulator — NCERT Class 1 to Class 12 Comprehensive Vocabulary Vault
    Covers English, Mathematics, EVS / Science, Physics, Chemistry, Biology
    All Official Chapters (NEP Mridang/Santoor/Poorvi/Ganita Prakash/Curiosity
    + Classic Honeydew/Beehive/First Flight/Hornbill/Flamingo & PCMB) + Full Forms

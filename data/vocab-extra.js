@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Idioms, Synonyms/Antonyms, Fixed Phrases & Extra Words
+   GrammarSimulator Studio — Idioms, Synonyms/Antonyms, Fixed Phrases & Extra Words
    ========================================================================== */
 (function (global) {
   'use strict';

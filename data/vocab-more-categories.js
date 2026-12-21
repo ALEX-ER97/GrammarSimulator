@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Additional Missing Real-Life Categories (10 Domains)
+   GrammarSimulator Studio — Additional Missing Real-Life Categories (10 Domains)
    1. Police, Emergency & Safety
    2. Banking, Tax & Finance
    3. Agriculture & Rural Life

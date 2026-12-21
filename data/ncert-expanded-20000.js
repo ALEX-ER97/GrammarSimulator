@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — +20,000 NCERT Class 1 to Class 12 Expanded Vocabulary Vault
+   GrammarSimulator — +20,000 NCERT Class 1 to Class 12 Expanded Vocabulary Vault
    Covers English, Mathematics, EVS, Science, Physics, Chemistry, Biology
    Includes 118 Periodic Elements, Mathematical Values & Identities (Class 1–12),
    Official Chapter-by-Chapter Study Matrices, English Morphological Families,

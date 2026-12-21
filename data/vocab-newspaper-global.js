@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Global & Indian Newspaper Vocabulary (2021–2026)
+   GrammarSimulator Studio — Global & Indian Newspaper Vocabulary (2021–2026)
    Covers: The Hindu, Indian Express, Mint (India), NYT, Washington Post, WSJ (US),
    The Guardian, BBC, The Economist, Financial Times (UK), plus Oxford / Cambridge /
    Merriam-Webster Words of the Year (2021–2025), Editorial Idioms & News Phrases.

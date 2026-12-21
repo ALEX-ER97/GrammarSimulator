@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Helping Verbs, Modals, Contractions, Verbs & Word Meanings Plus
+   GrammarSimulator Studio — Helping Verbs, Modals, Contractions, Verbs & Word Meanings Plus
    Covers:
    1) Complete Helping Verbs (Be / Do / Have families), Modal & Semi-Modal Verbs,
       Compound Tenses/Passive Auxiliaries, and Short-Form + Full-Form Contractions
@@ -172,7 +172,7 @@
     ['Beneficiary','बेनिफ़िशियरी','लाभार्थी / प्राप्तकर्ता','Laabhaarthi','Banking, Tax & Finance','Noun','Person receiving money or benefits','Confirm the bank beneficiary name first.','पहले बैंक लाभार्थी का नाम सुनिश्चित करें।'],
     ['Beverage','बेवरेज','पेय पदार्थ','Pey padaarth','Food & Kitchen','Noun','Drink other than plain water','Nimbu pani is a refreshing summer beverage.','नींबू पानी गर्मियों का तरोताज़ा पेय पदार्थ है।'],
     ['Bias','बायस','पक्षपात / पूर्वाग्रह','Pakshapaat','Journalism, News & Public Speaking','Noun','Unfair inclination toward one side','Good journalism remains free from bias.','अच्छी पत्रकारिता पक्षपात से मुक्त रहती है।'],
-    ['Bilingual','बाइलिंगुअल','द्विभाषी (दो भाषाओं में)','Dwibhaashi','School & Study','Adjective','Using two languages clearly','GrammarSetu offers bilingual English-Hindi lessons.','GrammarSetu द्विभाषी अंग्रेज़ी-हिंदी पाठ देता है।'],
+    ['Bilingual','बाइलिंगुअल','द्विभाषी (दो भाषाओं में)','Dwibhaashi','School & Study','Adjective','Using two languages clearly','GrammarSimulator offers bilingual English-Hindi lessons.','GrammarSimulator द्विभाषी अंग्रेज़ी-हिंदी पाठ देता है।'],
     ['Biodegradable','बायोडिग्रेडेबल','जैव-अपघटनीय (सड़नशील)','Jaiv-apghataniya','Environment, Climate & Recycling','Adjective','Breaks down naturally without harming soil','Fruit peels are biodegradable kitchen waste.','फलों के छिलके जैव-अपघटनीय रसोई कचरा हैं।'],
     ['Blueprint','ब्लूप्रिंट','खाका / विस्तृत नक्शा','Khaaka','Home Repairs, Tailoring & Crafts','Noun','Detailed technical plan or architectural map','Inspect the building blueprint before wiring.','वायरिंग से पहले इमारत का नक्शा जाँचें।'],
     ['Bookmark','बुकमार्क','पृष्ठ-चिह्न / सहेजें','Prishth-chinh','Computer & Internet','Noun','Saved shortcut to return quickly','Use the star button to bookmark hard words.','कठिन शब्द सहेजने हेतु स्टार बटन दबाएँ।'],

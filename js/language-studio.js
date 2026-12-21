@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Interactive Language Studio (#/studio)
+   GrammarSimulator — Interactive Language Studio (#/studio)
    1) Reading Stories & Tap-to-Translate Word + MCQs
    2) Spoken Conversation Role-Play Simulator
    3) Guided Letter, Application, Email & Essay Studio

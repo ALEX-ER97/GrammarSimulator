@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Extended 12 Tenses Sentences for 10 Additional Categories
+   GrammarSimulator Studio — Extended 12 Tenses Sentences for 10 Additional Categories
    Adds 120 Flagged Sentences (1 full sentence across all 12 Tenses × 10 Domains)
    and updates GrammarData.tensesBank.sentences + GrammarData.tensesBank.categories.
    ========================================================================== */

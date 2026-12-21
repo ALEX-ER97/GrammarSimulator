@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Complete Silent Letters & Silent Words Vocabulary
+   GrammarSimulator Studio — Complete Silent Letters & Silent Words Vocabulary
    Category: "Silent Letters & Words" (मूक अक्षर व शब्द)
    Covers: Silent K, B, H, L, W, G, GH, N, T, P, C, D, U, S, A, I, O, CH
    Format: [Word, PronHi, MeaningHi, Romanized, Category, POS, UsageEn, ExampleEn, ExampleHi]

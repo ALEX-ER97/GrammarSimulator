@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Complete 25-Section Bilingual Chapter & Subtopic Renderer
+   GrammarSimulator — Complete 25-Section Bilingual Chapter & Subtopic Renderer
    ========================================================================== */
 (function (global) {
   'use strict';

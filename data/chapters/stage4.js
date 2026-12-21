@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Stage 4 Chapters (Ch 51–60: Advanced Usage, Writing & Accuracy)
+   GrammarSimulator — Stage 4 Chapters (Ch 51–60: Advanced Usage, Writing & Accuracy)
    ========================================================================== */
 (function (global) {
   'use strict';

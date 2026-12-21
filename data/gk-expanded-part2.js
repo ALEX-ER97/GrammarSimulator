@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — GK Expansion Part 2 (+2,950 Bilingual Q&As & Games Data)
+   GrammarSimulator Studio — GK Expansion Part 2 (+2,950 Bilingual Q&As & Games Data)
    Covers: History & Civics, Defence, Governance & Polity, Indian Economy & Banking,
    Environment & Ecology, Important Days & Dates, Sports & Awards.
    ========================================================================== */

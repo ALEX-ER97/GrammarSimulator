@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Top-Level Views (Dashboard, Curriculum, Search, Revision,
+   GrammarSimulator — Top-Level Views (Dashboard, Curriculum, Search, Revision,
    Practice Hub, Flashcards Hub, Progress, Notes, Glossary, Diagnostic, Settings)
    ========================================================================== */
 (function (global) {
@@ -4933,7 +4933,7 @@
   function buildAppUpdateAndShareCard(U) {
     const DEFAULT_UPDATE_URL = 'https://raw.githubusercontent.com/ALEX-ER97/GrammarSimulator/main/update.json';
     const RELEASE_DL_URL = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
-    let ver = { versionCode: 14, versionName: '2.4.2', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 15, versionName: '2.4.3', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -4941,23 +4941,45 @@
       } catch (_) {}
     }
 
-    const box = U.el('section', {
-      class: 'card',
-      id: 'app-update-share-card',
-      style: 'margin-top:20px; border-top:4px solid #0EA5E9;'
+    function createStatusCallout(kind, titleEn, bodyHi) {
+      const box = U.el('div', { class: 'us-status-callout is-' + kind });
+      box.appendChild(U.el('div', { style: 'font-weight:800; font-size:0.88rem; color:var(--text-primary);', text: (kind === 'tip' ? '✅ ' : (kind === 'warn' ? '⚠️ ' : 'ℹ️ ')) + titleEn }));
+      if (bodyHi) {
+        box.appendChild(U.el('div', { lang: 'hi', style: 'font-size:0.82rem; color:var(--text-secondary); line-height:1.45;', text: bodyHi }));
+      }
+      return box;
+    }
+
+    const shell = U.el('section', {
+      class: 'us-shell-wrap',
+      id: 'app-update-share-card'
     });
-    box.appendChild(U.bilingualHeading('h2', {
-      en: 'App Update (Internet) & Offline APK Share (Wi-Fi · Hotspot · Bluetooth)',
-      hi: 'ऐप अपडेट (इंटरनेट द्वारा) और ऑफ़लाइन APK शेयरिंग (Wi-Fi · Hotspot · Bluetooth)'
-    }));
-    box.appendChild(U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 12px;' }, [
-      U.el('span', { class: 'badge badge-primary', id: 'app-version-badge', text: 'Installed: v' + ver.versionName + ' (Build ' + ver.versionCode + ')' }),
-      U.el('span', { class: 'badge', text: 'Repo: github.com/' + (ver.repo || 'ALEX-ER97/GrammarSimulator') })
+
+    const cardsGrid = U.el('div', { class: 'us-cards-grid' });
+
+    // =========================================================================
+    // CARD 1: Internet OTA App Update (Tinder Ocean-Indigo Card)
+    // =========================================================================
+    const updCard = U.el('article', { class: 'us-tinder-card us-card-ocean' });
+    const updBanner = U.el('div', { class: 'us-tinder-banner us-banner-ocean' });
+    updBanner.innerHTML = '<div class="us-banner-deco-circle c1"></div><div class="us-banner-deco-circle c2"></div>';
+    updBanner.appendChild(U.el('div', { class: 'us-banner-top-row' }, [
+      U.el('span', { class: 'us-banner-chip', text: '☁️ GitHub Internet OTA' }),
+      U.el('span', { class: 'us-banner-icon-badge', text: '🚀' })
+    ]));
+    updBanner.appendChild(U.el('div', { class: 'us-banner-title-wrap' }, [
+      U.el('h3', { text: 'Check & Install App Update' }),
+      U.el('div', { class: 'us-banner-hi', lang: 'hi', text: 'इंटरनेट से नया वर्ज़न जांचें और तुरंत अपडेट करें' })
+    ]));
+    updCard.appendChild(updBanner);
+
+    const updBody = U.el('div', { class: 'us-tinder-body' });
+    updBody.appendChild(U.el('div', { class: 'us-feature-chips' }, [
+      U.el('span', { class: 'us-mini-chip', text: 'v' + ver.versionName + ' Active' }),
+      U.el('span', { class: 'us-mini-chip', text: 'Progress Preserved' }),
+      U.el('span', { class: 'us-mini-chip', text: 'Direct APK' })
     ]));
 
-    // 1) Internet App Update Block
-    const updPanel = U.el('div', { class: 'subtopic-card', style: 'border-left:4px solid #0EA5E9;' });
-    updPanel.appendChild(U.el('h3', { style: 'margin:0 0 6px; font-size:0.96rem;', text: '🔄 Check & Install App Update / नया वर्ज़न अपडेट करें' }));
     let savedUrl = DEFAULT_UPDATE_URL;
     try { savedUrl = localStorage.getItem('gs_update_manifest_url') || DEFAULT_UPDATE_URL; } catch (_) {}
     const urlIn = U.el('input', {
@@ -4966,12 +4988,12 @@
       class: 'input-field',
       value: savedUrl,
       placeholder: DEFAULT_UPDATE_URL,
-      style: 'font-size:0.8rem;'
+      style: 'font-size:0.78rem;'
     });
     const checkBtn = U.el('button', {
       type: 'button',
       id: 'app-check-update-btn',
-      class: 'btn btn-sm btn-primary',
+      class: 'btn btn-sm us-btn-ocean',
       text: '🔄 Check for App Update'
     });
     const resetUrlBtn = U.el('button', {
@@ -4983,36 +5005,36 @@
         try { localStorage.setItem('gs_update_manifest_url', DEFAULT_UPDATE_URL); } catch (_) {}
       }
     });
-    const statusBox = U.el('div', { id: 'app-update-status-box', style: 'margin-top:10px; font-size:0.86rem;' });
+    const statusBox = U.el('div', { id: 'app-update-status-box', style: 'font-size:0.84rem;' });
 
     function handleManifestPayload(ok, rawOrErr) {
       checkBtn.disabled = false;
       checkBtn.textContent = '🔄 Check for App Update';
       statusBox.innerHTML = '';
       if (!ok) {
-        statusBox.appendChild(U.semanticPanel('warn', 'Could Not Reach Update Server', 'अपडेट सर्वर से संपर्क नहीं हो सका — इंटरनेट जांचें या GitHub Repo में update.json जोड़ें। (' + String(rawOrErr || '') + ')', 'warning'));
+        statusBox.appendChild(createStatusCallout('warn', 'Could Not Reach Update Server', 'अपडेट सर्वर से संपर्क नहीं हो सका — इंटरनेट जांचें या GitHub Repo में update.json जांचें। (' + String(rawOrErr || '') + ')'));
         return;
       }
       let data = null;
       try {
         data = typeof rawOrErr === 'string' ? JSON.parse(rawOrErr) : rawOrErr;
       } catch (e) {
-        statusBox.appendChild(U.semanticPanel('warn', 'Invalid update.json Format', 'update.json फ़ाइल सही JSON प्रारूप में नहीं है।', 'warning'));
+        statusBox.appendChild(createStatusCallout('warn', 'Invalid update.json Format', 'update.json फ़ाइल सही JSON प्रारूप में नहीं है।'));
         return;
       }
       const remoteCode = Number(data && data.versionCode) || 0;
       const remoteName = String((data && data.versionName) || remoteCode);
       const apkUrl = String((data && data.apkUrl) || RELEASE_DL_URL);
       if (remoteCode > ver.versionCode) {
-        const panel = U.el('div', { class: 'panel panel-success', style: 'margin:0;' });
+        const panel = U.el('div', { class: 'us-status-callout is-tip' });
         panel.appendChild(U.el('div', { style: 'font-weight:800; color:var(--success-text);', text: '🆕 New Update Available: v' + remoteName + ' (Build ' + remoteCode + ')' }));
-        if (data.notes) panel.appendChild(U.el('div', { style: 'font-size:0.84rem; margin-top:4px;', text: data.notes }));
-        if (data.notesHi) panel.appendChild(U.el('div', { lang: 'hi', style: 'font-size:0.84rem; margin-top:2px;', text: data.notesHi }));
-        const progEl = U.el('div', { id: 'app-update-dl-progress', style: 'margin-top:8px; font-weight:700; font-size:0.82rem;' });
+        if (data.notes) panel.appendChild(U.el('div', { style: 'font-size:0.82rem; margin-top:2px;', text: data.notes }));
+        if (data.notesHi) panel.appendChild(U.el('div', { lang: 'hi', style: 'font-size:0.82rem; color:var(--text-secondary);', text: data.notesHi }));
+        const progEl = U.el('div', { id: 'app-update-dl-progress', style: 'margin-top:6px; font-weight:700; font-size:0.8rem;' });
         const installBtn = U.el('button', {
           type: 'button',
           id: 'app-install-update-btn',
-          class: 'btn btn-sm btn-primary',
+          class: 'btn btn-sm us-btn-emerald',
           style: 'margin-top:8px;',
           text: '⬇️ Download & Install v' + remoteName,
           onClick: () => {
@@ -5037,7 +5059,7 @@
         panel.appendChild(progEl);
         statusBox.appendChild(panel);
       } else {
-        statusBox.appendChild(U.semanticPanel('tip', 'App is Up to Date! (v' + ver.versionName + ')', 'आपका GrammarSimulator ऐप पहले से नवीनतम वर्ज़न (v' + ver.versionName + ') पर है।', 'check'));
+        statusBox.appendChild(createStatusCallout('tip', 'App is Up to Date! (v' + ver.versionName + ')', 'आपका GrammarSimulator ऐप पहले से नवीनतम वर्ज़न (v' + ver.versionName + ') पर है।'));
       }
     }
 
@@ -5060,24 +5082,42 @@
       }
     });
 
-    updPanel.appendChild(U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px; align-items:center;' }, [urlIn, checkBtn, resetUrlBtn]));
-    updPanel.appendChild(statusBox);
-    box.appendChild(updPanel);
+    updBody.appendChild(urlIn);
+    updBody.appendChild(U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px; align-items:center;' }, [checkBtn, resetUrlBtn]));
+    updBody.appendChild(statusBox);
+    updCard.appendChild(updBody);
+    cardsGrid.appendChild(updCard);
 
-    // 2) Offline APK Sharing Block (Bluetooth / Quick Share / Wi-Fi Hotspot Server)
-    const sharePanel = U.el('div', { class: 'subtopic-card', style: 'margin-top:12px; border-left:4px solid #16A34A;' });
-    sharePanel.appendChild(U.el('h3', { style: 'margin:0 0 6px; font-size:0.96rem;', text: '📤 Share APK Offline (Bluetooth · Quick Share · Wi-Fi / Hotspot)' }));
-    sharePanel.appendChild(U.bilingualPair({
-      en: 'Send GrammarSimulator.apk directly to friends without internet via Bluetooth, Nearby/Quick Share, or start the built-in Wi-Fi/Hotspot Browser link.',
-      hi: 'बिना इंटरनेट के दोस्तों के फ़ोन पर Bluetooth, Quick Share/Nearby से सीधे .apk भेजें, या नीचे Hotspot लिंक चालू करके ब्राउज़र से डाउनलोड कराएँ।'
-    }, { noExpand: true }));
+    // =========================================================================
+    // CARD 2: Offline Bluetooth & Quick Share (Tinder Emerald Card)
+    // =========================================================================
+    const btCard = U.el('article', { class: 'us-tinder-card us-card-emerald' });
+    const btBanner = U.el('div', { class: 'us-tinder-banner us-banner-emerald' });
+    btBanner.innerHTML = '<div class="us-banner-deco-circle c1"></div><div class="us-banner-deco-circle c2"></div>';
+    btBanner.appendChild(U.el('div', { class: 'us-banner-top-row' }, [
+      U.el('span', { class: 'us-banner-chip', text: '📲 Zero-Internet Transfer' }),
+      U.el('span', { class: 'us-banner-icon-badge', text: '📤' })
+    ]));
+    btBanner.appendChild(U.el('div', { class: 'us-banner-title-wrap' }, [
+      U.el('h3', { text: 'Bluetooth & Quick Share' }),
+      U.el('div', { class: 'us-banner-hi', lang: 'hi', text: 'बिना इंटरनेट दोस्तों को सीधा .apk इंस्टॉलर भेजें' })
+    ]));
+    btCard.appendChild(btBanner);
 
-    let wifiRunning = false;
-    const wifiOut = U.el('div', { id: 'app-wifi-share-box', style: 'margin-top:10px;' });
+    const btBody = U.el('div', { class: 'us-tinder-body' });
+    btBody.appendChild(U.el('div', { class: 'us-feature-chips' }, [
+      U.el('span', { class: 'us-mini-chip', text: 'Bluetooth' }),
+      U.el('span', { class: 'us-mini-chip', text: 'Nearby / Quick Share' }),
+      U.el('span', { class: 'us-mini-chip', text: 'WhatsApp APK' })
+    ]));
+    btBody.appendChild(U.el('p', { style: 'margin:0; font-size:0.84rem; color:var(--text-secondary); line-height:1.5;', text: 'Share GrammarSimulator.apk directly from your installed app to any nearby Android phone without using mobile data.' }));
+    btBody.appendChild(U.el('p', { lang: 'hi', style: 'margin:0; font-size:0.82rem; color:var(--text-muted); line-height:1.5;', text: 'बिना मोबाइल डेटा खर्च किए Bluetooth, Quick Share या Nearby Share से सीधे ऐप साझा करें।' }));
+
     const shareApkBtn = U.el('button', {
       type: 'button',
       id: 'app-share-apk-btn',
-      class: 'btn btn-sm btn-primary',
+      class: 'btn btn-sm us-btn-emerald',
+      style: 'margin-top:auto;',
       text: '📤 Share APK (Bluetooth / Quick Share)',
       onClick: () => {
         if (global.AndroidBridge && typeof global.AndroidBridge.shareApk === 'function') {
@@ -5092,23 +5132,54 @@
         }
       }
     });
+    btBody.appendChild(shareApkBtn);
+    btCard.appendChild(btBody);
+    cardsGrid.appendChild(btCard);
 
+    // =========================================================================
+    // CARD 3: Local Wi-Fi / Hotspot Server (Tinder Violet-Sunset Card)
+    // =========================================================================
+    const wifiCard = U.el('article', { class: 'us-tinder-card us-card-sunset' });
+    const wifiBanner = U.el('div', { class: 'us-tinder-banner us-banner-sunset' });
+    wifiBanner.innerHTML = '<div class="us-banner-deco-circle c1"></div><div class="us-banner-deco-circle c2"></div>';
+    wifiBanner.appendChild(U.el('div', { class: 'us-banner-top-row' }, [
+      U.el('span', { class: 'us-banner-chip', text: '📡 Hotspot / Wi-Fi Server' }),
+      U.el('span', { class: 'us-banner-icon-badge', text: '📶' })
+    ]));
+    wifiBanner.appendChild(U.el('div', { class: 'us-banner-title-wrap' }, [
+      U.el('h3', { text: 'Wi-Fi & Hotspot Browser Link' }),
+      U.el('div', { class: 'us-banner-hi', lang: 'hi', text: 'दूसरे फ़ोन के ब्राउज़र से तेज़ ऑफ़लाइन APK डाउनलोड' })
+    ]));
+    wifiCard.appendChild(wifiBanner);
+
+    const wifiBody = U.el('div', { class: 'us-tinder-body' });
+    wifiBody.appendChild(U.el('div', { class: 'us-feature-chips' }, [
+      U.el('span', { class: 'us-mini-chip', text: 'No Cable' }),
+      U.el('span', { class: 'us-mini-chip', text: 'High-Speed Wi-Fi' }),
+      U.el('span', { class: 'us-mini-chip', text: 'Chrome Download' })
+    ]));
+    wifiBody.appendChild(U.el('p', { style: 'margin:0; font-size:0.84rem; color:var(--text-secondary); line-height:1.5;', text: 'Turn ON your phone Hotspot, start this built-in HTTP server, and let friends download the APK straight from Chrome!' }));
+    wifiBody.appendChild(U.el('p', { lang: 'hi', style: 'margin:0; font-size:0.82rem; color:var(--text-muted); line-height:1.5;', text: 'Hotspot चालू करके नीचे बटन दबाएँ — दूसरा छात्र बिना किसी ऐप के अपने Chrome से तुरंत डाउनलोड कर लेगा।' }));
+
+    let wifiRunning = false;
+    const wifiOut = U.el('div', { id: 'app-wifi-share-box' });
     const wifiShareBtn = U.el('button', {
       type: 'button',
       id: 'app-wifi-share-btn',
-      class: 'btn btn-sm btn-outline',
+      class: 'btn btn-sm us-btn-sunset',
+      style: 'margin-top:auto;',
       text: '📡 Start Wi-Fi / Hotspot Share Link',
       onClick: () => {
         if (!global.AndroidBridge || typeof global.AndroidBridge.startWifiShareServer !== 'function') {
           wifiOut.innerHTML = '';
-          wifiOut.appendChild(U.semanticPanel('info', 'Android APK Required for Hotspot Server', 'Hotspot लोकल शेयर सर्वर केवल Android .apk ऐप के अंदर चलता है। वेब पर आप Share APK बटन से डाउनलोड लिंक भेज सकते हैं: ' + RELEASE_DL_URL, 'info'));
+          wifiOut.appendChild(createStatusCallout('info', 'Android APK Required for Hotspot Server', 'Hotspot लोकल सर्वर केवल Android .apk ऐप के अंदर चलता है। वेब पर शेयर लिंक कॉपी करें: ' + RELEASE_DL_URL));
           return;
         }
         if (wifiRunning) {
           global.AndroidBridge.stopWifiShareServer();
           wifiRunning = false;
           wifiShareBtn.textContent = '📡 Start Wi-Fi / Hotspot Share Link';
-          wifiShareBtn.className = 'btn btn-sm btn-outline';
+          wifiShareBtn.className = 'btn btn-sm us-btn-sunset';
           wifiOut.innerHTML = '';
           return;
         }
@@ -5122,22 +5193,20 @@
           wifiShareBtn.textContent = '⏹ Stop Hotspot Share Server';
           wifiShareBtn.className = 'btn btn-sm btn-danger';
           wifiOut.innerHTML = '';
-          const linkPanel = U.el('div', { class: 'panel panel-success', style: 'margin:0;' }, [
-            U.el('div', { style: 'font-weight:800;', text: '📡 Hotspot / Wi-Fi Share Server Active!' }),
-            U.el('div', { lang: 'hi', style: 'font-size:0.82rem; margin-top:4px;', text: '1. अपने फ़ोन का Hotspot ऑन करें (या एक ही Wi-Fi से जुड़ें)। 2. दूसरे फ़ोन के Chrome ब्राउज़र में यह पता खोलें:' }),
-            U.el('div', { style: 'font-family:var(--font-mono); font-size:1.05rem; font-weight:900; color:var(--primary); margin:8px 0; user-select:all;', text: res.url }),
-            U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px;' }, [
-              U.el('button', {
-                type: 'button',
-                class: 'btn btn-sm btn-primary',
-                text: '📋 Copy Hotspot Link',
-                onClick: () => {
-                  if (navigator.clipboard) navigator.clipboard.writeText(res.url);
-                  U.toast('Copied: ' + res.url, 'success');
-                }
-              }),
-              U.el('span', { style: 'font-size:0.78rem; color:var(--text-muted); align-self:center;', text: 'Direct APK: ' + res.apkUrl })
-            ])
+          const linkPanel = U.el('div', { class: 'us-status-callout is-tip', style: 'margin-top:8px;' }, [
+            U.el('div', { style: 'font-weight:800;', text: '🟢 Hotspot / Wi-Fi Server Active!' }),
+            U.el('div', { lang: 'hi', style: 'font-size:0.8rem;', text: '1. Hotspot ऑन करें (या एक ही Wi-Fi से जुड़ें)। 2. दूसरे फ़ोन के Chrome में खोलें:' }),
+            U.el('div', { style: 'font-family:var(--font-mono); font-size:0.98rem; font-weight:900; color:var(--primary); margin:4px 0; user-select:all;', text: res.url }),
+            U.el('button', {
+              type: 'button',
+              class: 'btn btn-xs us-btn-emerald',
+              style: 'align-self:flex-start;',
+              text: '📋 Copy Hotspot Link',
+              onClick: () => {
+                if (navigator.clipboard) navigator.clipboard.writeText(res.url);
+                U.toast('Copied: ' + res.url, 'success');
+              }
+            })
           ]);
           wifiOut.appendChild(linkPanel);
         } catch (err) {
@@ -5145,41 +5214,93 @@
         }
       }
     });
+    wifiBody.appendChild(wifiShareBtn);
+    wifiBody.appendChild(wifiOut);
+    wifiCard.appendChild(wifiBody);
+    cardsGrid.appendChild(wifiCard);
 
-    sharePanel.appendChild(U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;' }, [shareApkBtn, wifiShareBtn]));
-    sharePanel.appendChild(wifiOut);
-    box.appendChild(sharePanel);
-    return box;
+    shell.appendChild(cardsGrid);
+    return shell;
   }
 
   function renderAppUpdateShare(container) {
     const U = global.GrammarUtils;
     container.innerHTML = '';
 
-    const head = U.el('section', { class: 'card', id: 'update-share-hero', style: 'border-top:4px solid var(--primary);' });
-    head.appendChild(U.bilingualHeading('h1', {
+    let ver = { versionCode: 15, versionName: '2.4.3', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
+      try {
+        const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
+        if (parsed && parsed.versionCode) ver = parsed;
+      } catch (_) {}
+    }
+
+    const head = U.el('section', { class: 'us-hero-card', id: 'update-share-hero' });
+    const heroArt = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    heroArt.setAttribute('class', 'us-hero-art');
+    heroArt.setAttribute('viewBox', '0 0 800 260');
+    heroArt.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    heroArt.setAttribute('aria-hidden', 'true');
+    heroArt.innerHTML =
+      '<defs><pattern id="usDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#FFFFFF" opacity="0.16"/></pattern></defs>' +
+      '<rect width="800" height="260" fill="url(#usDots)"/>' +
+      '<circle cx="715" cy="52" r="95" fill="#38BDF8" opacity="0.16"/>' +
+      '<circle cx="90" cy="220" r="85" fill="#A855F7" opacity="0.18"/>' +
+      '<path d="M0 215 Q220 155 440 198 T800 150 L800 260 L0 260 Z" fill="#FFFFFF" opacity="0.06"/>';
+    head.appendChild(heroArt);
+
+    const inner = U.el('div', { class: 'us-hero-inner' });
+    const topRow = U.el('div', { class: 'us-hero-top' });
+    const emblem = U.el('div', { class: 'us-hero-emblem' });
+    emblem.innerHTML = '<svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path d="M24 6c7.5 4.8 11 12.2 11 20l-6 5H19l-6-5c0-7.8 3.5-15.2 11-20z" fill="#FBBF24"/><circle cx="24" cy="19" r="4" fill="#0B2152"/><path d="M19 34l-3 7 8-3 8 3-3-7z" fill="#38BDF8"/></svg>';
+    topRow.appendChild(emblem);
+    topRow.appendChild(U.bilingualHeading('h1', {
       en: 'App Update & Offline APK Share',
       hi: 'ऐप अपडेट (इंटरनेट) और ऑफ़लाइन APK शेयरिंग (Wi-Fi · Hotspot · Bluetooth)'
     }));
-    head.appendChild(U.bilingualPair({
-      en: 'Check for new GrammarSimulator versions online or share the offline .apk installer directly with friends via Bluetooth, Quick Share, or Wi-Fi Hotspot.',
-      hi: 'इंटरनेट से नया GrammarSimulator वर्ज़न जांचें और इंस्टॉल करें, या बिना इंटरनेट के Bluetooth, Quick Share व Wi-Fi/Hotspot से दोस्तों को .apk भेजें।'
-    }, { noExpand: true }));
+    inner.appendChild(topRow);
+
+    inner.appendChild(U.el('div', { class: 'us-hero-desc' }, [
+      U.el('div', { text: 'Keep GrammarSimulator updated over the internet, or share the offline .apk directly with classmates via Bluetooth, Quick Share, or local Hotspot.' }),
+      U.el('div', { class: 'us-hero-desc-hi', lang: 'hi', text: 'इंटरनेट से नया GrammarSimulator वर्ज़न तुरंत अपडेट करें या बिना इंटरनेट के Bluetooth, Quick Share व Hotspot से दोस्तों को भेजें।' })
+    ]));
+
+    inner.appendChild(U.el('div', { class: 'us-pill-strip' }, [
+      U.el('span', { class: 'us-glow-pill is-gold', id: 'app-version-badge', text: '✅ Installed: v' + ver.versionName + ' (Build ' + ver.versionCode + ')' }),
+      U.el('span', { class: 'us-glow-pill', text: '🐙 Repo: github.com/' + (ver.repo || 'ALEX-ER97/GrammarSimulator') }),
+      U.el('span', { class: 'us-glow-pill is-mint', text: '⚡ Offline Safe · Dev: RAJ KUMAR' })
+    ]));
+    head.appendChild(inner);
     container.appendChild(head);
 
     container.appendChild(buildAppUpdateAndShareCard(U));
 
-    const tipsCard = U.el('section', { class: 'card', style: 'margin-top:16px;' });
+    const tipsCard = U.el('section', { class: 'card', style: 'margin-top:18px; border-top:4px solid #6366F1;' });
     tipsCard.appendChild(U.bilingualHeading('h3', {
-      en: 'How Sharing & Updating Work / उपयोग गाइड',
-      hi: 'कैसे उपयोग करें'
+      en: 'How Sharing & Updating Work',
+      hi: 'उपयोग करने की सरल 3-चरण गाइड'
     }));
-    const list = U.el('ul', { style: 'margin:8px 0 0 18px; line-height:1.65; font-size:0.88rem; color:var(--text-secondary);' }, [
-      U.el('li', { text: 'Internet Update: Connect to internet → tap "Check for App Update" → if a new version is available, tap "Download & Install". Your saved progress stays safe.' }),
-      U.el('li', { text: 'Bluetooth / Quick Share: Tap "Share APK" inside the Android app and select Bluetooth, Quick Share / Nearby Share, or WhatsApp.' }),
-      U.el('li', { text: 'Wi-Fi / Hotspot Link: Turn ON your phone Hotspot (or connect to the same Wi-Fi), tap "Start Wi-Fi / Hotspot Share Link", and open the shown http://... address in the other phone\'s Chrome browser.' })
+    const stepsGrid = U.el('div', { class: 'us-steps-grid' }, [
+      U.el('div', { class: 'us-step-card s1' }, [
+        U.el('span', { class: 'us-step-num', style: 'background:linear-gradient(135deg,#0284C7,#2563EB);', text: '01' }),
+        U.el('h4', { style: 'margin:0 0 4px; font-size:0.94rem;', text: '☁️ Internet OTA Update' }),
+        U.el('p', { style: 'margin:0; font-size:0.82rem; color:var(--text-secondary); line-height:1.5;', text: 'Connect to internet → tap "Check for App Update" → tap "Download & Install". Your saved progress stays 100% safe.' }),
+        U.el('p', { lang: 'hi', style: 'margin:4px 0 0; font-size:0.78rem; color:var(--text-muted);', text: 'नया वर्ज़न आते ही 1 क्लिक में डाउनलोड व अपडेट करें।' })
+      ]),
+      U.el('div', { class: 'us-step-card s2' }, [
+        U.el('span', { class: 'us-step-num', style: 'background:linear-gradient(135deg,#059669,#0D9488);', text: '02' }),
+        U.el('h4', { style: 'margin:0 0 4px; font-size:0.94rem;', text: '📲 Bluetooth / Quick Share' }),
+        U.el('p', { style: 'margin:0; font-size:0.82rem; color:var(--text-secondary); line-height:1.5;', text: 'Tap "Share APK" inside the Android app and pick Bluetooth, Quick Share, Nearby Share, or WhatsApp.' }),
+        U.el('p', { lang: 'hi', style: 'margin:4px 0 0; font-size:0.78rem; color:var(--text-muted);', text: 'बिना इंटरनेट सीधे मित्र के फ़ोन में .apk भेजें।' })
+      ]),
+      U.el('div', { class: 'us-step-card s3' }, [
+        U.el('span', { class: 'us-step-num', style: 'background:linear-gradient(135deg,#7C3AED,#DB2777);', text: '03' }),
+        U.el('h4', { style: 'margin:0 0 4px; font-size:0.94rem;', text: '📡 Wi-Fi / Hotspot Link' }),
+        U.el('p', { style: 'margin:0; font-size:0.82rem; color:var(--text-secondary); line-height:1.5;', text: 'Turn ON Hotspot, tap "Start Wi-Fi Share Link", and open the http:// address on the receiver phone\'s Chrome.' }),
+        U.el('p', { lang: 'hi', style: 'margin:4px 0 0; font-size:0.78rem; color:var(--text-muted);', text: 'Hotspot से बिना किसी ऐप के तेज़ डाउनलोड लिंक बनाएँ।' })
+      ])
     ]);
-    tipsCard.appendChild(list);
+    tipsCard.appendChild(stepsGrid);
     container.appendChild(tipsCard);
   }
 

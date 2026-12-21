@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Responsive Navigation (Navy Desktop Sidebar + Mobile Drawer)
+   GrammarSimulator Studio — Responsive Navigation (Navy Desktop Sidebar + Mobile Drawer)
    ========================================================================== */
 (function (global) {
   'use strict';

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Extended 12 Tenses Sentences Batch 2 (+120 Sentences)
+   GrammarSimulator Studio — Extended 12 Tenses Sentences Batch 2 (+120 Sentences)
    10 Domains × All 12 Tenses = 120 Multi-Flagged Bilingual Sentences
    ========================================================================== */
 (function (global) {

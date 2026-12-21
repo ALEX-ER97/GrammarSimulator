@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — GK Expansion Part 1 (+3,200 Bilingual Q&As & Games Data)
+   GrammarSimulator Studio — GK Expansion Part 1 (+3,200 Bilingual Q&As & Games Data)
    Covers: World Geography, India GK & Heritage, Science & Inventions,
    Human Health, Nutrition & Medicine, and Computer & Space.
    Populates: gk.questions, gk.trueFalseBank, gk.matchPairs, gk.scrambleTerms, gk.oddOneOutBank

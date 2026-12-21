@@ -16,7 +16,7 @@
   <!-- Inlined css/themes.css -->
   <style>
 /* ==========================================================================
-   GrammarSetu — Studio Design Tokens & Light / Dark Themes
+   GrammarSimulator — Studio Design Tokens & Light / Dark Themes
    Inspired by Vyakaran Studio Desktop & Mobile Reference Palettes
    High-contrast WCAG AA compliant surfaces, zero external CDN dependencies
    ========================================================================== */
@@ -956,7 +956,7 @@ html[data-reduced-motion="true"] *::after {
   <!-- Inlined css/styles.css -->
   <style>
 /* ==========================================================================
-   GrammarSetu Studio — Shell, Navy Sidebar, Top Ribbon & Typography
+   GrammarSimulator Studio — Shell, Navy Sidebar, Top Ribbon & Typography
    ========================================================================== */
 
 *, *::before, *::after {
@@ -3148,7 +3148,7 @@ html[data-sunlight="true"] .subtopic-card {
   <!-- Inlined css/components.css -->
   <style>
 /* ==========================================================================
-   GrammarSetu — Shared UI Components, Bilingual Blocks, Quizzes & Simulations
+   GrammarSimulator — Shared UI Components, Bilingual Blocks, Quizzes & Simulations
    ========================================================================== */
 
 /* Buttons */
@@ -7362,6 +7362,457 @@ html[data-theme="oled"] .rec-ch-card.is-colorful-ch {
   animation: gsPulseRing 2.8s ease-out infinite;
 }
 
+/* ==========================================================================
+   App Update & Share — Tinder-Style Multi-Color Patterned Cards (#/update-share)
+   ========================================================================== */
+.us-hero-card {
+  position: relative;
+  overflow: hidden;
+  border: none;
+  border-radius: 24px;
+  padding: 22px 20px;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #091840 0%, #1E1B4B 44%, #0369A1 100%);
+  box-shadow: 0 18px 40px rgba(11, 33, 82, 0.28);
+}
+
+.us-hero-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.us-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.us-hero-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.us-hero-emblem {
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.08));
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  flex-shrink: 0;
+}
+
+.us-hero-card h1,
+.us-hero-card h1 span,
+.us-hero-card .bilingual-heading {
+  color: #FFFFFF !important;
+}
+
+.us-hero-card h1 .hi-text {
+  color: #BAE6FD !important;
+}
+
+.us-hero-desc {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  padding: 10px 14px;
+  color: #F8FAFC;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  backdrop-filter: blur(8px);
+}
+
+.us-hero-desc-hi {
+  color: #BAE6FD;
+  margin-top: 4px;
+  font-size: 0.84rem;
+}
+
+.us-pill-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.us-glow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.us-glow-pill.is-gold {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(245, 158, 11, 0.22));
+  border-color: rgba(253, 224, 71, 0.6);
+  color: #FEF08A;
+}
+
+.us-glow-pill.is-mint {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.32), rgba(20, 184, 166, 0.22));
+  border-color: rgba(110, 231, 183, 0.55);
+  color: #A7F3D0;
+}
+
+.us-shell-wrap {
+  margin-top: 18px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.us-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+@media (max-width: 1099px) {
+  .us-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .us-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.us-tinder-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.us-tinder-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 42px rgba(15, 23, 42, 0.18);
+}
+
+.us-tinder-banner {
+  position: relative;
+  padding: 18px 18px 26px;
+  color: #FFFFFF;
+  overflow: hidden;
+  min-height: 152px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.us-banner-ocean {
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.2) 1.5px, transparent 1.5px),
+    linear-gradient(135deg, #0284C7 0%, #2563EB 52%, #4F46E5 100%);
+  background-size: 16px 16px, 100% 100%;
+  border-bottom-right-radius: 68% 26%;
+  border-bottom-left-radius: 18% 12%;
+}
+
+.us-banner-emerald {
+  background-image:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0 8px, transparent 8px 18px),
+    linear-gradient(135deg, #047857 0%, #10B981 52%, #0D9488 100%);
+  border-bottom-left-radius: 68% 26%;
+  border-bottom-right-radius: 18% 12%;
+}
+
+.us-banner-sunset {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(135deg, #7C3AED 0%, #EC4899 54%, #F97316 100%);
+  background-size: 18px 18px, 18px 18px, 100% 100%;
+  border-bottom-left-radius: 46% 22%;
+  border-bottom-right-radius: 46% 22%;
+}
+
+.us-banner-deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+
+.us-banner-deco-circle.c1 {
+  width: 112px;
+  height: 112px;
+  top: -32px;
+  right: -24px;
+}
+
+.us-banner-deco-circle.c2 {
+  width: 68px;
+  height: 68px;
+  bottom: -18px;
+  left: 16%;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.us-banner-top-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.us-banner-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: rgba(15, 23, 42, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  color: #FFFFFF;
+}
+
+.us-banner-icon-badge {
+  position: relative;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.22);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  font-size: 1.45rem;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+}
+
+.us-banner-title-wrap {
+  position: relative;
+  z-index: 2;
+  margin-top: 12px;
+}
+
+.us-banner-title-wrap h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.25;
+}
+
+.us-banner-hi {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 600;
+}
+
+.us-tinder-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.us-feature-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.us-mini-chip {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.us-card-ocean .us-mini-chip {
+  background: rgba(14, 165, 233, 0.11);
+  border-color: rgba(14, 165, 233, 0.28);
+  color: #0284C7;
+}
+
+.us-card-emerald .us-mini-chip {
+  background: rgba(16, 185, 129, 0.11);
+  border-color: rgba(16, 185, 129, 0.28);
+  color: #047857;
+}
+
+.us-card-sunset .us-mini-chip {
+  background: rgba(236, 72, 153, 0.1);
+  border-color: rgba(236, 72, 153, 0.28);
+  color: #BE185D;
+}
+
+[data-theme="dark"] .us-card-ocean .us-mini-chip,
+[data-theme="oled"] .us-card-ocean .us-mini-chip,
+[data-theme="motorsport"] .us-card-ocean .us-mini-chip { color: #38BDF8; }
+
+[data-theme="dark"] .us-card-emerald .us-mini-chip,
+[data-theme="oled"] .us-card-emerald .us-mini-chip,
+[data-theme="motorsport"] .us-card-emerald .us-mini-chip { color: #34D399; }
+
+[data-theme="dark"] .us-card-sunset .us-mini-chip,
+[data-theme="oled"] .us-card-sunset .us-mini-chip,
+[data-theme="motorsport"] .us-card-sunset .us-mini-chip { color: #F472B6; }
+
+.us-btn-ocean {
+  background: linear-gradient(135deg, #0284C7 0%, #2563EB 100%) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+}
+
+.us-btn-emerald {
+  background: linear-gradient(135deg, #059669 0%, #0D9488 100%) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 8px 18px rgba(5, 150, 105, 0.28);
+}
+
+.us-btn-sunset {
+  background: linear-gradient(135deg, #7C3AED 0%, #DB2777 100%) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 8px 18px rgba(124, 58, 237, 0.28);
+}
+
+.us-status-callout {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+}
+
+.us-status-callout.is-tip {
+  border-color: rgba(16, 185, 129, 0.45);
+  border-left: 5px solid #10B981;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(14, 165, 233, 0.08));
+}
+
+.us-status-callout.is-warn {
+  border-color: rgba(245, 158, 11, 0.5);
+  border-left: 5px solid #F59E0B;
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.us-status-callout.is-info {
+  border-color: rgba(59, 130, 246, 0.45);
+  border-left: 5px solid #3B82F6;
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.us-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+@media (max-width: 820px) {
+  .us-steps-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.us-step-card {
+  position: relative;
+  border-radius: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+.us-step-card.s1 {
+  border-top: 4px solid #0EA5E9;
+  background-image: radial-gradient(rgba(14, 165, 233, 0.14) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.us-step-card.s2 {
+  border-top: 4px solid #10B981;
+  background-image: repeating-linear-gradient(135deg, rgba(16, 185, 129, 0.06) 0 10px, transparent 10px 20px);
+}
+
+.us-step-card.s3 {
+  border-top: 4px solid #8B5CF6;
+  background-image: linear-gradient(rgba(139, 92, 246, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(139, 92, 246, 0.06) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.us-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+}
+
+/* Instant Sleek Web Boot Skeleton */
+.gs-boot-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 36px 20px;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-2) 100%);
+  border-top: 4px solid var(--primary-container);
+}
+
+.gs-boot-spinner {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 3.5px solid var(--border-subtle);
+  border-top-color: var(--primary-container);
+  animation: gsBootSpin 0.7s linear infinite;
+}
+
+@keyframes gsBootSpin {
+  to { transform: rotate(360deg); }
+}
+
 /* Reduced Motion Accessibility Override */
 html[data-reduced-motion="true"] .view-container > section,
 html[data-reduced-motion="true"] .view-container > .card,
@@ -7389,7 +7840,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined css/responsive.css -->
   <style>
 /* ==========================================================================
-   GrammarSetu Studio — Responsive Breakpoints (320px Mobile -> 1920px Desktop)
+   GrammarSimulator Studio — Responsive Breakpoints (320px Mobile -> 1920px Desktop)
    ========================================================================== */
 
 /* Laptop / Medium Desktop (1024px - 1366px) */
@@ -8264,9 +8715,10 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
       <!-- Main Content Region -->
       <main id="main-content" class="main-content" tabindex="-1">
         <div id="view-container" class="view-container">
-          <section class="card loading-state" aria-live="polite">
-            <h1>Loading GrammarSimulator...</h1>
-            <p lang="hi">पाठ्यक्रम लोड हो रहा है...</p>
+          <section class="card gs-boot-loader" aria-live="polite">
+            <div class="gs-boot-spinner" aria-hidden="true"></div>
+            <h1 style="margin:0; font-size:1.25rem;">GrammarSimulator Studio</h1>
+            <p lang="hi" style="margin:0; font-size:0.88rem; color:var(--text-secondary);">तैयार हो रहा है...</p>
           </section>
         </div>
       </main>
@@ -8400,7 +8852,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/curriculum.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Master Curriculum Index (Stages 0–5, Bands 0–8, 75 Chapters)
+   GrammarSimulator — Master Curriculum Index (Stages 0–5, Bands 0–8, 75 Chapters)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -8584,7 +9036,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/chapters/stage0.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Stage 0 Chapters (Chapters 1–7: Start from Zero)
+   GrammarSimulator — Stage 0 Chapters (Chapters 1–7: Start from Zero)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -8592,8 +9044,8 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   const stage0 = {
     'ch-01-how-to-use': {
       quickIntro: {
-        en: 'Welcome to GrammarSetu! Every lesson shows English first and clear Devanagari Hindi directly below it so you can build true understanding from zero.',
-        hi: 'GrammarSetu में आपका स्वागत है! हर पाठ में पहले अंग्रेज़ी और ठीक उसके नीचे सरल हिंदी दी गई है ताकि आप शून्य से आत्मविश्वास के साथ सीख सकें।'
+        en: 'Welcome to GrammarSimulator! Every lesson shows English first and clear Devanagari Hindi directly below it so you can build true understanding from zero.',
+        hi: 'GrammarSimulator में आपका स्वागत है! हर पाठ में पहले अंग्रेज़ी और ठीक उसके नीचे सरल हिंदी दी गई है ताकि आप शून्य से आत्मविश्वास के साथ सीख सकें।'
       },
       prereqCheck: {
         en: 'No prior English grammar knowledge is needed for Chapter 1. You only need curiosity and 15 minutes a day.',
@@ -9063,7 +9515,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
         id: 'sub-01-routine',
         title: { en: '15-Minute Daily Study Loop & Bilingual Strategy', hi: '15-मिनट की दैनिक अध्ययन दिनचर्या और द्विभाषी रणनीति' },
         coverageStatus: 'complete',
-        whatItIs: { en: 'Every GrammarSetu chapter follows 3 active steps: (1) Read Concepts + Listen with Audio, (2) Check Hindi Contrast & Common Mistakes, (3) Solve Interactive Activities + SRS Flashcards.', hi: 'हर अध्याय को 3 चरणों में सीखें: (1) नियम पढ़ें व ऑडियो सुनें, (2) हिंदी से अंतर व सामान्य त्रुटियाँ समझें, (3) अभ्यास प्रश्न व फ़्लैशकार्ड हल करें।' },
+        whatItIs: { en: 'Every GrammarSimulator chapter follows 3 active steps: (1) Read Concepts + Listen with Audio, (2) Check Hindi Contrast & Common Mistakes, (3) Solve Interactive Activities + SRS Flashcards.', hi: 'हर अध्याय को 3 चरणों में सीखें: (1) नियम पढ़ें व ऑडियो सुनें, (2) हिंदी से अंतर व सामान्य त्रुटियाँ समझें, (3) अभ्यास प्रश्न व फ़्लैशकार्ड हल करें।' },
         formula: 'Read (5m) + Listen & Repeat (4m) + Practice & Flashcards (6m) = Strong Foundation',
         examples: [
           { level: 'Easy', en: 'Step 1: Listen to "[[subj:She]] [[verb:reads]] [[obj:daily]]." Step 2: Check Hindi below.', hi: 'चरण 1: वाक्य सुनें। चरण 2: नीचे हिंदी अर्थ मिलाएँ।' }
@@ -9080,7 +9532,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
       activities: [
         { id: 'q-01-3', type: 'fill-blank', difficulty: 'easy', prompt: { en: 'In "Riya eats an apple", which word is the Object (O)?', hi: '"Riya eats an apple" में कर्म (Object) शब्द लिखें:' }, answer: 'apple', acceptedVariants: ['an apple'], explanation: { en: '"an apple" receives the action "eats".', hi: 'खाने का कार्य "an apple" पर हो रहा है।' } },
         { id: 'q-01-4', type: 'mcq', difficulty: 'easy', prompt: { en: 'Which symbol begins a Question example?', hi: 'प्रश्नवाचक उदाहरण के आगे कौन-सा चिह्न होता है?' }, options: ['(+)', '(−)', '(?)'], answer: '(?)', explanation: { en: '(?) stands for an interrogative question.', hi: '(?) चिह्न प्रश्नवाचक वाक्य दिखाता है।' } },
-        { id: 'q-01-5', type: 'match', difficulty: 'easy', prompt: { en: 'Match each GrammarSetu symbol to its meaning:', hi: 'प्रत्येक प्रतीक को उसके अर्थ से मिलाएँ:' }, pairs: [{ left: 'S', right: 'Subject (कर्ता)' }, { left: 'V', right: 'Verb (क्रिया)' }, { left: 'O', right: 'Object (कर्म)' }, { left: '*', right: 'Incorrect example' }], displayAnswer: 'S→Subject; V→Verb; O→Object; *→Incorrect', explanation: { en: 'These symbols apply across all 75 chapters.', hi: 'ये प्रतीक सभी 75 अध्यायों में समान रहते हैं।' } },
+        { id: 'q-01-5', type: 'match', difficulty: 'easy', prompt: { en: 'Match each GrammarSimulator symbol to its meaning:', hi: 'प्रत्येक प्रतीक को उसके अर्थ से मिलाएँ:' }, pairs: [{ left: 'S', right: 'Subject (कर्ता)' }, { left: 'V', right: 'Verb (क्रिया)' }, { left: 'O', right: 'Object (कर्म)' }, { left: '*', right: 'Incorrect example' }], displayAnswer: 'S→Subject; V→Verb; O→Object; *→Incorrect', explanation: { en: 'These symbols apply across all 75 chapters.', hi: 'ये प्रतीक सभी 75 अध्यायों में समान रहते हैं।' } },
         { id: 'q-01-6', type: 'error-correction', difficulty: 'easy', prompt: { en: 'Fix the ungrammatical sentence: "*Riya read book."', hi: 'वाक्य शुद्ध करें: "*Riya read book."' }, answer: 'Riya reads a book.', acceptedVariants: ['Riya reads a book'], explanation: { en: 'Singular "Riya" takes "reads", and singular countable "book" needs "a".', hi: 'एकवचन कर्ता के साथ "reads" और एकवचन संज्ञा से पहले "a" आता है।' } }
       ],
       chapterTest: [
@@ -9304,7 +9756,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/chapters/stage1.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Stage 1 Chapters (Ch 8–19: Core Grammar & Parts of Speech)
+   GrammarSimulator — Stage 1 Chapters (Ch 8–19: Core Grammar & Parts of Speech)
    Includes Flagship Deep Sample Chapter: Ch 8 — Nouns
    ========================================================================== */
 (function (global) {
@@ -10581,7 +11033,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/chapters/stage2.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Stage 2 Chapters (Ch 20–39: Sentence Structure & Verb Systems)
+   GrammarSimulator — Stage 2 Chapters (Ch 20–39: Sentence Structure & Verb Systems)
    Includes Flagship Deep Sample Chapter: Ch 26 — Present Simple Tense
    ========================================================================== */
 (function (global) {
@@ -11962,7 +12414,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/chapters/stage3.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Stage 3 Chapters (Ch 40–50: Phrases, Clauses & Complex Grammar)
+   GrammarSimulator — Stage 3 Chapters (Ch 40–50: Phrases, Clauses & Complex Grammar)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -12489,7 +12941,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/chapters/stage4.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Stage 4 Chapters (Ch 51–60: Advanced Usage, Writing & Accuracy)
+   GrammarSimulator — Stage 4 Chapters (Ch 51–60: Advanced Usage, Writing & Accuracy)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -13009,7 +13461,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/chapters/stage5.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Stage 5 Chapters (Ch 61–75: Advanced Linguistics & Research)
+   GrammarSimulator — Stage 5 Chapters (Ch 61–75: Advanced Linguistics & Research)
    Rigorous, transparent introductory & analytical treatments at UG/PG/PhD level
    ========================================================================== */
 (function (global) {
@@ -13496,7 +13948,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/chapters/chapter-boost.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Stage-Aware Enrichment Boost Across All 75 Chapters
+   GrammarSimulator — Stage-Aware Enrichment Boost Across All 75 Chapters
    Provides Soch-to-English Patterns, 3-Line Dialogues, Extra Visual Tables,
    Extra Graded Examples, Quick Formulas & Signal Words for Fast Learning
    ========================================================================== */
@@ -14053,7 +14505,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/grammar-master-list.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Complete English Grammar Vocabulary Master List (Parts 1–6)
+   GrammarSimulator Studio — Complete English Grammar Vocabulary Master List (Parts 1–6)
    Covers 26 Grammar Categories (WH, How, Demonstratives, Pronouns, Auxiliaries,
    Modals/Semi-Modals, Articles, Determiners, Prepositions, Conjunctions, Adverbs,
    Question Tags, Negatives, Responses, Time, Frequency, Linking, Interjections),
@@ -14291,7 +14743,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     ['As soon as','12. Conjunctions','ऐज़ सून ऐज़','जैसे ही','Jaise hi','Immediate sequence of actions','As soon as the bell rang, students stood up.','जैसे ही घंटी बजी, छात्र खड़े हो गए।'],
     ['Either ... or','12. Conjunctions','आइदर ... ऑर','या तो ... या','Ya to ... ya','Correlative pair offering choice of two','Either Aman or his friends are coming.','या तो अमन या उसके मित्र आ रहे हैं।'],
     ['Neither ... nor','12. Conjunctions','नाइदर ... नॉर','न ... न','Na ... na','Correlative pair negating both','Neither noise nor delay stopped our study.','न शोर ने और न ही देरी ने हमारी पढ़ाई रोकी।'],
-    ['Not only ... but also','12. Conjunctions','नॉट ओनली ... बट ऑल्सो','न केवल ... बल्कि यह भी','Na keval ... balki','Correlative emphasis pair','GrammarSetu teaches not only rules but also speaking.','GrammarSetu न केवल नियम बल्कि बोलना भी सिखाता है।'],
+    ['Not only ... but also','12. Conjunctions','नॉट ओनली ... बट ऑल्सो','न केवल ... बल्कि यह भी','Na keval ... balki','Correlative emphasis pair','GrammarSimulator teaches not only rules but also speaking.','GrammarSimulator न केवल नियम बल्कि बोलना भी सिखाता है।'],
     ['No sooner ... than','12. Conjunctions','नो सूनर ... दैन','ज्यों ही ... त्यों ही','Jyon hi ... tyon hi','Immediate succession (inversion after No sooner)','No sooner did she arrive than the class began.','ज्यों ही वह पहुँची त्यों ही कक्षा शुरू हो गई।'],
 
     // 13-18. Adverbs, Negative Words, Agreement/Response, Time & Frequency, Linking, Comparison, Interjections
@@ -14350,7 +14802,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     ['Hey!','25. Interjections','हे!','अरे! / सुनो!','Suno!','Friendly greeting or getting attention','Hey! Did you try the General Knowledge game?','सुनो! क्या तुमने सामान्य ज्ञान गेम खेला?']
   ];
 
-  // Part 3: 50 Essential Grammar Topics mapped directly to GrammarSetu Chapters
+  // Part 3: 50 Essential Grammar Topics mapped directly to GrammarSimulator Chapters
   const topics50 = [
     { no: 1, title: 'Parts of Speech', hi: 'शब्द-भेद (8 मुख्य वर्ग)', chId: 'ch-05-words-word-classes' },
     { no: 2, title: 'Nouns and Their Types', hi: 'संज्ञा और उसके भेद', chId: 'ch-08-nouns' },
@@ -14545,7 +14997,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/vocab-verbs.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Comprehensive Verbs Dataset (400+ Verbs A–Z)
+   GrammarSimulator Studio — Comprehensive Verbs Dataset (400+ Verbs A–Z)
    Format: [V1, V2, V3, Type, PronunciationHi, MeaningHi, Romanized, ExEn?, ExHi?]
    ========================================================================== */
 (function (global) {
@@ -15109,7 +15561,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/vocab-verbs-2.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Expanded Verbs Bank Part 2 (+550+ Verbs A–Z)
+   GrammarSimulator Studio — Expanded Verbs Bank Part 2 (+550+ Verbs A–Z)
    Tuple: [V1, V2, V3, Type, PronunciationHi, MeaningHi, Romanized, ExEn?, ExHi?]
    ========================================================================== */
 (function (global) {
@@ -16024,7 +16476,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/vocab-words-1.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Category-Wise A-Z Word Meanings (Part 1)
+   GrammarSimulator Studio — Category-Wise A-Z Word Meanings (Part 1)
    Categories: Animals, Fruits, Vegetables, Flowers & Plants, Birds & Insects,
    Electrical & Electronics, Tools & Hardware, Body Parts & Health, Food & Kitchen
    Tuple: [Word, PronHi, MeaningHi, Romanized, Category, POS]
@@ -16386,7 +16838,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/vocab-words-2.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Category-Wise A-Z Word Meanings (Part 2)
+   GrammarSimulator Studio — Category-Wise A-Z Word Meanings (Part 2)
    Categories: Clothes & Fashion, Colours & Shapes, Professions & Jobs,
    Vehicles & Transport, Computer & Internet, School & Study, Office & Banking,
    Nature & Weather, Sports & Games, Music & Art, Metals & Materials,
@@ -16704,7 +17156,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/vocab-words-3.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Expanded A-Z Word Meanings Part 3 (+850+ Words A–Z)
+   GrammarSimulator Studio — Expanded A-Z Word Meanings Part 3 (+850+ Words A–Z)
    Tuple: [Word, PronHi, MeaningHi, Romanized, Category, POS]
    ========================================================================== */
 (function (global) {
@@ -18076,7 +18528,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/vocab-extra.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Idioms, Synonyms/Antonyms, Fixed Phrases & Extra Words
+   GrammarSimulator Studio — Idioms, Synonyms/Antonyms, Fixed Phrases & Extra Words
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -18302,7 +18754,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/vocab-idioms-2.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Expanded Idioms & Proverbs Part 2 (+260+ Idioms A–Z)
+   GrammarSimulator Studio — Expanded Idioms & Proverbs Part 2 (+260+ Idioms A–Z)
    Tuple: [Idiom, Category, PronHi, MeaningHi, Romanized, ExEn, ExHi]
    ========================================================================== */
 (function (global) {
@@ -18397,7 +18849,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     ['Fit as a fiddle','Body Parts & Health','फ़िट ऐज़ अ फ़िडल','पूरी तरह स्वस्थ और तंदुरुस्त','Poori tarah swasth','Daily yoga keeps my grandfather fit as a fiddle.','रोज़ योग करने से मेरे दादाजी बिल्कुल स्वस्थ रहते हैं।'],
     ['Food for thought','Wisdom','फ़ूड फ़ॉर थॉट','सोचने-विचारने योग्य गंभीर बात','Vichaar karne yogya baat','The lecture gave students rich food for thought.','व्याख्यान ने छात्रों को सोचने के लिए गंभीर विषय दिया।'],
     ['Fortune favours the brave','Wisdom','फ़ॉर्च्यून फ़ेवर्स द ब्रेव','साहसी व्यक्ति का ही भाग्य साथ देता है','Saahasi ka bhaagya saath deta hai','Take thoughtful risks; fortune favours the brave.','सोच-समझकर साहस दिखाएँ; भाग्य भी बहादुरों का साथ देता है।'],
-    ['From scratch','Work & Study','फ़्रॉम स्क्रैच','बिल्कुल शून्य या शुरुआत से','Shuruat se','We built GrammarSetu from scratch.','हमने GrammarSetu को बिल्कुल शुरुआत से तैयार किया।'],
+    ['From scratch','Work & Study','फ़्रॉम स्क्रैच','बिल्कुल शून्य या शुरुआत से','Shuruat se','We built GrammarSimulator from scratch.','हमने GrammarSimulator को बिल्कुल शुरुआत से तैयार किया।'],
     ['Gain ground','Effort & Success','गेन ग्राउंड','लोकप्रिय होना / प्रगति करना','Pragati karna','Clean solar power is gaining ground rapidly.','सौर ऊर्जा का उपयोग तेज़ी से बढ़ रहा है।'],
     ['Get a taste of your own medicine','Wisdom','गेट अ टेस्ट ऑफ़ योर ओन मेडिसिन','जैसा दूसरों के साथ किया वैसा स्वयं भुगतना','Karne ka phal bhugatna','The bully got a taste of his own medicine.','दूसरों को तंग करने वाले को वैसा ही जवाब मिला।'],
     ['Get the hang of','Ease & Clarity','गेट द हैंग ऑफ़','तरीका समझ में आ जाना','Tareeka samajh aana','Soon you will get the hang of passive voice.','जल्द ही आपको कर्मवाच्य का तरीका समझ आ जाएगा।'],
@@ -18694,7 +19146,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     ['Throw light on','Clarity & Honesty','थ्रो लाइट ऑन','किसी विषय को स्पष्ट करना / प्रकाश डालना','Spasht karna','Examples throw light on tricky grammar rules.','उदाहरण कठिन व्याकरण नियमों पर प्रकाश डालते हैं।'],
     ['Turn deaf ear','Communication','टर्न डेफ़ इयर','जानबूझकर बात अनसुनी कर देना','Ansuna karna','Do not turn a deaf ear to good advice.','अच्छी सलाह को कभी अनसुना न करें।'],
     ['Under lock and key','Daily Life & Home','अंडर लॉक एंड की','ताले-चाबी में पूरी तरह सुरक्षित','Taale mein surakshit','Keep important certificates under lock and key.','महत्वपूर्ण प्रमाणपत्र ताले में सुरक्षित रखें।'],
-    ['Walk of life','Work & Study','वॉक ऑफ़ लाइफ़','विभिन्न पेशे और जीवन क्षेत्र','Vibhinn kshetra','Learners from every walk of life use GrammarSetu.','हर क्षेत्र के लोग GrammarSetu से सीखते हैं।'],
+    ['Walk of life','Work & Study','वॉक ऑफ़ लाइफ़','विभिन्न पेशे और जीवन क्षेत्र','Vibhinn kshetra','Learners from every walk of life use GrammarSimulator.','हर क्षेत्र के लोग GrammarSimulator से सीखते हैं।'],
     ['Wash one’s hands of','Work & Study','वॉश वन्स हैंड्स ऑफ़','किसी जिम्मेदारी से हाथ झाड़ लेना','Zimmedaari se hatna','Honest teammates never wash their hands of shared duties.','ईमानदार साथी कभी साझा जिम्मेदारी से पीछे नहीं हटते।'],
     ['Watch your step','Conflict & Caution','वॉच योर स्टेप','संभलकर चलना / सावधानी बरतना','Sambhal kar chalna','Watch your step on slippery stairs.','फिसलन भरी सीढ़ियों पर संभलकर चलें।'],
     ['Word for word','Academic & Exams','वर्ड फ़ॉर वर्ड','शब्दशः / ज्यों का त्यों','Shabdashah','Understand concepts instead of cramming word for word.','शब्दशः रटने के बजाय अवधारणा समझें।'],
@@ -18718,7 +19170,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/vocab-syn-2.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Expanded Synonyms & Antonyms Part 2 (+310+ Sets A–Z)
+   GrammarSimulator Studio — Expanded Synonyms & Antonyms Part 2 (+310+ Sets A–Z)
    Tuple: [Word, PronHi, MeaningHi, Romanized, [Synonyms], [Antonyms]]
    ========================================================================== */
 (function (global) {
@@ -19252,7 +19704,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/vocab-situational.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Real-Life Situational Vocabulary & Spoken Phrases
+   GrammarSimulator Studio — Real-Life Situational Vocabulary & Spoken Phrases
    Categories:
    1. Traveling & Tourism (यात्रा व पर्यटन)
    2. Shopping & Market (खरीदारी व बाज़ार)
@@ -19717,7 +20169,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/vocab-more-categories.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Additional Missing Real-Life Categories (10 Domains)
+   GrammarSimulator Studio — Additional Missing Real-Life Categories (10 Domains)
    1. Police, Emergency & Safety
    2. Banking, Tax & Finance
    3. Agriculture & Rural Life
@@ -20084,7 +20536,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/vocab-more-categories-2.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Additional Missing Categories Batch 2 (10 Domains)
+   GrammarSimulator Studio — Additional Missing Categories Batch 2 (10 Domains)
    11. Real Estate, Renting & Housing
    12. Environment, Climate & Recycling
    13. Psychology, Habits & Self-Growth
@@ -20296,7 +20748,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     ['Vendor Partnership','वेंडर पार्टनरशिप','आपूर्तिकर्ता के साथ दीर्घकालिक साझेदारी','Saajhedaari','Business, Startups & Marketing','Noun','Fair transparent tie-up with reliable packaging or raw material makers.','Long-term vendor partnerships ensure steady raw cotton quality.','दीर्घकालिक विक्रेता साझेदारी कच्चे कपास की स्थिर गुणवत्ता सुनिश्चित करती है।'],
     ['Cash Flow','कैश फ़्लो','व्यापार में नकदी का आना-जाना','Nakadi pravaah','Business, Startups & Marketing','Noun','Healthy balance ensuring incoming cash covers salaries and rent on time.','Track weekly cash flow carefully so supplier bills stay paid.','आपूर्तिकर्ताओं के बिल समय पर चुकाने के लिए साप्ताहिक नकदी प्रवाह देखें।'],
     ['Invoice Discounting','इनवॉइस डिस्काउंटिंग','तुरंत नकदी हेतु बिल आधारित कार्यशील पूंजी','Bill poonji','Business, Startups & Marketing','Noun','Financial bridge helping small suppliers receive cash before 60-day terms.','Invoice discounting keeps small garment workshops running steadily.','इनवॉइस डिस्काउंटिंग छोटी कपड़ा इकाइयों को बिना रुके चलाने में मदद करती है।'],
-    ['Scalable','स्केलेबल','बिना अधिक लागत बढ़ाए बड़ा करने योग्य','Vistaar yogya','Business, Startups & Marketing','Adjective','System able to serve ten thousand users cleanly as well as ten.','Offline static files make GrammarSetu effortlessly scalable.','ऑफ़लाइन स्टैटिक फ़ाइलें GrammarSetu को सहज विस्तार योग्य बनाती हैं।'],
+    ['Scalable','स्केलेबल','बिना अधिक लागत बढ़ाए बड़ा करने योग्य','Vistaar yogya','Business, Startups & Marketing','Adjective','System able to serve ten thousand users cleanly as well as ten.','Offline static files make GrammarSimulator effortlessly scalable.','ऑफ़लाइन स्टैटिक फ़ाइलें GrammarSimulator को सहज विस्तार योग्य बनाती हैं।'],
     ['Customer Review','कस्टमर रिव्यू','ग्राहक द्वारा दी गई ईमानदार प्रतिक्रिया','Graahak sameeksha','Business, Startups & Marketing','Noun','Star rating and written note sharing real post-purchase experience.','Read verified customer reviews checking battery life carefully.','बैटरी लाइफ जाँचने के लिए सत्यापित ग्राहक समीक्षाएँ ध्यान से पढ़ें।'],
     ['Inventory','इन्वेंटरी','दुकान या गोदाम में उपलब्ध माल स्टॉक','Maal stock','Business, Startups & Marketing','Noun','Detailed count of ready goods stored inside warehouse shelves.','Count fast-moving festival inventory before Diwali week starts.','दिवाली सप्ताह शुरू होने से पहले तेज़ी से बिकने वाले सामान का स्टॉक गिन लें।'],
     ['B2B / B2C','बी-टू-बी / बी-टू-सी','व्यापार-से-व्यापार व व्यापार-से-ग्राहक','Vyapaar model','Business, Startups & Marketing','Noun','Selling wholesale to businesses (B2B) vs directly to shoppers (B2C).','Stationery factories run both B2B school contracts and B2C online packs.','स्टेशनरी कारखाने B2B स्कूल अनुबंध और B2C पैक दोनों चलाते हैं।'],
@@ -20417,7 +20869,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/vocab-spices-pulses.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Complete Spices, Pulses (Daal), Flours & Dry Fruits
+   GrammarSimulator Studio — Complete Spices, Pulses (Daal), Flours & Dry Fruits
    Category: "Spices, Pulses & Grains" (मसाले, दालें, आटा व सूखे मेवे)
    Includes Devanagari Pronunciation, Hindi Meaning, Romanized, Usage, Examples + 4-Col Phrases
    ========================================================================== */
@@ -20547,7 +20999,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/vocab-silent-words.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Complete Silent Letters & Silent Words Vocabulary
+   GrammarSimulator Studio — Complete Silent Letters & Silent Words Vocabulary
    Category: "Silent Letters & Words" (मूक अक्षर व शब्द)
    Covers: Silent K, B, H, L, W, G, GH, N, T, P, C, D, U, S, A, I, O, CH
    Format: [Word, PronHi, MeaningHi, Romanized, Category, POS, UsageEn, ExampleEn, ExampleHi]
@@ -20960,7 +21412,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/vocab-silent-words-2000.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Extended 2,000+ Silent Letters & Words Expansion Pack
+   GrammarSimulator Studio — Extended 2,000+ Silent Letters & Words Expansion Pack
    Provides 200+ rare/exam Silent Letter tuples + GrammarData.classifySilentLetter()
    so 2,500+ authentic Silent Words carry EN+HI Rule, Reason & Example panels.
    ========================================================================== */
@@ -21229,7 +21681,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     ['Beret','बरे / बेरे','गोल फ़्रेंच टोपी','Gol topi','Noun','T_MUTE','NCC parade officers wear a crisp dark green beret neatly.','एनसीसी परेड अधिकारी सलीके से गहरी हरी टोपी पहनते हैं।'],
     ['Sorbet','सॉर्बे','फलों की ठंडी बर्फ़ीली मिठाई','Phalon ki barf mithaai','Noun','T_MUTE','Cool lemon mint sorbet refreshes guests on hot May afternoons.','मई की गर्मी में ठंडा नींबू-पुदीना सॉर्बे ताज़गी देता है।'],
     ['Chasten','चेसन','सुधारना / नम्र बनाना','Sudhaarna','Verb','T_MUTE','Honest feedback can chasten pride and sharpen careful thinking.','सच्ची प्रतिक्रिया अहंकार कम करके सोच को निखारती है।'],
-    ['Christen','क्रिसन','नामकरण करना','Naamkaran karna','Verb','T_MUTE','They decided to christen the new study club "GrammarSetu".','उन्होंने नए अध्ययन क्लब का नाम "GrammarSetu" रखने का निर्णय लिया।'],
+    ['Christen','क्रिसन','नामकरण करना','Naamkaran karna','Verb','T_MUTE','They decided to christen the new study club "GrammarSimulator".','उन्होंने नए अध्ययन क्लब का नाम "GrammarSimulator" रखने का निर्णय लिया।'],
     ['Epistle','इपिसल','औपचारिक पत्र / पत्री','Patra / Chithhi','Noun','T_MUTE','Ancient scholars exchanged thoughtful epistles across cities.','प्राचीन विद्वान शहरों के बीच विचारपूर्ण पत्रों का आदान-प्रदान करते थे।'],
     ['Apostle','अपॉसल','दूत / प्रमुख प्रचारक','Doot / Prachaarak','Noun','T_MUTE','Every dedicated educator acts as an apostle of clear literacy.','प्रत्येक समर्पित शिक्षक स्पष्ट साक्षरता का संवाहक होता है।'],
     ['Bustle','बसल','चहल-पहल / भागदौड़','Chahal-pahal','Noun','T_MUTE','Morning vegetable markets hum with lively shopping bustle.','सुबह की सब्ज़ी मंडियों में जीवंत चहल-पहल रहती है।'],
@@ -21300,7 +21752,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/vocab-words-20000.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — 20,000+ A–Z Word Meanings + Word Flags Expander
+   GrammarSimulator Studio — 20,000+ A–Z Word Meanings + Word Flags Expander
    Generates authentic Regular/Irregular inflections, Plurals, Degrees,
    Adverbs, Prefixed Opposites, Verb Derivations, Collocations & Compounds
    across A–Z with Devanagari pronunciation, Hindi meaning, and Usage Flags.
@@ -21872,7 +22324,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/vocab-helping-words-plus.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Helping Verbs, Modals, Contractions, Verbs & Word Meanings Plus
+   GrammarSimulator Studio — Helping Verbs, Modals, Contractions, Verbs & Word Meanings Plus
    Covers:
    1) Complete Helping Verbs (Be / Do / Have families), Modal & Semi-Modal Verbs,
       Compound Tenses/Passive Auxiliaries, and Short-Form + Full-Form Contractions
@@ -22045,7 +22497,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     ['Beneficiary','बेनिफ़िशियरी','लाभार्थी / प्राप्तकर्ता','Laabhaarthi','Banking, Tax & Finance','Noun','Person receiving money or benefits','Confirm the bank beneficiary name first.','पहले बैंक लाभार्थी का नाम सुनिश्चित करें।'],
     ['Beverage','बेवरेज','पेय पदार्थ','Pey padaarth','Food & Kitchen','Noun','Drink other than plain water','Nimbu pani is a refreshing summer beverage.','नींबू पानी गर्मियों का तरोताज़ा पेय पदार्थ है।'],
     ['Bias','बायस','पक्षपात / पूर्वाग्रह','Pakshapaat','Journalism, News & Public Speaking','Noun','Unfair inclination toward one side','Good journalism remains free from bias.','अच्छी पत्रकारिता पक्षपात से मुक्त रहती है।'],
-    ['Bilingual','बाइलिंगुअल','द्विभाषी (दो भाषाओं में)','Dwibhaashi','School & Study','Adjective','Using two languages clearly','GrammarSetu offers bilingual English-Hindi lessons.','GrammarSetu द्विभाषी अंग्रेज़ी-हिंदी पाठ देता है।'],
+    ['Bilingual','बाइलिंगुअल','द्विभाषी (दो भाषाओं में)','Dwibhaashi','School & Study','Adjective','Using two languages clearly','GrammarSimulator offers bilingual English-Hindi lessons.','GrammarSimulator द्विभाषी अंग्रेज़ी-हिंदी पाठ देता है।'],
     ['Biodegradable','बायोडिग्रेडेबल','जैव-अपघटनीय (सड़नशील)','Jaiv-apghataniya','Environment, Climate & Recycling','Adjective','Breaks down naturally without harming soil','Fruit peels are biodegradable kitchen waste.','फलों के छिलके जैव-अपघटनीय रसोई कचरा हैं।'],
     ['Blueprint','ब्लूप्रिंट','खाका / विस्तृत नक्शा','Khaaka','Home Repairs, Tailoring & Crafts','Noun','Detailed technical plan or architectural map','Inspect the building blueprint before wiring.','वायरिंग से पहले इमारत का नक्शा जाँचें।'],
     ['Bookmark','बुकमार्क','पृष्ठ-चिह्न / सहेजें','Prishth-chinh','Computer & Internet','Noun','Saved shortcut to return quickly','Use the star button to bookmark hard words.','कठिन शब्द सहेजने हेतु स्टार बटन दबाएँ।'],
@@ -22625,7 +23077,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/vocab-engineering-sectors.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Engineering (All Branches), IT & Corporate Sector,
+   GrammarSimulator — Engineering (All Branches), IT & Corporate Sector,
    Agriculture & Farming, 700+ Extra One-Word Substitutions,
    350+ Extra Antonyms, and 120+ Extended Bilingual Grammar Glossary
    ========================================================================== */
@@ -25299,7 +25751,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/ncert-class1-12-vocab.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — NCERT Class 1 to Class 12 Comprehensive Vocabulary Vault
+   GrammarSimulator — NCERT Class 1 to Class 12 Comprehensive Vocabulary Vault
    Covers English, Mathematics, EVS / Science, Physics, Chemistry, Biology
    All Official Chapters (NEP Mridang/Santoor/Poorvi/Ganita Prakash/Curiosity
    + Classic Honeydew/Beehive/First Flight/Hornbill/Flamingo & PCMB) + Full Forms
@@ -25984,7 +26436,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/ncert-expanded-20000.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — +20,000 NCERT Class 1 to Class 12 Expanded Vocabulary Vault
+   GrammarSimulator — +20,000 NCERT Class 1 to Class 12 Expanded Vocabulary Vault
    Covers English, Mathematics, EVS, Science, Physics, Chemistry, Biology
    Includes 118 Periodic Elements, Mathematical Values & Identities (Class 1–12),
    Official Chapter-by-Chapter Study Matrices, English Morphological Families,
@@ -26772,7 +27224,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/vocab-oxford-3000.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Reference Books Vocabulary Pack Part 1 (A–L)
+   GrammarSimulator Studio — Reference Books Vocabulary Pack Part 1 (A–L)
    Covers missing words from The Oxford 3000™ (CEFR A1–B2) +
    Oxford Collocations Dictionary (largedictionary.pdf) headwords & collocations.
    ========================================================================== */
@@ -27578,7 +28030,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/vocab-oxford-3000-part2.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Reference Books Vocabulary Pack Part 2 (M–Y + Expander)
+   GrammarSimulator Studio — Reference Books Vocabulary Pack Part 2 (M–Y + Expander)
    Completes every remaining word from The Oxford 3000™ (M–Y) + merges
    Oxford Collocations Dictionary (largedictionary.pdf) into vocabVault.
    ========================================================================== */
@@ -28345,7 +28797,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/vocab-newspaper-global.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Global & Indian Newspaper Vocabulary (2021–2026)
+   GrammarSimulator Studio — Global & Indian Newspaper Vocabulary (2021–2026)
    Covers: The Hindu, Indian Express, Mint (India), NYT, Washington Post, WSJ (US),
    The Guardian, BBC, The Economist, Financial Times (UK), plus Oxford / Cambridge /
    Merriam-Webster Words of the Year (2021–2025), Editorial Idioms & News Phrases.
@@ -28695,7 +29147,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/vocab-newspaper-10yr.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — 10-Year Global & Indian Newspaper Vocabulary (2016–2026)
+   GrammarSimulator Studio — 10-Year Global & Indian Newspaper Vocabulary (2016–2026)
    Covers: 2016–2020 Oxford/Merriam-Webster/Cambridge Words of the Year,
    Brexit & Pandemic Era Terminology, High-Frequency The Hindu / Indian Express /
    NYT / Washington Post / WSJ / Guardian / BBC / Economist Power Words,
@@ -28998,7 +29450,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/vocab-vault.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Unified 6,000+ Entries Vocabulary & Verbs Aggregator
+   GrammarSimulator Studio — Unified 6,000+ Entries Vocabulary & Verbs Aggregator
    Combines vocab-verbs.js, vocab-words-1.js, vocab-words-2.js, vocab-extra.js,
    and core A-Z academic/everyday words + natural category spoken phrases.
    ========================================================================== */
@@ -29481,7 +29933,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/vocab-roots-collocations.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Root Words, Prefixes/Suffixes, Collocations, Phrasal Matrix & Cloze Passages
+   GrammarSimulator — Root Words, Prefixes/Suffixes, Collocations, Phrasal Matrix & Cloze Passages
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -29756,7 +30208,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
         { phrasal: 'look for', hi: 'खोजना / ढूँढ़ना', exEn: 'I am looking for my keys.' },
         { phrasal: 'look after', hi: 'देखभाल करना', exEn: 'She looks after her elderly grandfather.' },
         { phrasal: 'look into', hi: 'जाँच-पड़ताल करना', exEn: 'The principal will look into the complaint.' },
-        { phrasal: 'look up', hi: 'शब्दकोश में अर्थ खोजना', exEn: 'Look up tough words in GrammarSetu.' },
+        { phrasal: 'look up', hi: 'शब्दकोश में अर्थ खोजना', exEn: 'Look up tough words in GrammarSimulator.' },
         { phrasal: 'look forward to', hi: 'उत्सुकता से प्रतीक्षा करना', exEn: 'I look forward to meeting you.' }
       ]
     },
@@ -29897,7 +30349,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/tenses-bank.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Complete 12 Tenses Bank (Rules + 168 Flagged Sentences)
+   GrammarSimulator Studio — Complete 12 Tenses Bank (Rules + 168 Flagged Sentences)
    Covers: Present, Past, Future × Indefinite, Continuous, Perfect, Perfect Continuous
    Categories: Daily Use, Shopping & Market, Hospital & Medical, Judiciary & Law,
    Traveling & Transport, Job Interview & Office, Programming & Tech, School & Family
@@ -30386,7 +30838,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/tenses-more-categories.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Extended 12 Tenses Sentences for 10 Additional Categories
+   GrammarSimulator Studio — Extended 12 Tenses Sentences for 10 Additional Categories
    Adds 120 Flagged Sentences (1 full sentence across all 12 Tenses × 10 Domains)
    and updates GrammarData.tensesBank.sentences + GrammarData.tensesBank.categories.
    ========================================================================== */
@@ -30569,7 +31021,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/tenses-more-categories-2.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Extended 12 Tenses Sentences Batch 2 (+120 Sentences)
+   GrammarSimulator Studio — Extended 12 Tenses Sentences Batch 2 (+120 Sentences)
    10 Domains × All 12 Tenses = 120 Multi-Flagged Bilingual Sentences
    ========================================================================== */
 (function (global) {
@@ -30751,7 +31203,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/tenses-spices-kitchen.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Extended 12 Tenses Sentences for Spices, Daal & Cooking
+   GrammarSimulator Studio — Extended 12 Tenses Sentences for Spices, Daal & Cooking
    Adds 12 Flagged Sentences (1 across all 12 Tenses) under "Spices, Pulses & Cooking"
    ========================================================================== */
 (function (global) {
@@ -30806,7 +31258,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/tenses-expanded.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Massive 12-Tenses Sentence Expansion (+1,800 Flagged Sentences)
+   GrammarSimulator Studio — Massive 12-Tenses Sentence Expansion (+1,800 Flagged Sentences)
    150 Real-Life Scenarios (5 per Category × 30 Domains) × All 12 Tenses = 1,800 Sentences
    Combined with existing 444 curated sentences -> 2,244+ Total Flagged Sentences
    Covers Present / Past / Future × Indefinite / Continuous / Perfect / Perfect Continuous
@@ -31531,7 +31983,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/tenses-expanded-5000.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Mega 12-Tenses Expansion (+5,100 Flagged Sentences)
+   GrammarSimulator Studio — Mega 12-Tenses Expansion (+5,100 Flagged Sentences)
    425 Distinct Real-Life Scenarios × All 12 Tenses = 5,100 New Sentences
    Combined with existing 2,244 sentences -> 7,344+ Total Flagged Sentences
    Covers: Affirmative (+), Negative (-), Interrogative (?), & WH-Question (WH)
@@ -32626,7 +33078,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/gk-bank.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Bilingual General Knowledge Bank (All GK Types)
+   GrammarSimulator Studio — Bilingual General Knowledge Bank (All GK Types)
    Categories: India GK, World Geography, Science & Inventions,
    History & Civics, Sports & Awards, Computer & Space
    Format per tuple:
@@ -32785,7 +33237,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/gk-expanded-part1.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — GK Expansion Part 1 (+3,200 Bilingual Q&As & Games Data)
+   GrammarSimulator Studio — GK Expansion Part 1 (+3,200 Bilingual Q&As & Games Data)
    Covers: World Geography, India GK & Heritage, Science & Inventions,
    Human Health, Nutrition & Medicine, and Computer & Space.
    Populates: gk.questions, gk.trueFalseBank, gk.matchPairs, gk.scrambleTerms, gk.oddOneOutBank
@@ -33514,7 +33966,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/gk-expanded-part2.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — GK Expansion Part 2 (+2,950 Bilingual Q&As & Games Data)
+   GrammarSimulator Studio — GK Expansion Part 2 (+2,950 Bilingual Q&As & Games Data)
    Covers: History & Civics, Defence, Governance & Polity, Indian Economy & Banking,
    Environment & Ecology, Important Days & Dates, Sports & Awards.
    ========================================================================== */
@@ -34010,7 +34462,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/gk-expanded-part3.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — GK Expansion Part 3 (+2,700 Bilingual Q&As & Games Data)
+   GrammarSimulator Studio — GK Expansion Part 3 (+2,700 Bilingual Q&As & Games Data)
    Adds 7 Brand-New Categories (18 Total Categories):
    - Books, Authors & Literature
    - Organizations & Headquarters
@@ -34576,7 +35028,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/gk-expanded-part4.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — GK Expansion Part 4 (+4,100 Bilingual Q&As & Games Bank)
+   GrammarSimulator Studio — GK Expansion Part 4 (+4,100 Bilingual Q&As & Games Bank)
    Brings Total GK Bank above 7,100+ Unique Bilingual Q&As across 18 Categories,
    plus 1,000+ True/False Blitz items, 1,200+ Match Pairs, 600+ Scramble Terms,
    and 50+ Odd-One-Out Challenges.
@@ -34928,7 +35380,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/gk-expanded-part5.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — GK Expansion Part 5 (+4,600 Bilingual Q&As & Games Data)
+   GrammarSimulator Studio — GK Expansion Part 5 (+4,600 Bilingual Q&As & Games Data)
    Adds 5 Brand-New Categories (Categories 19–23):
    19) Indian Freedom Fighters & Personalities
    20) Astronomy, Planets, Moons & Satellites
@@ -35340,7 +35792,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/gk-expanded-part6.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — GK Expansion Part 6 (+8,600 Bilingual Q&As & Games Bank)
+   GrammarSimulator Studio — GK Expansion Part 6 (+8,600 Bilingual Q&As & Games Bank)
    Adds Brand-New Categories 24–28 (28 Total GK Categories):
    24) Rivers, Waterfalls, Mountains & Peaks
    25) Chemistry, Formulas, Acids, Alloys & Minerals
@@ -35737,7 +36189,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/studio-data.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Language Studio Data:
+   GrammarSimulator — Language Studio Data:
    1) Bilingual Reading Passages & Stories (with MCQs & word hints)
    2) Real-Life Spoken Conversation Role-Play Dialogues
    3) Guided Letter, Application, Email & Essay Writing Templates
@@ -36322,7 +36774,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined data/exam-speech-extras.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — One-Word Substitutions (305+), PQRS Para-Jumbles,
+   GrammarSimulator — One-Word Substitutions (305+), PQRS Para-Jumbles,
    Polite/Formal Tone Switcher, Word Stress, Tongue Twisters (42) & SVG Picture Bank
    ========================================================================== */
 (function (global) {
@@ -36972,7 +37424,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined js/utils.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Utilities, Safe DOM Builders, Bilingual Helpers & SVG Icons
+   GrammarSimulator — Utilities, Safe DOM Builders, Bilingual Helpers & SVG Icons
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -39518,7 +39970,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined js/storage.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — LocalStorage Data-Access Layer (Schema Validated & Safe)
+   GrammarSimulator — LocalStorage Data-Access Layer (Schema Validated & Safe)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -40102,7 +40554,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined js/settings.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Learner Settings & Theme Controller
+   GrammarSimulator — Learner Settings & Theme Controller
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -40299,7 +40751,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined js/progress.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Progress Tracking, Error Notebook & Rule-Based Recommendations
+   GrammarSimulator — Progress Tracking, Error Notebook & Rule-Based Recommendations
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -41317,7 +41769,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined js/curriculum.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Curriculum Loader, Validator & Prerequisite Helpers
+   GrammarSimulator — Curriculum Loader, Validator & Prerequisite Helpers
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -41451,7 +41903,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined js/diagrams.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Accessible Responsive Inline SVG Diagrams & Interactive Viewer
+   GrammarSimulator — Accessible Responsive Inline SVG Diagrams & Interactive Viewer
    Features: Multi-line <tspan> layout (no text overflow), 20+ grammar diagrams,
    Zoom In / Zoom Out / Fit to Screen / Reset / Fullscreen Modal Viewer
    ========================================================================== */
@@ -42260,7 +42712,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined js/simulations.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Interactive Grammar Simulations (Rule-Based & Bilingual)
+   GrammarSimulator — Interactive Grammar Simulations (Rule-Based & Bilingual)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -43433,7 +43885,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined js/activity-engine.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Reusable 12-Type Bilingual Activity & Assessment Engine
+   GrammarSimulator — Reusable 12-Type Bilingual Activity & Assessment Engine
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -43924,7 +44376,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined js/flashcards.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Interactive Bilingual Flashcards Component (SRS Enabled)
+   GrammarSimulator — Interactive Bilingual Flashcards Component (SRS Enabled)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -44166,7 +44618,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined js/lesson-renderer.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Complete 25-Section Bilingual Chapter & Subtopic Renderer
+   GrammarSimulator — Complete 25-Section Bilingual Chapter & Subtopic Renderer
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -45559,7 +46011,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined js/games-arcade.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — 8 New Arcade Games Module (100% Offline, EN + हिंदी)
+   GrammarSimulator — 8 New Arcade Games Module (100% Offline, EN + हिंदी)
    1) Hangman / Word Rescue
    2) Word Search 8x8 Grid
    3) 60-Second Rapid Fire Blitz
@@ -47201,7 +47653,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined js/games.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Educational Grammar Games (Untimed/Calm & Timed Modes)
+   GrammarSimulator — Educational Grammar Games (Untimed/Calm & Timed Modes)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -48697,7 +49149,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined js/mock-exam.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Full Mock Exam Arena (25 / 50 Questions: Grammar + Tenses + Vocab + GK)
+   GrammarSimulator — Full Mock Exam Arena (25 / 50 Questions: Grammar + Tenses + Vocab + GK)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -49202,7 +49654,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined js/vocab-vault.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — 6,000+ Entries Verbs & Vocabulary Vault + Practice Games
+   GrammarSimulator Studio — 6,000+ Entries Verbs & Vocabulary Vault + Practice Games
    Includes: Verbs (V1/V2/V3), A-Z Words (Animals/Fruits/Electrical/etc.),
    4-Col Daily Phrases, Idioms, Synonyms/Antonyms, EN/HI Audio + Stop,
    Pagination, and Practice & Games (MCQ, True/False, Jumble Word, V1-V2-V3 Drill)
@@ -52873,7 +53325,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined js/tenses-hub.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Complete 12 Tenses Hub (#/tenses)
+   GrammarSimulator Studio — Complete 12 Tenses Hub (#/tenses)
    Features: Past / Present / Future & all 12 Tenses, Real-life Categories
    (Daily Use, Shopping, Hospital & Medical, Judiciary & Law, Travel, Tech, etc.),
    Multi-Flag Badges (Time Flag, Tense Flag, Mood Flag, Category Flag, Usage Flag),
@@ -53753,7 +54205,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined js/gk-hub.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — General Knowledge Hub & 5 GK Games (#/gk)
+   GrammarSimulator Studio — General Knowledge Hub & 5 GK Games (#/gk)
    Features:
    - 7,600+ Bilingual GK Q&As across 18 Categories
    - Collapsible Horizontal Category Pills + Search + Page-Jump Pagination
@@ -54936,7 +55388,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined js/language-studio.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Interactive Language Studio (#/studio)
+   GrammarSimulator — Interactive Language Studio (#/studio)
    1) Reading Stories & Tap-to-Translate Word + MCQs
    2) Spoken Conversation Role-Play Simulator
    3) Guided Letter, Application, Email & Essay Studio
@@ -58349,7 +58801,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined js/views.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Top-Level Views (Dashboard, Curriculum, Search, Revision,
+   GrammarSimulator — Top-Level Views (Dashboard, Curriculum, Search, Revision,
    Practice Hub, Flashcards Hub, Progress, Notes, Glossary, Diagnostic, Settings)
    ========================================================================== */
 (function (global) {
@@ -63283,7 +63735,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   function buildAppUpdateAndShareCard(U) {
     const DEFAULT_UPDATE_URL = 'https://raw.githubusercontent.com/ALEX-ER97/GrammarSimulator/main/update.json';
     const RELEASE_DL_URL = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
-    let ver = { versionCode: 14, versionName: '2.4.2', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 15, versionName: '2.4.3', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -63291,23 +63743,45 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
       } catch (_) {}
     }
 
-    const box = U.el('section', {
-      class: 'card',
-      id: 'app-update-share-card',
-      style: 'margin-top:20px; border-top:4px solid #0EA5E9;'
+    function createStatusCallout(kind, titleEn, bodyHi) {
+      const box = U.el('div', { class: 'us-status-callout is-' + kind });
+      box.appendChild(U.el('div', { style: 'font-weight:800; font-size:0.88rem; color:var(--text-primary);', text: (kind === 'tip' ? '✅ ' : (kind === 'warn' ? '⚠️ ' : 'ℹ️ ')) + titleEn }));
+      if (bodyHi) {
+        box.appendChild(U.el('div', { lang: 'hi', style: 'font-size:0.82rem; color:var(--text-secondary); line-height:1.45;', text: bodyHi }));
+      }
+      return box;
+    }
+
+    const shell = U.el('section', {
+      class: 'us-shell-wrap',
+      id: 'app-update-share-card'
     });
-    box.appendChild(U.bilingualHeading('h2', {
-      en: 'App Update (Internet) & Offline APK Share (Wi-Fi · Hotspot · Bluetooth)',
-      hi: 'ऐप अपडेट (इंटरनेट द्वारा) और ऑफ़लाइन APK शेयरिंग (Wi-Fi · Hotspot · Bluetooth)'
-    }));
-    box.appendChild(U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 12px;' }, [
-      U.el('span', { class: 'badge badge-primary', id: 'app-version-badge', text: 'Installed: v' + ver.versionName + ' (Build ' + ver.versionCode + ')' }),
-      U.el('span', { class: 'badge', text: 'Repo: github.com/' + (ver.repo || 'ALEX-ER97/GrammarSimulator') })
+
+    const cardsGrid = U.el('div', { class: 'us-cards-grid' });
+
+    // =========================================================================
+    // CARD 1: Internet OTA App Update (Tinder Ocean-Indigo Card)
+    // =========================================================================
+    const updCard = U.el('article', { class: 'us-tinder-card us-card-ocean' });
+    const updBanner = U.el('div', { class: 'us-tinder-banner us-banner-ocean' });
+    updBanner.innerHTML = '<div class="us-banner-deco-circle c1"></div><div class="us-banner-deco-circle c2"></div>';
+    updBanner.appendChild(U.el('div', { class: 'us-banner-top-row' }, [
+      U.el('span', { class: 'us-banner-chip', text: '☁️ GitHub Internet OTA' }),
+      U.el('span', { class: 'us-banner-icon-badge', text: '🚀' })
+    ]));
+    updBanner.appendChild(U.el('div', { class: 'us-banner-title-wrap' }, [
+      U.el('h3', { text: 'Check & Install App Update' }),
+      U.el('div', { class: 'us-banner-hi', lang: 'hi', text: 'इंटरनेट से नया वर्ज़न जांचें और तुरंत अपडेट करें' })
+    ]));
+    updCard.appendChild(updBanner);
+
+    const updBody = U.el('div', { class: 'us-tinder-body' });
+    updBody.appendChild(U.el('div', { class: 'us-feature-chips' }, [
+      U.el('span', { class: 'us-mini-chip', text: 'v' + ver.versionName + ' Active' }),
+      U.el('span', { class: 'us-mini-chip', text: 'Progress Preserved' }),
+      U.el('span', { class: 'us-mini-chip', text: 'Direct APK' })
     ]));
 
-    // 1) Internet App Update Block
-    const updPanel = U.el('div', { class: 'subtopic-card', style: 'border-left:4px solid #0EA5E9;' });
-    updPanel.appendChild(U.el('h3', { style: 'margin:0 0 6px; font-size:0.96rem;', text: '🔄 Check & Install App Update / नया वर्ज़न अपडेट करें' }));
     let savedUrl = DEFAULT_UPDATE_URL;
     try { savedUrl = localStorage.getItem('gs_update_manifest_url') || DEFAULT_UPDATE_URL; } catch (_) {}
     const urlIn = U.el('input', {
@@ -63316,12 +63790,12 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
       class: 'input-field',
       value: savedUrl,
       placeholder: DEFAULT_UPDATE_URL,
-      style: 'font-size:0.8rem;'
+      style: 'font-size:0.78rem;'
     });
     const checkBtn = U.el('button', {
       type: 'button',
       id: 'app-check-update-btn',
-      class: 'btn btn-sm btn-primary',
+      class: 'btn btn-sm us-btn-ocean',
       text: '🔄 Check for App Update'
     });
     const resetUrlBtn = U.el('button', {
@@ -63333,36 +63807,36 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
         try { localStorage.setItem('gs_update_manifest_url', DEFAULT_UPDATE_URL); } catch (_) {}
       }
     });
-    const statusBox = U.el('div', { id: 'app-update-status-box', style: 'margin-top:10px; font-size:0.86rem;' });
+    const statusBox = U.el('div', { id: 'app-update-status-box', style: 'font-size:0.84rem;' });
 
     function handleManifestPayload(ok, rawOrErr) {
       checkBtn.disabled = false;
       checkBtn.textContent = '🔄 Check for App Update';
       statusBox.innerHTML = '';
       if (!ok) {
-        statusBox.appendChild(U.semanticPanel('warn', 'Could Not Reach Update Server', 'अपडेट सर्वर से संपर्क नहीं हो सका — इंटरनेट जांचें या GitHub Repo में update.json जोड़ें। (' + String(rawOrErr || '') + ')', 'warning'));
+        statusBox.appendChild(createStatusCallout('warn', 'Could Not Reach Update Server', 'अपडेट सर्वर से संपर्क नहीं हो सका — इंटरनेट जांचें या GitHub Repo में update.json जांचें। (' + String(rawOrErr || '') + ')'));
         return;
       }
       let data = null;
       try {
         data = typeof rawOrErr === 'string' ? JSON.parse(rawOrErr) : rawOrErr;
       } catch (e) {
-        statusBox.appendChild(U.semanticPanel('warn', 'Invalid update.json Format', 'update.json फ़ाइल सही JSON प्रारूप में नहीं है।', 'warning'));
+        statusBox.appendChild(createStatusCallout('warn', 'Invalid update.json Format', 'update.json फ़ाइल सही JSON प्रारूप में नहीं है।'));
         return;
       }
       const remoteCode = Number(data && data.versionCode) || 0;
       const remoteName = String((data && data.versionName) || remoteCode);
       const apkUrl = String((data && data.apkUrl) || RELEASE_DL_URL);
       if (remoteCode > ver.versionCode) {
-        const panel = U.el('div', { class: 'panel panel-success', style: 'margin:0;' });
+        const panel = U.el('div', { class: 'us-status-callout is-tip' });
         panel.appendChild(U.el('div', { style: 'font-weight:800; color:var(--success-text);', text: '🆕 New Update Available: v' + remoteName + ' (Build ' + remoteCode + ')' }));
-        if (data.notes) panel.appendChild(U.el('div', { style: 'font-size:0.84rem; margin-top:4px;', text: data.notes }));
-        if (data.notesHi) panel.appendChild(U.el('div', { lang: 'hi', style: 'font-size:0.84rem; margin-top:2px;', text: data.notesHi }));
-        const progEl = U.el('div', { id: 'app-update-dl-progress', style: 'margin-top:8px; font-weight:700; font-size:0.82rem;' });
+        if (data.notes) panel.appendChild(U.el('div', { style: 'font-size:0.82rem; margin-top:2px;', text: data.notes }));
+        if (data.notesHi) panel.appendChild(U.el('div', { lang: 'hi', style: 'font-size:0.82rem; color:var(--text-secondary);', text: data.notesHi }));
+        const progEl = U.el('div', { id: 'app-update-dl-progress', style: 'margin-top:6px; font-weight:700; font-size:0.8rem;' });
         const installBtn = U.el('button', {
           type: 'button',
           id: 'app-install-update-btn',
-          class: 'btn btn-sm btn-primary',
+          class: 'btn btn-sm us-btn-emerald',
           style: 'margin-top:8px;',
           text: '⬇️ Download & Install v' + remoteName,
           onClick: () => {
@@ -63387,7 +63861,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
         panel.appendChild(progEl);
         statusBox.appendChild(panel);
       } else {
-        statusBox.appendChild(U.semanticPanel('tip', 'App is Up to Date! (v' + ver.versionName + ')', 'आपका GrammarSimulator ऐप पहले से नवीनतम वर्ज़न (v' + ver.versionName + ') पर है।', 'check'));
+        statusBox.appendChild(createStatusCallout('tip', 'App is Up to Date! (v' + ver.versionName + ')', 'आपका GrammarSimulator ऐप पहले से नवीनतम वर्ज़न (v' + ver.versionName + ') पर है।'));
       }
     }
 
@@ -63410,24 +63884,42 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
       }
     });
 
-    updPanel.appendChild(U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px; align-items:center;' }, [urlIn, checkBtn, resetUrlBtn]));
-    updPanel.appendChild(statusBox);
-    box.appendChild(updPanel);
+    updBody.appendChild(urlIn);
+    updBody.appendChild(U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px; align-items:center;' }, [checkBtn, resetUrlBtn]));
+    updBody.appendChild(statusBox);
+    updCard.appendChild(updBody);
+    cardsGrid.appendChild(updCard);
 
-    // 2) Offline APK Sharing Block (Bluetooth / Quick Share / Wi-Fi Hotspot Server)
-    const sharePanel = U.el('div', { class: 'subtopic-card', style: 'margin-top:12px; border-left:4px solid #16A34A;' });
-    sharePanel.appendChild(U.el('h3', { style: 'margin:0 0 6px; font-size:0.96rem;', text: '📤 Share APK Offline (Bluetooth · Quick Share · Wi-Fi / Hotspot)' }));
-    sharePanel.appendChild(U.bilingualPair({
-      en: 'Send GrammarSimulator.apk directly to friends without internet via Bluetooth, Nearby/Quick Share, or start the built-in Wi-Fi/Hotspot Browser link.',
-      hi: 'बिना इंटरनेट के दोस्तों के फ़ोन पर Bluetooth, Quick Share/Nearby से सीधे .apk भेजें, या नीचे Hotspot लिंक चालू करके ब्राउज़र से डाउनलोड कराएँ।'
-    }, { noExpand: true }));
+    // =========================================================================
+    // CARD 2: Offline Bluetooth & Quick Share (Tinder Emerald Card)
+    // =========================================================================
+    const btCard = U.el('article', { class: 'us-tinder-card us-card-emerald' });
+    const btBanner = U.el('div', { class: 'us-tinder-banner us-banner-emerald' });
+    btBanner.innerHTML = '<div class="us-banner-deco-circle c1"></div><div class="us-banner-deco-circle c2"></div>';
+    btBanner.appendChild(U.el('div', { class: 'us-banner-top-row' }, [
+      U.el('span', { class: 'us-banner-chip', text: '📲 Zero-Internet Transfer' }),
+      U.el('span', { class: 'us-banner-icon-badge', text: '📤' })
+    ]));
+    btBanner.appendChild(U.el('div', { class: 'us-banner-title-wrap' }, [
+      U.el('h3', { text: 'Bluetooth & Quick Share' }),
+      U.el('div', { class: 'us-banner-hi', lang: 'hi', text: 'बिना इंटरनेट दोस्तों को सीधा .apk इंस्टॉलर भेजें' })
+    ]));
+    btCard.appendChild(btBanner);
 
-    let wifiRunning = false;
-    const wifiOut = U.el('div', { id: 'app-wifi-share-box', style: 'margin-top:10px;' });
+    const btBody = U.el('div', { class: 'us-tinder-body' });
+    btBody.appendChild(U.el('div', { class: 'us-feature-chips' }, [
+      U.el('span', { class: 'us-mini-chip', text: 'Bluetooth' }),
+      U.el('span', { class: 'us-mini-chip', text: 'Nearby / Quick Share' }),
+      U.el('span', { class: 'us-mini-chip', text: 'WhatsApp APK' })
+    ]));
+    btBody.appendChild(U.el('p', { style: 'margin:0; font-size:0.84rem; color:var(--text-secondary); line-height:1.5;', text: 'Share GrammarSimulator.apk directly from your installed app to any nearby Android phone without using mobile data.' }));
+    btBody.appendChild(U.el('p', { lang: 'hi', style: 'margin:0; font-size:0.82rem; color:var(--text-muted); line-height:1.5;', text: 'बिना मोबाइल डेटा खर्च किए Bluetooth, Quick Share या Nearby Share से सीधे ऐप साझा करें।' }));
+
     const shareApkBtn = U.el('button', {
       type: 'button',
       id: 'app-share-apk-btn',
-      class: 'btn btn-sm btn-primary',
+      class: 'btn btn-sm us-btn-emerald',
+      style: 'margin-top:auto;',
       text: '📤 Share APK (Bluetooth / Quick Share)',
       onClick: () => {
         if (global.AndroidBridge && typeof global.AndroidBridge.shareApk === 'function') {
@@ -63442,23 +63934,54 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
         }
       }
     });
+    btBody.appendChild(shareApkBtn);
+    btCard.appendChild(btBody);
+    cardsGrid.appendChild(btCard);
 
+    // =========================================================================
+    // CARD 3: Local Wi-Fi / Hotspot Server (Tinder Violet-Sunset Card)
+    // =========================================================================
+    const wifiCard = U.el('article', { class: 'us-tinder-card us-card-sunset' });
+    const wifiBanner = U.el('div', { class: 'us-tinder-banner us-banner-sunset' });
+    wifiBanner.innerHTML = '<div class="us-banner-deco-circle c1"></div><div class="us-banner-deco-circle c2"></div>';
+    wifiBanner.appendChild(U.el('div', { class: 'us-banner-top-row' }, [
+      U.el('span', { class: 'us-banner-chip', text: '📡 Hotspot / Wi-Fi Server' }),
+      U.el('span', { class: 'us-banner-icon-badge', text: '📶' })
+    ]));
+    wifiBanner.appendChild(U.el('div', { class: 'us-banner-title-wrap' }, [
+      U.el('h3', { text: 'Wi-Fi & Hotspot Browser Link' }),
+      U.el('div', { class: 'us-banner-hi', lang: 'hi', text: 'दूसरे फ़ोन के ब्राउज़र से तेज़ ऑफ़लाइन APK डाउनलोड' })
+    ]));
+    wifiCard.appendChild(wifiBanner);
+
+    const wifiBody = U.el('div', { class: 'us-tinder-body' });
+    wifiBody.appendChild(U.el('div', { class: 'us-feature-chips' }, [
+      U.el('span', { class: 'us-mini-chip', text: 'No Cable' }),
+      U.el('span', { class: 'us-mini-chip', text: 'High-Speed Wi-Fi' }),
+      U.el('span', { class: 'us-mini-chip', text: 'Chrome Download' })
+    ]));
+    wifiBody.appendChild(U.el('p', { style: 'margin:0; font-size:0.84rem; color:var(--text-secondary); line-height:1.5;', text: 'Turn ON your phone Hotspot, start this built-in HTTP server, and let friends download the APK straight from Chrome!' }));
+    wifiBody.appendChild(U.el('p', { lang: 'hi', style: 'margin:0; font-size:0.82rem; color:var(--text-muted); line-height:1.5;', text: 'Hotspot चालू करके नीचे बटन दबाएँ — दूसरा छात्र बिना किसी ऐप के अपने Chrome से तुरंत डाउनलोड कर लेगा।' }));
+
+    let wifiRunning = false;
+    const wifiOut = U.el('div', { id: 'app-wifi-share-box' });
     const wifiShareBtn = U.el('button', {
       type: 'button',
       id: 'app-wifi-share-btn',
-      class: 'btn btn-sm btn-outline',
+      class: 'btn btn-sm us-btn-sunset',
+      style: 'margin-top:auto;',
       text: '📡 Start Wi-Fi / Hotspot Share Link',
       onClick: () => {
         if (!global.AndroidBridge || typeof global.AndroidBridge.startWifiShareServer !== 'function') {
           wifiOut.innerHTML = '';
-          wifiOut.appendChild(U.semanticPanel('info', 'Android APK Required for Hotspot Server', 'Hotspot लोकल शेयर सर्वर केवल Android .apk ऐप के अंदर चलता है। वेब पर आप Share APK बटन से डाउनलोड लिंक भेज सकते हैं: ' + RELEASE_DL_URL, 'info'));
+          wifiOut.appendChild(createStatusCallout('info', 'Android APK Required for Hotspot Server', 'Hotspot लोकल सर्वर केवल Android .apk ऐप के अंदर चलता है। वेब पर शेयर लिंक कॉपी करें: ' + RELEASE_DL_URL));
           return;
         }
         if (wifiRunning) {
           global.AndroidBridge.stopWifiShareServer();
           wifiRunning = false;
           wifiShareBtn.textContent = '📡 Start Wi-Fi / Hotspot Share Link';
-          wifiShareBtn.className = 'btn btn-sm btn-outline';
+          wifiShareBtn.className = 'btn btn-sm us-btn-sunset';
           wifiOut.innerHTML = '';
           return;
         }
@@ -63472,22 +63995,20 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
           wifiShareBtn.textContent = '⏹ Stop Hotspot Share Server';
           wifiShareBtn.className = 'btn btn-sm btn-danger';
           wifiOut.innerHTML = '';
-          const linkPanel = U.el('div', { class: 'panel panel-success', style: 'margin:0;' }, [
-            U.el('div', { style: 'font-weight:800;', text: '📡 Hotspot / Wi-Fi Share Server Active!' }),
-            U.el('div', { lang: 'hi', style: 'font-size:0.82rem; margin-top:4px;', text: '1. अपने फ़ोन का Hotspot ऑन करें (या एक ही Wi-Fi से जुड़ें)। 2. दूसरे फ़ोन के Chrome ब्राउज़र में यह पता खोलें:' }),
-            U.el('div', { style: 'font-family:var(--font-mono); font-size:1.05rem; font-weight:900; color:var(--primary); margin:8px 0; user-select:all;', text: res.url }),
-            U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px;' }, [
-              U.el('button', {
-                type: 'button',
-                class: 'btn btn-sm btn-primary',
-                text: '📋 Copy Hotspot Link',
-                onClick: () => {
-                  if (navigator.clipboard) navigator.clipboard.writeText(res.url);
-                  U.toast('Copied: ' + res.url, 'success');
-                }
-              }),
-              U.el('span', { style: 'font-size:0.78rem; color:var(--text-muted); align-self:center;', text: 'Direct APK: ' + res.apkUrl })
-            ])
+          const linkPanel = U.el('div', { class: 'us-status-callout is-tip', style: 'margin-top:8px;' }, [
+            U.el('div', { style: 'font-weight:800;', text: '🟢 Hotspot / Wi-Fi Server Active!' }),
+            U.el('div', { lang: 'hi', style: 'font-size:0.8rem;', text: '1. Hotspot ऑन करें (या एक ही Wi-Fi से जुड़ें)। 2. दूसरे फ़ोन के Chrome में खोलें:' }),
+            U.el('div', { style: 'font-family:var(--font-mono); font-size:0.98rem; font-weight:900; color:var(--primary); margin:4px 0; user-select:all;', text: res.url }),
+            U.el('button', {
+              type: 'button',
+              class: 'btn btn-xs us-btn-emerald',
+              style: 'align-self:flex-start;',
+              text: '📋 Copy Hotspot Link',
+              onClick: () => {
+                if (navigator.clipboard) navigator.clipboard.writeText(res.url);
+                U.toast('Copied: ' + res.url, 'success');
+              }
+            })
           ]);
           wifiOut.appendChild(linkPanel);
         } catch (err) {
@@ -63495,41 +64016,93 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
         }
       }
     });
+    wifiBody.appendChild(wifiShareBtn);
+    wifiBody.appendChild(wifiOut);
+    wifiCard.appendChild(wifiBody);
+    cardsGrid.appendChild(wifiCard);
 
-    sharePanel.appendChild(U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;' }, [shareApkBtn, wifiShareBtn]));
-    sharePanel.appendChild(wifiOut);
-    box.appendChild(sharePanel);
-    return box;
+    shell.appendChild(cardsGrid);
+    return shell;
   }
 
   function renderAppUpdateShare(container) {
     const U = global.GrammarUtils;
     container.innerHTML = '';
 
-    const head = U.el('section', { class: 'card', id: 'update-share-hero', style: 'border-top:4px solid var(--primary);' });
-    head.appendChild(U.bilingualHeading('h1', {
+    let ver = { versionCode: 15, versionName: '2.4.3', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
+      try {
+        const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
+        if (parsed && parsed.versionCode) ver = parsed;
+      } catch (_) {}
+    }
+
+    const head = U.el('section', { class: 'us-hero-card', id: 'update-share-hero' });
+    const heroArt = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    heroArt.setAttribute('class', 'us-hero-art');
+    heroArt.setAttribute('viewBox', '0 0 800 260');
+    heroArt.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+    heroArt.setAttribute('aria-hidden', 'true');
+    heroArt.innerHTML =
+      '<defs><pattern id="usDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.4" fill="#FFFFFF" opacity="0.16"/></pattern></defs>' +
+      '<rect width="800" height="260" fill="url(#usDots)"/>' +
+      '<circle cx="715" cy="52" r="95" fill="#38BDF8" opacity="0.16"/>' +
+      '<circle cx="90" cy="220" r="85" fill="#A855F7" opacity="0.18"/>' +
+      '<path d="M0 215 Q220 155 440 198 T800 150 L800 260 L0 260 Z" fill="#FFFFFF" opacity="0.06"/>';
+    head.appendChild(heroArt);
+
+    const inner = U.el('div', { class: 'us-hero-inner' });
+    const topRow = U.el('div', { class: 'us-hero-top' });
+    const emblem = U.el('div', { class: 'us-hero-emblem' });
+    emblem.innerHTML = '<svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><path d="M24 6c7.5 4.8 11 12.2 11 20l-6 5H19l-6-5c0-7.8 3.5-15.2 11-20z" fill="#FBBF24"/><circle cx="24" cy="19" r="4" fill="#0B2152"/><path d="M19 34l-3 7 8-3 8 3-3-7z" fill="#38BDF8"/></svg>';
+    topRow.appendChild(emblem);
+    topRow.appendChild(U.bilingualHeading('h1', {
       en: 'App Update & Offline APK Share',
       hi: 'ऐप अपडेट (इंटरनेट) और ऑफ़लाइन APK शेयरिंग (Wi-Fi · Hotspot · Bluetooth)'
     }));
-    head.appendChild(U.bilingualPair({
-      en: 'Check for new GrammarSimulator versions online or share the offline .apk installer directly with friends via Bluetooth, Quick Share, or Wi-Fi Hotspot.',
-      hi: 'इंटरनेट से नया GrammarSimulator वर्ज़न जांचें और इंस्टॉल करें, या बिना इंटरनेट के Bluetooth, Quick Share व Wi-Fi/Hotspot से दोस्तों को .apk भेजें।'
-    }, { noExpand: true }));
+    inner.appendChild(topRow);
+
+    inner.appendChild(U.el('div', { class: 'us-hero-desc' }, [
+      U.el('div', { text: 'Keep GrammarSimulator updated over the internet, or share the offline .apk directly with classmates via Bluetooth, Quick Share, or local Hotspot.' }),
+      U.el('div', { class: 'us-hero-desc-hi', lang: 'hi', text: 'इंटरनेट से नया GrammarSimulator वर्ज़न तुरंत अपडेट करें या बिना इंटरनेट के Bluetooth, Quick Share व Hotspot से दोस्तों को भेजें।' })
+    ]));
+
+    inner.appendChild(U.el('div', { class: 'us-pill-strip' }, [
+      U.el('span', { class: 'us-glow-pill is-gold', id: 'app-version-badge', text: '✅ Installed: v' + ver.versionName + ' (Build ' + ver.versionCode + ')' }),
+      U.el('span', { class: 'us-glow-pill', text: '🐙 Repo: github.com/' + (ver.repo || 'ALEX-ER97/GrammarSimulator') }),
+      U.el('span', { class: 'us-glow-pill is-mint', text: '⚡ Offline Safe · Dev: RAJ KUMAR' })
+    ]));
+    head.appendChild(inner);
     container.appendChild(head);
 
     container.appendChild(buildAppUpdateAndShareCard(U));
 
-    const tipsCard = U.el('section', { class: 'card', style: 'margin-top:16px;' });
+    const tipsCard = U.el('section', { class: 'card', style: 'margin-top:18px; border-top:4px solid #6366F1;' });
     tipsCard.appendChild(U.bilingualHeading('h3', {
-      en: 'How Sharing & Updating Work / उपयोग गाइड',
-      hi: 'कैसे उपयोग करें'
+      en: 'How Sharing & Updating Work',
+      hi: 'उपयोग करने की सरल 3-चरण गाइड'
     }));
-    const list = U.el('ul', { style: 'margin:8px 0 0 18px; line-height:1.65; font-size:0.88rem; color:var(--text-secondary);' }, [
-      U.el('li', { text: 'Internet Update: Connect to internet → tap "Check for App Update" → if a new version is available, tap "Download & Install". Your saved progress stays safe.' }),
-      U.el('li', { text: 'Bluetooth / Quick Share: Tap "Share APK" inside the Android app and select Bluetooth, Quick Share / Nearby Share, or WhatsApp.' }),
-      U.el('li', { text: 'Wi-Fi / Hotspot Link: Turn ON your phone Hotspot (or connect to the same Wi-Fi), tap "Start Wi-Fi / Hotspot Share Link", and open the shown http://... address in the other phone\'s Chrome browser.' })
+    const stepsGrid = U.el('div', { class: 'us-steps-grid' }, [
+      U.el('div', { class: 'us-step-card s1' }, [
+        U.el('span', { class: 'us-step-num', style: 'background:linear-gradient(135deg,#0284C7,#2563EB);', text: '01' }),
+        U.el('h4', { style: 'margin:0 0 4px; font-size:0.94rem;', text: '☁️ Internet OTA Update' }),
+        U.el('p', { style: 'margin:0; font-size:0.82rem; color:var(--text-secondary); line-height:1.5;', text: 'Connect to internet → tap "Check for App Update" → tap "Download & Install". Your saved progress stays 100% safe.' }),
+        U.el('p', { lang: 'hi', style: 'margin:4px 0 0; font-size:0.78rem; color:var(--text-muted);', text: 'नया वर्ज़न आते ही 1 क्लिक में डाउनलोड व अपडेट करें।' })
+      ]),
+      U.el('div', { class: 'us-step-card s2' }, [
+        U.el('span', { class: 'us-step-num', style: 'background:linear-gradient(135deg,#059669,#0D9488);', text: '02' }),
+        U.el('h4', { style: 'margin:0 0 4px; font-size:0.94rem;', text: '📲 Bluetooth / Quick Share' }),
+        U.el('p', { style: 'margin:0; font-size:0.82rem; color:var(--text-secondary); line-height:1.5;', text: 'Tap "Share APK" inside the Android app and pick Bluetooth, Quick Share, Nearby Share, or WhatsApp.' }),
+        U.el('p', { lang: 'hi', style: 'margin:4px 0 0; font-size:0.78rem; color:var(--text-muted);', text: 'बिना इंटरनेट सीधे मित्र के फ़ोन में .apk भेजें।' })
+      ]),
+      U.el('div', { class: 'us-step-card s3' }, [
+        U.el('span', { class: 'us-step-num', style: 'background:linear-gradient(135deg,#7C3AED,#DB2777);', text: '03' }),
+        U.el('h4', { style: 'margin:0 0 4px; font-size:0.94rem;', text: '📡 Wi-Fi / Hotspot Link' }),
+        U.el('p', { style: 'margin:0; font-size:0.82rem; color:var(--text-secondary); line-height:1.5;', text: 'Turn ON Hotspot, tap "Start Wi-Fi Share Link", and open the http:// address on the receiver phone\'s Chrome.' }),
+        U.el('p', { lang: 'hi', style: 'margin:4px 0 0; font-size:0.78rem; color:var(--text-muted);', text: 'Hotspot से बिना किसी ऐप के तेज़ डाउनलोड लिंक बनाएँ।' })
+      ])
     ]);
-    tipsCard.appendChild(list);
+    tipsCard.appendChild(stepsGrid);
     container.appendChild(tipsCard);
   }
 
@@ -63643,7 +64216,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined js/navigation.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu Studio — Responsive Navigation (Navy Desktop Sidebar + Mobile Drawer)
+   GrammarSimulator Studio — Responsive Navigation (Navy Desktop Sidebar + Mobile Drawer)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -64385,7 +64958,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined js/eyecare.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Eye-Care Warmth, Brightness & 24 Offline Focus Sounds + Mixer
+   GrammarSimulator — Eye-Care Warmth, Brightness & 24 Offline Focus Sounds + Mixer
    Works 100% offline via CSS Overlay + Procedural Web Audio API Synthesis
    ========================================================================== */
 (function (global) {
@@ -66237,7 +66810,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined js/router.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Hash Router (Back/Forward, Direct Reload & Section Scroll)
+   GrammarSimulator — Hash Router (Back/Forward, Direct Reload & Section Scroll)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -66430,7 +67003,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   <!-- Inlined js/app.js -->
   <script>
 /* ==========================================================================
-   GrammarSetu — Application Bootstrap
+   GrammarSimulator — Application Bootstrap
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -66443,15 +67016,29 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     global.GrammarProgress.refreshHeaderBadge();
     global.GrammarRouter.init();
 
-    // Warm up full 87k+ Vocab/NCERT/Newspaper index smoothly after initial view paints
+    // Signal native Android splash once initial dashboard frame is painted (zero post-splash wait)
+    const signalReady = () => {
+      try {
+        if (global.AndroidBridge && typeof global.AndroidBridge.notifyAppReady === 'function') {
+          global.AndroidBridge.notifyAppReady();
+        }
+      } catch (e) {}
+    };
+    if (typeof window.requestAnimationFrame === 'function') {
+      window.requestAnimationFrame(() => window.requestAnimationFrame(signalReady));
+    } else {
+      signalReady();
+    }
+
+    // Warm up full 87k+ Vocab/NCERT/Newspaper index cleanly in idle time well after opening animation
     if (global.GrammarData && typeof global.GrammarData.ensureFullVocabVault === 'function') {
       const warmVault = () => {
         try { global.GrammarData.ensureFullVocabVault(); } catch (e) {}
       };
       if (typeof window.requestIdleCallback === 'function') {
-        window.requestIdleCallback(warmVault, { timeout: 900 });
+        window.requestIdleCallback(warmVault, { timeout: 3600 });
       } else {
-        window.setTimeout(warmVault, 220);
+        window.setTimeout(warmVault, 2400);
       }
     }
 

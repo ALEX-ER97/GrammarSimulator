@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Category-Wise A-Z Word Meanings (Part 2)
+   GrammarSimulator Studio — Category-Wise A-Z Word Meanings (Part 2)
    Categories: Clothes & Fashion, Colours & Shapes, Professions & Jobs,
    Vehicles & Transport, Computer & Internet, School & Study, Office & Banking,
    Nature & Weather, Sports & Games, Music & Art, Metals & Materials,

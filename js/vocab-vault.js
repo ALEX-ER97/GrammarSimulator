@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — 6,000+ Entries Verbs & Vocabulary Vault + Practice Games
+   GrammarSimulator Studio — 6,000+ Entries Verbs & Vocabulary Vault + Practice Games
    Includes: Verbs (V1/V2/V3), A-Z Words (Animals/Fruits/Electrical/etc.),
    4-Col Daily Phrases, Idioms, Synonyms/Antonyms, EN/HI Audio + Stop,
    Pagination, and Practice & Games (MCQ, True/False, Jumble Word, V1-V2-V3 Drill)

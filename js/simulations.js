@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Interactive Grammar Simulations (Rule-Based & Bilingual)
+   GrammarSimulator — Interactive Grammar Simulations (Rule-Based & Bilingual)
    ========================================================================== */
 (function (global) {
   'use strict';

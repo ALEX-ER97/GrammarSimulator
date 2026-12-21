@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Category-Wise A-Z Word Meanings (Part 1)
+   GrammarSimulator Studio — Category-Wise A-Z Word Meanings (Part 1)
    Categories: Animals, Fruits, Vegetables, Flowers & Plants, Birds & Insects,
    Electrical & Electronics, Tools & Hardware, Body Parts & Health, Food & Kitchen
    Tuple: [Word, PronHi, MeaningHi, Romanized, Category, POS]

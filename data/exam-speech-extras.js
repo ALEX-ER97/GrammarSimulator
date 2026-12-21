@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — One-Word Substitutions (305+), PQRS Para-Jumbles,
+   GrammarSimulator — One-Word Substitutions (305+), PQRS Para-Jumbles,
    Polite/Formal Tone Switcher, Word Stress, Tongue Twisters (42) & SVG Picture Bank
    ========================================================================== */
 (function (global) {

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Stage 1 Chapters (Ch 8–19: Core Grammar & Parts of Speech)
+   GrammarSimulator — Stage 1 Chapters (Ch 8–19: Core Grammar & Parts of Speech)
    Includes Flagship Deep Sample Chapter: Ch 8 — Nouns
    ========================================================================== */
 (function (global) {

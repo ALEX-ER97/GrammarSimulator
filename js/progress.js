@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Progress Tracking, Error Notebook & Rule-Based Recommendations
+   GrammarSimulator — Progress Tracking, Error Notebook & Rule-Based Recommendations
    ========================================================================== */
 (function (global) {
   'use strict';

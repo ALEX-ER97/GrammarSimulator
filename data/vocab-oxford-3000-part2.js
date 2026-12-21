@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Reference Books Vocabulary Pack Part 2 (M–Y + Expander)
+   GrammarSimulator Studio — Reference Books Vocabulary Pack Part 2 (M–Y + Expander)
    Completes every remaining word from The Oxford 3000™ (M–Y) + merges
    Oxford Collocations Dictionary (largedictionary.pdf) into vocabVault.
    ========================================================================== */

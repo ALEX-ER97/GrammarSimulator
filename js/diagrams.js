@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Accessible Responsive Inline SVG Diagrams & Interactive Viewer
+   GrammarSimulator — Accessible Responsive Inline SVG Diagrams & Interactive Viewer
    Features: Multi-line <tspan> layout (no text overflow), 20+ grammar diagrams,
    Zoom In / Zoom Out / Fit to Screen / Reset / Fullscreen Modal Viewer
    ========================================================================== */

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Reusable 12-Type Bilingual Activity & Assessment Engine
+   GrammarSimulator — Reusable 12-Type Bilingual Activity & Assessment Engine
    ========================================================================== */
 (function (global) {
   'use strict';

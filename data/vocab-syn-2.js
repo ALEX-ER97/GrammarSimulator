@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Expanded Synonyms & Antonyms Part 2 (+310+ Sets A–Z)
+   GrammarSimulator Studio — Expanded Synonyms & Antonyms Part 2 (+310+ Sets A–Z)
    Tuple: [Word, PronHi, MeaningHi, Romanized, [Synonyms], [Antonyms]]
    ========================================================================== */
 (function (global) {

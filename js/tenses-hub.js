@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Complete 12 Tenses Hub (#/tenses)
+   GrammarSimulator Studio — Complete 12 Tenses Hub (#/tenses)
    Features: Past / Present / Future & all 12 Tenses, Real-life Categories
    (Daily Use, Shopping, Hospital & Medical, Judiciary & Law, Travel, Tech, etc.),
    Multi-Flag Badges (Time Flag, Tense Flag, Mood Flag, Category Flag, Usage Flag),

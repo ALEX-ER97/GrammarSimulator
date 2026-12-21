@@ -10,6 +10,7 @@ Upgraded with:
 Using Android SDK Build-Tools 36.1.0 + Platform 36 + JDK.
 """
 import os
+import re
 import shutil
 import subprocess
 import zipfile
@@ -33,8 +34,8 @@ OUT_APK = os.path.join(ROOT, "app", "GrammarSimulator.apk")
 MANIFEST_XML = """<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.rajkumar.grammarsimulator"
-    android:versionCode="14"
-    android:versionName="2.4.2">
+    android:versionCode="15"
+    android:versionName="2.4.3">
 
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -287,6 +288,11 @@ public class ApkFileProvider extends ContentProvider {
 MAIN_ACTIVITY_JAVA = """package com.rajkumar.grammarsimulator;
 
 import android.Manifest;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.app.AlarmManager;
 import android.app.PendingIntent;
@@ -297,10 +303,13 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.os.Handler;
+import android.os.Looper;
 import android.provider.MediaStore;
 import android.provider.Settings;
 import android.speech.tts.TextToSpeech;
@@ -309,6 +318,8 @@ import android.util.Base64;
 import android.view.Gravity;
 import android.view.View;
 import android.view.Window;
+import android.view.animation.AccelerateDecelerateInterpolator;
+import android.view.animation.OvershootInterpolator;
 import android.webkit.DownloadListener;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
@@ -343,15 +354,17 @@ import java.nio.charset.StandardCharsets;
 import java.util.Calendar;
 import java.util.Enumeration;
 import java.util.Locale;
-import java.io.OutputStream;
-import java.util.Calendar;
-import java.util.Locale;
 
 public class MainActivity extends Activity {
     private static final int FILE_CHOOSER_REQ = 1001;
     private static final int NOTIF_PERM_REQ = 1002;
     private WebView webView;
-    private LinearLayout splashOverlay;
+    private FrameLayout splashOverlay;
+    private View splashProgressFill;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private boolean minSplashDone = false;
+    private boolean webAppReady = false;
+    private boolean splashHidden = false;
     private ValueCallback<Uri[]> filePathCallback;
     private TextToSpeech tts;
     private boolean ttsReady = false;
@@ -362,6 +375,35 @@ public class MainActivity extends Activity {
     private long lastBackPressMs = 0L;
     private volatile ServerSocket wifiShareServer = null;
     private volatile boolean wifiShareRunning = false;
+
+    private int dp(int v) {
+        return Math.round(v * getResources().getDisplayMetrics().density);
+    }
+
+    private void tryDismissSplash() {
+        runOnUiThread(() -> {
+            if (splashHidden || splashOverlay == null || !minSplashDone || !webAppReady) return;
+            splashHidden = true;
+            try {
+                if (splashProgressFill != null) {
+                    splashProgressFill.animate().scaleX(1f).setDuration(140).start();
+                }
+            } catch (Exception ignored) {}
+            splashOverlay.animate()
+                .alpha(0f)
+                .scaleX(1.05f)
+                .scaleY(1.05f)
+                .setDuration(260)
+                .setInterpolator(new AccelerateDecelerateInterpolator())
+                .setListener(new AnimatorListenerAdapter() {
+                    @Override
+                    public void onAnimationEnd(Animator animation) {
+                        if (splashOverlay != null) splashOverlay.setVisibility(View.GONE);
+                    }
+                })
+                .start();
+        });
+    }
 
     private static void copyStreamToFile(File src, File dst) throws Exception {
         File parent = dst.getParentFile();
@@ -655,16 +697,22 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void notifyAppReady() {
+            webAppReady = true;
+            tryDismissSplash();
+        }
+
+        @JavascriptInterface
         public String getAppVersionInfo() {
             try {
                 JSONObject o = new JSONObject();
-                o.put("versionCode", 14);
-                o.put("versionName", "2.4.2");
+                o.put("versionCode", 15);
+                o.put("versionName", "2.4.3");
                 o.put("isNativeApk", true);
                 o.put("repo", "ALEX-ER97/GrammarSimulator");
                 return o.toString();
             } catch (Exception e) {
-                return "{\\"versionCode\\":14,\\"versionName\\":\\"2.4.2\\",\\"isNativeApk\\":true}";
+                return "{\\"versionCode\\":15,\\"versionName\\":\\"2.4.3\\",\\"isNativeApk\\":true}";
             }
         }
 
@@ -742,7 +790,7 @@ public class MainActivity extends Activity {
                                         String html = "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
                                             + "<title>GrammarSimulator APK Share</title>"
                                             + "<style>body{font-family:sans-serif;background:#0b2152;color:#fff;text-align:center;padding:32px 16px;} .card{max-width:420px;margin:auto;background:#fff;color:#0f172a;padding:24px;border-radius:18px;} .btn{display:inline-block;margin-top:16px;padding:14px 24px;border-radius:999px;background:#16a34a;color:#fff;font-weight:800;text-decoration:none;font-size:1.05rem;}</style></head>"
-                                            + "<body><div class='card'><h2>GrammarSimulator v2.4.0</h2><p>Offline English + हिंदी Grammar, 87k+ Vocab &amp; GK<br><b>Developer: RAJ KUMAR</b></p>"
+                                            + "<body><div class='card'><h2>GrammarSimulator v2.4.3</h2><p>Offline English + हिंदी Grammar, 87k+ Vocab &amp; GK<br><b>Developer: RAJ KUMAR</b></p>"
                                             + "<p>APK Size: " + sizeStr + "</p>"
                                             + "<a class='btn' href='/GrammarSimulator.apk'>Download GrammarSimulator.apk</a>"
                                             + "</div></body></html>";
@@ -949,9 +997,12 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
-                if (splashOverlay != null && splashOverlay.getVisibility() == View.VISIBLE) {
-                    splashOverlay.animate().alpha(0f).setDuration(260).withEndAction(() -> splashOverlay.setVisibility(View.GONE)).start();
-                }
+                mainHandler.postDelayed(() -> {
+                    if (!webAppReady) {
+                        webAppReady = true;
+                        tryDismissSplash();
+                    }
+                }, 140);
             }
 
             @Override
@@ -984,36 +1035,163 @@ public class MainActivity extends Activity {
             }
         });
 
-        // Branded Splash Overlay with App Logo
-        splashOverlay = new LinearLayout(this);
-        splashOverlay.setOrientation(LinearLayout.VERTICAL);
-        splashOverlay.setGravity(Gravity.CENTER);
-        splashOverlay.setBackgroundColor(Color.parseColor("#0B2152"));
+        // Animated Cosmic Gradient Splash Overlay (Zero-Lag Seamless Handoff)
+        splashOverlay = new FrameLayout(this);
+        GradientDrawable bgGrad = new GradientDrawable(
+            GradientDrawable.Orientation.TL_BR,
+            new int[]{Color.parseColor("#061233"), Color.parseColor("#0B2152"), Color.parseColor("#312E81")}
+        );
+        splashOverlay.setBackground(bgGrad);
+
+        // Decorative Pulsing Halo Rings
+        View outerRing = new View(this);
+        GradientDrawable ring1Dr = new GradientDrawable();
+        ring1Dr.setShape(GradientDrawable.OVAL);
+        ring1Dr.setStroke(dp(2), Color.argb(65, 56, 189, 248));
+        ring1Dr.setColor(Color.argb(18, 56, 189, 248));
+        outerRing.setBackground(ring1Dr);
+        FrameLayout.LayoutParams r1Lp = new FrameLayout.LayoutParams(dp(220), dp(220), Gravity.CENTER);
+        r1Lp.bottomMargin = dp(46);
+        splashOverlay.addView(outerRing, r1Lp);
+
+        View innerRing = new View(this);
+        GradientDrawable ring2Dr = new GradientDrawable();
+        ring2Dr.setShape(GradientDrawable.OVAL);
+        ring2Dr.setStroke(dp(2), Color.argb(95, 251, 191, 36));
+        ring2Dr.setColor(Color.argb(26, 251, 191, 36));
+        innerRing.setBackground(ring2Dr);
+        FrameLayout.LayoutParams r2Lp = new FrameLayout.LayoutParams(dp(156), dp(156), Gravity.CENTER);
+        r2Lp.bottomMargin = dp(46);
+        splashOverlay.addView(innerRing, r2Lp);
+
+        LinearLayout centerBox = new LinearLayout(this);
+        centerBox.setOrientation(LinearLayout.VERTICAL);
+        centerBox.setGravity(Gravity.CENTER);
+        centerBox.setPadding(dp(24), dp(24), dp(24), dp(24));
+
+        FrameLayout logoHalo = new FrameLayout(this);
+        GradientDrawable haloBg = new GradientDrawable();
+        haloBg.setShape(GradientDrawable.RECTANGLE);
+        haloBg.setCornerRadius(dp(28));
+        haloBg.setColor(Color.argb(36, 255, 255, 255));
+        haloBg.setStroke(dp(2), Color.argb(115, 255, 255, 255));
+        logoHalo.setBackground(haloBg);
+        logoHalo.setPadding(dp(12), dp(12), dp(12), dp(12));
 
         ImageView logoIv = new ImageView(this);
         logoIv.setImageResource(R.mipmap.ic_launcher);
-        int logoPx = Math.round(92 * getResources().getDisplayMetrics().density);
-        LinearLayout.LayoutParams logoLp = new LinearLayout.LayoutParams(logoPx, logoPx);
-        logoLp.bottomMargin = Math.round(18 * getResources().getDisplayMetrics().density);
-        logoIv.setLayoutParams(logoLp);
+        logoHalo.addView(logoIv, new FrameLayout.LayoutParams(dp(86), dp(86), Gravity.CENTER));
+        LinearLayout.LayoutParams haloLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        haloLp.bottomMargin = dp(18);
+        centerBox.addView(logoHalo, haloLp);
 
         TextView titleTv = new TextView(this);
         titleTv.setText("GrammarSimulator");
         titleTv.setTextColor(Color.WHITE);
-        titleTv.setTextSize(28f);
+        titleTv.setTextSize(30f);
         titleTv.setTypeface(Typeface.DEFAULT_BOLD);
         titleTv.setGravity(Gravity.CENTER);
+        centerBox.addView(titleTv);
+
+        TextView pillTv = new TextView(this);
+        pillTv.setText("English + हिंदी Studio");
+        pillTv.setTextColor(Color.parseColor("#0B2152"));
+        pillTv.setTextSize(13f);
+        pillTv.setTypeface(Typeface.DEFAULT_BOLD);
+        GradientDrawable pillBg = new GradientDrawable(
+            GradientDrawable.Orientation.LEFT_RIGHT,
+            new int[]{Color.parseColor("#FDE047"), Color.parseColor("#F59E0B")}
+        );
+        pillBg.setCornerRadius(dp(99));
+        pillTv.setBackground(pillBg);
+        pillTv.setPadding(dp(16), dp(5), dp(16), dp(5));
+        LinearLayout.LayoutParams pillLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        pillLp.topMargin = dp(10);
+        centerBox.addView(pillTv, pillLp);
 
         TextView subTv = new TextView(this);
-        subTv.setText("Bilingual English + हिंदी Studio\\n75 Chapters · 87k+ Vocab · 21k+ GK\\n\\nDeveloper: RAJ KUMAR");
-        subTv.setTextColor(Color.parseColor("#FBBF24"));
-        subTv.setTextSize(14f);
+        subTv.setText("75 Chapters  •  87k+ Vocab  •  21k+ GK  •  28 Games");
+        subTv.setTextColor(Color.parseColor("#BAE6FD"));
+        subTv.setTextSize(12.5f);
         subTv.setGravity(Gravity.CENTER);
-        subTv.setPadding(36, 22, 36, 12);
+        LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        subLp.topMargin = dp(14);
+        centerBox.addView(subTv, subLp);
 
-        splashOverlay.addView(logoIv);
-        splashOverlay.addView(titleTv);
-        splashOverlay.addView(subTv);
+        TextView devTv = new TextView(this);
+        devTv.setText("Developer: RAJ KUMAR");
+        devTv.setTextColor(Color.parseColor("#E2E8F0"));
+        devTv.setTextSize(12f);
+        devTv.setTypeface(Typeface.DEFAULT_BOLD);
+        devTv.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams devLp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        devLp.topMargin = dp(8);
+        centerBox.addView(devTv, devLp);
+
+        // Smooth Shimmer Progress Track
+        FrameLayout progTrack = new FrameLayout(this);
+        GradientDrawable trackBg = new GradientDrawable();
+        trackBg.setColor(Color.argb(48, 255, 255, 255));
+        trackBg.setCornerRadius(dp(99));
+        progTrack.setBackground(trackBg);
+        splashProgressFill = new View(this);
+        GradientDrawable fillBg = new GradientDrawable(
+            GradientDrawable.Orientation.LEFT_RIGHT,
+            new int[]{Color.parseColor("#38BDF8"), Color.parseColor("#34D399"), Color.parseColor("#FBBF24")}
+        );
+        fillBg.setCornerRadius(dp(99));
+        splashProgressFill.setBackground(fillBg);
+        splashProgressFill.setPivotX(0f);
+        splashProgressFill.setScaleX(0.12f);
+        progTrack.addView(splashProgressFill, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        LinearLayout.LayoutParams progLp = new LinearLayout.LayoutParams(dp(190), dp(6));
+        progLp.topMargin = dp(24);
+        centerBox.addView(progTrack, progLp);
+
+        splashOverlay.addView(centerBox, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT, Gravity.CENTER));
+
+        // Launch Entrance Animations
+        logoHalo.setScaleX(0.5f);
+        logoHalo.setScaleY(0.5f);
+        logoHalo.setAlpha(0f);
+        logoHalo.animate().scaleX(1f).scaleY(1f).alpha(1f).setDuration(480).setInterpolator(new OvershootInterpolator(1.35f)).start();
+
+        titleTv.setAlpha(0f);
+        titleTv.setTranslationY(dp(18));
+        titleTv.animate().alpha(1f).translationY(0f).setStartDelay(120).setDuration(360).start();
+
+        pillTv.setAlpha(0f);
+        pillTv.setTranslationY(dp(14));
+        pillTv.animate().alpha(1f).translationY(0f).setStartDelay(210).setDuration(340).start();
+
+        subTv.setAlpha(0f);
+        subTv.animate().alpha(1f).setStartDelay(280).setDuration(340).start();
+        devTv.setAlpha(0f);
+        devTv.animate().alpha(1f).setStartDelay(340).setDuration(340).start();
+
+        AnimatorSet ringAnim = new AnimatorSet();
+        ObjectAnimator oSx = ObjectAnimator.ofFloat(outerRing, "scaleX", 0.85f, 1.16f);
+        ObjectAnimator oSy = ObjectAnimator.ofFloat(outerRing, "scaleY", 0.85f, 1.16f);
+        ObjectAnimator oAl = ObjectAnimator.ofFloat(outerRing, "alpha", 0.9f, 0.25f);
+        oSx.setRepeatCount(ValueAnimator.INFINITE); oSx.setRepeatMode(ValueAnimator.REVERSE);
+        oSy.setRepeatCount(ValueAnimator.INFINITE); oSy.setRepeatMode(ValueAnimator.REVERSE);
+        oAl.setRepeatCount(ValueAnimator.INFINITE); oAl.setRepeatMode(ValueAnimator.REVERSE);
+        ringAnim.playTogether(oSx, oSy, oAl);
+        ringAnim.setDuration(1200);
+        ringAnim.setInterpolator(new AccelerateDecelerateInterpolator());
+        ringAnim.start();
+
+        splashProgressFill.animate().scaleX(0.88f).setDuration(900).setInterpolator(new AccelerateDecelerateInterpolator()).start();
+
+        mainHandler.postDelayed(() -> {
+            minSplashDone = true;
+            tryDismissSplash();
+        }, 820);
+        mainHandler.postDelayed(() -> {
+            minSplashDone = true;
+            webAppReady = true;
+            tryDismissSplash();
+        }, 4200);
 
         root.addView(webView, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         root.addView(splashOverlay, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
@@ -1123,10 +1301,41 @@ def generate_launcher_icons(res_dir: str):
 
 def stage_web_assets(assets_dir: str):
     os.makedirs(assets_dir, exist_ok=True)
-    for fname in ["index.html", "manifest.json"]:
-        shutil.copy2(os.path.join(ROOT, fname), os.path.join(assets_dir, fname))
-    for folder in ["assets", "css", "data", "js"]:
-        shutil.copytree(os.path.join(ROOT, folder), os.path.join(assets_dir, folder))
+    shutil.copy2(os.path.join(ROOT, "manifest.json"), os.path.join(assets_dir, "manifest.json"))
+    shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(assets_dir, "assets"))
+    shutil.copytree(os.path.join(ROOT, "data", "chapters"), os.path.join(assets_dir, "data", "chapters"))
+
+    with open(os.path.join(ROOT, "index.html"), "r", encoding="utf-8") as f:
+        html = f.read()
+
+    css_parts = []
+    def collect_css(m):
+        rel = m.group(1)
+        full = os.path.join(ROOT, rel.replace("/", os.sep))
+        if os.path.exists(full):
+            with open(full, "r", encoding="utf-8") as cf:
+                css_parts.append(f"/* {rel} */\n" + cf.read())
+        return '<link rel="stylesheet" href="app-core.css">' if len(css_parts) == 1 else ''
+
+    html = re.sub(r'<link\s+rel="stylesheet"\s+href="([^"?]+)(?:\?[^"]*)?"\s*>', collect_css, html)
+    with open(os.path.join(assets_dir, "app-core.css"), "w", encoding="utf-8") as out_css:
+        out_css.write("\n".join(css_parts))
+
+    js_parts = []
+    def collect_js(m):
+        rel = m.group(1)
+        full = os.path.join(ROOT, rel.replace("/", os.sep))
+        if os.path.exists(full):
+            with open(full, "r", encoding="utf-8") as jf:
+                js_parts.append(f"/* {rel} */\n" + jf.read() + "\n;")
+        return '<script defer src="app-core.js"></script>' if len(js_parts) == 1 else ''
+
+    html = re.sub(r'<script\s+defer\s+src="([^"?]+)(?:\?[^"]*)?"\s*>\s*</script>', collect_js, html)
+    with open(os.path.join(assets_dir, "app-core.js"), "w", encoding="utf-8") as out_js:
+        out_js.write("\n".join(js_parts))
+
+    with open(os.path.join(assets_dir, "index.html"), "w", encoding="utf-8") as out_html:
+        out_html.write(html)
 
 
 def main():

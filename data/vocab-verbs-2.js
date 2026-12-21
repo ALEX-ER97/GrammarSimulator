@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Expanded Verbs Bank Part 2 (+550+ Verbs A–Z)
+   GrammarSimulator Studio — Expanded Verbs Bank Part 2 (+550+ Verbs A–Z)
    Tuple: [V1, V2, V3, Type, PronunciationHi, MeaningHi, Romanized, ExEn?, ExHi?]
    ========================================================================== */
 (function (global) {

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Curriculum Loader, Validator & Prerequisite Helpers
+   GrammarSimulator — Curriculum Loader, Validator & Prerequisite Helpers
    ========================================================================== */
 (function (global) {
   'use strict';

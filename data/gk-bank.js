@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Bilingual General Knowledge Bank (All GK Types)
+   GrammarSimulator Studio — Bilingual General Knowledge Bank (All GK Types)
    Categories: India GK, World Geography, Science & Inventions,
    History & Civics, Sports & Awards, Computer & Space
    Format per tuple:

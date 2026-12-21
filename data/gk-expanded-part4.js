@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — GK Expansion Part 4 (+4,100 Bilingual Q&As & Games Bank)
+   GrammarSimulator Studio — GK Expansion Part 4 (+4,100 Bilingual Q&As & Games Bank)
    Brings Total GK Bank above 7,100+ Unique Bilingual Q&As across 18 Categories,
    plus 1,000+ True/False Blitz items, 1,200+ Match Pairs, 600+ Scramble Terms,
    and 50+ Odd-One-Out Challenges.

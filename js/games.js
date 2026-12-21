@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Educational Grammar Games (Untimed/Calm & Timed Modes)
+   GrammarSimulator — Educational Grammar Games (Untimed/Calm & Timed Modes)
    ========================================================================== */
 (function (global) {
   'use strict';

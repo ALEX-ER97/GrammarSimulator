@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Root Words, Prefixes/Suffixes, Collocations, Phrasal Matrix & Cloze Passages
+   GrammarSimulator — Root Words, Prefixes/Suffixes, Collocations, Phrasal Matrix & Cloze Passages
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -274,7 +274,7 @@
         { phrasal: 'look for', hi: 'खोजना / ढूँढ़ना', exEn: 'I am looking for my keys.' },
         { phrasal: 'look after', hi: 'देखभाल करना', exEn: 'She looks after her elderly grandfather.' },
         { phrasal: 'look into', hi: 'जाँच-पड़ताल करना', exEn: 'The principal will look into the complaint.' },
-        { phrasal: 'look up', hi: 'शब्दकोश में अर्थ खोजना', exEn: 'Look up tough words in GrammarSetu.' },
+        { phrasal: 'look up', hi: 'शब्दकोश में अर्थ खोजना', exEn: 'Look up tough words in GrammarSimulator.' },
         { phrasal: 'look forward to', hi: 'उत्सुकता से प्रतीक्षा करना', exEn: 'I look forward to meeting you.' }
       ]
     },

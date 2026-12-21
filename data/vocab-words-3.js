@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Expanded A-Z Word Meanings Part 3 (+850+ Words A–Z)
+   GrammarSimulator Studio — Expanded A-Z Word Meanings Part 3 (+850+ Words A–Z)
    Tuple: [Word, PronHi, MeaningHi, Romanized, Category, POS]
    ========================================================================== */
 (function (global) {

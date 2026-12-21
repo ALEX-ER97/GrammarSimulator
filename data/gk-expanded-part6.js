@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — GK Expansion Part 6 (+8,600 Bilingual Q&As & Games Bank)
+   GrammarSimulator Studio — GK Expansion Part 6 (+8,600 Bilingual Q&As & Games Bank)
    Adds Brand-New Categories 24–28 (28 Total GK Categories):
    24) Rivers, Waterfalls, Mountains & Peaks
    25) Chemistry, Formulas, Acids, Alloys & Minerals

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Stage-Aware Enrichment Boost Across All 75 Chapters
+   GrammarSimulator — Stage-Aware Enrichment Boost Across All 75 Chapters
    Provides Soch-to-English Patterns, 3-Line Dialogues, Extra Visual Tables,
    Extra Graded Examples, Quick Formulas & Signal Words for Fast Learning
    ========================================================================== */

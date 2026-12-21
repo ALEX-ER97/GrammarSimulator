@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Unified 6,000+ Entries Vocabulary & Verbs Aggregator
+   GrammarSimulator Studio — Unified 6,000+ Entries Vocabulary & Verbs Aggregator
    Combines vocab-verbs.js, vocab-words-1.js, vocab-words-2.js, vocab-extra.js,
    and core A-Z academic/everyday words + natural category spoken phrases.
    ========================================================================== */

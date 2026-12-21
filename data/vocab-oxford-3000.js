@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Reference Books Vocabulary Pack Part 1 (A–L)
+   GrammarSimulator Studio — Reference Books Vocabulary Pack Part 1 (A–L)
    Covers missing words from The Oxford 3000™ (CEFR A1–B2) +
    Oxford Collocations Dictionary (largedictionary.pdf) headwords & collocations.
    ========================================================================== */

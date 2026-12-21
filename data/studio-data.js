@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Language Studio Data:
+   GrammarSimulator — Language Studio Data:
    1) Bilingual Reading Passages & Stories (with MCQs & word hints)
    2) Real-Life Spoken Conversation Role-Play Dialogues
    3) Guided Letter, Application, Email & Essay Writing Templates

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Interactive Bilingual Flashcards Component (SRS Enabled)
+   GrammarSimulator — Interactive Bilingual Flashcards Component (SRS Enabled)
    ========================================================================== */
 (function (global) {
   'use strict';

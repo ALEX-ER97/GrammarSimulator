@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Stage 2 Chapters (Ch 20–39: Sentence Structure & Verb Systems)
+   GrammarSimulator — Stage 2 Chapters (Ch 20–39: Sentence Structure & Verb Systems)
    Includes Flagship Deep Sample Chapter: Ch 26 — Present Simple Tense
    ========================================================================== */
 (function (global) {

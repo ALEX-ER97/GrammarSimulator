@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — 10-Year Global & Indian Newspaper Vocabulary (2016–2026)
+   GrammarSimulator Studio — 10-Year Global & Indian Newspaper Vocabulary (2016–2026)
    Covers: 2016–2020 Oxford/Merriam-Webster/Cambridge Words of the Year,
    Brexit & Pandemic Era Terminology, High-Frequency The Hindu / Indian Express /
    NYT / Washington Post / WSJ / Guardian / BBC / Economist Power Words,

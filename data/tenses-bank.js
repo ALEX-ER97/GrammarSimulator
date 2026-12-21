@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Complete 12 Tenses Bank (Rules + 168 Flagged Sentences)
+   GrammarSimulator Studio — Complete 12 Tenses Bank (Rules + 168 Flagged Sentences)
    Covers: Present, Past, Future × Indefinite, Continuous, Perfect, Perfect Continuous
    Categories: Daily Use, Shopping & Market, Hospital & Medical, Judiciary & Law,
    Traveling & Transport, Job Interview & Office, Programming & Tech, School & Family

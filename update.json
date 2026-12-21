@@ -1,8 +1,8 @@
 {
-  "versionCode": 14,
-  "versionName": "2.4.2",
+  "versionCode": 15,
+  "versionName": "2.4.3",
   "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
   "releasePage": "https://github.com/ALEX-ER97/GrammarSimulator/releases",
-  "notes": "Auto-scrolling Marquee Title in mobile header + Dedicated App Update & Share Sidebar Tab (#/update-share) + Offline APK Sharing + 52 Tinder Card Designs.",
-  "notesHi": "नया वर्ज़न 2.4.2: मोबाइल टॉपबार में GrammarSimulator का स्मूद ऑटो-स्क्रॉल Marquee टाइटल, App Update & Share टैब और ऑफ़लाइन APK शेयरिंग।"
+  "notes": "Tinder-Style Multi-Color Patterned Cards in App Update & Share (#/update-share), Animated App Opening Splash + Fast Single-Bundle Startup, and Complete GrammarSimulator Rebrand.",
+  "notesHi": "नया वर्ज़न 2.4.3: App Update & Share में रंगीन Tinder-स्टाइल कार्ड डिज़ाइन, नया एनिमेटेड ओपनिंग स्पलैश + तेज़ लोडिंग और पूरा GrammarSimulator ब्रांडिंग।"
 }

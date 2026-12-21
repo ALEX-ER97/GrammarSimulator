@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — GK Expansion Part 3 (+2,700 Bilingual Q&As & Games Data)
+   GrammarSimulator Studio — GK Expansion Part 3 (+2,700 Bilingual Q&As & Games Data)
    Adds 7 Brand-New Categories (18 Total Categories):
    - Books, Authors & Literature
    - Organizations & Headquarters

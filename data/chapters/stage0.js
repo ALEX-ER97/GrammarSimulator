@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Stage 0 Chapters (Chapters 1–7: Start from Zero)
+   GrammarSimulator — Stage 0 Chapters (Chapters 1–7: Start from Zero)
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -7,8 +7,8 @@
   const stage0 = {
     'ch-01-how-to-use': {
       quickIntro: {
-        en: 'Welcome to GrammarSetu! Every lesson shows English first and clear Devanagari Hindi directly below it so you can build true understanding from zero.',
-        hi: 'GrammarSetu में आपका स्वागत है! हर पाठ में पहले अंग्रेज़ी और ठीक उसके नीचे सरल हिंदी दी गई है ताकि आप शून्य से आत्मविश्वास के साथ सीख सकें।'
+        en: 'Welcome to GrammarSimulator! Every lesson shows English first and clear Devanagari Hindi directly below it so you can build true understanding from zero.',
+        hi: 'GrammarSimulator में आपका स्वागत है! हर पाठ में पहले अंग्रेज़ी और ठीक उसके नीचे सरल हिंदी दी गई है ताकि आप शून्य से आत्मविश्वास के साथ सीख सकें।'
       },
       prereqCheck: {
         en: 'No prior English grammar knowledge is needed for Chapter 1. You only need curiosity and 15 minutes a day.',
@@ -478,7 +478,7 @@
         id: 'sub-01-routine',
         title: { en: '15-Minute Daily Study Loop & Bilingual Strategy', hi: '15-मिनट की दैनिक अध्ययन दिनचर्या और द्विभाषी रणनीति' },
         coverageStatus: 'complete',
-        whatItIs: { en: 'Every GrammarSetu chapter follows 3 active steps: (1) Read Concepts + Listen with Audio, (2) Check Hindi Contrast & Common Mistakes, (3) Solve Interactive Activities + SRS Flashcards.', hi: 'हर अध्याय को 3 चरणों में सीखें: (1) नियम पढ़ें व ऑडियो सुनें, (2) हिंदी से अंतर व सामान्य त्रुटियाँ समझें, (3) अभ्यास प्रश्न व फ़्लैशकार्ड हल करें।' },
+        whatItIs: { en: 'Every GrammarSimulator chapter follows 3 active steps: (1) Read Concepts + Listen with Audio, (2) Check Hindi Contrast & Common Mistakes, (3) Solve Interactive Activities + SRS Flashcards.', hi: 'हर अध्याय को 3 चरणों में सीखें: (1) नियम पढ़ें व ऑडियो सुनें, (2) हिंदी से अंतर व सामान्य त्रुटियाँ समझें, (3) अभ्यास प्रश्न व फ़्लैशकार्ड हल करें।' },
         formula: 'Read (5m) + Listen & Repeat (4m) + Practice & Flashcards (6m) = Strong Foundation',
         examples: [
           { level: 'Easy', en: 'Step 1: Listen to "[[subj:She]] [[verb:reads]] [[obj:daily]]." Step 2: Check Hindi below.', hi: 'चरण 1: वाक्य सुनें। चरण 2: नीचे हिंदी अर्थ मिलाएँ।' }
@@ -495,7 +495,7 @@
       activities: [
         { id: 'q-01-3', type: 'fill-blank', difficulty: 'easy', prompt: { en: 'In "Riya eats an apple", which word is the Object (O)?', hi: '"Riya eats an apple" में कर्म (Object) शब्द लिखें:' }, answer: 'apple', acceptedVariants: ['an apple'], explanation: { en: '"an apple" receives the action "eats".', hi: 'खाने का कार्य "an apple" पर हो रहा है।' } },
         { id: 'q-01-4', type: 'mcq', difficulty: 'easy', prompt: { en: 'Which symbol begins a Question example?', hi: 'प्रश्नवाचक उदाहरण के आगे कौन-सा चिह्न होता है?' }, options: ['(+)', '(−)', '(?)'], answer: '(?)', explanation: { en: '(?) stands for an interrogative question.', hi: '(?) चिह्न प्रश्नवाचक वाक्य दिखाता है।' } },
-        { id: 'q-01-5', type: 'match', difficulty: 'easy', prompt: { en: 'Match each GrammarSetu symbol to its meaning:', hi: 'प्रत्येक प्रतीक को उसके अर्थ से मिलाएँ:' }, pairs: [{ left: 'S', right: 'Subject (कर्ता)' }, { left: 'V', right: 'Verb (क्रिया)' }, { left: 'O', right: 'Object (कर्म)' }, { left: '*', right: 'Incorrect example' }], displayAnswer: 'S→Subject; V→Verb; O→Object; *→Incorrect', explanation: { en: 'These symbols apply across all 75 chapters.', hi: 'ये प्रतीक सभी 75 अध्यायों में समान रहते हैं।' } },
+        { id: 'q-01-5', type: 'match', difficulty: 'easy', prompt: { en: 'Match each GrammarSimulator symbol to its meaning:', hi: 'प्रत्येक प्रतीक को उसके अर्थ से मिलाएँ:' }, pairs: [{ left: 'S', right: 'Subject (कर्ता)' }, { left: 'V', right: 'Verb (क्रिया)' }, { left: 'O', right: 'Object (कर्म)' }, { left: '*', right: 'Incorrect example' }], displayAnswer: 'S→Subject; V→Verb; O→Object; *→Incorrect', explanation: { en: 'These symbols apply across all 75 chapters.', hi: 'ये प्रतीक सभी 75 अध्यायों में समान रहते हैं।' } },
         { id: 'q-01-6', type: 'error-correction', difficulty: 'easy', prompt: { en: 'Fix the ungrammatical sentence: "*Riya read book."', hi: 'वाक्य शुद्ध करें: "*Riya read book."' }, answer: 'Riya reads a book.', acceptedVariants: ['Riya reads a book'], explanation: { en: 'Singular "Riya" takes "reads", and singular countable "book" needs "a".', hi: 'एकवचन कर्ता के साथ "reads" और एकवचन संज्ञा से पहले "a" आता है।' } }
       ],
       chapterTest: [

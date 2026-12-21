@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu — Stage 5 Chapters (Ch 61–75: Advanced Linguistics & Research)
+   GrammarSimulator — Stage 5 Chapters (Ch 61–75: Advanced Linguistics & Research)
    Rigorous, transparent introductory & analytical treatments at UG/PG/PhD level
    ========================================================================== */
 (function (global) {

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   GrammarSetu Studio — Comprehensive Verbs Dataset (400+ Verbs A–Z)
+   GrammarSimulator Studio — Comprehensive Verbs Dataset (400+ Verbs A–Z)
    Format: [V1, V2, V3, Type, PronunciationHi, MeaningHi, Romanized, ExEn?, ExHi?]
    ========================================================================== */
 (function (global) {
