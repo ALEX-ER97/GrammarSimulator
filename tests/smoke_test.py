@@ -151,9 +151,29 @@ def main():
         assert mp.locator("#app-clear-update-cache-btn").count() == 1
         mp.click("#app-history-toggle-btn")
         hist_n = mp.locator("#app-version-history-list .us-ver-card").count()
-        assert hist_n >= 13, f"Expected >= 13 versions in history, got {hist_n}"
+        assert hist_n >= 14, f"Expected >= 14 versions in history, got {hist_n}"
         assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
         report["update_history_count"] = hist_n
+
+        # v2.7.0 All-75 Chapters Easy-Learning Suite & Interactive Chart checks
+        mp.goto(base + "#/chapter/ch-10-articles")
+        mp.wait_for_selector("#ch-easy-learning-suite")
+        mp.click("#ch-eli5-toggle-btn")
+        assert mp.locator("#ch-eli5-panel").is_visible(), "ELI5 panel did not open!"
+        assert mp.locator("#ch-easy-chart-card svg g[data-chart-step]").count() == 5
+        mp.locator("#ch-easy-chart-card svg g[data-chart-step]").first.click()
+        assert "Concept" in mp.inner_text("#ch-easy-chart-info")
+        assert mp.locator("#ch-formula-builder select").count() >= 3
+        assert mp.locator("#ch-wrong-right-matrix .ch-trap-row").count() >= 3
+        assert mp.locator("#ch-mini-story mark.ch-rule-mark").count() >= 2
+        assert mp.locator("#ch-concept-checklist input[type='checkbox']").count() == 4
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+        report["ch_easy_suite_ok"] = True
+
+        # Check Stage 5 chapter also gets full easy suite & chart
+        mp.goto(base + "#/chapter/ch-64-syntax-depth")
+        mp.wait_for_selector("#ch-easy-learning-suite")
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
 
         # Eye-Care popover touch isolation check
         mp.goto(base + "#/home")

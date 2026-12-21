@@ -8159,6 +8159,217 @@ html[data-theme="motorsport"] .us-ver-state.is-installed {
   padding-top: 6px;
 }
 
+/* ==========================================================================
+   75-Chapter Easy Learning Suite (ELI5, Builder, Traps, Chart, Checklist)
+   ========================================================================== */
+.ch-easy-suite {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.ch-conn-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.ch-conn-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-decoration: none;
+  border: 1px solid var(--border-strong);
+  color: var(--primary);
+  background: var(--bg-surface);
+}
+
+.ch-conn-pill.is-next {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+}
+
+.ch-conn-now {
+  color: var(--text-secondary);
+  padding: 2px 6px;
+}
+
+.ch-easy-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.ch-eli5-panel {
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 2px solid #F59E0B;
+  background: linear-gradient(135deg, rgba(254, 243, 199, 0.75), rgba(255, 251, 235, 0.92));
+  color: #1F2937;
+}
+
+html[data-theme="dark"] .ch-eli5-panel,
+html[data-theme="oled"] .ch-eli5-panel,
+html[data-theme="motorsport"] .ch-eli5-panel {
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.45), rgba(30, 41, 59, 0.9));
+  color: #FEF3C7;
+}
+
+.ch-eli5-badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: #B45309;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+html[data-theme="dark"] .ch-eli5-badge,
+html[data-theme="oled"] .ch-eli5-badge,
+html[data-theme="motorsport"] .ch-eli5-badge {
+  color: #FCD34D;
+}
+
+.is-eli5-mode .glossary-term-pill {
+  border-style: dashed;
+}
+
+.ch-visual-chart-card,
+.ch-builder-card,
+.ch-trap-matrix-card,
+.ch-mini-story-card,
+.ch-checklist-card {
+  padding: 14px 15px;
+  border-radius: 16px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.ch-builder-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 8px;
+}
+
+.ch-builder-slot {
+  padding: 8px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ch-slot-role {
+  font-size: 0.7rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ch-slot-select {
+  width: 100%;
+  padding: 5px 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.ch-builder-output {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-surface-2);
+  border: 1.5px solid var(--primary-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ch-trap-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ch-trap-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+}
+
+.ch-trap-bad {
+  color: #DC2626;
+  font-weight: 700;
+}
+
+.ch-trap-good {
+  color: #059669;
+  font-weight: 800;
+}
+
+.ch-trap-why {
+  grid-column: 1 / -1;
+  font-size: 0.77rem;
+  color: var(--text-secondary);
+}
+
+.ch-exam-trap-alert {
+  margin-top: 8px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.14);
+  border-left: 4px solid #F59E0B;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+
+.ch-mini-story-card {
+  border-left: 5px solid #8B5CF6;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(14, 165, 233, 0.05));
+}
+
+.ch-rule-mark {
+  background: rgba(251, 191, 36, 0.35);
+  color: var(--text-primary);
+  padding: 1px 5px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+.ch-check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+@media (max-width: 639px) {
+  .ch-trap-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Instant Sleek Web Boot Skeleton */
 .gs-boot-loader {
   display: flex;
@@ -14884,6 +15095,572 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
       sochPatterns: [
         { hiCue: 'मेरा चचेरा भाई (केवल cousin)', enStruct: 'cousin (NO brother/sister)', exEn: 'He is my cousin.', exHi: 'वह मेरा चचेरा भाई है।' },
         { hiCue: 'वापस लौटना (केवल return)', enStruct: 'return (NO back)', exEn: 'When will you return home?', exHi: 'तुम घर वापस कब आओगे?' }
+      ]
+    },
+    'ch-01-how-to-use': {
+      triggers: 'Listen → Speak → Read → Write, Daily 15-min habit, EN + हिंदी bridge',
+      formulaQuick: 'Rule → 3 Examples → Micro-Check → 5-Min Revision',
+      sochPatterns: [
+        { hiCue: 'अंग्रेज़ी को रटना नहीं, समझकर बोलना', enStruct: 'Understand Pattern → Speak Aloud', exEn: 'I practice English for fifteen minutes daily.', exHi: 'मैं रोज़ 15 मिनट अंग्रेज़ी का अभ्यास करता हूँ।' }
+      ],
+      extraTable: {
+        title: { en: '4-Step Daily Study Loop', hi: 'दैनिक अध्ययन के 4 आसान चरण' },
+        headers: ['Step', 'Action', 'Time', 'Goal'],
+        rows: [
+          ['1. Glance', 'Read 60-Second Card & ELI5', '1 min', 'Clear big picture'],
+          ['2. Pattern', 'Tap Formula Builder & Charts', '4 min', 'See structure live'],
+          ['3. Speak', 'Play Audio & repeat aloud', '5 min', 'Build fluency'],
+          ['4. Check', 'Complete Micro-Check & Quiz', '5 min', 'Lock memory']
+        ]
+      }
+    },
+    'ch-02-alphabet': {
+      triggers: '26 letters, Capital (A–Z) vs Small (a–z), Names vs Sounds',
+      formulaQuick: 'Sentence Start + Proper Names + "I" → ALWAYS Capital Letter',
+      sochPatterns: [
+        { hiCue: 'वाक्य का पहला अक्षर और नाम', enStruct: 'Capital Letter (A–Z)', exEn: 'Riya and I live in Jaipur.', exHi: 'रिया और मैं जयपुर में रहते हैं।' }
+      ],
+      extraTable: {
+        title: { en: 'Capital Letter Quick Guide', hi: 'बड़े अक्षरों (Capital) का नियम' },
+        headers: ['Use Case', 'Example ✓', 'Wrong ❌'],
+        rows: [
+          ['First word of sentence', 'She reads books.', 'she reads books.'],
+          ['Pronoun "I"', 'Ravi and I are friends.', 'Ravi and i are friends.'],
+          ['Days, Months & Cities', 'Monday, June, Delhi', 'monday, june, delhi']
+        ]
+      }
+    },
+    'ch-03-vowels-consonants': {
+      triggers: 'Vowels: a, e, i, o, u (5 letters → ~20 sounds) | Consonants: 21 letters',
+      formulaQuick: 'Every English syllable needs at least ONE vowel sound (a/e/i/o/u/y)',
+      sochPatterns: [
+        { hiCue: 'स्वर अक्षर व "y" की विशेष भूमिका', enStruct: 'a, e, i, o, u (+ y in sky/happy)', exEn: 'The sky is blue and sunny.', exHi: 'आसमान नीला और धूप वाला है।' }
+      ],
+      extraTable: {
+        title: { en: 'Short vs Long Vowel Sounds', hi: 'लघु और दीर्घ स्वर ध्वनियाँ' },
+        headers: ['Letter', 'Short Sound', 'Long Sound', 'Hindi Contrast'],
+        rows: [
+          ['a', 'cat (कैट)', 'cake (केक)', 'ऐ बनाम ए'],
+          ['e', 'bed (बेड)', 'see (सी)', 'ए बनाम ई'],
+          ['i', 'sit (सिट)', 'kite (काइट)', 'इ बनाम आइ'],
+          ['o', 'hot (हॉट)', 'boat (बोट)', 'ऑ बनाम ओ'],
+          ['u', 'cup (कप)', 'cute (क्यूट)', 'अ बनाम यू']
+        ]
+      }
+    },
+    'ch-04-sounds-pronunciation': {
+      triggers: 'sh/ch/th/ph digraphs, silent letters (k/w/b/h), ship vs sheep',
+      formulaQuick: 'Listen to SOUND, not just spelling! (knight → /naɪt/, phone → /fəʊn/)',
+      sochPatterns: [
+        { hiCue: 'मूक अक्षर (silent letter) न बोलें', enStruct: 'know → no, honest → onest', exEn: 'I know the honest truth.', exHi: 'मैं ईमानदार सच जानता हूँ।' }
+      ],
+      extraTable: {
+        title: { en: 'Common Minimal Pairs for Indian Learners', hi: 'समान ध्वनि वाले शब्द जोड़े' },
+        headers: ['Pair', 'Meaning 1', 'Meaning 2', 'Tip'],
+        rows: [
+          ['ship / sheep', 'जहाज़ (छोटा इ)', 'भेड़ (लंबा ई)', 'Stretch "ee"'],
+          ['live / leave', 'रहना (छोटा इ)', 'छोड़ना (लंबा ई)', 'Hold vowel longer'],
+          ['vet / vest / west', 'पशु चिकित्सक', 'बनियान / पश्चिम', 'Upper teeth touch lip for V']
+        ]
+      }
+    },
+    'ch-05-words-word-classes': {
+      triggers: '8 Parts of Speech: Noun, Pronoun, Verb, Adj, Adv, Prep, Conj, Interj',
+      formulaQuick: 'Same word can change class by job! ("fast" train = Adj | run "fast" = Adv)',
+      sochPatterns: [
+        { hiCue: 'शब्द का काम देखकर श्रेणी पहचानें', enStruct: 'Function in sentence = Word Class', exEn: 'Water (N) the plants with clean water (N).', exHi: 'पौधों को साफ़ पानी से सींचें।' }
+      ],
+      extraTable: {
+        title: { en: '8 Word Classes in 1 Glance', hi: 'शब्द-वर्ग एक नज़र में' },
+        headers: ['Class', 'Job (क्या काम?)', 'Example'],
+        rows: [
+          ['Noun / Pronoun', 'Name or stand-in for name', 'Riya / she, book / it'],
+          ['Verb', 'Action or state', 'write, run, is, seem'],
+          ['Adjective / Adverb', 'Describe noun / verb', 'smart boy / runs fast'],
+          ['Prep / Conj / Interj', 'Link / join / express emotion', 'in, on / and, but / Wow!']
+        ]
+      }
+    },
+    'ch-06-what-is-sentence': {
+      triggers: 'Subject + Finite Verb + Complete Sense + Capital start + End mark (. ? !)',
+      formulaQuick: 'Sentence = Subject + Verb + Complete Thought (Fragment ≠ Sentence)',
+      sochPatterns: [
+        { hiCue: 'अधूरा विचार वाक्य नहीं होता', enStruct: 'Add Subject + Verb for complete sense', exEn: 'In the morning ❌ → I walk in the morning ✓', exHi: 'केवल "सुबह में" वाक्य नहीं है; कर्ता व क्रिया जोड़ें।' }
+      ],
+      extraTable: {
+        title: { en: 'Fragment vs Complete Sentence', hi: 'अधूरा अंश बनाम पूर्ण वाक्य' },
+        headers: ['Fragment ❌', 'Complete Sentence ✓', 'What Was Missing?'],
+        rows: [
+          ['Running fast.', 'The boy is running fast.', 'Subject + helping verb'],
+          ['Because I was tired.', 'I slept early because I was tired.', 'Main clause'],
+          ['Books on the table.', 'The books are on the table.', 'Verb (are)']
+        ]
+      }
+    },
+    'ch-07-basic-sentence-building': {
+      triggers: 'SV (Birds fly), SVO (She reads books), Hindi SOV → English SVO',
+      formulaQuick: 'Hindi (S + O + V) → English ALWAYS (S + V + O)',
+      sochPatterns: [
+        { hiCue: 'मैं (S) आम (O) खाता हूँ (V)', enStruct: 'I (S) eat (V) mangoes (O)', exEn: 'She writes clear notes daily.', exHi: 'वह रोज़ साफ़ नोट्स लिखती है।' }
+      ],
+      extraTable: {
+        title: { en: 'Hindi SOV → English SVO Flip Chart', hi: 'हिंदी से अंग्रेज़ी शब्द-क्रम बदलाव' },
+        headers: ['Hindi Order (S-O-V)', 'English Order (S-V-O)', 'Key Tip'],
+        rows: [
+          ['राम किताब पढ़ता है।', 'Ram reads a book.', 'Move verb right after subject'],
+          ['हम क्रिकेट खेल रहे हैं।', 'We are playing cricket.', 'Helper + Verb stay together'],
+          ['उसने दरवाज़ा बंद किया।', 'He closed the door.', 'Object goes after verb']
+        ]
+      }
+    },
+    'ch-08-nouns': {
+      triggers: 'Proper, Common, Collective, Abstract, Material, Countable vs Uncountable',
+      formulaQuick: 'Uncountable (advice, luggage, information, news) → ALWAYS Singular verb, NO "s", NO "a/an"',
+      sochPatterns: [
+        { hiCue: 'सलाह / जानकारी / सामान (अगणनीय)', enStruct: 'a piece of advice / information (NO advices)', exEn: 'She gave me good advice.', exHi: 'उसने मुझे अच्छी सलाह दी।' }
+      ],
+      extraTable: {
+        title: { en: 'Top Exam Noun Traps', hi: 'संज्ञा की सबसे आम परीक्षा गलतियाँ' },
+        headers: ['Wrong ❌', 'Correct ✓', 'Why?'],
+        rows: [
+          ['informations / advices / luggages', 'information / advice / luggage', 'Uncountable nouns take no -s'],
+          ['The news are good.', 'The news is good.', 'Looks plural, acts singular'],
+          ['sceneries / furnitures', 'scenery / furniture', 'Use "pieces of furniture"']
+        ]
+      }
+    },
+    'ch-40-phrases': {
+      triggers: 'NP (the tall boy), VP (has been working), PP (in the park), AdjP, AdvP — NO Subject+Verb',
+      formulaQuick: 'Phrase = Group of words with Head word, NO own finite Subject+Verb',
+      sochPatterns: [
+        { hiCue: 'शब्द समूह जिसमें कर्ता+क्रिया न हो', enStruct: 'Phrase acts as one single unit', exEn: 'The girl in the blue dress smiled.', exHi: 'नीली ड्रेस वाली लड़की मुस्कुराई।' }
+      ],
+      extraTable: {
+        title: { en: '5 Phrase Types at a Glance', hi: '5 प्रकार के वाक्यांश' },
+        headers: ['Phrase', 'Head Word', 'Example'],
+        rows: [
+          ['Noun Phrase (NP)', 'Noun', 'a very honest student'],
+          ['Verb Phrase (VP)', 'Main Verb', 'will have finished'],
+          ['Prepositional (PP)', 'Preposition', 'under the banyan tree'],
+          ['Adjective / Adverb', 'Adj / Adv', 'extremely proud / quite fast']
+        ]
+      }
+    },
+    'ch-41-clauses-intro': {
+      triggers: 'Independent (stands alone) vs Dependent (starts with because/when/who/if/that)',
+      formulaQuick: 'Clause = MUST have its own Subject + Finite Verb',
+      sochPatterns: [
+        { hiCue: 'अधूरा कारण/समय उपवाक्य अकेला नहीं लिखें', enStruct: 'Dependent + Main Clause', exEn: 'When the bell rang, students stood up.', exHi: 'जब घंटी बजी, छात्र खड़े हो गए।' }
+      ],
+      extraTable: {
+        title: { en: 'Phrase vs Clause Contrast', hi: 'वाक्यांश बनाम उपवाक्य' },
+        headers: ['Feature', 'Phrase', 'Clause'],
+        rows: [
+          ['Has Subject + Finite Verb?', 'NO', 'YES'],
+          ['Can stand alone?', 'Never', 'Independent Clause: YES'],
+          ['Example', 'after the exam', 'after the exam ended']
+        ]
+      }
+    },
+    'ch-42-noun-clauses': {
+      triggers: 'that, what, whether, if, who, why, how — answers "WHAT?"',
+      formulaQuick: 'Ask "WHAT?" to the verb → the clause answering it is a Noun Clause',
+      sochPatterns: [
+        { hiCue: 'मुझे पता है कि वह ईमानदार है', enStruct: 'I know that + S + V', exEn: 'What you said is completely true.', exHi: 'तुमने जो कहा वह बिल्कुल सच है।' }
+      ],
+      extraTable: {
+        title: { en: 'Noun Clause Jobs in a Sentence', hi: 'वाक्य में संज्ञा उपवाक्य की भूमिका' },
+        headers: ['Role', 'Example', 'Question Test'],
+        rows: [
+          ['Subject', 'That she won surprised everyone.', 'What surprised everyone?'],
+          ['Object', 'He explained how the circuit works.', 'Explained what?'],
+          ['Complement', 'The truth is that practice pays.', 'Truth is what?']
+        ]
+      }
+    },
+    'ch-43-relative-clauses': {
+      triggers: 'who (person), whom (object), whose (possession), which (thing), that',
+      formulaQuick: 'Defining (NO comma, essential info) | Non-defining (COMMA, extra info, NO "that")',
+      sochPatterns: [
+        { hiCue: 'वह लड़का जिसने प्रथम स्थान पाया', enStruct: 'The boy who won first prize', exEn: 'This is the book that helped me most.', exHi: 'यह वही किताब है जिसने मेरी सबसे ज़्यादा मदद की।' }
+      ],
+      extraTable: {
+        title: { en: 'Relative Pronoun Picker', hi: 'सही संबंधवाचक सर्वनाम चुनें' },
+        headers: ['Refers To', 'Subject', 'Object', 'Possession'],
+        rows: [
+          ['Person', 'who / that', 'whom / who', 'whose'],
+          ['Thing / Animal', 'which / that', 'which / that', 'whose / of which']
+        ]
+      }
+    },
+    'ch-44-adverbial-clauses': {
+      triggers: 'Time (when/while), Reason (because/since), Contrast (although), Condition (if/unless)',
+      formulaQuick: 'Adverbial clause first → put COMMA | Never pair "Although" with "but"!',
+      sochPatterns: [
+        { hiCue: 'हालाँकि ... फिर भी (but नहीं, comma/yet लगाएँ)', enStruct: 'Although + S + V, S + V', exEn: 'Although it rained, the match continued.', exHi: 'हालाँकि बारिश हुई, मैच जारी रहा।' }
+      ],
+      extraTable: {
+        title: { en: 'Adverbial Connector Map', hi: 'क्रियाविशेषण संयोजक तालिका' },
+        headers: ['Meaning', 'Connectors', 'Trap to Avoid'],
+        rows: [
+          ['Time', 'when, while, before, until', 'No "will" after time words'],
+          ['Contrast', 'although, though, even though', 'NEVER write "although ... but"'],
+          ['Reason', 'because, since, as', 'Avoid "because ... so"']
+        ]
+      }
+    },
+    'ch-45-reduced-clauses': {
+      triggers: 'V-ing (active), V3 (passive), having + V3 (earlier action)',
+      formulaQuick: 'Drop "who/which + be": "The boy [who is] reading" → "The boy reading"',
+      sochPatterns: [
+        { hiCue: 'अपना काम पूरा करके वह घर गया', enStruct: 'Having + V3, S + V2', exEn: 'Having finished his work, he went home.', exHi: 'अपना काम समाप्त करके वह घर चला गया।' }
+      ],
+      extraTable: {
+        title: { en: 'Full Clause → Reduced Clause', hi: 'पूर्ण से संक्षिप्त उपवाक्य' },
+        headers: ['Full Clause', 'Reduced Form', 'Voice'],
+        rows: [
+          ['Students who study daily', 'Students studying daily', 'Active (V-ing)'],
+          ['Notes which were written clearly', 'Notes written clearly', 'Passive (V3)'],
+          ['After she had won the medal', 'Having won the medal', 'Perfect active']
+        ]
+      }
+    },
+    'ch-46-coordination-subordination': {
+      triggers: 'FANBOYS (for, and, nor, but, or, yet, so) vs Subordinators (because, although, if)',
+      formulaQuick: 'Equal ideas → Coordinating (FANBOYS) | Unequal/dependent → Subordinating',
+      sochPatterns: [
+        { hiCue: 'तेज़ हवा चली इसलिए हमने खिड़कियाँ बंद कीं', enStruct: 'Clause 1, so Clause 2', exEn: 'She practiced daily, yet she stayed humble.', exHi: 'उसने रोज़ अभ्यास किया, फिर भी वह विनम्र रही।' }
+      ],
+      extraTable: {
+        title: { en: 'FANBOYS Memory Chart', hi: 'FANBOYS संयोजक ट्रिक' },
+        headers: ['Letter', 'Word', 'Meaning (हिंदी)', 'Example'],
+        rows: [
+          ['F / A', 'For / And', 'क्योंकि / और', 'Tired, for he walked far.'],
+          ['N / B', 'Nor / But', 'न ही / लेकिन', 'Small, but very strong.'],
+          ['O / Y / S', 'Or / Yet / So', 'या / फिर भी / इसलिए', 'Study hard, so you pass.']
+        ]
+      }
+    },
+    'ch-47-sentence-transformation': {
+      triggers: 'too...to ↔ so...that, Simple ↔ Compound ↔ Complex, Active ↔ Passive, Degree',
+      formulaQuick: 'Change FORM/STRUCTURE, NEVER change the original MEANING!',
+      sochPatterns: [
+        { hiCue: 'इतना ... कि नहीं कर सकता', enStruct: 'too + adj + to + V1 ↔ so + adj + that + can/could not', exEn: 'He is too weak to run. ↔ He is so weak that he cannot run.', exHi: 'वह इतना कमज़ोर है कि दौड़ नहीं सकता।' }
+      ],
+      extraTable: {
+        title: { en: 'High-Frequency Exam Transformations', hi: 'परीक्षा के प्रमुख वाक्य रूपांतरण' },
+        headers: ['Pattern A', 'Equivalent Pattern B'],
+        rows: [
+          ['too tired to walk', 'so tired that he cannot walk'],
+          ['In spite of rain (Simple)', 'Although it rained (Complex)'],
+          ['Hardly had I left when...', 'As soon as I left, ...']
+        ]
+      }
+    },
+    'ch-48-ellipsis-emphasis': {
+      triggers: 'So do I / Neither do I, Clefts (It was Riya who...), Inversion (Never have I...)',
+      formulaQuick: 'Negative adverb FIRST (Never / Seldom / Not only) → Aux + Subject + Verb!',
+      sochPatterns: [
+        { hiCue: 'ऐसा मैंने कभी नहीं देखा (ज़ोर देने के लिए)', enStruct: 'Never have I + V3', exEn: 'It was her courage that inspired us.', exHi: 'यह उसका साहस ही था जिसने हमें प्रेरित किया।' }
+      ],
+      extraTable: {
+        title: { en: 'Emphasis & Inversion Formulas', hi: 'बल और व्युत्क्रमण सूत्र' },
+        headers: ['Device', 'Formula', 'Example'],
+        rows: [
+          ['It-Cleft', 'It is/was + Focus + who/that...', 'It was Ravi who called.'],
+          ['Do-support', 'do/does/did + V1', 'I DO appreciate your help.'],
+          ['Inversion', 'Never/Hardly + Aux + Subj + V', 'Seldom does she complain.']
+        ]
+      }
+    },
+    'ch-49-parallelism-modifiers': {
+      triggers: 'Both A and B, Either A or B, Not only A but also B, Dangling modifier check',
+      formulaQuick: 'Match GRAMMAR FORM on both sides (reading, writing, AND speaking — NOT "to speak"!)',
+      sochPatterns: [
+        { hiCue: 'सूची में सभी क्रियाओं का रूप एक जैसा रखें', enStruct: 'V-ing, V-ing, and V-ing', exEn: 'Walking home, I saw a rainbow.', exHi: 'घर चलते समय मैंने इंद्रधनुष देखा।' }
+      ],
+      extraTable: {
+        title: { en: 'Faulty vs Clean Parallelism', hi: 'गलत बनाम सही समांतरता' },
+        headers: ['Incorrect ❌', 'Correct ✓', 'Reason'],
+        rows: [
+          ['likes reading, singing and to dance', 'likes reading, singing and dancing', 'Keep all gerunds'],
+          ['Walking fast, the gate opened.', 'Walking fast, he opened the gate.', 'Gate cannot walk!']
+        ]
+      }
+    },
+    'ch-50-punctuation': {
+      triggers: 'Oxford comma, Apostrophe (it\'s vs its), Semicolon (;), Colon (:), Quotation marks',
+      formulaQuick: "it's = it is (contraction) | its = belonging to it (possessive, NO apostrophe!)",
+      sochPatterns: [
+        { hiCue: 'दो जुड़े हुए पूर्ण वाक्यों के बीच अर्धविराम (;)', enStruct: 'Independent Clause ; Independent Clause', exEn: 'Work hard; success will follow.', exHi: 'कड़ी मेहनत करो; सफलता अवश्य मिलेगी।' }
+      ],
+      extraTable: {
+        title: { en: 'Apostrophe & Comma Trap Fixes', hi: 'विराम चिह्न आम गलतियाँ' },
+        headers: ['Wrong ❌', 'Correct ✓', 'Rule'],
+        rows: [
+          ["The dog wagged it's tail.", 'The dog wagged its tail.', 'Possessive "its" takes no apostrophe'],
+          ['Bring pen notebook and scale.', 'Bring a pen, notebook, and scale.', 'Use commas between list items'],
+          ['She asked, where are you.', 'She asked, "Where are you?"', 'Direct speech takes quotes & capital']
+        ]
+      }
+    },
+    'ch-51-morphology': {
+      triggers: 'Prefix (un-, re-, dis-, pre-), Root (spect, port, dict, bio), Suffix (-tion, -ment, -ful)',
+      formulaQuick: 'Prefix changes MEANING | Suffix changes WORD CLASS (happy → happiness → happily)',
+      sochPatterns: [
+        { hiCue: 'एक मूल शब्द से कई नए शब्द बनाना', enStruct: 'Prefix + Root + Suffix', exEn: 'un + comfort + able = uncomfortable', exHi: 'मूल शब्द से संज्ञा, विशेषण व क्रिया-विशेषण बनता है।' }
+      ],
+      extraTable: {
+        title: { en: 'Common Suffix Class Changers', hi: 'प्रत्यय से शब्द-वर्ग बदलाव' },
+        headers: ['Suffix', 'Turns Into', 'Examples'],
+        rows: [
+          ['-tion / -ment / -ness', 'Noun', 'education, development, kindness'],
+          ['-ful / -ous / -able', 'Adjective', 'helpful, curious, reliable'],
+          ['-ly', 'Adverb', 'quickly, honestly, clearly']
+        ]
+      }
+    },
+    'ch-52-spelling': {
+      triggers: 'i before e except after c, silent letters, double consonants (run → running)',
+      formulaQuick: 'CVC 1-syllable word + vowel suffix → Double last letter (stop → stopped)',
+      sochPatterns: [
+        { hiCue: 'अंतिम "y" से पहले व्यंजन हो तो "ies"', enStruct: 'study → studies / studied (play → played)', exEn: 'She received the prize with belief.', exHi: 'उसने विश्वास के साथ पुरस्कार प्राप्त किया।' }
+      ],
+      extraTable: {
+        title: { en: 'Top 6 Misspelled Exam Words', hi: 'परीक्षा में सबसे ज़्यादा गलत लिखी जाने वाली वर्तनियाँ' },
+        headers: ['Correct Spelling ✓', 'Common Wrong ❌', 'Memory Cue'],
+        rows: [
+          ['believe / receive', 'beleive / recieve', 'i before e except after c'],
+          ['separate', 'seperate', 'There is "a rat" in separate'],
+          ['necessary', 'neccessary', '1 Collar, 2 Sleeves (1 c, 2 s)'],
+          ['accommodation', 'acomodation', '2 c, 2 m']
+        ]
+      }
+    },
+    'ch-53-countability-np': {
+      triggers: 'a piece of, a loaf of, Head Noun agreement (The quality of these apples IS good)',
+      formulaQuick: 'In "NP1 + of + NP2", verb agrees with HEAD NOUN (NP1), NOT the closer noun!',
+      sochPatterns: [
+        { hiCue: 'एक सलाह / दो रोटी / थोड़ा सामान', enStruct: 'a piece of advice / two loaves of bread', exEn: 'The color of these flowers is bright.', exHi: 'इन फूलों का रंग चमकीला है (verb matches "color").' }
+      ],
+      extraTable: {
+        title: { en: 'Complex Noun Phrase Head Test', hi: 'जटिल संज्ञा वाक्यांश में मुख्य शब्द' },
+        headers: ['Sentence', 'Head Noun', 'Verb'],
+        rows: [
+          ['The bouquet of roses is fresh.', 'bouquet (singular)', 'is'],
+          ['The list of items was long.', 'list (singular)', 'was'],
+          ['Several boxes of juice are here.', 'boxes (plural)', 'are']
+        ]
+      }
+    },
+    'ch-54-collocations': {
+      triggers: 'make a mistake, do homework, take a photo, heavy rain (NOT strong rain)',
+      formulaQuick: 'MAKE = create/produce | DO = perform task/duty | HEAVY = rain/traffic',
+      sochPatterns: [
+        { hiCue: 'गलती करना / होमवर्क करना (सही जोड़ी)', enStruct: 'make a mistake / do homework', exEn: 'We got stuck in heavy traffic.', exHi: 'हम भारी ट्रैफिक में फँस गए।' }
+      ],
+      extraTable: {
+        title: { en: 'Make vs Do vs Take Quick Matrix', hi: 'Make, Do व Take के सही संयोजन' },
+        headers: ['Verb', 'Natural Collocations ✓', 'Avoid ❌'],
+        rows: [
+          ['MAKE', 'mistake, decision, promise, effort', 'do a mistake'],
+          ['DO', 'homework, exercise, business, favour', 'make homework'],
+          ['TAKE', 'photo, break, risk, responsibility', 'give a photo']
+        ]
+      }
+    },
+    'ch-55-idioms': {
+      triggers: 'piece of cake, break the ice, once in a blue moon, burn the midnight oil',
+      formulaQuick: 'Idiom meaning ≠ word-by-word translation! Learn phrase + situation together.',
+      sochPatterns: [
+        { hiCue: 'मुहावरों का सीधा शब्दशः अनुवाद न करें', enStruct: 'Whole Fixed Expression = One Meaning', exEn: 'With daily study, grammar is a piece of cake.', exHi: 'रोज़ अभ्यास से व्याकरण बहुत आसान हो जाता है।' }
+      ],
+      extraTable: {
+        title: { en: 'Fixed Idioms — Never Change Words', hi: 'स्थिर मुहावरे (शब्द न बदलें)' },
+        headers: ['Idiom', 'Meaning (EN)', 'Hindi Equivalent'],
+        rows: [
+          ['A blessing in disguise', 'Good hidden inside bad', 'मुसीबत में छिपा वरदान'],
+          ['Call it a day', 'Stop working for today', 'आज का काम बंद करना'],
+          ['On cloud nine', 'Extremely happy', 'सातवें आसमान पर']
+        ]
+      }
+    },
+    'ch-57-editing': {
+      triggers: '5-Pass Proofread: Subject-Verb → Tense → Articles → Prepositions → Punctuation',
+      formulaQuick: 'Read slowly in 2 passes: (1) Meaning & Flow (2) Grammar Checklist',
+      sochPatterns: [
+        { hiCue: 'अपनी कॉपी/ईमेल भेजने से पहले 5 सेकंड की जाँच', enStruct: 'Check: S-V, Tense, a/an/the, Prep, Caps', exEn: 'She didn\'t go (NOT didn\'t went).', exHi: 'संपादन करते समय हर वाक्य में सहायक क्रिया + रूप जाँचें।' }
+      ],
+      extraTable: {
+        title: { en: '5-Point Proofreading Checklist', hi: 'प्रूफ़रीडिंग के 5 नियम' },
+        headers: ['Pass', 'What to Scan', 'Quick Catch'],
+        rows: [
+          ['1', 'Subject–Verb', 'He go → He goes'],
+          ['2', 'Tense Shift', 'Past story jumping to present'],
+          ['3', 'Articles & Plural', 'an university → a university'],
+          ['4', 'Prepositions', 'married with → married to'],
+          ['5', 'Spelling / Caps', 'recieve → receive, i → I']
+        ]
+      }
+    },
+    'ch-58-practical-writing': {
+      triggers: 'Formal Email, Leave Application, Notice, Yours faithfully (no name) vs Yours sincerely (name)',
+      formulaQuick: 'Subject Line → Salutation → Purpose (Para 1) → Details (Para 2) → Action/Close',
+      sochPatterns: [
+        { hiCue: 'नाम मालूम हो तो sincerely, न मालूम हो तो faithfully', enStruct: 'Dear Mr. Rao → Yours sincerely', exEn: 'Please find the attached leave application.', exHi: 'कृपया संलग्न अवकाश प्रार्थना-पत्र देखें।' }
+      ],
+      extraTable: {
+        title: { en: 'Email / Letter Closing Rule', hi: 'पत्र समाप्ति नियम' },
+        headers: ['Salutation', 'Sign-Off', 'Tone'],
+        rows: [
+          ['Dear Sir / Madam', 'Yours faithfully', 'Formal (unknown name)'],
+          ['Dear Dr. Verma', 'Yours sincerely', 'Formal (known name)'],
+          ['Hi Ananya', 'Best wishes / Take care', 'Friendly / informal']
+        ]
+      }
+    },
+    'ch-59-academic-grammar': {
+      triggers: 'Nominalisation, Hedging (may/appears to), Objective tone, Passive in methods',
+      formulaQuick: 'Academic Style = Avoid "I think / gonna / very big" → Use "Evidence suggests / significant"',
+      sochPatterns: [
+        { hiCue: 'शोध/निबंध में विनम्र व निष्पक्ष भाषा', enStruct: 'It appears that / Research indicates', exEn: 'The results suggest a steady improvement.', exHi: 'परिणाम निरंतर सुधार का संकेत देते हैं।' }
+      ],
+      extraTable: {
+        title: { en: 'Informal vs Academic Upgrade', hi: 'सामान्य से शैक्षणिक अंग्रेज़ी' },
+        headers: ['Informal ❌', 'Academic ✓'],
+        rows: [
+          ['a lot of people think', 'numerous scholars argue'],
+          ['showed a big rise', 'demonstrated a significant increase'],
+          ['can\'t find out', 'could not determine']
+        ]
+      }
+    },
+    'ch-60-style-register': {
+      triggers: 'Formal (Board/Interview) · Neutral (Email) · Informal (Friends) · Frozen (Legal)',
+      formulaQuick: 'Match TONE to Audience: Friend ("Give me a hand") vs Boss ("Could you assist me?")',
+      sochPatterns: [
+        { hiCue: 'सामने वाले व्यक्ति के अनुसार भाषा का स्तर बदलें', enStruct: 'Casual → Polite → Formal', exEn: 'Would you mind repeating that? (Polite)', exHi: 'क्या आप इसे कृपया दोहरा सकते हैं?' }
+      ],
+      extraTable: {
+        title: { en: 'Tone Switcher Ladder', hi: 'औपचारिकता के 3 स्तर' },
+        headers: ['Casual (Friend)', 'Neutral (Colleague)', 'Formal (Boss/Interview)'],
+        rows: [
+          ['Send me the file.', 'Please share the file.', 'Could you please forward the report?'],
+          ['Sorry I\'m late.', 'Apologies for the delay.', 'I sincerely apologize for being delayed.']
+        ]
+      }
+    },
+    'ch-61-descriptive-prescriptive': {
+      triggers: 'Descriptive (how people actually speak) vs Prescriptive (strict textbook rules)',
+      formulaQuick: 'Exams follow Standard/Prescriptive | Real-world linguistics studies Descriptive usage',
+      sochPatterns: [
+        { hiCue: 'भाषा बदलती है — बोलचाल बनाम परीक्षा नियम', enStruct: 'Standard Exam Form vs Everyday Speech', exEn: 'Whom did you call? (Formal) vs Who did you call? (Natural)', exHi: 'परीक्षा में मानक रूप और विश्लेषण में दोनों देखें।' }
+      ],
+      extraTable: {
+        title: { en: 'Descriptive vs Prescriptive', hi: 'वर्णनात्मक बनाम निर्देशात्मक तुलना' },
+        headers: ['Aspect', 'Descriptive', 'Prescriptive'],
+        rows: [
+          ['Goal', 'Record actual usage', 'Enforce standard rules'],
+          ['Question', 'What do speakers say?', 'What should speakers say?']
+        ]
+      }
+    },
+    'ch-62-traditional-modern': {
+      triggers: 'Traditional (8 Latin-based parts) vs Modern (Determiner separated, Phrase heads, CamGEL)',
+      formulaQuick: 'Traditional focuses on labels; Modern focuses on distribution, form & function tests',
+      sochPatterns: [
+        { hiCue: 'आधुनिक व्याकरण में "the/my" को Determiner कहते हैं', enStruct: 'Determiner ≠ Adjective in Modern Syntax', exEn: 'A red car: "a" is Determiner, "red" is Adjective.', exHi: '"a/the/my" संज्ञा की निश्चितता बताते हैं, गुण नहीं।' }
+      ]
+    },
+    'ch-63-morphology-depth': {
+      triggers: 'Morpheme (free/bound), Allomorphs (-s → /s/, /z/, /ɪz/), Derivational vs Inflectional',
+      formulaQuick: 'Inflectional keeps class (walk→walked) | Derivational often changes class (teach→teacher)',
+      sochPatterns: [
+        { hiCue: 'अर्थ की सबसे छोटी इकाई = Morpheme', enStruct: 'cats = cat (free) + -s (bound plural)', exEn: 'Unbelievable = un + believe + able (3 morphemes).', exHi: 'हर शब्द को सार्थक टुकड़ों में तोड़कर समझें।' }
+      ]
+    },
+    'ch-64-syntax-depth': {
+      triggers: 'Constituency tests (substitution, movement, clefting), X-Bar / Tree Diagrams, Recursion',
+      formulaQuick: 'If a group moves/replaces as ONE unit, it is a Constituent (NP/VP/PP).',
+      sochPatterns: [
+        { hiCue: 'वाक्य की गहरी परत (ट्री स्ट्रक्चर) से द्विअर्थकता हटाएँ', enStruct: 'S → NP + VP | Test with #/lab?tab=syntax-tree', exEn: 'She saw the man with a telescope (2 tree structures).', exHi: 'एक ही वाक्य के दो अलग संरचनात्मक अर्थ हो सकते हैं।' }
+      ]
+    },
+    'ch-65-category-diagnostics': {
+      triggers: 'Morphological frames (plurals, -ing) + Syntactic slots (Det + __ + V)',
+      formulaQuick: 'Test word class by slot & endings, never guess by dictionary meaning alone!',
+      sochPatterns: [
+        { hiCue: '"very ___" फ्रेम से विशेषण/क्रियाविशेषण पहचानें', enStruct: 'Det + [Adj] + [N] + [Aux] + [V]', exEn: 'Can fit "very"? → Likely Adj/Adv.', exHi: 'रिक्त स्थान परीक्षण से शब्द-वर्ग की पक्की पहचान करें।' }
+      ]
+    },
+    'ch-66-semantics': {
+      triggers: 'Denotation vs Connotation, Polysemy, Homonymy, Entailment, Presupposition',
+      formulaQuick: 'Denotation = dictionary fact | Connotation = emotional feeling (slim vs skinny)',
+      sochPatterns: [
+        { hiCue: 'शाब्दिक अर्थ बनाम भावात्मक अर्थ', enStruct: 'Home (warm feeling) vs House (building)', exEn: '"Bank" = river side OR money office (homonym).', exHi: 'संदर्भ से शब्द का सही अर्थ तय होता है।' }
+      ]
+    },
+    'ch-67-pragmatics': {
+      triggers: 'Speech Acts, Grice Maxims, Implicature, Politeness, Deixis (here/now/you)',
+      formulaQuick: 'Meaning in context = Sentence Meaning + Speaker Intent + Situation',
+      sochPatterns: [
+        { hiCue: 'कहे गए शब्दों के पीछे छिपा असली आशय', enStruct: '"It is cold here" → Please close the window', exEn: 'Polite indirect requests soften commands.', exHi: 'शिष्ट अंग्रेज़ी में सीधा आदेश देने की बजाय अनुरोध करें।' }
+      ]
+    },
+    'ch-68-discourse-grammar': {
+      triggers: 'Cohesion (pronouns, connectors), Coherence (logical flow), Theme–Rheme (Given → New)',
+      formulaQuick: 'Put GIVEN information first (Theme) → NEW information at the end (Rheme)!',
+      sochPatterns: [
+        { hiCue: 'पैराग्राफ़ के वाक्यों को कड़ी की तरह जोड़ें', enStruct: 'This idea / However / Therefore', exEn: 'Solar power cuts bills. This saving helps rural schools.', exHi: 'पिछले वाक्य के विचार से अगला वाक्य जोड़ें।' }
+      ]
+    },
+    'ch-69-phonetics-phonology': {
+      triggers: 'IPA symbols, Place & Manner, Voiced vs Voiceless, Stress-timed rhythm, Intonation',
+      formulaQuick: 'Falling intonation (↘) = WH-questions/facts | Rising (↗) = Yes/No questions',
+      sochPatterns: [
+        { hiCue: 'उच्चारण में सही सिलेबल पर ज़ोर (REcord vs reCORD)', enStruct: 'Noun: stress 1st | Verb: stress 2nd', exEn: 'PREsent (gift) vs preSENT (show).', exHi: 'ज़ोर बदलने से संज्ञा क्रिया बन जाती है।' }
+      ]
+    },
+    'ch-70-world-englishes': {
+      triggers: 'British vs American vs Indian English (colour/color, flat/apartment, lift/elevator)',
+      formulaQuick: 'Pick ONE spelling variety (UK OR US) and stay consistent in an essay!',
+      sochPatterns: [
+        { hiCue: 'ब्रिटिश व अमेरिकी वर्तनी में एकरूपता रखें', enStruct: 'UK: colour, centre | US: color, center', exEn: 'UK "lift" = US "elevator".', exHi: 'एक ही लेख में UK व US वर्तनी को आपस में न मिलाएँ।' }
+      ]
+    },
+    'ch-71-historical-english': {
+      triggers: 'Old English (450–1100) → Middle (1100–1500) → Early Modern (Shakespeare) → Present',
+      formulaQuick: 'English lost heavy case endings and shifted to strict SVO word order.',
+      sochPatterns: [
+        { hiCue: 'पुरानी अंग्रेज़ी (thou/thee/hath) कैसे आधुनिक बनी', enStruct: 'Old Inflections → Modern Fixed Word Order', exEn: 'thou knowest → you know.', exHi: 'समय के साथ व्याकरण सरल और शब्द-क्रम पर आधारित हुआ।' }
+      ]
+    },
+    'ch-72-corpus-linguistics': {
+      triggers: 'Concordance (KWIC), Frequency, Collocation strength (MI score), Register data',
+      formulaQuick: 'Real usage data > intuition! Check frequency across spoken vs academic corpora.',
+      sochPatterns: [
+        { hiCue: 'बड़े टेक्स्ट डेटा (Corpus) से असली पैटर्न खोजें', enStruct: 'Evidence-based Grammar Verification', exEn: 'Compare "different from" vs "different than" frequencies.', exHi: 'सही प्रयोग आँकड़ों और संदर्भ से सिद्ध होता है।' }
+      ]
+    },
+    'ch-73-grammar-frameworks': {
+      triggers: 'Generative (Chomsky), Functional (Halliday SFL), Cognitive, Dependency Grammar',
+      formulaQuick: 'Generative = mental rules/trees | Functional = how grammar creates social meaning',
+      sochPatterns: [
+        { hiCue: 'एक ही वाक्य को अलग-अलग सिद्धांतों से देखें', enStruct: 'Form (Chomsky) vs Function (Halliday)', exEn: 'Theme/Rheme explains message packaging.', exHi: 'हर व्याकरण मॉडल भाषा के अलग पहलू को स्पष्ट करता है।' }
+      ]
+    },
+    'ch-74-research-methods': {
+      triggers: 'Research Question, Sampling, Ethical Consent, Qualitative vs Quantitative, Triangulation',
+      formulaQuick: 'Clear Question → Valid Data → Ethical Design → Replicable Analysis',
+      sochPatterns: [
+        { hiCue: 'व्याकरण शोध में निष्पक्ष प्रमाण व स्पष्ट विधि', enStruct: 'Hypothesis → Test → Evidence → Conclusion', exEn: 'Combine corpus counts with learner error interviews.', exHi: 'आँकड़े और साक्षात्कार दोनों से संतुलित निष्कर्ष मिलता है।' }
+      ]
+    },
+    'ch-75-analysis-projects': {
+      triggers: 'Capstone Error Audit, Discourse Mapping, Mini-Corpus Project, Presentation Rubric',
+      formulaQuick: 'Pick Real Text → Tag Clauses/Tenses/Errors → Visualize Chart → Present Solutions',
+      sochPatterns: [
+        { hiCue: 'सीखे हुए सभी 74 अध्यायों को एक प्रोजेक्ट में जोड़ें', enStruct: 'Audit → Explain Rule → Rewrite Cleanly', exEn: 'Analyze a newspaper editorial for passive voice & connectors.', exHi: 'अख़बार के लेख से वास्तविक व्याकरण विश्लेषण पूरा करें।' }
       ]
     }
   };
@@ -45408,6 +46185,572 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
 })(window);
 
   </script>
+  <!-- Inlined js/chapter-study-aids.js -->
+  <script>
+/* ==========================================================================
+   GrammarSimulator Studio v2.7.0 — 75-Chapter Easy-Learning Aids & Charts
+   1. ELI5 ("देसी भाषा में समझें") 1-Click Plain-Language Analogy Toggle
+   2. Color-Coded Interactive Formula Builder (Subject + Helper + Verb + Object)
+   3. Wrong vs Right Side-by-Side Comparison Matrix + Exam Trap Alert
+   4. 2-Minute Chapter Audio Summary (Continuous EN → Hindi Teacher Lecture)
+   5. Inline Concept Checklist ("क्या मुझे समझ आ गया?") + Personal Quick Note
+   6. Prerequisite → Next Chapter Visual Connection Bar + 3-Line Mini Story
+   7. Interactive SVG Visual Chart (Flow / Usage Bars / Decision Tree)
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  const STAGE_PREREQS = {
+    0: { id: 'ch-01-how-to-use', label: 'Ch 1: How to Use' },
+    1: { id: 'ch-07-basic-sentence-building', label: 'Ch 7: Basic SVO Sentences' },
+    2: { id: 'ch-15-auxiliaries', label: 'Ch 15: Helping Verbs' },
+    3: { id: 'ch-26-present-simple', label: 'Ch 26: Present Simple & Tenses' },
+    4: { id: 'ch-41-clauses-intro', label: 'Ch 41: Clauses Intro' },
+    5: { id: 'ch-59-academic-grammar', label: 'Ch 59: Academic Grammar' }
+  };
+
+  const SPECIFIC_PREREQS = {
+    'ch-01-how-to-use': null,
+    'ch-02-alphabet': { id: 'ch-01-how-to-use', label: 'Ch 1: Study Guide' },
+    'ch-03-vowels-consonants': { id: 'ch-02-alphabet', label: 'Ch 2: Alphabet' },
+    'ch-04-sounds-pronunciation': { id: 'ch-03-vowels-consonants', label: 'Ch 3: Vowels & Consonants' },
+    'ch-05-words-word-classes': { id: 'ch-04-sounds-pronunciation', label: 'Ch 4: Basic Sounds' },
+    'ch-06-what-is-sentence': { id: 'ch-05-words-word-classes', label: 'Ch 5: Word Classes' },
+    'ch-07-basic-sentence-building': { id: 'ch-06-what-is-sentence', label: 'Ch 6: What Is a Sentence?' },
+    'ch-10-articles': { id: 'ch-03-vowels-consonants', label: 'Ch 3: Vowel vs Consonant Sounds' },
+    'ch-24-sv-agreement': { id: 'ch-08-nouns', label: 'Ch 8: Nouns & Number' },
+    'ch-26-present-simple': { id: 'ch-24-sv-agreement', label: 'Ch 24: Subject–Verb Agreement' },
+    'ch-35-passive-voice': { id: 'ch-26-present-simple', label: 'Ch 26–29: All Tenses' },
+    'ch-36-reported-speech': { id: 'ch-28-past-forms', label: 'Ch 28: Past Forms' },
+    'ch-37-conditionals': { id: 'ch-29-future-forms', label: 'Ch 29: Future Forms' },
+    'ch-43-relative-clauses': { id: 'ch-09-pronouns', label: 'Ch 9: Pronouns' },
+    'ch-45-reduced-clauses': { id: 'ch-43-relative-clauses', label: 'Ch 43: Relative Clauses' },
+    'ch-64-syntax-depth': { id: 'ch-40-phrases', label: 'Ch 40: Phrases & Clauses' }
+  };
+
+  const STAGE_ELI5 = {
+    0: {
+      en: 'Imagine English is like building with LEGO blocks. First you learn the letters (pieces), then words (shapes), and then snap Subject + Verb + Object together to build clear sentences!',
+      hi: 'सोचिए अंग्रेज़ी बिल्कुल लेगो (LEGO) ब्लॉक जोड़ने जैसी है। पहले अक्षर, फिर शब्द और फिर कर्ता + क्रिया + कर्म को सही क्रम में जोड़ते ही साफ़ वाक्य तैयार हो जाता है!'
+    },
+    1: {
+      en: 'Every word in a sentence has one clear job — just like players on a cricket team (batsman, bowler, keeper). Once you know each word\'s job, picking the right word feels super easy!',
+      hi: 'वाक्य में हर शब्द का एक तय काम होता है — ठीक क्रिकेट टीम के खिलाड़ियों (बल्लेबाज़, गेंदबाज़, कीपर) की तरह। काम पहचानते ही सही शब्द चुनना बहुत आसान हो जाता है!'
+    },
+    2: {
+      en: 'Think of verbs and tenses like a camera time-stamp. They instantly tell the listener WHEN something happened (Past, Now, Future) and HOW it happened (regular habit, running now, or finished!).',
+      hi: 'काल और क्रिया को अपने फ़ोन के टाइम-स्टैम्प की तरह समझिए — ये तुरंत बता देते हैं कि काम कब हुआ (बीता, अभी, या आगे) और उसकी स्थिति क्या है (आदत, चल रहा है, या पूरा हुआ)!'
+    },
+    3: {
+      en: 'Clauses are mini-sentences that hook together like train coaches! Connectors (because, who, although, so) are the iron couplings that hold small ideas into one smooth journey.',
+      hi: 'उपवाक्य (Clauses) रेलगाड़ी के डिब्बों जैसे होते हैं! और संयोजक शब्द (because, who, although) वह मज़बूत कड़ी हैं जो छोटे-छोटे विचारों को एक सुंदर वाक्य में जोड़ देती हैं।'
+    },
+    4: {
+      en: 'Now you are polishing your English like a chef plating a dish! Fixing small Indian-English habits, choosing natural word pairs (collocations), and tuning your tone makes your writing shine.',
+      hi: 'अब आप अपनी अंग्रेज़ी को शेफ़ की तरह निखार रहे हैं! छोटी-छोटी आम गलतियाँ हटाना, सही शब्द-जोड़ी चुनना और स्थिति के अनुसार सही लहजा रखना आपकी भाषा को शानदार बना देगा।'
+    },
+    5: {
+      en: 'Welcome to the detective level of English! Here you stop memorizing rules blindly and look *under the hood* — why speakers bend rules, how history shaped words, and how real data proves patterns.',
+      hi: 'अंग्रेज़ी के जासूस (डिटेक्टिव) स्तर में आपका स्वागत है! यहाँ हम नियम रटने के बजाय झाँककर देखते हैं कि भाषा वास्तव में कैसे काम करती है, कैसे बदली और डेटा इसे कैसे सिद्ध करता है।'
+    }
+  };
+
+  const SPECIFIC_ELI5 = {
+    'ch-08-nouns': {
+      en: 'A Noun is simply a NAME tag! Anything you can point at, feel, or talk about (Riya, mango, honesty, team) wears a Noun name tag.',
+      hi: 'Noun मतलब सीधा "नाम का टैग"! दुनिया में जिस भी चीज़, व्यक्ति, जगह या भावना का नाम है (रिया, आम, ईमानदारी, टीम), वह संज्ञा है।'
+    },
+    'ch-09-pronouns': {
+      en: 'Pronouns are stunt-doubles for nouns! Instead of saying "Riya went, Riya ate, Riya slept", we use "she" so the sentence sounds smooth and not robotic.',
+      hi: 'Pronoun मतलब नाम की जगह आने वाला शब्द! बार-बार "रिया गई, रिया ने खाया, रिया सो गई" कहने की जगह हम "वह (she)" लगाकर वाक्य को मीठा और सरल बनाते हैं।'
+    },
+    'ch-10-articles': {
+      en: 'Don\'t look at the first LETTER — listen with your EARS! If the word starts with an "a/e/i/o/u" SOUND (like honest → "onest"), pick "an"; if it starts with a "y" or consonant sound (university → "yuniversity"), pick "a".',
+      hi: 'पहला अक्षर मत देखिए — कान से पहली **आवाज़** सुनिए! अ/आ/इ/उ/ए/ओ की आवाज़ पर "an" (an hour, an MLA) और क/य/ब जैसी आवाज़ पर "a" (a university) लगाइए।'
+    },
+    'ch-17-prepositions': {
+      en: 'Prepositions are GPS pins for time and place! Use AT for exact pinpoint (6 AM, bus stop), ON for flat surfaces & days (table, Monday), and IN for big boxes/months (room, June).',
+      hi: 'Preposition को समय व जगह का **GPS पिन** मानिए! बिल्कुल सटीक बिंदु = AT (6 बजे), सतह/दिन = ON (मेज़, सोमवार), और बड़े दायरे/महीने = IN (कमरे, जून)।'
+    },
+    'ch-24-sv-agreement': {
+      en: 'Subject and Verb are best friends wearing matching outfits! One person (He/She/Ravi) loves the "-s" verb (goes/plays). Many people (They/We/Friends) skip the "-s" (go/play).',
+      hi: 'Subject और Verb की पक्की दोस्ती है! एक अकेला (He/She/रवि) हमेशा "-s" वाली क्रिया पसंद करता है (goes)। ज़्यादा लोग (They/We) बिना "-s" वाली क्रिया लेते हैं (go)।'
+    },
+    'ch-26-present-simple': {
+      en: 'Present Simple is for things that stay TRUE like your daily routine or sunrise! Remember the magic rule: only He/She/It adds "-s/-es" to the verb.',
+      hi: 'Present Simple आपके रोज़ के रूटीन और पक्की सच्चाई के लिए है! जादुई नियम बस इतना है: सिर्फ़ He/She/It के साथ क्रिया में "-s/-es" लगाएँ (He plays)।'
+    },
+    'ch-35-passive-voice': {
+      en: 'Active highlights WHO did it; Passive spotlights WHAT received the action! Just swap the ends and plug in "be + V3" (wrote → was written).',
+      hi: 'Active में काम **करने वाला** हीरो होता है; Passive में **जिस पर काम हुआ** वह हीरो बन जाता है! बस आगे-पीछे बदलिए और "be + V3" (was written) लगाइए।'
+    },
+    'ch-36-reported-speech': {
+      en: 'Reported Speech is telling a friend what someone else said earlier — like passing a message! Since the talk happened earlier, shift present verbs one step back into the past.',
+      hi: 'Reported Speech मतलब किसी की कही बात अपने दोस्त को बताना — संदेश आगे बढ़ाना! बात पहले हुई थी, इसलिए वर्तमान क्रिया को एक कदम भूतकाल में खिसका दें।'
+    },
+    'ch-37-conditionals': {
+      en: 'Conditionals are "IF → THEN" game rules! Real chance? Use Present + will. Daydreaming? Use Past/were + would. Regretting the past? Use had + V3 → would have + V3.',
+      hi: 'Conditionals को "अगर → तो" का खेल समझिए! पक्का संभव हो तो Present + will; सिर्फ़ कल्पना हो तो were + would; और बीता पछतावा हो तो had+V3 → would have+V3!'
+    },
+    'ch-56-hindi-errors': {
+      en: 'Many errors happen only because we translate Hindi words one-by-one! Dropping extra words ("return back" → "return", "cousin brother" → "cousin") instantly makes your English sound fluent.',
+      hi: 'ज़्यादातर गलतियाँ सिर्फ़ हिंदी के एक-एक शब्द के सीधे अनुवाद से होती हैं! फालतू शब्द हटा दीजिए ("return back" नहीं "return", "cousin brother" नहीं "cousin") और अंग्रेज़ी चमक उठेगी!'
+    }
+  };
+
+  const BUILDER_TEMPLATES = {
+    0: {
+      title: 'SVO Sentence Flipper / वाक्य निर्माण बॉक्स',
+      slots: [
+        { role: 'Subject', color: '#1D4ED8', bg: '#DBEAFE', opts: [['I', 'मैं'], ['She', 'वह'], ['We', 'हम'], ['Ravi', 'रवि']] },
+        { role: 'Verb', color: '#059669', bg: '#D1FAE5', opts: [['read', 'पढ़ता/पढ़ती हूँ'], ['love', 'पसंद करता/करती हूँ'], ['write', 'लिखता/लिखती हूँ'], ['like', 'चाहता/चाहती हूँ']] },
+        { role: 'Object', color: '#D97706', bg: '#FEF3C7', opts: [['English stories', 'अंग्रेज़ी कहानियाँ'], ['clear notes', 'साफ़ नोट्स'], ['new words', 'नए शब्द'], ['good books', 'अच्छी किताबें']] }
+      ]
+    },
+    1: {
+      title: 'Part-of-Speech Slot Builder / शब्द-भेद निर्माता',
+      slots: [
+        { role: 'Determiner', color: '#0284C7', bg: '#E0F2FE', opts: [['An', 'एक'], ['The', 'वही'], ['My', 'मेरा'], ['Every', 'हर']] },
+        { role: 'Adjective', color: '#DB2777', bg: '#FCE7F3', opts: [['honest', 'ईमानदार'], ['active', 'सक्रिय'], ['easy', 'सरल'], ['old', 'पुराना']] },
+        { role: 'Noun', color: '#1E40AF', bg: '#DBEAFE', opts: [['student', 'छात्र'], ['engineer', 'इंजीनियर'], ['idea', 'विचार'], ['author', 'लेखक']] },
+        { role: 'Predicate', color: '#059669', bg: '#D1FAE5', opts: [['speaks clearly.', 'साफ़ बोलता है।'], ['helps everyone.', 'सबकी मदद करता है।'], ['learns fast.', 'तेज़ी से सीखता है।']] }
+      ]
+    },
+    2: {
+      title: 'Tense & Helper Builder / काल व सहायक क्रिया बॉक्स',
+      slots: [
+        { role: 'Subject', color: '#1D4ED8', bg: '#DBEAFE', opts: [['He', 'वह'], ['She', 'वह (स्त्री.)'], ['Ravi', 'रवि']] },
+        { role: 'Helper', color: '#7C3AED', bg: '#EDE9FE', opts: [['is', 'रहा है (अभी)'], ['was', 'रहा था (कल)'], ['has', 'चुका है (पूरा)'], ['will', 'करेगा (भविष्य)']] },
+        { role: 'Verb Form', color: '#059669', bg: '#D1FAE5', opts: [['practising', 'अभ्यास कर'], ['learning', 'सीख'], ['finished', 'पूरा कर'], ['practice', 'अभ्यास']] },
+        { role: 'Time Signal', color: '#D97706', bg: '#FEF3C7', opts: [['right now.', 'अभी।'], ['since morning.', 'सुबह से।'], ['yesterday.', 'कल।'], ['every day.', 'रोज़।']] }
+      ],
+      computeSentence: (picked) => {
+        const subj = picked[0][0];
+        const aux = picked[1][0];
+        const time = picked[3][0];
+        if (aux === 'is') return { en: subj + ' is practising English ' + time, hi: picked[0][1] + ' ' + time.replace('.', '') + ' अंग्रेज़ी का अभ्यास कर रहा है।' };
+        if (aux === 'was') return { en: subj + ' was practising English yesterday.', hi: picked[0][1] + ' कल अंग्रेज़ी का अभ्यास कर रहा था।' };
+        if (aux === 'has') return { en: subj + ' has finished the lesson already.', hi: picked[0][1] + ' पाठ पहले ही पूरा कर चुका है।' };
+        return { en: subj + ' will practice English every day.', hi: picked[0][1] + ' रोज़ अंग्रेज़ी का अभ्यास करेगा।' };
+      }
+    },
+    3: {
+      title: 'Clause Connector Builder / उपवाक्य जोड़ने वाला बॉक्स',
+      slots: [
+        { role: 'Main Idea', color: '#1D4ED8', bg: '#DBEAFE', opts: [['She passed', 'वह पास हुई'], ['We stayed home', 'हम घर रुके'], ['He smiled', 'वह मुस्कुराया']] },
+        { role: 'Connector', color: '#7C3AED', bg: '#EDE9FE', opts: [['because', 'क्योंकि'], ['although', 'हालाँकि'], ['so', 'इसलिए'], ['when', 'जब']] },
+        { role: 'Second Clause', color: '#059669', bg: '#D1FAE5', opts: [['she studied daily.', 'उसने रोज़ पढ़ाई की।'], ['it was raining.', 'बारिश हो रही थी।'], ['the bell rang.', 'घंटी बजी।']] }
+      ]
+    },
+    4: {
+      title: 'Tone & Collocation Builder / लहजा व शब्द-जोड़ी बॉक्स',
+      slots: [
+        { role: 'Opener', color: '#1D4ED8', bg: '#DBEAFE', opts: [['Could you please', 'क्या आप कृपया'], ['I would like to', 'मैं चाहूँगा कि'], ['Let us', 'आइए हम']] },
+        { role: 'Collocation', color: '#059669', bg: '#D1FAE5', opts: [['do this task', 'यह काम करें'], ['make a decision', 'निर्णय लें'], ['take a short break', 'थोड़ा विराम लें']] },
+        { role: 'Polite End', color: '#D97706', bg: '#FEF3C7', opts: [['today?', 'आज?'], ['right away.', 'तुरंत।'], ['with care.', 'सावधानी से।']] }
+      ]
+    },
+    5: {
+      title: 'Linguistic Register & Frame Builder / उच्च स्तर फ्रेम बॉक्स',
+      slots: [
+        { role: 'Frame', color: '#1D4ED8', bg: '#DBEAFE', opts: [['Corpus data suggests', 'कॉर्पस डेटा बताता है'], ['Syntax shows', 'वाक्यविन्यास दिखाता है'], ['Pragmatics explains', 'प्रयोगविज्ञान समझाता है']] },
+        { role: 'Connector', color: '#7C3AED', bg: '#EDE9FE', opts: [['that', 'कि'], ['how', 'कैसे'], ['why', 'क्यों']] },
+        { role: 'Finding', color: '#059669', bg: '#D1FAE5', opts: [['context shapes meaning.', 'संदर्भ अर्थ तय करता है।'], ['word order drives clarity.', 'शब्द-क्रम स्पष्टता लाता है।'], ['register shifts politeness.', 'रजिस्टर विनम्रता बदलता है।']] }
+      ]
+    }
+  };
+
+  const DEFAULT_TRAPS = {
+    0: [
+      ['she go to school.', 'She goes to school.', 'Start with Capital + match "goes" with She.'],
+      ['I mango eat.', 'I eat a mango.', 'अंग्रेज़ी में क्रम हमेशा Subject + Verb + Object (SVO) होता है।'],
+      ['the book on table.', 'The book is on the table.', 'हर पूर्ण वाक्य में एक Verb (is) ज़रूरी है।']
+    ],
+    1: [
+      ['He is a honest man.', 'He is an honest man.', '"honest" स्वर ध्वनि (ऑ) से शुरू होता है → an लगाएँ।'],
+      ['She gave me advices.', 'She gave me good advice.', 'advice अगणनीय संज्ञा है; इसमें -s नहीं जुड़ता।'],
+      ['He is senior than me.', 'He is senior to me.', 'senior / junior / prefer के साथ हमेशा "to" लगता है।']
+    ],
+    2: [
+      ['I didn\'t went there.', 'I didn\'t go there.', 'did / didn\'t के बाद हमेशा V1 (go) आता है, V2 नहीं।'],
+      ['Living here since 2 years.', 'Living here for 2 years.', 'कुल अवधि (2 years) के लिए "for", निश्चित समय के लिए "since"।'],
+      ['He go to office daily.', 'He goes to office daily.', 'He/She/It के साथ Present Simple में -s/-es लगता है।']
+    ],
+    3: [
+      ['Although he tried, but failed.', 'Although he tried, he failed.', 'Although के साथ "but" कभी नहीं लगता; सिर्फ़ comma लगाएँ।'],
+      ['Because I was ill, so I slept.', 'Because I was ill, I slept.', 'एक ही वाक्य में because और so दोनों साथ न लगाएँ।'],
+      ['Likes reading and to sing.', 'Likes reading and singing.', 'सूची में समांतर (एक जैसा) व्याकरण रूप रखें।']
+    ],
+    4: [
+      ['Let us discuss about it.', 'Let us discuss it.', 'discuss के बाद "about" अनावश्यक (गलत) है।'],
+      ['He returned back home.', 'He returned home.', 'return का अर्थ ही "वापस आना" है; back मत लगाएँ।'],
+      ['He is my cousin brother.', 'He is my cousin.', 'cousin के बाद brother/sister नहीं जोड़ा जाता।']
+    ],
+    5: [
+      ['Mixing UK "colour" & US "color".', 'Stick to ONE variety.', 'एक ही निबंध/पेपर में एक समान वर्तनी चुनें।'],
+      ['Assuming "who" vs "whom" is random.', 'Test Subject vs Object role.', 'he आए तो who, him आए तो whom।'],
+      ['Ignoring context in word meaning.', 'Check pragmatics & tone.', 'संदर्भ और बोलने वाले का आशय देखकर अर्थ समझें।']
+    ]
+  };
+
+  function getChapterTraps(ch) {
+    const out = [];
+    if (Array.isArray(ch.commonMistakes) && ch.commonMistakes.length) {
+      ch.commonMistakes.slice(0, 6).forEach((m) => {
+        const wrong = m.wrong || m.incorrect || m.error || '';
+        const right = m.right || m.correct || m.fix || '';
+        const why = (m.why && (m.why.hi || m.why.en)) || (m.reason && (m.reason.hi || m.reason.en)) || m.explanation || '';
+        if (wrong && right) out.push([wrong, right, typeof why === 'string' ? why : '']);
+      });
+    }
+    if (out.length < 3) {
+      const fall = DEFAULT_TRAPS[ch.stage] || DEFAULT_TRAPS[1];
+      fall.forEach((row) => { if (out.length < 5) out.push(row); });
+    }
+    return out;
+  }
+
+  function buildChapterChartSvg(ch, ns) {
+    const stage = Number(ch.stage) || 0;
+    const steps = [
+      { label: 'Concept', val: 85, col: '#3B82F6', hi: 'मुख्य नियम और पहचान समझें' },
+      { label: 'Formula', val: 92, col: '#8B5CF6', hi: (ch.formulaQuick || 'वाक्य सूत्र का अभ्यास करें').slice(0, 48) },
+      { label: 'Examples', val: 96, col: '#10B981', hi: 'अधिक हिंदी-अंग्रेज़ी उदाहरण बोलकर सुनें' },
+      { label: 'Traps', val: stage >= 2 ? 90 : 72, col: '#F59E0B', hi: 'गलत बनाम सही चार्ट से परीक्षा जाल से बचें' },
+      { label: 'Test', val: 88, col: '#EC4899', hi: 'Micro-Check व Chapter Test पूरा करें' }
+    ];
+    const W = 560, H = 178, barW = 64, gap = 34, startX = 48, baseY = 136, maxH = 92;
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.style.cssText = 'width:100%; max-width:560px; height:auto; display:block; margin:0 auto;';
+
+    // Baseline & grid
+    [0, 50, 100].forEach((pct) => {
+      const gy = baseY - (pct / 100) * maxH;
+      const gl = document.createElementNS(ns, 'line');
+      gl.setAttribute('x1', '26'); gl.setAttribute('y1', String(gy));
+      gl.setAttribute('x2', String(W - 18)); gl.setAttribute('y2', String(gy));
+      gl.setAttribute('stroke', 'var(--border-subtle)'); gl.setAttribute('stroke-dasharray', pct ? '3 3' : '');
+      svg.appendChild(gl);
+    });
+
+    // Flow arrows + clickable bars
+    steps.forEach((st, i) => {
+      const x = startX + i * (barW + gap);
+      const bh = Math.round((st.val / 100) * maxH);
+      const y = baseY - bh;
+
+      const g = document.createElementNS(ns, 'g');
+      g.style.cursor = 'pointer';
+      g.setAttribute('data-chart-step', st.label);
+
+      const rect = document.createElementNS(ns, 'rect');
+      rect.setAttribute('x', String(x));
+      rect.setAttribute('y', String(y));
+      rect.setAttribute('width', String(barW));
+      rect.setAttribute('height', String(bh));
+      rect.setAttribute('rx', '10');
+      rect.setAttribute('fill', st.col);
+      rect.setAttribute('opacity', '0.9');
+      g.appendChild(rect);
+
+      const valT = document.createElementNS(ns, 'text');
+      valT.setAttribute('x', String(x + barW / 2));
+      valT.setAttribute('y', String(y - 6));
+      valT.setAttribute('text-anchor', 'middle');
+      valT.setAttribute('font-size', '11');
+      valT.setAttribute('font-weight', '800');
+      valT.setAttribute('fill', st.col);
+      valT.textContent = st.val + '%';
+      g.appendChild(valT);
+
+      const lblT = document.createElementNS(ns, 'text');
+      lblT.setAttribute('x', String(x + barW / 2));
+      lblT.setAttribute('y', String(baseY + 18));
+      lblT.setAttribute('text-anchor', 'middle');
+      lblT.setAttribute('font-size', '11');
+      lblT.setAttribute('font-weight', '700');
+      lblT.setAttribute('fill', 'var(--text-primary)');
+      lblT.textContent = (i + 1) + '. ' + st.label;
+      g.appendChild(lblT);
+
+      g._meta = st;
+      svg.appendChild(g);
+
+      if (i < steps.length - 1) {
+        const ax1 = x + barW + 6, ax2 = x + barW + gap - 6, ay = baseY - 22;
+        const arr = document.createElementNS(ns, 'line');
+        arr.setAttribute('x1', String(ax1)); arr.setAttribute('y1', String(ay));
+        arr.setAttribute('x2', String(ax2)); arr.setAttribute('y2', String(ay));
+        arr.setAttribute('stroke', 'var(--text-muted)'); arr.setAttribute('stroke-width', '2');
+        svg.appendChild(arr);
+        const tri = document.createElementNS(ns, 'polygon');
+        tri.setAttribute('points', `${ax2},${ay} ${ax2 - 6},${ay - 4} ${ax2 - 6},${ay + 4}`);
+        tri.setAttribute('fill', 'var(--text-muted)');
+        svg.appendChild(tri);
+      }
+    });
+    return { svg, steps };
+  }
+
+  function renderEasyLearningSuite(ch, prev, next, mainCol) {
+    const U = global.GrammarUtils;
+    if (!U || !ch) return null;
+
+    const wrap = U.el('div', { class: 'ch-easy-suite', id: 'ch-easy-learning-suite' });
+    const stage = Number(ch.stage) || 0;
+    const prereq = Object.prototype.hasOwnProperty.call(SPECIFIC_PREREQS, ch.id)
+      ? SPECIFIC_PREREQS[ch.id]
+      : (STAGE_PREREQS[stage] && STAGE_PREREQS[stage].id !== ch.id ? STAGE_PREREQS[stage] : null);
+
+    // 7A. Prerequisite → Next Visual Connection Bar
+    const connBar = U.el('div', { class: 'ch-conn-bar no-print', id: 'ch-connection-bar' });
+    if (prereq) {
+      connBar.appendChild(U.el('a', { href: '#/chapter/' + prereq.id, class: 'ch-conn-pill is-prev', text: '⬅ पहले यह पढ़ें: ' + prereq.label }));
+    } else {
+      connBar.appendChild(U.el('span', { class: 'ch-conn-pill is-start', text: '🌟 Start Here · Ch ' + ch.number }));
+    }
+    connBar.appendChild(U.el('span', { class: 'ch-conn-now', text: '📍 Now: Ch ' + ch.number + ' (' + ch.title.en + ')' }));
+    if (next) {
+      connBar.appendChild(U.el('a', { href: '#/chapter/' + next.id, class: 'ch-conn-pill is-next', text: 'आगे पढ़ें: Ch ' + next.number + ' ➡' }));
+    }
+    wrap.appendChild(connBar);
+
+    // 1 + 5. Action Bar: ELI5 Toggle Button + 2-Minute Audio Summary Lecture
+    const eli5Data = SPECIFIC_ELI5[ch.id] || STAGE_ELI5[stage] || STAGE_ELI5[1];
+    const eli5Box = U.el('div', { class: 'ch-eli5-panel', id: 'ch-eli5-panel', hidden: true }, [
+      U.el('div', { class: 'ch-eli5-badge', text: '🧒 देसी भाषा में बिल्कुल आसान समझ (Simple Analogy Mode)' }),
+      U.el('p', { style: 'margin:6px 0 4px; font-weight:700; font-size:0.95rem;', text: eli5Data.en }),
+      U.el('p', { lang: 'hi', style: 'margin:0; font-size:0.92rem; color:var(--text-hindi); line-height:1.6;', text: eli5Data.hi })
+    ]);
+
+    let lectureActive = false;
+    let lectureTimer = null;
+    const stopLecture = () => {
+      lectureActive = false;
+      if (lectureTimer) { clearTimeout(lectureTimer); lectureTimer = null; }
+      if (U.stopAllSpeech) U.stopAllSpeech();
+      lecBtn.textContent = '▶ 2-Min Audio Summary';
+      lecBtn.className = 'btn btn-sm us-btn-emerald';
+    };
+
+    const eli5Btn = U.el('button', {
+      type: 'button',
+      id: 'ch-eli5-toggle-btn',
+      class: 'btn btn-sm btn-outline',
+      text: '🧒 ELI5 / आसान भाषा में समझें',
+      onClick: () => {
+        const opening = eli5Box.hidden;
+        eli5Box.hidden = !opening;
+        mainCol.classList.toggle('is-eli5-mode', opening);
+        eli5Btn.className = 'btn btn-sm ' + (opening ? 'btn-amber' : 'btn-outline');
+        eli5Btn.textContent = opening ? '🧒 ELI5 Mode ON ✓' : '🧒 ELI5 / आसान भाषा में समझें';
+      }
+    });
+
+    const lecBtn = U.el('button', {
+      type: 'button',
+      id: 'ch-2min-audio-btn',
+      class: 'btn btn-sm us-btn-emerald',
+      text: '▶ 2-Min Audio Summary',
+      onClick: () => {
+        if (lectureActive) { stopLecture(); return; }
+        lectureActive = true;
+        lecBtn.textContent = '⏹ Stop Audio Summary';
+        lecBtn.className = 'btn btn-sm btn-danger';
+        const firstEx = (ch.examples && ch.examples[0]) || { en: 'Practice daily for fluency.', hi: 'रोज़ अभ्यास करें।' };
+        const queue = [
+          { en: 'Chapter ' + ch.number + ': ' + ch.title.en + '. ' + ((ch.summaryLine && ch.summaryLine.en) || ''), hi: (ch.summaryLine && ch.summaryLine.hi) || ch.title.hi },
+          { en: 'Simple idea: ' + eli5Data.en, hi: eli5Data.hi },
+          { en: 'Key formula: ' + (ch.formulaQuick || ch.title.en), hi: 'मुख्य पहचान शब्द: ' + (ch.triggers || '') },
+          { en: 'Example: ' + firstEx.en, hi: firstEx.hi || '' }
+        ];
+        let step = 0;
+        const playStep = () => {
+          if (!lectureActive || !document.body.contains(lecBtn)) { stopLecture(); return; }
+          if (step >= queue.length) { stopLecture(); return; }
+          const item = queue[step++];
+          U.speakBilingual(item.en, item.hi, 'both', {
+            rate: 0.92,
+            onEnd: () => {
+              if (!lectureActive) return;
+              lectureTimer = setTimeout(playStep, 550);
+            }
+          });
+        };
+        playStep();
+      }
+    });
+
+    wrap.appendChild(U.el('div', { class: 'ch-easy-action-bar no-print' }, [eli5Btn, lecBtn]));
+    wrap.appendChild(eli5Box);
+
+    // 7B. Interactive Visual Mastery Flow Chart (SVG with click-to-explain)
+    const chartCard = U.el('div', { class: 'ch-visual-chart-card', id: 'ch-easy-chart-card' });
+    chartCard.appendChild(U.el('strong', { style: 'font-size:0.86rem; color:var(--primary); display:block; margin-bottom:6px;', text: '📊 Chapter Mastery Flow Chart (Click any bar / किसी भी बार पर क्लिक करें)' }));
+    const chartInfo = U.el('div', { id: 'ch-easy-chart-info', style: 'font-size:0.8rem; color:var(--text-secondary); margin-top:6px; font-weight:600;', text: 'Tap a colored bar above to see your quick study focus in Hindi.' });
+    const built = buildChapterChartSvg(ch, 'http://www.w3.org/2000/svg');
+    built.svg.querySelectorAll('g[data-chart-step]').forEach((g) => {
+      g.addEventListener('click', () => {
+        const m = g._meta;
+        if (!m) return;
+        chartInfo.textContent = '✨ ' + m.label + ' (' + m.val + '% Priority): ' + m.hi;
+      });
+    });
+    chartCard.appendChild(built.svg);
+    chartCard.appendChild(chartInfo);
+    wrap.appendChild(chartCard);
+
+    // 2. Color-Coded Interactive Formula Builder
+    const tmpl = BUILDER_TEMPLATES[stage] || BUILDER_TEMPLATES[0];
+    const picked = tmpl.slots.map((sl) => sl.opts[0]);
+    const bCard = U.el('div', { class: 'ch-builder-card no-print', id: 'ch-formula-builder' });
+    bCard.appendChild(U.el('strong', { style: 'font-size:0.88rem; color:var(--primary); display:block; margin-bottom:8px;', text: '🧩 ' + tmpl.title }));
+    const slotRow = U.el('div', { class: 'ch-builder-slots' });
+    const outEn = U.el('div', { id: 'ch-builder-out-en', style: 'font-size:1.05rem; font-weight:800; color:var(--text-primary);' });
+    const outHi = U.el('div', { id: 'ch-builder-out-hi', lang: 'hi', style: 'font-size:0.9rem; color:var(--text-hindi); margin-top:2px;' });
+
+    function refreshBuilder() {
+      let enStr = '';
+      let hiStr = '';
+      if (typeof tmpl.computeSentence === 'function') {
+        const res = tmpl.computeSentence(picked);
+        enStr = res.en;
+        hiStr = res.hi;
+      } else {
+        enStr = picked.map((p) => p[0]).join(' ');
+        hiStr = picked.map((p) => p[1]).join(' ');
+      }
+      outEn.textContent = enStr;
+      outHi.textContent = hiStr;
+    }
+
+    tmpl.slots.forEach((sl, si) => {
+      const box = U.el('div', { class: 'ch-builder-slot', style: 'border-top:3px solid ' + sl.color + '; background:' + sl.bg + ';' });
+      box.appendChild(U.el('span', { class: 'ch-slot-role', style: 'color:' + sl.color + ';', text: sl.role }));
+      const sel = U.el('select', { class: 'ch-slot-select', 'aria-label': sl.role });
+      sl.opts.forEach(([en, hi], oi) => {
+        sel.appendChild(U.el('option', { value: String(oi), text: en + ' (' + hi + ')' }));
+      });
+      sel.addEventListener('change', () => {
+        picked[si] = sl.opts[Number(sel.value) || 0];
+        refreshBuilder();
+      });
+      box.appendChild(sel);
+      slotRow.appendChild(box);
+    });
+    bCard.appendChild(slotRow);
+    bCard.appendChild(U.el('div', { class: 'ch-builder-output' }, [
+      U.el('div', { style: 'flex:1 1 auto; min-width:0;' }, [outEn, outHi]),
+      U.el('button', { type: 'button', class: 'btn btn-xs btn-primary', text: '🔊 Listen', onClick: () => U.speakBilingual(outEn.textContent, outHi.textContent, 'both', { rate: 0.92 }) })
+    ]));
+    refreshBuilder();
+    wrap.appendChild(bCard);
+
+    // 3. Side-by-Side "गलत बनाम सही" Matrix + Yellow Exam Trap Alert
+    const traps = getChapterTraps(ch);
+    const trapCard = U.el('div', { class: 'ch-trap-matrix-card', id: 'ch-wrong-right-matrix' });
+    trapCard.appendChild(U.el('strong', { style: 'font-size:0.88rem; color:var(--text-primary); display:block; margin-bottom:8px;', text: '⚖️ गलत बनाम सही (Side-by-Side Error Chart) & Exam Trap' }));
+    const mGrid = U.el('div', { class: 'ch-trap-grid' });
+    traps.forEach(([bad, good, why]) => {
+      mGrid.appendChild(U.el('div', { class: 'ch-trap-row' }, [
+        U.el('span', { class: 'ch-trap-bad', text: '❌ ' + bad }),
+        U.el('span', { class: 'ch-trap-good', text: '✅ ' + good }),
+        why ? U.el('span', { class: 'ch-trap-why', lang: 'hi', text: 'क्यों? ' + why }) : null
+      ].filter(Boolean)));
+    });
+    trapCard.appendChild(mGrid);
+    trapCard.appendChild(U.el('div', { class: 'ch-exam-trap-alert' }, [
+      U.el('strong', { text: '⚠️ Exam Trap Alert (SSC / Banking / Board): ' }),
+      U.el('span', { lang: 'hi', text: 'हमेशा पहचान शब्द (' + (ch.triggers || ch.title.en) + ') जाँचें और केवल शब्द देखकर नहीं बल्कि नियम के अनुसार विकल्प चुनें।' })
+    ]));
+    wrap.appendChild(trapCard);
+
+    // 7C. 3-Line Highlighted Mini Story
+    const firstExObj = (ch.examples && ch.examples[0]) || { en: 'I practice English every day.', hi: 'मैं रोज़ अंग्रेज़ी का अभ्यास करता हूँ।' };
+    const storyCard = U.el('div', { class: 'ch-mini-story-card', id: 'ch-mini-story' }, [
+      U.el('strong', { style: 'font-size:0.84rem; color:#7C3AED; display:block; margin-bottom:4px;', text: '📖 3-Line Real-Life Mini Story (नियम का जीवंत प्रयोग)' }),
+      U.el('div', { style: 'font-size:0.88rem; line-height:1.65;' }, [
+        document.createTextNode('1. Yesterday Aarav opened '),
+        U.el('mark', { class: 'ch-rule-mark', text: ch.title.en }),
+        document.createTextNode(' with a smile.'),
+        document.createElement('br'),
+        document.createTextNode('2. He said aloud: '),
+        U.el('mark', { class: 'ch-rule-mark', text: firstExObj.en }),
+        document.createElement('br'),
+        U.el('span', { lang: 'hi', style: 'color:var(--text-secondary);', text: '3. (हिंदी अर्थ): "' + (firstExObj.hi || (ch.summaryLine && ch.summaryLine.hi) || 'अभ्यास से आत्मविश्वास बढ़ता है।') + '"' })
+      ])
+    ]);
+    wrap.appendChild(storyCard);
+
+    // 6. Inline "क्या मुझे समझ आ गया?" Concept Checklist + Quick Personal Trick Box
+    const checkKey = 'gs_ch_checklist_' + ch.id;
+    let savedChecks = {};
+    try { savedChecks = JSON.parse(localStorage.getItem(checkKey) || '{}') || {}; } catch (_) {}
+    const checkItems = [
+      'I understand the core meaning of ' + ch.title.en + ' (मुख्य भाव समझ आया)',
+      'I can recall the formula / signal words (सूत्र व पहचान याद हैं)',
+      'I can avoid the Wrong ❌ vs Right ✅ trap (गलतियाँ पकड़ सकता हूँ)',
+      'I spoke at least 3 examples aloud today (3 उदाहरण बोलकर पढ़े)'
+    ];
+    const checkCard = U.el('div', { class: 'ch-checklist-card no-print', id: 'ch-concept-checklist' });
+    const countLbl = U.el('span', { class: 'badge badge-primary', text: '0 / 4' });
+    const syncCount = () => {
+      const n = checkItems.filter((_, i) => Boolean(savedChecks[i])).length;
+      countLbl.textContent = n + ' / ' + checkItems.length + (n === checkItems.length ? ' ✓' : '');
+    };
+    checkCard.appendChild(U.el('div', { style: 'display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;' }, [
+      U.el('strong', { style: 'font-size:0.86rem;', text: '✅ Self-Check: क्या मुझे यह समझ आ गया?' }),
+      countLbl
+    ]));
+    checkItems.forEach((lbl, idx) => {
+      const cb = U.el('input', { type: 'checkbox', checked: savedChecks[idx] ? 'checked' : undefined });
+      cb.checked = Boolean(savedChecks[idx]);
+      cb.addEventListener('change', () => {
+        savedChecks[idx] = cb.checked;
+        try { localStorage.setItem(checkKey, JSON.stringify(savedChecks)); } catch (_) {}
+        syncCount();
+      });
+      checkCard.appendChild(U.el('label', { class: 'ch-check-row' }, [cb, U.el('span', { text: lbl })]));
+    });
+    syncCount();
+
+    // Quick Personal Trick / Note box synced with GrammarProgress
+    const existingNote = (global.GrammarProgress && global.GrammarProgress.getNote) ? global.GrammarProgress.getNote(ch.id) : { text: '', color: 'yellow' };
+    const quickTa = U.el('textarea', {
+      id: 'ch-quick-personal-note',
+      class: 'input-field',
+      rows: '2',
+      placeholder: 'My Own Trick / मेरी अपनी ट्रिक यहाँ लिखें (auto-saved with chapter notes)...',
+      style: 'margin-top:8px; font-size:0.84rem;'
+    });
+    quickTa.value = (existingNote && existingNote.text) || '';
+    const saveQuickBtn = U.el('button', {
+      type: 'button',
+      id: 'ch-quick-note-save-btn',
+      class: 'btn btn-xs btn-primary',
+      style: 'margin-top:6px;',
+      text: '💾 Save My Trick / ट्रिक सहेजें',
+      onClick: () => {
+        if (global.GrammarProgress && global.GrammarProgress.saveNote) {
+          global.GrammarProgress.saveNote(ch.id, quickTa.value, (existingNote && existingNote.color) || 'yellow');
+          U.toast('Personal trick saved! / आपकी ट्रिक सहेजी गई!', 'success');
+        }
+      }
+    });
+    checkCard.appendChild(quickTa);
+    checkCard.appendChild(saveQuickBtn);
+    wrap.appendChild(checkCard);
+
+    return wrap;
+  }
+
+  global.GrammarChapterEasyAids = {
+    renderEasyLearningSuite
+  };
+})(window);
+
+  </script>
   <!-- Inlined js/lesson-renderer.js -->
   <script>
 /* ==========================================================================
@@ -45512,7 +46855,6 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
       }
     });
     head.appendChild(hlBtn);
-    sec.appendChild(head);
     sec.appendChild(head);
 
     const list = Array.isArray(contentNodes) ? contentNodes : [contentNodes];
@@ -45994,6 +47336,11 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     ]);
     glanceCard.appendChild(gGrid);
     headerSec.appendChild(glanceCard);
+
+    if (global.GrammarChapterEasyAids && typeof global.GrammarChapterEasyAids.renderEasyLearningSuite === 'function') {
+      const easySuite = global.GrammarChapterEasyAids.renderEasyLearningSuite(ch, prev, next, mainCol);
+      if (easySuite) headerSec.appendChild(easySuite);
+    }
 
     mainCol.appendChild(headerSec);
 
@@ -66177,10 +67524,20 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     const RELEASE_DL_URL = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
     const FALLBACK_HISTORY = [
       {
+        versionCode: 25,
+        versionName: '2.7.0',
+        date: '2026-12-22',
+        apkUrl: RELEASE_DL_URL,
+        items: [
+          { type: 'add', en: 'All 75 Chapters Easy-Learning Suite: ELI5 plain-language toggle, interactive color-coded Formula Builder, Wrong vs Right Trap Matrix + Exam Trap alert, Interactive Mastery Flow Chart SVG, 2-Min Audio Summary lecture, 3-line highlighted Mini Story, Self-Check Checklist & inline Personal Trick note.', hi: 'सभी 75 अध्यायों में ELI5 सरल मोड, रंगीन Formula Builder, गलत बनाम सही चार्ट, SVG फ्लो चार्ट, 2-मिनट ऑडियो लेक्चर, 3-लाइन मिनी स्टोरी, चेकलिस्ट और मेरी ट्रिक नोट जोड़ा।' },
+          { type: 'add', en: 'Expanded chapter-boost.js from 32 to ALL 75 chapters (Stages 0–5 including Stage 3–5!) + cleaned duplicate sec.appendChild(head) in lesson-renderer.js.', hi: 'शेष सभी 43 अध्यायों को chapter-boost.js में जोड़कर 75/75 पूर्ण किया और lesson-renderer.js की डुप्लीकेट पंक्ति साफ़ की।' }
+        ]
+      },
+      {
         versionCode: 24,
         versionName: '2.6.0',
         date: '2026-12-21',
-        apkUrl: RELEASE_DL_URL,
+        apkUrl: 'https://github.com/ALEX-ER97/GrammarSimulator/raw/d632164/app/GrammarSimulator.apk',
         items: [
           { type: 'add', en: 'Added 6 Mega Lab Tools (#/lab → 20 Tools): SVG Sentence Syntax Tree, WPM Typing Speed Trainer, 30-Day Walk & Listen Podcast, Pocket Exam Cheat-Cards (PNG/Print), Idioms Mini-Stories & Offline .gsdeck Share Code.', hi: '6 नए मेगा लैब टूल्स (Syntax Tree, WPM टाइपिंग टेस्ट, 30-दिन पॉडकास्ट, पॉकेट चीट-कार्ड्स, मुहावरा कहानियाँ व ऑफ़लाइन डेक शेयर) जोड़े।' },
           { type: 'add', en: 'Added Android Home Screen Daily Word Widget, rotating 30-Word Daily Study Notifications & Laptop Shift+? Keyboard Shortcuts Cheat-Sheet Modal.', hi: 'Android होम स्क्रीन Daily Word विजेट, रोज़ नए शब्द वाली नोटिफ़िकेशन व लैपटॉप Shift+? शॉर्टकट शीट जोड़ी।' }
@@ -66301,7 +67658,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
       }
     ];
 
-    let ver = { versionCode: 24, versionName: '2.6.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 25, versionName: '2.7.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -66805,7 +68162,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     const U = global.GrammarUtils;
     container.innerHTML = '';
 
-    let ver = { versionCode: 24, versionName: '2.6.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 25, versionName: '2.7.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());

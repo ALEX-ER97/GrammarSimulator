@@ -101,7 +101,6 @@
     });
     head.appendChild(hlBtn);
     sec.appendChild(head);
-    sec.appendChild(head);
 
     const list = Array.isArray(contentNodes) ? contentNodes : [contentNodes];
     list.forEach((n) => { if (n) sec.appendChild(n); });
@@ -582,6 +581,11 @@
     ]);
     glanceCard.appendChild(gGrid);
     headerSec.appendChild(glanceCard);
+
+    if (global.GrammarChapterEasyAids && typeof global.GrammarChapterEasyAids.renderEasyLearningSuite === 'function') {
+      const easySuite = global.GrammarChapterEasyAids.renderEasyLearningSuite(ch, prev, next, mainCol);
+      if (easySuite) headerSec.appendChild(easySuite);
+    }
 
     mainCol.appendChild(headerSec);
 

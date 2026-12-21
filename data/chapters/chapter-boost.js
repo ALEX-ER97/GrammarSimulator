@@ -519,6 +519,572 @@
         { hiCue: 'मेरा चचेरा भाई (केवल cousin)', enStruct: 'cousin (NO brother/sister)', exEn: 'He is my cousin.', exHi: 'वह मेरा चचेरा भाई है।' },
         { hiCue: 'वापस लौटना (केवल return)', enStruct: 'return (NO back)', exEn: 'When will you return home?', exHi: 'तुम घर वापस कब आओगे?' }
       ]
+    },
+    'ch-01-how-to-use': {
+      triggers: 'Listen → Speak → Read → Write, Daily 15-min habit, EN + हिंदी bridge',
+      formulaQuick: 'Rule → 3 Examples → Micro-Check → 5-Min Revision',
+      sochPatterns: [
+        { hiCue: 'अंग्रेज़ी को रटना नहीं, समझकर बोलना', enStruct: 'Understand Pattern → Speak Aloud', exEn: 'I practice English for fifteen minutes daily.', exHi: 'मैं रोज़ 15 मिनट अंग्रेज़ी का अभ्यास करता हूँ।' }
+      ],
+      extraTable: {
+        title: { en: '4-Step Daily Study Loop', hi: 'दैनिक अध्ययन के 4 आसान चरण' },
+        headers: ['Step', 'Action', 'Time', 'Goal'],
+        rows: [
+          ['1. Glance', 'Read 60-Second Card & ELI5', '1 min', 'Clear big picture'],
+          ['2. Pattern', 'Tap Formula Builder & Charts', '4 min', 'See structure live'],
+          ['3. Speak', 'Play Audio & repeat aloud', '5 min', 'Build fluency'],
+          ['4. Check', 'Complete Micro-Check & Quiz', '5 min', 'Lock memory']
+        ]
+      }
+    },
+    'ch-02-alphabet': {
+      triggers: '26 letters, Capital (A–Z) vs Small (a–z), Names vs Sounds',
+      formulaQuick: 'Sentence Start + Proper Names + "I" → ALWAYS Capital Letter',
+      sochPatterns: [
+        { hiCue: 'वाक्य का पहला अक्षर और नाम', enStruct: 'Capital Letter (A–Z)', exEn: 'Riya and I live in Jaipur.', exHi: 'रिया और मैं जयपुर में रहते हैं।' }
+      ],
+      extraTable: {
+        title: { en: 'Capital Letter Quick Guide', hi: 'बड़े अक्षरों (Capital) का नियम' },
+        headers: ['Use Case', 'Example ✓', 'Wrong ❌'],
+        rows: [
+          ['First word of sentence', 'She reads books.', 'she reads books.'],
+          ['Pronoun "I"', 'Ravi and I are friends.', 'Ravi and i are friends.'],
+          ['Days, Months & Cities', 'Monday, June, Delhi', 'monday, june, delhi']
+        ]
+      }
+    },
+    'ch-03-vowels-consonants': {
+      triggers: 'Vowels: a, e, i, o, u (5 letters → ~20 sounds) | Consonants: 21 letters',
+      formulaQuick: 'Every English syllable needs at least ONE vowel sound (a/e/i/o/u/y)',
+      sochPatterns: [
+        { hiCue: 'स्वर अक्षर व "y" की विशेष भूमिका', enStruct: 'a, e, i, o, u (+ y in sky/happy)', exEn: 'The sky is blue and sunny.', exHi: 'आसमान नीला और धूप वाला है।' }
+      ],
+      extraTable: {
+        title: { en: 'Short vs Long Vowel Sounds', hi: 'लघु और दीर्घ स्वर ध्वनियाँ' },
+        headers: ['Letter', 'Short Sound', 'Long Sound', 'Hindi Contrast'],
+        rows: [
+          ['a', 'cat (कैट)', 'cake (केक)', 'ऐ बनाम ए'],
+          ['e', 'bed (बेड)', 'see (सी)', 'ए बनाम ई'],
+          ['i', 'sit (सिट)', 'kite (काइट)', 'इ बनाम आइ'],
+          ['o', 'hot (हॉट)', 'boat (बोट)', 'ऑ बनाम ओ'],
+          ['u', 'cup (कप)', 'cute (क्यूट)', 'अ बनाम यू']
+        ]
+      }
+    },
+    'ch-04-sounds-pronunciation': {
+      triggers: 'sh/ch/th/ph digraphs, silent letters (k/w/b/h), ship vs sheep',
+      formulaQuick: 'Listen to SOUND, not just spelling! (knight → /naɪt/, phone → /fəʊn/)',
+      sochPatterns: [
+        { hiCue: 'मूक अक्षर (silent letter) न बोलें', enStruct: 'know → no, honest → onest', exEn: 'I know the honest truth.', exHi: 'मैं ईमानदार सच जानता हूँ।' }
+      ],
+      extraTable: {
+        title: { en: 'Common Minimal Pairs for Indian Learners', hi: 'समान ध्वनि वाले शब्द जोड़े' },
+        headers: ['Pair', 'Meaning 1', 'Meaning 2', 'Tip'],
+        rows: [
+          ['ship / sheep', 'जहाज़ (छोटा इ)', 'भेड़ (लंबा ई)', 'Stretch "ee"'],
+          ['live / leave', 'रहना (छोटा इ)', 'छोड़ना (लंबा ई)', 'Hold vowel longer'],
+          ['vet / vest / west', 'पशु चिकित्सक', 'बनियान / पश्चिम', 'Upper teeth touch lip for V']
+        ]
+      }
+    },
+    'ch-05-words-word-classes': {
+      triggers: '8 Parts of Speech: Noun, Pronoun, Verb, Adj, Adv, Prep, Conj, Interj',
+      formulaQuick: 'Same word can change class by job! ("fast" train = Adj | run "fast" = Adv)',
+      sochPatterns: [
+        { hiCue: 'शब्द का काम देखकर श्रेणी पहचानें', enStruct: 'Function in sentence = Word Class', exEn: 'Water (N) the plants with clean water (N).', exHi: 'पौधों को साफ़ पानी से सींचें।' }
+      ],
+      extraTable: {
+        title: { en: '8 Word Classes in 1 Glance', hi: 'शब्द-वर्ग एक नज़र में' },
+        headers: ['Class', 'Job (क्या काम?)', 'Example'],
+        rows: [
+          ['Noun / Pronoun', 'Name or stand-in for name', 'Riya / she, book / it'],
+          ['Verb', 'Action or state', 'write, run, is, seem'],
+          ['Adjective / Adverb', 'Describe noun / verb', 'smart boy / runs fast'],
+          ['Prep / Conj / Interj', 'Link / join / express emotion', 'in, on / and, but / Wow!']
+        ]
+      }
+    },
+    'ch-06-what-is-sentence': {
+      triggers: 'Subject + Finite Verb + Complete Sense + Capital start + End mark (. ? !)',
+      formulaQuick: 'Sentence = Subject + Verb + Complete Thought (Fragment ≠ Sentence)',
+      sochPatterns: [
+        { hiCue: 'अधूरा विचार वाक्य नहीं होता', enStruct: 'Add Subject + Verb for complete sense', exEn: 'In the morning ❌ → I walk in the morning ✓', exHi: 'केवल "सुबह में" वाक्य नहीं है; कर्ता व क्रिया जोड़ें।' }
+      ],
+      extraTable: {
+        title: { en: 'Fragment vs Complete Sentence', hi: 'अधूरा अंश बनाम पूर्ण वाक्य' },
+        headers: ['Fragment ❌', 'Complete Sentence ✓', 'What Was Missing?'],
+        rows: [
+          ['Running fast.', 'The boy is running fast.', 'Subject + helping verb'],
+          ['Because I was tired.', 'I slept early because I was tired.', 'Main clause'],
+          ['Books on the table.', 'The books are on the table.', 'Verb (are)']
+        ]
+      }
+    },
+    'ch-07-basic-sentence-building': {
+      triggers: 'SV (Birds fly), SVO (She reads books), Hindi SOV → English SVO',
+      formulaQuick: 'Hindi (S + O + V) → English ALWAYS (S + V + O)',
+      sochPatterns: [
+        { hiCue: 'मैं (S) आम (O) खाता हूँ (V)', enStruct: 'I (S) eat (V) mangoes (O)', exEn: 'She writes clear notes daily.', exHi: 'वह रोज़ साफ़ नोट्स लिखती है।' }
+      ],
+      extraTable: {
+        title: { en: 'Hindi SOV → English SVO Flip Chart', hi: 'हिंदी से अंग्रेज़ी शब्द-क्रम बदलाव' },
+        headers: ['Hindi Order (S-O-V)', 'English Order (S-V-O)', 'Key Tip'],
+        rows: [
+          ['राम किताब पढ़ता है।', 'Ram reads a book.', 'Move verb right after subject'],
+          ['हम क्रिकेट खेल रहे हैं।', 'We are playing cricket.', 'Helper + Verb stay together'],
+          ['उसने दरवाज़ा बंद किया।', 'He closed the door.', 'Object goes after verb']
+        ]
+      }
+    },
+    'ch-08-nouns': {
+      triggers: 'Proper, Common, Collective, Abstract, Material, Countable vs Uncountable',
+      formulaQuick: 'Uncountable (advice, luggage, information, news) → ALWAYS Singular verb, NO "s", NO "a/an"',
+      sochPatterns: [
+        { hiCue: 'सलाह / जानकारी / सामान (अगणनीय)', enStruct: 'a piece of advice / information (NO advices)', exEn: 'She gave me good advice.', exHi: 'उसने मुझे अच्छी सलाह दी।' }
+      ],
+      extraTable: {
+        title: { en: 'Top Exam Noun Traps', hi: 'संज्ञा की सबसे आम परीक्षा गलतियाँ' },
+        headers: ['Wrong ❌', 'Correct ✓', 'Why?'],
+        rows: [
+          ['informations / advices / luggages', 'information / advice / luggage', 'Uncountable nouns take no -s'],
+          ['The news are good.', 'The news is good.', 'Looks plural, acts singular'],
+          ['sceneries / furnitures', 'scenery / furniture', 'Use "pieces of furniture"']
+        ]
+      }
+    },
+    'ch-40-phrases': {
+      triggers: 'NP (the tall boy), VP (has been working), PP (in the park), AdjP, AdvP — NO Subject+Verb',
+      formulaQuick: 'Phrase = Group of words with Head word, NO own finite Subject+Verb',
+      sochPatterns: [
+        { hiCue: 'शब्द समूह जिसमें कर्ता+क्रिया न हो', enStruct: 'Phrase acts as one single unit', exEn: 'The girl in the blue dress smiled.', exHi: 'नीली ड्रेस वाली लड़की मुस्कुराई।' }
+      ],
+      extraTable: {
+        title: { en: '5 Phrase Types at a Glance', hi: '5 प्रकार के वाक्यांश' },
+        headers: ['Phrase', 'Head Word', 'Example'],
+        rows: [
+          ['Noun Phrase (NP)', 'Noun', 'a very honest student'],
+          ['Verb Phrase (VP)', 'Main Verb', 'will have finished'],
+          ['Prepositional (PP)', 'Preposition', 'under the banyan tree'],
+          ['Adjective / Adverb', 'Adj / Adv', 'extremely proud / quite fast']
+        ]
+      }
+    },
+    'ch-41-clauses-intro': {
+      triggers: 'Independent (stands alone) vs Dependent (starts with because/when/who/if/that)',
+      formulaQuick: 'Clause = MUST have its own Subject + Finite Verb',
+      sochPatterns: [
+        { hiCue: 'अधूरा कारण/समय उपवाक्य अकेला नहीं लिखें', enStruct: 'Dependent + Main Clause', exEn: 'When the bell rang, students stood up.', exHi: 'जब घंटी बजी, छात्र खड़े हो गए।' }
+      ],
+      extraTable: {
+        title: { en: 'Phrase vs Clause Contrast', hi: 'वाक्यांश बनाम उपवाक्य' },
+        headers: ['Feature', 'Phrase', 'Clause'],
+        rows: [
+          ['Has Subject + Finite Verb?', 'NO', 'YES'],
+          ['Can stand alone?', 'Never', 'Independent Clause: YES'],
+          ['Example', 'after the exam', 'after the exam ended']
+        ]
+      }
+    },
+    'ch-42-noun-clauses': {
+      triggers: 'that, what, whether, if, who, why, how — answers "WHAT?"',
+      formulaQuick: 'Ask "WHAT?" to the verb → the clause answering it is a Noun Clause',
+      sochPatterns: [
+        { hiCue: 'मुझे पता है कि वह ईमानदार है', enStruct: 'I know that + S + V', exEn: 'What you said is completely true.', exHi: 'तुमने जो कहा वह बिल्कुल सच है।' }
+      ],
+      extraTable: {
+        title: { en: 'Noun Clause Jobs in a Sentence', hi: 'वाक्य में संज्ञा उपवाक्य की भूमिका' },
+        headers: ['Role', 'Example', 'Question Test'],
+        rows: [
+          ['Subject', 'That she won surprised everyone.', 'What surprised everyone?'],
+          ['Object', 'He explained how the circuit works.', 'Explained what?'],
+          ['Complement', 'The truth is that practice pays.', 'Truth is what?']
+        ]
+      }
+    },
+    'ch-43-relative-clauses': {
+      triggers: 'who (person), whom (object), whose (possession), which (thing), that',
+      formulaQuick: 'Defining (NO comma, essential info) | Non-defining (COMMA, extra info, NO "that")',
+      sochPatterns: [
+        { hiCue: 'वह लड़का जिसने प्रथम स्थान पाया', enStruct: 'The boy who won first prize', exEn: 'This is the book that helped me most.', exHi: 'यह वही किताब है जिसने मेरी सबसे ज़्यादा मदद की।' }
+      ],
+      extraTable: {
+        title: { en: 'Relative Pronoun Picker', hi: 'सही संबंधवाचक सर्वनाम चुनें' },
+        headers: ['Refers To', 'Subject', 'Object', 'Possession'],
+        rows: [
+          ['Person', 'who / that', 'whom / who', 'whose'],
+          ['Thing / Animal', 'which / that', 'which / that', 'whose / of which']
+        ]
+      }
+    },
+    'ch-44-adverbial-clauses': {
+      triggers: 'Time (when/while), Reason (because/since), Contrast (although), Condition (if/unless)',
+      formulaQuick: 'Adverbial clause first → put COMMA | Never pair "Although" with "but"!',
+      sochPatterns: [
+        { hiCue: 'हालाँकि ... फिर भी (but नहीं, comma/yet लगाएँ)', enStruct: 'Although + S + V, S + V', exEn: 'Although it rained, the match continued.', exHi: 'हालाँकि बारिश हुई, मैच जारी रहा।' }
+      ],
+      extraTable: {
+        title: { en: 'Adverbial Connector Map', hi: 'क्रियाविशेषण संयोजक तालिका' },
+        headers: ['Meaning', 'Connectors', 'Trap to Avoid'],
+        rows: [
+          ['Time', 'when, while, before, until', 'No "will" after time words'],
+          ['Contrast', 'although, though, even though', 'NEVER write "although ... but"'],
+          ['Reason', 'because, since, as', 'Avoid "because ... so"']
+        ]
+      }
+    },
+    'ch-45-reduced-clauses': {
+      triggers: 'V-ing (active), V3 (passive), having + V3 (earlier action)',
+      formulaQuick: 'Drop "who/which + be": "The boy [who is] reading" → "The boy reading"',
+      sochPatterns: [
+        { hiCue: 'अपना काम पूरा करके वह घर गया', enStruct: 'Having + V3, S + V2', exEn: 'Having finished his work, he went home.', exHi: 'अपना काम समाप्त करके वह घर चला गया।' }
+      ],
+      extraTable: {
+        title: { en: 'Full Clause → Reduced Clause', hi: 'पूर्ण से संक्षिप्त उपवाक्य' },
+        headers: ['Full Clause', 'Reduced Form', 'Voice'],
+        rows: [
+          ['Students who study daily', 'Students studying daily', 'Active (V-ing)'],
+          ['Notes which were written clearly', 'Notes written clearly', 'Passive (V3)'],
+          ['After she had won the medal', 'Having won the medal', 'Perfect active']
+        ]
+      }
+    },
+    'ch-46-coordination-subordination': {
+      triggers: 'FANBOYS (for, and, nor, but, or, yet, so) vs Subordinators (because, although, if)',
+      formulaQuick: 'Equal ideas → Coordinating (FANBOYS) | Unequal/dependent → Subordinating',
+      sochPatterns: [
+        { hiCue: 'तेज़ हवा चली इसलिए हमने खिड़कियाँ बंद कीं', enStruct: 'Clause 1, so Clause 2', exEn: 'She practiced daily, yet she stayed humble.', exHi: 'उसने रोज़ अभ्यास किया, फिर भी वह विनम्र रही।' }
+      ],
+      extraTable: {
+        title: { en: 'FANBOYS Memory Chart', hi: 'FANBOYS संयोजक ट्रिक' },
+        headers: ['Letter', 'Word', 'Meaning (हिंदी)', 'Example'],
+        rows: [
+          ['F / A', 'For / And', 'क्योंकि / और', 'Tired, for he walked far.'],
+          ['N / B', 'Nor / But', 'न ही / लेकिन', 'Small, but very strong.'],
+          ['O / Y / S', 'Or / Yet / So', 'या / फिर भी / इसलिए', 'Study hard, so you pass.']
+        ]
+      }
+    },
+    'ch-47-sentence-transformation': {
+      triggers: 'too...to ↔ so...that, Simple ↔ Compound ↔ Complex, Active ↔ Passive, Degree',
+      formulaQuick: 'Change FORM/STRUCTURE, NEVER change the original MEANING!',
+      sochPatterns: [
+        { hiCue: 'इतना ... कि नहीं कर सकता', enStruct: 'too + adj + to + V1 ↔ so + adj + that + can/could not', exEn: 'He is too weak to run. ↔ He is so weak that he cannot run.', exHi: 'वह इतना कमज़ोर है कि दौड़ नहीं सकता।' }
+      ],
+      extraTable: {
+        title: { en: 'High-Frequency Exam Transformations', hi: 'परीक्षा के प्रमुख वाक्य रूपांतरण' },
+        headers: ['Pattern A', 'Equivalent Pattern B'],
+        rows: [
+          ['too tired to walk', 'so tired that he cannot walk'],
+          ['In spite of rain (Simple)', 'Although it rained (Complex)'],
+          ['Hardly had I left when...', 'As soon as I left, ...']
+        ]
+      }
+    },
+    'ch-48-ellipsis-emphasis': {
+      triggers: 'So do I / Neither do I, Clefts (It was Riya who...), Inversion (Never have I...)',
+      formulaQuick: 'Negative adverb FIRST (Never / Seldom / Not only) → Aux + Subject + Verb!',
+      sochPatterns: [
+        { hiCue: 'ऐसा मैंने कभी नहीं देखा (ज़ोर देने के लिए)', enStruct: 'Never have I + V3', exEn: 'It was her courage that inspired us.', exHi: 'यह उसका साहस ही था जिसने हमें प्रेरित किया।' }
+      ],
+      extraTable: {
+        title: { en: 'Emphasis & Inversion Formulas', hi: 'बल और व्युत्क्रमण सूत्र' },
+        headers: ['Device', 'Formula', 'Example'],
+        rows: [
+          ['It-Cleft', 'It is/was + Focus + who/that...', 'It was Ravi who called.'],
+          ['Do-support', 'do/does/did + V1', 'I DO appreciate your help.'],
+          ['Inversion', 'Never/Hardly + Aux + Subj + V', 'Seldom does she complain.']
+        ]
+      }
+    },
+    'ch-49-parallelism-modifiers': {
+      triggers: 'Both A and B, Either A or B, Not only A but also B, Dangling modifier check',
+      formulaQuick: 'Match GRAMMAR FORM on both sides (reading, writing, AND speaking — NOT "to speak"!)',
+      sochPatterns: [
+        { hiCue: 'सूची में सभी क्रियाओं का रूप एक जैसा रखें', enStruct: 'V-ing, V-ing, and V-ing', exEn: 'Walking home, I saw a rainbow.', exHi: 'घर चलते समय मैंने इंद्रधनुष देखा।' }
+      ],
+      extraTable: {
+        title: { en: 'Faulty vs Clean Parallelism', hi: 'गलत बनाम सही समांतरता' },
+        headers: ['Incorrect ❌', 'Correct ✓', 'Reason'],
+        rows: [
+          ['likes reading, singing and to dance', 'likes reading, singing and dancing', 'Keep all gerunds'],
+          ['Walking fast, the gate opened.', 'Walking fast, he opened the gate.', 'Gate cannot walk!']
+        ]
+      }
+    },
+    'ch-50-punctuation': {
+      triggers: 'Oxford comma, Apostrophe (it\'s vs its), Semicolon (;), Colon (:), Quotation marks',
+      formulaQuick: "it's = it is (contraction) | its = belonging to it (possessive, NO apostrophe!)",
+      sochPatterns: [
+        { hiCue: 'दो जुड़े हुए पूर्ण वाक्यों के बीच अर्धविराम (;)', enStruct: 'Independent Clause ; Independent Clause', exEn: 'Work hard; success will follow.', exHi: 'कड़ी मेहनत करो; सफलता अवश्य मिलेगी।' }
+      ],
+      extraTable: {
+        title: { en: 'Apostrophe & Comma Trap Fixes', hi: 'विराम चिह्न आम गलतियाँ' },
+        headers: ['Wrong ❌', 'Correct ✓', 'Rule'],
+        rows: [
+          ["The dog wagged it's tail.", 'The dog wagged its tail.', 'Possessive "its" takes no apostrophe'],
+          ['Bring pen notebook and scale.', 'Bring a pen, notebook, and scale.', 'Use commas between list items'],
+          ['She asked, where are you.', 'She asked, "Where are you?"', 'Direct speech takes quotes & capital']
+        ]
+      }
+    },
+    'ch-51-morphology': {
+      triggers: 'Prefix (un-, re-, dis-, pre-), Root (spect, port, dict, bio), Suffix (-tion, -ment, -ful)',
+      formulaQuick: 'Prefix changes MEANING | Suffix changes WORD CLASS (happy → happiness → happily)',
+      sochPatterns: [
+        { hiCue: 'एक मूल शब्द से कई नए शब्द बनाना', enStruct: 'Prefix + Root + Suffix', exEn: 'un + comfort + able = uncomfortable', exHi: 'मूल शब्द से संज्ञा, विशेषण व क्रिया-विशेषण बनता है।' }
+      ],
+      extraTable: {
+        title: { en: 'Common Suffix Class Changers', hi: 'प्रत्यय से शब्द-वर्ग बदलाव' },
+        headers: ['Suffix', 'Turns Into', 'Examples'],
+        rows: [
+          ['-tion / -ment / -ness', 'Noun', 'education, development, kindness'],
+          ['-ful / -ous / -able', 'Adjective', 'helpful, curious, reliable'],
+          ['-ly', 'Adverb', 'quickly, honestly, clearly']
+        ]
+      }
+    },
+    'ch-52-spelling': {
+      triggers: 'i before e except after c, silent letters, double consonants (run → running)',
+      formulaQuick: 'CVC 1-syllable word + vowel suffix → Double last letter (stop → stopped)',
+      sochPatterns: [
+        { hiCue: 'अंतिम "y" से पहले व्यंजन हो तो "ies"', enStruct: 'study → studies / studied (play → played)', exEn: 'She received the prize with belief.', exHi: 'उसने विश्वास के साथ पुरस्कार प्राप्त किया।' }
+      ],
+      extraTable: {
+        title: { en: 'Top 6 Misspelled Exam Words', hi: 'परीक्षा में सबसे ज़्यादा गलत लिखी जाने वाली वर्तनियाँ' },
+        headers: ['Correct Spelling ✓', 'Common Wrong ❌', 'Memory Cue'],
+        rows: [
+          ['believe / receive', 'beleive / recieve', 'i before e except after c'],
+          ['separate', 'seperate', 'There is "a rat" in separate'],
+          ['necessary', 'neccessary', '1 Collar, 2 Sleeves (1 c, 2 s)'],
+          ['accommodation', 'acomodation', '2 c, 2 m']
+        ]
+      }
+    },
+    'ch-53-countability-np': {
+      triggers: 'a piece of, a loaf of, Head Noun agreement (The quality of these apples IS good)',
+      formulaQuick: 'In "NP1 + of + NP2", verb agrees with HEAD NOUN (NP1), NOT the closer noun!',
+      sochPatterns: [
+        { hiCue: 'एक सलाह / दो रोटी / थोड़ा सामान', enStruct: 'a piece of advice / two loaves of bread', exEn: 'The color of these flowers is bright.', exHi: 'इन फूलों का रंग चमकीला है (verb matches "color").' }
+      ],
+      extraTable: {
+        title: { en: 'Complex Noun Phrase Head Test', hi: 'जटिल संज्ञा वाक्यांश में मुख्य शब्द' },
+        headers: ['Sentence', 'Head Noun', 'Verb'],
+        rows: [
+          ['The bouquet of roses is fresh.', 'bouquet (singular)', 'is'],
+          ['The list of items was long.', 'list (singular)', 'was'],
+          ['Several boxes of juice are here.', 'boxes (plural)', 'are']
+        ]
+      }
+    },
+    'ch-54-collocations': {
+      triggers: 'make a mistake, do homework, take a photo, heavy rain (NOT strong rain)',
+      formulaQuick: 'MAKE = create/produce | DO = perform task/duty | HEAVY = rain/traffic',
+      sochPatterns: [
+        { hiCue: 'गलती करना / होमवर्क करना (सही जोड़ी)', enStruct: 'make a mistake / do homework', exEn: 'We got stuck in heavy traffic.', exHi: 'हम भारी ट्रैफिक में फँस गए।' }
+      ],
+      extraTable: {
+        title: { en: 'Make vs Do vs Take Quick Matrix', hi: 'Make, Do व Take के सही संयोजन' },
+        headers: ['Verb', 'Natural Collocations ✓', 'Avoid ❌'],
+        rows: [
+          ['MAKE', 'mistake, decision, promise, effort', 'do a mistake'],
+          ['DO', 'homework, exercise, business, favour', 'make homework'],
+          ['TAKE', 'photo, break, risk, responsibility', 'give a photo']
+        ]
+      }
+    },
+    'ch-55-idioms': {
+      triggers: 'piece of cake, break the ice, once in a blue moon, burn the midnight oil',
+      formulaQuick: 'Idiom meaning ≠ word-by-word translation! Learn phrase + situation together.',
+      sochPatterns: [
+        { hiCue: 'मुहावरों का सीधा शब्दशः अनुवाद न करें', enStruct: 'Whole Fixed Expression = One Meaning', exEn: 'With daily study, grammar is a piece of cake.', exHi: 'रोज़ अभ्यास से व्याकरण बहुत आसान हो जाता है।' }
+      ],
+      extraTable: {
+        title: { en: 'Fixed Idioms — Never Change Words', hi: 'स्थिर मुहावरे (शब्द न बदलें)' },
+        headers: ['Idiom', 'Meaning (EN)', 'Hindi Equivalent'],
+        rows: [
+          ['A blessing in disguise', 'Good hidden inside bad', 'मुसीबत में छिपा वरदान'],
+          ['Call it a day', 'Stop working for today', 'आज का काम बंद करना'],
+          ['On cloud nine', 'Extremely happy', 'सातवें आसमान पर']
+        ]
+      }
+    },
+    'ch-57-editing': {
+      triggers: '5-Pass Proofread: Subject-Verb → Tense → Articles → Prepositions → Punctuation',
+      formulaQuick: 'Read slowly in 2 passes: (1) Meaning & Flow (2) Grammar Checklist',
+      sochPatterns: [
+        { hiCue: 'अपनी कॉपी/ईमेल भेजने से पहले 5 सेकंड की जाँच', enStruct: 'Check: S-V, Tense, a/an/the, Prep, Caps', exEn: 'She didn\'t go (NOT didn\'t went).', exHi: 'संपादन करते समय हर वाक्य में सहायक क्रिया + रूप जाँचें।' }
+      ],
+      extraTable: {
+        title: { en: '5-Point Proofreading Checklist', hi: 'प्रूफ़रीडिंग के 5 नियम' },
+        headers: ['Pass', 'What to Scan', 'Quick Catch'],
+        rows: [
+          ['1', 'Subject–Verb', 'He go → He goes'],
+          ['2', 'Tense Shift', 'Past story jumping to present'],
+          ['3', 'Articles & Plural', 'an university → a university'],
+          ['4', 'Prepositions', 'married with → married to'],
+          ['5', 'Spelling / Caps', 'recieve → receive, i → I']
+        ]
+      }
+    },
+    'ch-58-practical-writing': {
+      triggers: 'Formal Email, Leave Application, Notice, Yours faithfully (no name) vs Yours sincerely (name)',
+      formulaQuick: 'Subject Line → Salutation → Purpose (Para 1) → Details (Para 2) → Action/Close',
+      sochPatterns: [
+        { hiCue: 'नाम मालूम हो तो sincerely, न मालूम हो तो faithfully', enStruct: 'Dear Mr. Rao → Yours sincerely', exEn: 'Please find the attached leave application.', exHi: 'कृपया संलग्न अवकाश प्रार्थना-पत्र देखें।' }
+      ],
+      extraTable: {
+        title: { en: 'Email / Letter Closing Rule', hi: 'पत्र समाप्ति नियम' },
+        headers: ['Salutation', 'Sign-Off', 'Tone'],
+        rows: [
+          ['Dear Sir / Madam', 'Yours faithfully', 'Formal (unknown name)'],
+          ['Dear Dr. Verma', 'Yours sincerely', 'Formal (known name)'],
+          ['Hi Ananya', 'Best wishes / Take care', 'Friendly / informal']
+        ]
+      }
+    },
+    'ch-59-academic-grammar': {
+      triggers: 'Nominalisation, Hedging (may/appears to), Objective tone, Passive in methods',
+      formulaQuick: 'Academic Style = Avoid "I think / gonna / very big" → Use "Evidence suggests / significant"',
+      sochPatterns: [
+        { hiCue: 'शोध/निबंध में विनम्र व निष्पक्ष भाषा', enStruct: 'It appears that / Research indicates', exEn: 'The results suggest a steady improvement.', exHi: 'परिणाम निरंतर सुधार का संकेत देते हैं।' }
+      ],
+      extraTable: {
+        title: { en: 'Informal vs Academic Upgrade', hi: 'सामान्य से शैक्षणिक अंग्रेज़ी' },
+        headers: ['Informal ❌', 'Academic ✓'],
+        rows: [
+          ['a lot of people think', 'numerous scholars argue'],
+          ['showed a big rise', 'demonstrated a significant increase'],
+          ['can\'t find out', 'could not determine']
+        ]
+      }
+    },
+    'ch-60-style-register': {
+      triggers: 'Formal (Board/Interview) · Neutral (Email) · Informal (Friends) · Frozen (Legal)',
+      formulaQuick: 'Match TONE to Audience: Friend ("Give me a hand") vs Boss ("Could you assist me?")',
+      sochPatterns: [
+        { hiCue: 'सामने वाले व्यक्ति के अनुसार भाषा का स्तर बदलें', enStruct: 'Casual → Polite → Formal', exEn: 'Would you mind repeating that? (Polite)', exHi: 'क्या आप इसे कृपया दोहरा सकते हैं?' }
+      ],
+      extraTable: {
+        title: { en: 'Tone Switcher Ladder', hi: 'औपचारिकता के 3 स्तर' },
+        headers: ['Casual (Friend)', 'Neutral (Colleague)', 'Formal (Boss/Interview)'],
+        rows: [
+          ['Send me the file.', 'Please share the file.', 'Could you please forward the report?'],
+          ['Sorry I\'m late.', 'Apologies for the delay.', 'I sincerely apologize for being delayed.']
+        ]
+      }
+    },
+    'ch-61-descriptive-prescriptive': {
+      triggers: 'Descriptive (how people actually speak) vs Prescriptive (strict textbook rules)',
+      formulaQuick: 'Exams follow Standard/Prescriptive | Real-world linguistics studies Descriptive usage',
+      sochPatterns: [
+        { hiCue: 'भाषा बदलती है — बोलचाल बनाम परीक्षा नियम', enStruct: 'Standard Exam Form vs Everyday Speech', exEn: 'Whom did you call? (Formal) vs Who did you call? (Natural)', exHi: 'परीक्षा में मानक रूप और विश्लेषण में दोनों देखें।' }
+      ],
+      extraTable: {
+        title: { en: 'Descriptive vs Prescriptive', hi: 'वर्णनात्मक बनाम निर्देशात्मक तुलना' },
+        headers: ['Aspect', 'Descriptive', 'Prescriptive'],
+        rows: [
+          ['Goal', 'Record actual usage', 'Enforce standard rules'],
+          ['Question', 'What do speakers say?', 'What should speakers say?']
+        ]
+      }
+    },
+    'ch-62-traditional-modern': {
+      triggers: 'Traditional (8 Latin-based parts) vs Modern (Determiner separated, Phrase heads, CamGEL)',
+      formulaQuick: 'Traditional focuses on labels; Modern focuses on distribution, form & function tests',
+      sochPatterns: [
+        { hiCue: 'आधुनिक व्याकरण में "the/my" को Determiner कहते हैं', enStruct: 'Determiner ≠ Adjective in Modern Syntax', exEn: 'A red car: "a" is Determiner, "red" is Adjective.', exHi: '"a/the/my" संज्ञा की निश्चितता बताते हैं, गुण नहीं।' }
+      ]
+    },
+    'ch-63-morphology-depth': {
+      triggers: 'Morpheme (free/bound), Allomorphs (-s → /s/, /z/, /ɪz/), Derivational vs Inflectional',
+      formulaQuick: 'Inflectional keeps class (walk→walked) | Derivational often changes class (teach→teacher)',
+      sochPatterns: [
+        { hiCue: 'अर्थ की सबसे छोटी इकाई = Morpheme', enStruct: 'cats = cat (free) + -s (bound plural)', exEn: 'Unbelievable = un + believe + able (3 morphemes).', exHi: 'हर शब्द को सार्थक टुकड़ों में तोड़कर समझें।' }
+      ]
+    },
+    'ch-64-syntax-depth': {
+      triggers: 'Constituency tests (substitution, movement, clefting), X-Bar / Tree Diagrams, Recursion',
+      formulaQuick: 'If a group moves/replaces as ONE unit, it is a Constituent (NP/VP/PP).',
+      sochPatterns: [
+        { hiCue: 'वाक्य की गहरी परत (ट्री स्ट्रक्चर) से द्विअर्थकता हटाएँ', enStruct: 'S → NP + VP | Test with #/lab?tab=syntax-tree', exEn: 'She saw the man with a telescope (2 tree structures).', exHi: 'एक ही वाक्य के दो अलग संरचनात्मक अर्थ हो सकते हैं।' }
+      ]
+    },
+    'ch-65-category-diagnostics': {
+      triggers: 'Morphological frames (plurals, -ing) + Syntactic slots (Det + __ + V)',
+      formulaQuick: 'Test word class by slot & endings, never guess by dictionary meaning alone!',
+      sochPatterns: [
+        { hiCue: '"very ___" फ्रेम से विशेषण/क्रियाविशेषण पहचानें', enStruct: 'Det + [Adj] + [N] + [Aux] + [V]', exEn: 'Can fit "very"? → Likely Adj/Adv.', exHi: 'रिक्त स्थान परीक्षण से शब्द-वर्ग की पक्की पहचान करें।' }
+      ]
+    },
+    'ch-66-semantics': {
+      triggers: 'Denotation vs Connotation, Polysemy, Homonymy, Entailment, Presupposition',
+      formulaQuick: 'Denotation = dictionary fact | Connotation = emotional feeling (slim vs skinny)',
+      sochPatterns: [
+        { hiCue: 'शाब्दिक अर्थ बनाम भावात्मक अर्थ', enStruct: 'Home (warm feeling) vs House (building)', exEn: '"Bank" = river side OR money office (homonym).', exHi: 'संदर्भ से शब्द का सही अर्थ तय होता है।' }
+      ]
+    },
+    'ch-67-pragmatics': {
+      triggers: 'Speech Acts, Grice Maxims, Implicature, Politeness, Deixis (here/now/you)',
+      formulaQuick: 'Meaning in context = Sentence Meaning + Speaker Intent + Situation',
+      sochPatterns: [
+        { hiCue: 'कहे गए शब्दों के पीछे छिपा असली आशय', enStruct: '"It is cold here" → Please close the window', exEn: 'Polite indirect requests soften commands.', exHi: 'शिष्ट अंग्रेज़ी में सीधा आदेश देने की बजाय अनुरोध करें।' }
+      ]
+    },
+    'ch-68-discourse-grammar': {
+      triggers: 'Cohesion (pronouns, connectors), Coherence (logical flow), Theme–Rheme (Given → New)',
+      formulaQuick: 'Put GIVEN information first (Theme) → NEW information at the end (Rheme)!',
+      sochPatterns: [
+        { hiCue: 'पैराग्राफ़ के वाक्यों को कड़ी की तरह जोड़ें', enStruct: 'This idea / However / Therefore', exEn: 'Solar power cuts bills. This saving helps rural schools.', exHi: 'पिछले वाक्य के विचार से अगला वाक्य जोड़ें।' }
+      ]
+    },
+    'ch-69-phonetics-phonology': {
+      triggers: 'IPA symbols, Place & Manner, Voiced vs Voiceless, Stress-timed rhythm, Intonation',
+      formulaQuick: 'Falling intonation (↘) = WH-questions/facts | Rising (↗) = Yes/No questions',
+      sochPatterns: [
+        { hiCue: 'उच्चारण में सही सिलेबल पर ज़ोर (REcord vs reCORD)', enStruct: 'Noun: stress 1st | Verb: stress 2nd', exEn: 'PREsent (gift) vs preSENT (show).', exHi: 'ज़ोर बदलने से संज्ञा क्रिया बन जाती है।' }
+      ]
+    },
+    'ch-70-world-englishes': {
+      triggers: 'British vs American vs Indian English (colour/color, flat/apartment, lift/elevator)',
+      formulaQuick: 'Pick ONE spelling variety (UK OR US) and stay consistent in an essay!',
+      sochPatterns: [
+        { hiCue: 'ब्रिटिश व अमेरिकी वर्तनी में एकरूपता रखें', enStruct: 'UK: colour, centre | US: color, center', exEn: 'UK "lift" = US "elevator".', exHi: 'एक ही लेख में UK व US वर्तनी को आपस में न मिलाएँ।' }
+      ]
+    },
+    'ch-71-historical-english': {
+      triggers: 'Old English (450–1100) → Middle (1100–1500) → Early Modern (Shakespeare) → Present',
+      formulaQuick: 'English lost heavy case endings and shifted to strict SVO word order.',
+      sochPatterns: [
+        { hiCue: 'पुरानी अंग्रेज़ी (thou/thee/hath) कैसे आधुनिक बनी', enStruct: 'Old Inflections → Modern Fixed Word Order', exEn: 'thou knowest → you know.', exHi: 'समय के साथ व्याकरण सरल और शब्द-क्रम पर आधारित हुआ।' }
+      ]
+    },
+    'ch-72-corpus-linguistics': {
+      triggers: 'Concordance (KWIC), Frequency, Collocation strength (MI score), Register data',
+      formulaQuick: 'Real usage data > intuition! Check frequency across spoken vs academic corpora.',
+      sochPatterns: [
+        { hiCue: 'बड़े टेक्स्ट डेटा (Corpus) से असली पैटर्न खोजें', enStruct: 'Evidence-based Grammar Verification', exEn: 'Compare "different from" vs "different than" frequencies.', exHi: 'सही प्रयोग आँकड़ों और संदर्भ से सिद्ध होता है।' }
+      ]
+    },
+    'ch-73-grammar-frameworks': {
+      triggers: 'Generative (Chomsky), Functional (Halliday SFL), Cognitive, Dependency Grammar',
+      formulaQuick: 'Generative = mental rules/trees | Functional = how grammar creates social meaning',
+      sochPatterns: [
+        { hiCue: 'एक ही वाक्य को अलग-अलग सिद्धांतों से देखें', enStruct: 'Form (Chomsky) vs Function (Halliday)', exEn: 'Theme/Rheme explains message packaging.', exHi: 'हर व्याकरण मॉडल भाषा के अलग पहलू को स्पष्ट करता है।' }
+      ]
+    },
+    'ch-74-research-methods': {
+      triggers: 'Research Question, Sampling, Ethical Consent, Qualitative vs Quantitative, Triangulation',
+      formulaQuick: 'Clear Question → Valid Data → Ethical Design → Replicable Analysis',
+      sochPatterns: [
+        { hiCue: 'व्याकरण शोध में निष्पक्ष प्रमाण व स्पष्ट विधि', enStruct: 'Hypothesis → Test → Evidence → Conclusion', exEn: 'Combine corpus counts with learner error interviews.', exHi: 'आँकड़े और साक्षात्कार दोनों से संतुलित निष्कर्ष मिलता है।' }
+      ]
+    },
+    'ch-75-analysis-projects': {
+      triggers: 'Capstone Error Audit, Discourse Mapping, Mini-Corpus Project, Presentation Rubric',
+      formulaQuick: 'Pick Real Text → Tag Clauses/Tenses/Errors → Visualize Chart → Present Solutions',
+      sochPatterns: [
+        { hiCue: 'सीखे हुए सभी 74 अध्यायों को एक प्रोजेक्ट में जोड़ें', enStruct: 'Audit → Explain Rule → Rewrite Cleanly', exEn: 'Analyze a newspaper editorial for passive voice & connectors.', exHi: 'अख़बार के लेख से वास्तविक व्याकरण विश्लेषण पूरा करें।' }
+      ]
     }
   };
 

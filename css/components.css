@@ -4839,6 +4839,217 @@ html[data-theme="motorsport"] .us-ver-state.is-installed {
   padding-top: 6px;
 }
 
+/* ==========================================================================
+   75-Chapter Easy Learning Suite (ELI5, Builder, Traps, Chart, Checklist)
+   ========================================================================== */
+.ch-easy-suite {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.ch-conn-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.ch-conn-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  text-decoration: none;
+  border: 1px solid var(--border-strong);
+  color: var(--primary);
+  background: var(--bg-surface);
+}
+
+.ch-conn-pill.is-next {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+}
+
+.ch-conn-now {
+  color: var(--text-secondary);
+  padding: 2px 6px;
+}
+
+.ch-easy-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.ch-eli5-panel {
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 2px solid #F59E0B;
+  background: linear-gradient(135deg, rgba(254, 243, 199, 0.75), rgba(255, 251, 235, 0.92));
+  color: #1F2937;
+}
+
+html[data-theme="dark"] .ch-eli5-panel,
+html[data-theme="oled"] .ch-eli5-panel,
+html[data-theme="motorsport"] .ch-eli5-panel {
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.45), rgba(30, 41, 59, 0.9));
+  color: #FEF3C7;
+}
+
+.ch-eli5-badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: #B45309;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+html[data-theme="dark"] .ch-eli5-badge,
+html[data-theme="oled"] .ch-eli5-badge,
+html[data-theme="motorsport"] .ch-eli5-badge {
+  color: #FCD34D;
+}
+
+.is-eli5-mode .glossary-term-pill {
+  border-style: dashed;
+}
+
+.ch-visual-chart-card,
+.ch-builder-card,
+.ch-trap-matrix-card,
+.ch-mini-story-card,
+.ch-checklist-card {
+  padding: 14px 15px;
+  border-radius: 16px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.ch-builder-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 8px;
+}
+
+.ch-builder-slot {
+  padding: 8px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ch-slot-role {
+  font-size: 0.7rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ch-slot-select {
+  width: 100%;
+  padding: 5px 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.ch-builder-output {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-surface-2);
+  border: 1.5px solid var(--primary-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ch-trap-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ch-trap-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.82rem;
+}
+
+.ch-trap-bad {
+  color: #DC2626;
+  font-weight: 700;
+}
+
+.ch-trap-good {
+  color: #059669;
+  font-weight: 800;
+}
+
+.ch-trap-why {
+  grid-column: 1 / -1;
+  font-size: 0.77rem;
+  color: var(--text-secondary);
+}
+
+.ch-exam-trap-alert {
+  margin-top: 8px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.14);
+  border-left: 4px solid #F59E0B;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+}
+
+.ch-mini-story-card {
+  border-left: 5px solid #8B5CF6;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.08), rgba(14, 165, 233, 0.05));
+}
+
+.ch-rule-mark {
+  background: rgba(251, 191, 36, 0.35);
+  color: var(--text-primary);
+  padding: 1px 5px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+.ch-check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+@media (max-width: 639px) {
+  .ch-trap-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Instant Sleek Web Boot Skeleton */
 .gs-boot-loader {
   display: flex;

@@ -5085,10 +5085,20 @@
     const RELEASE_DL_URL = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
     const FALLBACK_HISTORY = [
       {
+        versionCode: 25,
+        versionName: '2.7.0',
+        date: '2026-12-22',
+        apkUrl: RELEASE_DL_URL,
+        items: [
+          { type: 'add', en: 'All 75 Chapters Easy-Learning Suite: ELI5 plain-language toggle, interactive color-coded Formula Builder, Wrong vs Right Trap Matrix + Exam Trap alert, Interactive Mastery Flow Chart SVG, 2-Min Audio Summary lecture, 3-line highlighted Mini Story, Self-Check Checklist & inline Personal Trick note.', hi: 'सभी 75 अध्यायों में ELI5 सरल मोड, रंगीन Formula Builder, गलत बनाम सही चार्ट, SVG फ्लो चार्ट, 2-मिनट ऑडियो लेक्चर, 3-लाइन मिनी स्टोरी, चेकलिस्ट और मेरी ट्रिक नोट जोड़ा।' },
+          { type: 'add', en: 'Expanded chapter-boost.js from 32 to ALL 75 chapters (Stages 0–5 including Stage 3–5!) + cleaned duplicate sec.appendChild(head) in lesson-renderer.js.', hi: 'शेष सभी 43 अध्यायों को chapter-boost.js में जोड़कर 75/75 पूर्ण किया और lesson-renderer.js की डुप्लीकेट पंक्ति साफ़ की।' }
+        ]
+      },
+      {
         versionCode: 24,
         versionName: '2.6.0',
         date: '2026-12-21',
-        apkUrl: RELEASE_DL_URL,
+        apkUrl: 'https://github.com/ALEX-ER97/GrammarSimulator/raw/d632164/app/GrammarSimulator.apk',
         items: [
           { type: 'add', en: 'Added 6 Mega Lab Tools (#/lab → 20 Tools): SVG Sentence Syntax Tree, WPM Typing Speed Trainer, 30-Day Walk & Listen Podcast, Pocket Exam Cheat-Cards (PNG/Print), Idioms Mini-Stories & Offline .gsdeck Share Code.', hi: '6 नए मेगा लैब टूल्स (Syntax Tree, WPM टाइपिंग टेस्ट, 30-दिन पॉडकास्ट, पॉकेट चीट-कार्ड्स, मुहावरा कहानियाँ व ऑफ़लाइन डेक शेयर) जोड़े।' },
           { type: 'add', en: 'Added Android Home Screen Daily Word Widget, rotating 30-Word Daily Study Notifications & Laptop Shift+? Keyboard Shortcuts Cheat-Sheet Modal.', hi: 'Android होम स्क्रीन Daily Word विजेट, रोज़ नए शब्द वाली नोटिफ़िकेशन व लैपटॉप Shift+? शॉर्टकट शीट जोड़ी।' }
@@ -5209,7 +5219,7 @@
       }
     ];
 
-    let ver = { versionCode: 24, versionName: '2.6.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 25, versionName: '2.7.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -5713,7 +5723,7 @@
     const U = global.GrammarUtils;
     container.innerHTML = '';
 
-    let ver = { versionCode: 24, versionName: '2.6.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 25, versionName: '2.7.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
