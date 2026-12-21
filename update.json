@@ -1,8 +1,8 @@
 {
-  "versionCode": 19,
-  "versionName": "2.4.7",
+  "versionCode": 20,
+  "versionName": "2.4.8",
   "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
   "releasePage": "https://github.com/ALEX-ER97/GrammarSimulator/releases",
-  "notes": "Fix Eye-Care & Focus Studio Popover, Aa Display Popover, and Live Search dropdown visibility on Web Version + smooth GrammarSimulator Marquee across all desktop widths.",
-  "notesHi": "नया वर्ज़न 2.4.7: वेब वर्ज़न में Eye-Care & Focus Studio, Aa डिस्प्ले पॉपओवर और लाइव सर्च ड्रॉपडाउन पूरी तरह दिखने लगे हैं + सभी डेस्कटॉप आकारों पर GrammarSimulator Marquee सक्रिय है।"
+  "notes": "Crystal-Clean Zero-Glitch Eye-Care Audio Engine (replaces heavy FFT Convolver with zero-GC stereo room & peak limiter) + Fix Spotlight Cards Mobile Right-Edge Clipping.",
+  "notesHi": "नया वर्ज़न 2.4.8: Eye-Care & Focus Studio की सभी ध्वनियाँ अब बिना फटे व बिना रुके बिल्कुल साफ़ चलेंगी + मोबाइल पर Spotlight व अन्य कार्ड्स अब स्क्रीन से बाहर नहीं कटेंगे।"
 }

@@ -2123,11 +2123,21 @@ html[data-theme="dark"] .word-flag-chip[data-flag="Exam Essential"], html[data-t
   flex-direction: column;
   justify-content: space-between;
   gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.spotlight-item .bilingual-audio-cell {
+  flex-wrap: wrap;
+  max-width: 100%;
 }
 
 @media (max-width: 900px) {
   .spotlight-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2148,7 +2158,7 @@ html[data-theme="dark"] .word-flag-chip[data-flag="Exam Essential"], html[data-t
 
 @media (max-width: 820px) {
   .daily-goal-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2598,7 +2608,7 @@ html[data-theme="dark"] .word-flag-chip[data-flag="Exam Essential"], html[data-t
 
 @media (max-width: 820px) {
   .widgets-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -2687,7 +2697,7 @@ html[data-theme="dark"] .word-flag-chip[data-flag="Exam Essential"], html[data-t
 
 @media (max-width: 780px) {
   .key-points-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -4344,7 +4354,7 @@ html[data-theme="oled"] .rec-ch-card.is-colorful-ch {
 
 @media (max-width: 720px) {
   .us-cards-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -4595,7 +4605,7 @@ html[data-theme="oled"] .rec-ch-card.is-colorful-ch {
 
 @media (max-width: 820px) {
   .us-steps-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
