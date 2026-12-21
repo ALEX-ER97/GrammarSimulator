@@ -1,7 +1,7 @@
 /* ==========================================================================
    GrammarSimulator Studio — Offline Cache Service Worker (HTTP / HTTPS Only)
    ========================================================================== */
-const CACHE_NAME = 'grammarsimulator-shell-v93';
+const CACHE_NAME = 'grammarsimulator-shell-v94';
 const CORE_ASSETS = [
   './',
   './index.html',

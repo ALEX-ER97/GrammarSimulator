@@ -1,8 +1,8 @@
 {
-  "versionCode": 17,
-  "versionName": "2.4.5",
+  "versionCode": 18,
+  "versionName": "2.4.6",
   "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
   "releasePage": "https://github.com/ALEX-ER97/GrammarSimulator/releases",
-  "notes": "Smart Roman-Hindi & Auto Spell-Correct Quick Dictionary + Word Web (haath -> Hand, gramer -> Grammar), plus clean Desktop Web Collapsed-Sidebar Header layout.",
-  "notesHi": "नया वर्ज़न 2.4.5: स्मार्ट रोमन-हिंदी व गलत स्पेलिंग सुधार वाला Quick Dictionary & Word Web (जैसे haath -> Hand) और वेब वर्ज़न का साफ़ हेडर लेआउट।"
+  "notes": "Individual ON/OFF Gesture Toggles in Settings (Top Ribbon Swipe, Bottom Bar Swipe, Sidebar Swipe, Scroll Auto-Hide) + Sticky Closed Ribbons that reopen ONLY via Show Pill or Top/Bottom Edge Swipe.",
+  "notesHi": "नया वर्ज़न 2.4.6: Settings में हर स्वाइप जेस्चर के अलग-अलग ON/OFF स्विच, और बंद होने के बाद रिबन केवल 'Show Top/Menu Bar' बटन या बिल्कुल ऊपर/नीचे किनारे पर स्वाइप करने से ही वापस आएंगे।"
 }

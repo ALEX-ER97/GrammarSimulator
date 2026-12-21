@@ -33,6 +33,10 @@
         sunlightBoost: false,
         pinchDoubleTapZoom: true,
         doubleTapZoomScale: 1.65,
+        gestureTopBarSwipe: true,
+        gestureBottomBarSwipe: true,
+        gestureSidebarSwipe: true,
+        gestureAutoHideOnScroll: false,
         learningGoal: 'all',
         hapticFeedback: true,
         confettiEnabled: true,
@@ -134,6 +138,10 @@
       if (typeof s.sunlightBoost === 'boolean') base.settings.sunlightBoost = s.sunlightBoost;
       if (typeof s.pinchDoubleTapZoom === 'boolean') base.settings.pinchDoubleTapZoom = s.pinchDoubleTapZoom;
       if ([1.4, 1.65, 2, 2.0].includes(Number(s.doubleTapZoomScale))) base.settings.doubleTapZoomScale = Number(s.doubleTapZoomScale);
+      if (typeof s.gestureTopBarSwipe === 'boolean') base.settings.gestureTopBarSwipe = s.gestureTopBarSwipe;
+      if (typeof s.gestureBottomBarSwipe === 'boolean') base.settings.gestureBottomBarSwipe = s.gestureBottomBarSwipe;
+      if (typeof s.gestureSidebarSwipe === 'boolean') base.settings.gestureSidebarSwipe = s.gestureSidebarSwipe;
+      if (typeof s.gestureAutoHideOnScroll === 'boolean') base.settings.gestureAutoHideOnScroll = s.gestureAutoHideOnScroll;
       if (['all', 'class1-5', 'class6-8', 'class9-12', 'competitive', 'spoken'].includes(s.learningGoal)) base.settings.learningGoal = s.learningGoal;
       if (typeof s.hapticFeedback === 'boolean') base.settings.hapticFeedback = s.hapticFeedback;
       if (typeof s.confettiEnabled === 'boolean') base.settings.confettiEnabled = s.confettiEnabled;

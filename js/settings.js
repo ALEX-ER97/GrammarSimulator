@@ -91,6 +91,20 @@
     html.setAttribute('data-wallpaper', settings.wallpaperBg || 'none');
     const zoomEnabled = settings.pinchDoubleTapZoom !== false;
     html.setAttribute('data-zoom-enabled', String(zoomEnabled));
+    const topSwipeOn = settings.gestureTopBarSwipe !== false;
+    const botSwipeOn = settings.gestureBottomBarSwipe !== false;
+    const sideSwipeOn = settings.gestureSidebarSwipe !== false;
+    html.setAttribute('data-gesture-topbar', String(topSwipeOn));
+    html.setAttribute('data-gesture-bottombar', String(botSwipeOn));
+    html.setAttribute('data-gesture-sidebar', String(sideSwipeOn));
+    html.setAttribute('data-gesture-scroll', String(Boolean(settings.gestureAutoHideOnScroll)));
+    if (global.GrammarNav && typeof global.GrammarNav.setRibbonsHidden === 'function') {
+      const hideTop = topSwipeOn && document.body.classList.contains('is-top-ribbon-hidden');
+      const hideBot = botSwipeOn && document.body.classList.contains('is-bottom-ribbon-hidden');
+      if (hideTop !== document.body.classList.contains('is-top-ribbon-hidden') || hideBot !== document.body.classList.contains('is-bottom-ribbon-hidden')) {
+        global.GrammarNav.setRibbonsHidden(hideTop, hideBot);
+      }
+    }
 
     const vpMeta = document.querySelector('meta[name="viewport"]');
     if (vpMeta) {

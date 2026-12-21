@@ -40540,6 +40540,10 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
         sunlightBoost: false,
         pinchDoubleTapZoom: true,
         doubleTapZoomScale: 1.65,
+        gestureTopBarSwipe: true,
+        gestureBottomBarSwipe: true,
+        gestureSidebarSwipe: true,
+        gestureAutoHideOnScroll: false,
         learningGoal: 'all',
         hapticFeedback: true,
         confettiEnabled: true,
@@ -40641,6 +40645,10 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
       if (typeof s.sunlightBoost === 'boolean') base.settings.sunlightBoost = s.sunlightBoost;
       if (typeof s.pinchDoubleTapZoom === 'boolean') base.settings.pinchDoubleTapZoom = s.pinchDoubleTapZoom;
       if ([1.4, 1.65, 2, 2.0].includes(Number(s.doubleTapZoomScale))) base.settings.doubleTapZoomScale = Number(s.doubleTapZoomScale);
+      if (typeof s.gestureTopBarSwipe === 'boolean') base.settings.gestureTopBarSwipe = s.gestureTopBarSwipe;
+      if (typeof s.gestureBottomBarSwipe === 'boolean') base.settings.gestureBottomBarSwipe = s.gestureBottomBarSwipe;
+      if (typeof s.gestureSidebarSwipe === 'boolean') base.settings.gestureSidebarSwipe = s.gestureSidebarSwipe;
+      if (typeof s.gestureAutoHideOnScroll === 'boolean') base.settings.gestureAutoHideOnScroll = s.gestureAutoHideOnScroll;
       if (['all', 'class1-5', 'class6-8', 'class9-12', 'competitive', 'spoken'].includes(s.learningGoal)) base.settings.learningGoal = s.learningGoal;
       if (typeof s.hapticFeedback === 'boolean') base.settings.hapticFeedback = s.hapticFeedback;
       if (typeof s.confettiEnabled === 'boolean') base.settings.confettiEnabled = s.confettiEnabled;
@@ -41182,6 +41190,20 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     html.setAttribute('data-wallpaper', settings.wallpaperBg || 'none');
     const zoomEnabled = settings.pinchDoubleTapZoom !== false;
     html.setAttribute('data-zoom-enabled', String(zoomEnabled));
+    const topSwipeOn = settings.gestureTopBarSwipe !== false;
+    const botSwipeOn = settings.gestureBottomBarSwipe !== false;
+    const sideSwipeOn = settings.gestureSidebarSwipe !== false;
+    html.setAttribute('data-gesture-topbar', String(topSwipeOn));
+    html.setAttribute('data-gesture-bottombar', String(botSwipeOn));
+    html.setAttribute('data-gesture-sidebar', String(sideSwipeOn));
+    html.setAttribute('data-gesture-scroll', String(Boolean(settings.gestureAutoHideOnScroll)));
+    if (global.GrammarNav && typeof global.GrammarNav.setRibbonsHidden === 'function') {
+      const hideTop = topSwipeOn && document.body.classList.contains('is-top-ribbon-hidden');
+      const hideBot = botSwipeOn && document.body.classList.contains('is-bottom-ribbon-hidden');
+      if (hideTop !== document.body.classList.contains('is-top-ribbon-hidden') || hideBot !== document.body.classList.contains('is-bottom-ribbon-hidden')) {
+        global.GrammarNav.setRibbonsHidden(hideTop, hideBot);
+      }
+    }
 
     const vpMeta = document.querySelector('meta[name="viewport"]');
     if (vpMeta) {
@@ -63817,6 +63839,22 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
       global.GrammarSettings.updateSetting('pinchDoubleTapZoom', val);
       U.toast('Pinch & Double-Tap Zoom ' + (val ? 'ON' : 'OFF'), 'info');
     }));
+    switchGrid.appendChild(makeSwitchCard('sw-gesture-topbar', 'Top Ribbon Up/Down Swipe Gesture', 'ऊपरी पट्टी को ऊपर स्वाइप से बंद व शीर्ष से नीचे स्वाइप से खोलें', s.gestureTopBarSwipe !== false, (val) => {
+      global.GrammarSettings.updateSetting('gestureTopBarSwipe', val);
+      U.toast('Top Ribbon Swipe Gesture ' + (val ? 'ON' : 'OFF'), 'info');
+    }));
+    switchGrid.appendChild(makeSwitchCard('sw-gesture-bottombar', 'Bottom Menu Bar Up/Down Swipe Gesture', 'निचली पट्टी को नीचे स्वाइप से बंद व तल से ऊपर स्वाइप से खोलें', s.gestureBottomBarSwipe !== false, (val) => {
+      global.GrammarSettings.updateSetting('gestureBottomBarSwipe', val);
+      U.toast('Bottom Bar Swipe Gesture ' + (val ? 'ON' : 'OFF'), 'info');
+    }));
+    switchGrid.appendChild(makeSwitchCard('sw-gesture-sidebar', 'Sidebar Left/Right Swipe Open/Close', 'बाएँ/दाएँ स्वाइप से साइडबार व मेन्यू ड्रॉअर स्मूद खोलें/बंद करें', s.gestureSidebarSwipe !== false, (val) => {
+      global.GrammarSettings.updateSetting('gestureSidebarSwipe', val);
+      U.toast('Sidebar Swipe Gesture ' + (val ? 'ON' : 'OFF'), 'info');
+    }));
+    switchGrid.appendChild(makeSwitchCard('sw-gesture-scroll-hide', 'Auto-Hide Ribbons on Page Scroll', 'पढ़ते समय पेज स्क्रॉल करने पर पट्टियाँ स्वतः छुपें (वैकल्पिक)', Boolean(s.gestureAutoHideOnScroll), (val) => {
+      global.GrammarSettings.updateSetting('gestureAutoHideOnScroll', val);
+      U.toast('Scroll Auto-Hide Ribbons ' + (val ? 'ON' : 'OFF'), 'info');
+    }));
     switchGrid.appendChild(makeSwitchCard('sw-sunlight', 'Sunlight High-Contrast Boost', 'तेज़ धूप में साफ पढ़ने का हाई-कंट्रास्ट मोड', Boolean(s.sunlightBoost), (val) => {
       global.GrammarSettings.updateSetting('sunlightBoost', val);
     }));
@@ -64296,7 +64334,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   function buildAppUpdateAndShareCard(U) {
     const DEFAULT_UPDATE_URL = 'https://raw.githubusercontent.com/ALEX-ER97/GrammarSimulator/main/update.json';
     const RELEASE_DL_URL = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
-    let ver = { versionCode: 17, versionName: '2.4.5', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 18, versionName: '2.4.6', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -64608,7 +64646,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     const U = global.GrammarUtils;
     container.innerHTML = '';
 
-    let ver = { versionCode: 17, versionName: '2.4.5', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 18, versionName: '2.4.6', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -65422,9 +65460,24 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     }
   }
 
+  function getGestureFlags() {
+    const s = (global.GrammarSettings && global.GrammarSettings.getSettings) ? global.GrammarSettings.getSettings() : {};
+    return {
+      topBar: s.gestureTopBarSwipe !== false,
+      bottomBar: s.gestureBottomBarSwipe !== false,
+      sidebar: s.gestureSidebarSwipe !== false,
+      autoScroll: Boolean(s.gestureAutoHideOnScroll)
+    };
+  }
+
+  let manualHideTop = false;
+  let manualHideBottom = false;
+
   function setRibbonsHidden(hideTop, hideBottom) {
     document.body.classList.toggle('is-top-ribbon-hidden', Boolean(hideTop));
     document.body.classList.toggle('is-bottom-ribbon-hidden', Boolean(hideBottom));
+    if (!hideTop) manualHideTop = false;
+    if (!hideBottom) manualHideBottom = false;
     const topBtn = document.getElementById('ribbon-restore-top');
     const botBtn = document.getElementById('ribbon-restore-bottom');
     if (topBtn) topBtn.hidden = !hideTop;
@@ -65445,27 +65498,28 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     if (topRestore && !topRestore.dataset.bound) {
       topRestore.dataset.bound = '1';
       topRestore.addEventListener('click', () => {
+        manualHideTop = false;
         setRibbonsHidden(false, document.body.classList.contains('is-bottom-ribbon-hidden'));
       });
     }
     if (botRestore && !botRestore.dataset.bound) {
       botRestore.dataset.bound = '1';
       botRestore.addEventListener('click', () => {
+        manualHideBottom = false;
         setRibbonsHidden(document.body.classList.contains('is-top-ribbon-hidden'), false);
       });
     }
 
-    window.addEventListener('hashchange', () => setRibbonsHidden(false, false));
-
-    // 1) Smart Reading Scroll Auto-Hide / Show for Upper & Bottom Ribbons
+    // 1) Optional Scroll Auto-Hide (OFF by default; NEVER re-opens manually closed ribbons on normal scroll)
     let lastScrollY = window.scrollY || 0;
     let scrollAccum = 0;
     let scrollDir = 0;
     window.addEventListener('scroll', () => {
+      const flags = getGestureFlags();
+      if (!flags.autoScroll) return;
       const curY = window.scrollY || document.documentElement.scrollTop || 0;
       const dy = curY - lastScrollY;
       lastScrollY = curY;
-      // Do not hide while top search or header popovers are active
       const activeEl = document.activeElement;
       const headerBusy = (activeEl && activeEl.closest && activeEl.closest('.app-header')) ||
         (document.getElementById('display-prefs-popover') && !document.getElementById('display-prefs-popover').hidden) ||
@@ -65473,9 +65527,9 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
         (document.getElementById('live-search-dropdown') && !document.getElementById('live-search-dropdown').hidden);
       if (headerBusy) return;
 
-      if (curY <= 24) {
+      if (curY <= 16) {
         scrollAccum = 0;
-        setRibbonsHidden(false, false);
+        setRibbonsHidden(manualHideTop, manualHideBottom);
         return;
       }
       const dir = dy > 0 ? 1 : (dy < 0 ? -1 : 0);
@@ -65486,10 +65540,10 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
       scrollAccum += dy;
       if (scrollAccum > 36 && curY > 90) {
         scrollAccum = 0;
-        setRibbonsHidden(true, true);
+        setRibbonsHidden(flags.topBar || manualHideTop, flags.bottomBar || manualHideBottom);
       } else if (scrollAccum < -28) {
         scrollAccum = 0;
-        setRibbonsHidden(false, false);
+        setRibbonsHidden(manualHideTop, manualHideBottom);
       }
     }, { passive: true });
 
@@ -65504,12 +65558,13 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
       }, { passive: true });
       headerEl.addEventListener('touchend', (e) => {
         if (e.changedTouches.length !== 1) return;
+        const flags = getGestureFlags();
+        if (!flags.topBar) return;
         const dx = e.changedTouches[0].clientX - hx;
         const dy = e.changedTouches[0].clientY - hy;
-        if (dy < -24 && Math.abs(dy) > Math.abs(dx) * 1.2) {
+        if (dy < -22 && Math.abs(dy) > Math.abs(dx) * 1.15) {
+          manualHideTop = true;
           setRibbonsHidden(true, document.body.classList.contains('is-bottom-ribbon-hidden'));
-        } else if (dy > 24 && Math.abs(dy) > Math.abs(dx) * 1.2) {
-          setRibbonsHidden(false, false);
         }
       }, { passive: true });
     }
@@ -65524,15 +65579,18 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
       }, { passive: true });
       mobNav.addEventListener('touchend', (e) => {
         if (e.changedTouches.length !== 1) return;
+        const flags = getGestureFlags();
+        if (!flags.bottomBar) return;
         const dx = e.changedTouches[0].clientX - bx;
         const dy = e.changedTouches[0].clientY - by;
-        if (dy > 22 && Math.abs(dy) > Math.abs(dx) * 1.25) {
+        if (dy > 20 && Math.abs(dy) > Math.abs(dx) * 1.2) {
+          manualHideBottom = true;
           setRibbonsHidden(document.body.classList.contains('is-top-ribbon-hidden'), true);
         }
       }, { passive: true });
     }
 
-    // 3) Interactive Finger-Following Left/Right Swipe for Sidebar/Drawer + Edge Reveal for Ribbons
+    // 3) Interactive Finger-Following Left/Right Swipe for Sidebar/Drawer + Very-Top/Very-Bottom Edge Reveal for Ribbons
     const SWIPE_IGNORE_SEL = '.tinder-card, .tinder-stage, .hero-carousel-track, .quote-carousel-track, .prog-chart-track, .mobile-bottom-nav, .table-wrap, input, textarea, select, [contenteditable="true"], svg.grammar-sim-svg, canvas, .modal-card, .quick-chips-bar, .tabs, .az-strip';
     function hasHorizScroller(node) {
       let cur = node;
@@ -65547,7 +65605,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     }
     if (!document.body.dataset.globalSwipeBound) {
       document.body.dataset.globalSwipeBound = '1';
-      let mode = ''; // 'open-drawer' | 'close-drawer' | 'edge-top' | 'edge-bottom' | 'desktop-sidebar'
+      let mode = ''; // 'open-drawer' | 'open-drawer-soft' | 'close-drawer' | 'edge-top' | 'edge-bottom' | 'desktop-sidebar'
       let sx = 0, sy = 0, st = 0, lastDx = 0, lastDy = 0, drawerW = 300;
       let locked = false;
 
@@ -65565,14 +65623,29 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
         const modal = document.getElementById('modal-root');
         if (modal && !modal.hidden) return;
 
+        const flags = getGestureFlags();
         const isMob = window.innerWidth < 1024;
         const drawerOpen = drawer && !drawer.hidden;
 
         if (isMob && drawerOpen && (e.target.closest('#mobile-drawer') || e.target === backdrop)) {
-          mode = 'close-drawer';
-          drawerW = drawer.offsetWidth || 300;
+          if (flags.sidebar) {
+            mode = 'close-drawer';
+            drawerW = drawer.offsetWidth || 300;
+          }
           return;
         }
+
+        // Priority: Very-top edge swipe DOWN restores hidden Top Bar; very-bottom edge swipe UP restores hidden Bottom Bar
+        if (flags.topBar && document.body.classList.contains('is-top-ribbon-hidden') && sy <= 76) {
+          mode = 'edge-top';
+          return;
+        }
+        if (isMob && flags.bottomBar && document.body.classList.contains('is-bottom-ribbon-hidden') && sy >= window.innerHeight - 76) {
+          mode = 'edge-bottom';
+          return;
+        }
+
+        if (!flags.sidebar) return;
         if (e.target && e.target.closest && e.target.closest(SWIPE_IGNORE_SEL)) return;
 
         if (isMob && !drawerOpen && sx <= 42) {
@@ -65585,12 +65658,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
           mode = 'desktop-sidebar';
           return;
         }
-        if (document.body.classList.contains('is-top-ribbon-hidden') && sy <= 52) {
-          mode = 'edge-top';
-        } else if (document.body.classList.contains('is-bottom-ribbon-hidden') && sy >= window.innerHeight - 52) {
-          mode = 'edge-bottom';
-        } else if (isMob && !drawerOpen) {
-          // Allow natural anywhere-right swipe if clearly horizontal
+        if (isMob && !drawerOpen) {
           mode = 'open-drawer-soft';
           drawerW = Math.min(340, window.innerWidth * 0.9);
         }
@@ -65660,9 +65728,11 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
           } else {
             openDrawer();
           }
-        } else if (m === 'edge-top' && lastDy > 24) {
+        } else if (m === 'edge-top' && lastDy > 22) {
+          manualHideTop = false;
           setRibbonsHidden(false, document.body.classList.contains('is-bottom-ribbon-hidden'));
-        } else if (m === 'edge-bottom' && lastDy < -24) {
+        } else if (m === 'edge-bottom' && lastDy < -22) {
+          manualHideBottom = false;
           setRibbonsHidden(document.body.classList.contains('is-top-ribbon-hidden'), false);
         } else if (m === 'desktop-sidebar') {
           const collapsed = document.body.classList.contains('is-sidebar-collapsed');
@@ -65826,6 +65896,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     openDrawer,
     closeDrawer,
     setActiveRoute,
+    setRibbonsHidden,
     resetZoom,
     applyContentZoom
   };

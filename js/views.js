@@ -4479,6 +4479,22 @@
       global.GrammarSettings.updateSetting('pinchDoubleTapZoom', val);
       U.toast('Pinch & Double-Tap Zoom ' + (val ? 'ON' : 'OFF'), 'info');
     }));
+    switchGrid.appendChild(makeSwitchCard('sw-gesture-topbar', 'Top Ribbon Up/Down Swipe Gesture', 'ऊपरी पट्टी को ऊपर स्वाइप से बंद व शीर्ष से नीचे स्वाइप से खोलें', s.gestureTopBarSwipe !== false, (val) => {
+      global.GrammarSettings.updateSetting('gestureTopBarSwipe', val);
+      U.toast('Top Ribbon Swipe Gesture ' + (val ? 'ON' : 'OFF'), 'info');
+    }));
+    switchGrid.appendChild(makeSwitchCard('sw-gesture-bottombar', 'Bottom Menu Bar Up/Down Swipe Gesture', 'निचली पट्टी को नीचे स्वाइप से बंद व तल से ऊपर स्वाइप से खोलें', s.gestureBottomBarSwipe !== false, (val) => {
+      global.GrammarSettings.updateSetting('gestureBottomBarSwipe', val);
+      U.toast('Bottom Bar Swipe Gesture ' + (val ? 'ON' : 'OFF'), 'info');
+    }));
+    switchGrid.appendChild(makeSwitchCard('sw-gesture-sidebar', 'Sidebar Left/Right Swipe Open/Close', 'बाएँ/दाएँ स्वाइप से साइडबार व मेन्यू ड्रॉअर स्मूद खोलें/बंद करें', s.gestureSidebarSwipe !== false, (val) => {
+      global.GrammarSettings.updateSetting('gestureSidebarSwipe', val);
+      U.toast('Sidebar Swipe Gesture ' + (val ? 'ON' : 'OFF'), 'info');
+    }));
+    switchGrid.appendChild(makeSwitchCard('sw-gesture-scroll-hide', 'Auto-Hide Ribbons on Page Scroll', 'पढ़ते समय पेज स्क्रॉल करने पर पट्टियाँ स्वतः छुपें (वैकल्पिक)', Boolean(s.gestureAutoHideOnScroll), (val) => {
+      global.GrammarSettings.updateSetting('gestureAutoHideOnScroll', val);
+      U.toast('Scroll Auto-Hide Ribbons ' + (val ? 'ON' : 'OFF'), 'info');
+    }));
     switchGrid.appendChild(makeSwitchCard('sw-sunlight', 'Sunlight High-Contrast Boost', 'तेज़ धूप में साफ पढ़ने का हाई-कंट्रास्ट मोड', Boolean(s.sunlightBoost), (val) => {
       global.GrammarSettings.updateSetting('sunlightBoost', val);
     }));
@@ -4958,7 +4974,7 @@
   function buildAppUpdateAndShareCard(U) {
     const DEFAULT_UPDATE_URL = 'https://raw.githubusercontent.com/ALEX-ER97/GrammarSimulator/main/update.json';
     const RELEASE_DL_URL = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
-    let ver = { versionCode: 17, versionName: '2.4.5', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 18, versionName: '2.4.6', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -5270,7 +5286,7 @@
     const U = global.GrammarUtils;
     container.innerHTML = '';
 
-    let ver = { versionCode: 17, versionName: '2.4.5', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 18, versionName: '2.4.6', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());

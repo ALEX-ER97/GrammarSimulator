@@ -626,9 +626,24 @@
     }
   }
 
+  function getGestureFlags() {
+    const s = (global.GrammarSettings && global.GrammarSettings.getSettings) ? global.GrammarSettings.getSettings() : {};
+    return {
+      topBar: s.gestureTopBarSwipe !== false,
+      bottomBar: s.gestureBottomBarSwipe !== false,
+      sidebar: s.gestureSidebarSwipe !== false,
+      autoScroll: Boolean(s.gestureAutoHideOnScroll)
+    };
+  }
+
+  let manualHideTop = false;
+  let manualHideBottom = false;
+
   function setRibbonsHidden(hideTop, hideBottom) {
     document.body.classList.toggle('is-top-ribbon-hidden', Boolean(hideTop));
     document.body.classList.toggle('is-bottom-ribbon-hidden', Boolean(hideBottom));
+    if (!hideTop) manualHideTop = false;
+    if (!hideBottom) manualHideBottom = false;
     const topBtn = document.getElementById('ribbon-restore-top');
     const botBtn = document.getElementById('ribbon-restore-bottom');
     if (topBtn) topBtn.hidden = !hideTop;
@@ -649,27 +664,28 @@
     if (topRestore && !topRestore.dataset.bound) {
       topRestore.dataset.bound = '1';
       topRestore.addEventListener('click', () => {
+        manualHideTop = false;
         setRibbonsHidden(false, document.body.classList.contains('is-bottom-ribbon-hidden'));
       });
     }
     if (botRestore && !botRestore.dataset.bound) {
       botRestore.dataset.bound = '1';
       botRestore.addEventListener('click', () => {
+        manualHideBottom = false;
         setRibbonsHidden(document.body.classList.contains('is-top-ribbon-hidden'), false);
       });
     }
 
-    window.addEventListener('hashchange', () => setRibbonsHidden(false, false));
-
-    // 1) Smart Reading Scroll Auto-Hide / Show for Upper & Bottom Ribbons
+    // 1) Optional Scroll Auto-Hide (OFF by default; NEVER re-opens manually closed ribbons on normal scroll)
     let lastScrollY = window.scrollY || 0;
     let scrollAccum = 0;
     let scrollDir = 0;
     window.addEventListener('scroll', () => {
+      const flags = getGestureFlags();
+      if (!flags.autoScroll) return;
       const curY = window.scrollY || document.documentElement.scrollTop || 0;
       const dy = curY - lastScrollY;
       lastScrollY = curY;
-      // Do not hide while top search or header popovers are active
       const activeEl = document.activeElement;
       const headerBusy = (activeEl && activeEl.closest && activeEl.closest('.app-header')) ||
         (document.getElementById('display-prefs-popover') && !document.getElementById('display-prefs-popover').hidden) ||
@@ -677,9 +693,9 @@
         (document.getElementById('live-search-dropdown') && !document.getElementById('live-search-dropdown').hidden);
       if (headerBusy) return;
 
-      if (curY <= 24) {
+      if (curY <= 16) {
         scrollAccum = 0;
-        setRibbonsHidden(false, false);
+        setRibbonsHidden(manualHideTop, manualHideBottom);
         return;
       }
       const dir = dy > 0 ? 1 : (dy < 0 ? -1 : 0);
@@ -690,10 +706,10 @@
       scrollAccum += dy;
       if (scrollAccum > 36 && curY > 90) {
         scrollAccum = 0;
-        setRibbonsHidden(true, true);
+        setRibbonsHidden(flags.topBar || manualHideTop, flags.bottomBar || manualHideBottom);
       } else if (scrollAccum < -28) {
         scrollAccum = 0;
-        setRibbonsHidden(false, false);
+        setRibbonsHidden(manualHideTop, manualHideBottom);
       }
     }, { passive: true });
 
@@ -708,12 +724,13 @@
       }, { passive: true });
       headerEl.addEventListener('touchend', (e) => {
         if (e.changedTouches.length !== 1) return;
+        const flags = getGestureFlags();
+        if (!flags.topBar) return;
         const dx = e.changedTouches[0].clientX - hx;
         const dy = e.changedTouches[0].clientY - hy;
-        if (dy < -24 && Math.abs(dy) > Math.abs(dx) * 1.2) {
+        if (dy < -22 && Math.abs(dy) > Math.abs(dx) * 1.15) {
+          manualHideTop = true;
           setRibbonsHidden(true, document.body.classList.contains('is-bottom-ribbon-hidden'));
-        } else if (dy > 24 && Math.abs(dy) > Math.abs(dx) * 1.2) {
-          setRibbonsHidden(false, false);
         }
       }, { passive: true });
     }
@@ -728,15 +745,18 @@
       }, { passive: true });
       mobNav.addEventListener('touchend', (e) => {
         if (e.changedTouches.length !== 1) return;
+        const flags = getGestureFlags();
+        if (!flags.bottomBar) return;
         const dx = e.changedTouches[0].clientX - bx;
         const dy = e.changedTouches[0].clientY - by;
-        if (dy > 22 && Math.abs(dy) > Math.abs(dx) * 1.25) {
+        if (dy > 20 && Math.abs(dy) > Math.abs(dx) * 1.2) {
+          manualHideBottom = true;
           setRibbonsHidden(document.body.classList.contains('is-top-ribbon-hidden'), true);
         }
       }, { passive: true });
     }
 
-    // 3) Interactive Finger-Following Left/Right Swipe for Sidebar/Drawer + Edge Reveal for Ribbons
+    // 3) Interactive Finger-Following Left/Right Swipe for Sidebar/Drawer + Very-Top/Very-Bottom Edge Reveal for Ribbons
     const SWIPE_IGNORE_SEL = '.tinder-card, .tinder-stage, .hero-carousel-track, .quote-carousel-track, .prog-chart-track, .mobile-bottom-nav, .table-wrap, input, textarea, select, [contenteditable="true"], svg.grammar-sim-svg, canvas, .modal-card, .quick-chips-bar, .tabs, .az-strip';
     function hasHorizScroller(node) {
       let cur = node;
@@ -751,7 +771,7 @@
     }
     if (!document.body.dataset.globalSwipeBound) {
       document.body.dataset.globalSwipeBound = '1';
-      let mode = ''; // 'open-drawer' | 'close-drawer' | 'edge-top' | 'edge-bottom' | 'desktop-sidebar'
+      let mode = ''; // 'open-drawer' | 'open-drawer-soft' | 'close-drawer' | 'edge-top' | 'edge-bottom' | 'desktop-sidebar'
       let sx = 0, sy = 0, st = 0, lastDx = 0, lastDy = 0, drawerW = 300;
       let locked = false;
 
@@ -769,14 +789,29 @@
         const modal = document.getElementById('modal-root');
         if (modal && !modal.hidden) return;
 
+        const flags = getGestureFlags();
         const isMob = window.innerWidth < 1024;
         const drawerOpen = drawer && !drawer.hidden;
 
         if (isMob && drawerOpen && (e.target.closest('#mobile-drawer') || e.target === backdrop)) {
-          mode = 'close-drawer';
-          drawerW = drawer.offsetWidth || 300;
+          if (flags.sidebar) {
+            mode = 'close-drawer';
+            drawerW = drawer.offsetWidth || 300;
+          }
           return;
         }
+
+        // Priority: Very-top edge swipe DOWN restores hidden Top Bar; very-bottom edge swipe UP restores hidden Bottom Bar
+        if (flags.topBar && document.body.classList.contains('is-top-ribbon-hidden') && sy <= 76) {
+          mode = 'edge-top';
+          return;
+        }
+        if (isMob && flags.bottomBar && document.body.classList.contains('is-bottom-ribbon-hidden') && sy >= window.innerHeight - 76) {
+          mode = 'edge-bottom';
+          return;
+        }
+
+        if (!flags.sidebar) return;
         if (e.target && e.target.closest && e.target.closest(SWIPE_IGNORE_SEL)) return;
 
         if (isMob && !drawerOpen && sx <= 42) {
@@ -789,12 +824,7 @@
           mode = 'desktop-sidebar';
           return;
         }
-        if (document.body.classList.contains('is-top-ribbon-hidden') && sy <= 52) {
-          mode = 'edge-top';
-        } else if (document.body.classList.contains('is-bottom-ribbon-hidden') && sy >= window.innerHeight - 52) {
-          mode = 'edge-bottom';
-        } else if (isMob && !drawerOpen) {
-          // Allow natural anywhere-right swipe if clearly horizontal
+        if (isMob && !drawerOpen) {
           mode = 'open-drawer-soft';
           drawerW = Math.min(340, window.innerWidth * 0.9);
         }
@@ -864,9 +894,11 @@
           } else {
             openDrawer();
           }
-        } else if (m === 'edge-top' && lastDy > 24) {
+        } else if (m === 'edge-top' && lastDy > 22) {
+          manualHideTop = false;
           setRibbonsHidden(false, document.body.classList.contains('is-bottom-ribbon-hidden'));
-        } else if (m === 'edge-bottom' && lastDy < -24) {
+        } else if (m === 'edge-bottom' && lastDy < -22) {
+          manualHideBottom = false;
           setRibbonsHidden(document.body.classList.contains('is-top-ribbon-hidden'), false);
         } else if (m === 'desktop-sidebar') {
           const collapsed = document.body.classList.contains('is-sidebar-collapsed');
@@ -1030,6 +1062,7 @@
     openDrawer,
     closeDrawer,
     setActiveRoute,
+    setRibbonsHidden,
     resetZoom,
     applyContentZoom
   };
