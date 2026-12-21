@@ -1,8 +1,8 @@
 {
-  "versionCode": 12,
-  "versionName": "2.4.0",
+  "versionCode": 13,
+  "versionName": "2.4.1",
   "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
   "releasePage": "https://github.com/ALEX-ER97/GrammarSimulator/releases",
-  "notes": "App Update Checker + Offline APK Sharing (Bluetooth, Quick Share, Wi-Fi/Hotspot Browser Server), 52 Tinder Card Colors & Patterns, Fixed Smartphone Tap-to-Flip & Mobile Fit.",
-  "notesHi": "नया वर्ज़न 2.4.0: इंटरनेट ऐप अपडेट चेकर, Bluetooth व Wi-Fi/Hotspot से ऑफ़लाइन APK शेयरिंग, 52 रंगीन Tinder कार्ड पैटर्न्स और स्मार्टफ़ोन टच-फ़्लिप सुधार।"
+  "notes": "Dedicated App Update & Share Sidebar Tab (#/update-share), Internet App Updater, Offline APK Sharing (Bluetooth, Quick Share, Wi-Fi/Hotspot Browser Server), 52 Tinder Card Colors & Patterns.",
+  "notesHi": "नया वर्ज़न 2.4.1: साइडबार में अलग App Update & Share टैब, इंटरनेट अपडेट चेकर, Bluetooth व Wi-Fi/Hotspot से ऑफ़लाइन APK शेयरिंग और 52 रंगीन Tinder कार्ड्स।"
 }

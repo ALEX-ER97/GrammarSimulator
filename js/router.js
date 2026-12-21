@@ -126,6 +126,10 @@
           global.GrammarNav.setActiveRoute('settings');
           views.renderSettings(container);
           break;
+        case 'update-share':
+          global.GrammarNav.setActiveRoute('update-share');
+          views.renderAppUpdateShare(container);
+          break;
         case 'about':
           global.GrammarNav.setActiveRoute('about');
           views.renderAbout(container);

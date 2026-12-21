@@ -8034,6 +8034,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
         <a href="#/notes" class="sidebar-util-link ribbon-link" data-route="notes"><span class="icon-slot" data-icon="bookmark"></span><span>Notes &amp; Bookmarks</span></a>
         <a href="#/glossary" class="sidebar-util-link ribbon-link" data-route="glossary"><span class="icon-slot" data-icon="list"></span><span>Glossary / शब्दावली</span></a>
         <a href="#/progress" class="sidebar-util-link ribbon-link" data-route="progress"><span class="icon-slot" data-icon="chart"></span><span>Progress / प्रगति</span></a>
+        <a href="#/update-share" class="sidebar-util-link ribbon-link" data-route="update-share"><span class="icon-slot" data-icon="share"></span><span>App Update &amp; Share</span></a>
         <a href="#/settings" class="sidebar-util-link ribbon-link" data-route="settings"><span class="icon-slot" data-icon="settings"></span><span>Settings / सेटिंग्स</span></a>
         <a href="#/about" class="sidebar-util-link ribbon-link" data-route="about"><span class="icon-slot" data-icon="info"></span><span>About / ऐप जानकारी</span></a>
       </div>
@@ -8210,6 +8211,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
             <a href="#/glossary">Grammar Glossary</a>
             <a href="#/notes">Bookmarks &amp; Notes</a>
             <a href="#/diagnostic">Diagnostic Test</a>
+            <a href="#/update-share">App Update &amp; Share</a>
             <a href="#/settings">Settings &amp; Data</a>
           </div>
         </div>
@@ -8259,6 +8261,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
       <a href="#/glossary" class="drawer-link" data-route="glossary"><span class="icon-slot" data-icon="list"></span><span>Glossary / शब्दावली</span></a>
       <a href="#/progress" class="drawer-link" data-route="progress"><span class="icon-slot" data-icon="chart"></span><span>Progress / प्रगति</span></a>
       <a href="#/search" class="drawer-link" data-route="search"><span class="icon-slot" data-icon="search"></span><span>Search / खोज</span></a>
+      <a href="#/update-share" class="drawer-link" data-route="update-share"><span class="icon-slot" data-icon="share"></span><span>App Update &amp; Share</span></a>
       <a href="#/settings" class="drawer-link" data-route="settings"><span class="icon-slot" data-icon="settings"></span><span>Settings / सेटिंग्स</span></a>
       <a href="#/about" class="drawer-link" data-route="about"><span class="icon-slot" data-icon="info"></span><span>About · RAJ KUMAR</span></a>
     </nav>
@@ -8291,6 +8294,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     <a href="#/flashcards" class="mb-nav-item" data-route="flashcards"><span class="icon-slot" data-icon="cards"></span><span>Cards</span></a>
     <a href="#/progress" class="mb-nav-item" data-route="progress"><span class="icon-slot" data-icon="chart"></span><span>Progress</span></a>
     <a href="#/notes" class="mb-nav-item" data-route="notes"><span class="icon-slot" data-icon="bookmark"></span><span>Notes</span></a>
+    <a href="#/update-share" class="mb-nav-item" data-route="update-share"><span class="icon-slot" data-icon="share"></span><span>Update/Share</span></a>
     <a href="#/settings" class="mb-nav-item" data-route="settings"><span class="icon-slot" data-icon="settings"></span><span>Settings</span></a>
     <a href="#/about" class="mb-nav-item" data-route="about"><span class="icon-slot" data-icon="info"></span><span>About</span></a>
   </nav>
@@ -36928,7 +36932,8 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     arrowLeft: '<path d="M19 12H5M12 19l-7-7 7-7"/>',
     arrowRight: '<path d="M5 12h14M12 5l7 7-7 7"/>',
     lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
-    printer: '<path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>'
+    printer: '<path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5 15.4 17.5M15.4 6.5 8.6 10.5"/>'
   };
 
   function iconSvg(name, size) {
@@ -39434,7 +39439,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   };
 })(window);
 
-  </script></script>
+  </script>
   <!-- Inlined js/storage.js -->
   <script>
 /* ==========================================================================
@@ -52789,7 +52794,7 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
   };
 })(window);
 
-  </script></script>
+  </script>
   <!-- Inlined js/tenses-hub.js -->
   <script>
 /* ==========================================================================
@@ -63193,14 +63198,17 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
 
     dataSection.appendChild(btnRow);
     card.appendChild(dataSection);
-    card.appendChild(buildAppUpdateAndShareCard(U));
+    card.appendChild(U.el('div', { style: 'margin-top:16px; padding-top:14px; border-top:1px dashed var(--border-subtle); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;' }, [
+      U.el('span', { style: 'font-size:0.86rem; color:var(--text-secondary);', text: 'Looking for Internet App Update or Wi-Fi / Hotspot / Bluetooth APK Sharing?' }),
+      U.el('a', { href: '#/update-share', class: 'btn btn-sm btn-primary', text: '🔄 Open App Update & Share Tab →' })
+    ]));
     container.appendChild(card);
   }
 
   function buildAppUpdateAndShareCard(U) {
     const DEFAULT_UPDATE_URL = 'https://raw.githubusercontent.com/ALEX-ER97/GrammarSimulator/main/update.json';
     const RELEASE_DL_URL = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
-    let ver = { versionCode: 12, versionName: '2.4.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 13, versionName: '2.4.1', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -63419,6 +63427,37 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     return box;
   }
 
+  function renderAppUpdateShare(container) {
+    const U = global.GrammarUtils;
+    container.innerHTML = '';
+
+    const head = U.el('section', { class: 'card', id: 'update-share-hero', style: 'border-top:4px solid var(--primary);' });
+    head.appendChild(U.bilingualHeading('h1', {
+      en: 'App Update & Offline APK Share',
+      hi: 'ऐप अपडेट (इंटरनेट) और ऑफ़लाइन APK शेयरिंग (Wi-Fi · Hotspot · Bluetooth)'
+    }));
+    head.appendChild(U.bilingualPair({
+      en: 'Check for new GrammarSimulator versions online or share the offline .apk installer directly with friends via Bluetooth, Quick Share, or Wi-Fi Hotspot.',
+      hi: 'इंटरनेट से नया GrammarSimulator वर्ज़न जांचें और इंस्टॉल करें, या बिना इंटरनेट के Bluetooth, Quick Share व Wi-Fi/Hotspot से दोस्तों को .apk भेजें।'
+    }, { noExpand: true }));
+    container.appendChild(head);
+
+    container.appendChild(buildAppUpdateAndShareCard(U));
+
+    const tipsCard = U.el('section', { class: 'card', style: 'margin-top:16px;' });
+    tipsCard.appendChild(U.bilingualHeading('h3', {
+      en: 'How Sharing & Updating Work / उपयोग गाइड',
+      hi: 'कैसे उपयोग करें'
+    }));
+    const list = U.el('ul', { style: 'margin:8px 0 0 18px; line-height:1.65; font-size:0.88rem; color:var(--text-secondary);' }, [
+      U.el('li', { text: 'Internet Update: Connect to internet → tap "Check for App Update" → if a new version is available, tap "Download & Install". Your saved progress stays safe.' }),
+      U.el('li', { text: 'Bluetooth / Quick Share: Tap "Share APK" inside the Android app and select Bluetooth, Quick Share / Nearby Share, or WhatsApp.' }),
+      U.el('li', { text: 'Wi-Fi / Hotspot Link: Turn ON your phone Hotspot (or connect to the same Wi-Fi), tap "Start Wi-Fi / Hotspot Share Link", and open the shown http://... address in the other phone\'s Chrome browser.' })
+    ]);
+    tipsCard.appendChild(list);
+    container.appendChild(tipsCard);
+  }
+
   function renderAbout(container) {
     const U = global.GrammarUtils;
     container.innerHTML = '';
@@ -63519,12 +63558,13 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
     renderDiagnostic,
     renderSearch,
     renderSettings,
+    renderAppUpdateShare,
     renderAbout,
     renderNotFound
   };
 })(window);
 
-  </script></script>
+  </script>
   <!-- Inlined js/navigation.js -->
   <script>
 /* ==========================================================================
@@ -66248,6 +66288,10 @@ html[data-reduced-motion="true"] #home-xp-rank-badge {
         case 'settings':
           global.GrammarNav.setActiveRoute('settings');
           views.renderSettings(container);
+          break;
+        case 'update-share':
+          global.GrammarNav.setActiveRoute('update-share');
+          views.renderAppUpdateShare(container);
           break;
         case 'about':
           global.GrammarNav.setActiveRoute('about');

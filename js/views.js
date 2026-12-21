@@ -4923,14 +4923,17 @@
 
     dataSection.appendChild(btnRow);
     card.appendChild(dataSection);
-    card.appendChild(buildAppUpdateAndShareCard(U));
+    card.appendChild(U.el('div', { style: 'margin-top:16px; padding-top:14px; border-top:1px dashed var(--border-subtle); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;' }, [
+      U.el('span', { style: 'font-size:0.86rem; color:var(--text-secondary);', text: 'Looking for Internet App Update or Wi-Fi / Hotspot / Bluetooth APK Sharing?' }),
+      U.el('a', { href: '#/update-share', class: 'btn btn-sm btn-primary', text: '🔄 Open App Update & Share Tab →' })
+    ]));
     container.appendChild(card);
   }
 
   function buildAppUpdateAndShareCard(U) {
     const DEFAULT_UPDATE_URL = 'https://raw.githubusercontent.com/ALEX-ER97/GrammarSimulator/main/update.json';
     const RELEASE_DL_URL = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
-    let ver = { versionCode: 12, versionName: '2.4.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 13, versionName: '2.4.1', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -5149,6 +5152,37 @@
     return box;
   }
 
+  function renderAppUpdateShare(container) {
+    const U = global.GrammarUtils;
+    container.innerHTML = '';
+
+    const head = U.el('section', { class: 'card', id: 'update-share-hero', style: 'border-top:4px solid var(--primary);' });
+    head.appendChild(U.bilingualHeading('h1', {
+      en: 'App Update & Offline APK Share',
+      hi: 'ऐप अपडेट (इंटरनेट) और ऑफ़लाइन APK शेयरिंग (Wi-Fi · Hotspot · Bluetooth)'
+    }));
+    head.appendChild(U.bilingualPair({
+      en: 'Check for new GrammarSimulator versions online or share the offline .apk installer directly with friends via Bluetooth, Quick Share, or Wi-Fi Hotspot.',
+      hi: 'इंटरनेट से नया GrammarSimulator वर्ज़न जांचें और इंस्टॉल करें, या बिना इंटरनेट के Bluetooth, Quick Share व Wi-Fi/Hotspot से दोस्तों को .apk भेजें।'
+    }, { noExpand: true }));
+    container.appendChild(head);
+
+    container.appendChild(buildAppUpdateAndShareCard(U));
+
+    const tipsCard = U.el('section', { class: 'card', style: 'margin-top:16px;' });
+    tipsCard.appendChild(U.bilingualHeading('h3', {
+      en: 'How Sharing & Updating Work / उपयोग गाइड',
+      hi: 'कैसे उपयोग करें'
+    }));
+    const list = U.el('ul', { style: 'margin:8px 0 0 18px; line-height:1.65; font-size:0.88rem; color:var(--text-secondary);' }, [
+      U.el('li', { text: 'Internet Update: Connect to internet → tap "Check for App Update" → if a new version is available, tap "Download & Install". Your saved progress stays safe.' }),
+      U.el('li', { text: 'Bluetooth / Quick Share: Tap "Share APK" inside the Android app and select Bluetooth, Quick Share / Nearby Share, or WhatsApp.' }),
+      U.el('li', { text: 'Wi-Fi / Hotspot Link: Turn ON your phone Hotspot (or connect to the same Wi-Fi), tap "Start Wi-Fi / Hotspot Share Link", and open the shown http://... address in the other phone\'s Chrome browser.' })
+    ]);
+    tipsCard.appendChild(list);
+    container.appendChild(tipsCard);
+  }
+
   function renderAbout(container) {
     const U = global.GrammarUtils;
     container.innerHTML = '';
@@ -5249,6 +5283,7 @@
     renderDiagnostic,
     renderSearch,
     renderSettings,
+    renderAppUpdateShare,
     renderAbout,
     renderNotFound
   };
