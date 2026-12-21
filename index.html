@@ -15,7 +15,7 @@
     (function(){try{var raw=localStorage.getItem('grammarsetu_state_v1');if(!raw)return;var s=(JSON.parse(raw)||{}).settings||{};var valid=['light','sepia','dark','glass','frost','bento','motorsport','oled','sage'];var t=s.theme;if(!valid.includes(t)){if(t==='auto-schedule'){var hr=new Date().getHours();t=(hr>=6&&hr<17)?'frost':(hr>=17&&hr<21)?'sepia':'motorsport';}else{t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}}var h=document.documentElement;h.setAttribute('data-theme',t);h.setAttribute('data-wallpaper',s.wallpaperBg||'none');h.setAttribute('data-font-size',s.fontSize==='xl'?'xlarge':(s.fontSize||'normal'));h.setAttribute('data-font-style',s.fontStyle||'sans');h.setAttribute('data-corner-style',s.cornerStyle||'standard');h.setAttribute('data-reading-width',s.readingWidth||'comfortable');}catch(_){}})();
   </script>
   <link rel="stylesheet" href="css/themes.css?v=64">
-  <link rel="stylesheet" href="css/styles.css?v=93">
+  <link rel="stylesheet" href="css/styles.css?v=95">
   <link rel="stylesheet" href="css/components.css?v=91">
   <link rel="stylesheet" href="css/responsive.css?v=92">
 </head>
@@ -438,7 +438,7 @@
   <script defer src="js/gk-hub.js?v=81"></script>
   <script defer src="js/language-studio.js?v=81"></script>
   <script defer src="js/power-features.js?v=81"></script>
-  <script defer src="js/views.js?v=94"></script>
+  <script defer src="js/views.js?v=95"></script>
   <script defer src="js/navigation.js?v=94"></script>
   <script defer src="js/eyecare.js?v=68"></script>
   <script defer src="js/router.js?v=89"></script>

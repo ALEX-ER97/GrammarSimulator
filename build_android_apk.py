@@ -34,8 +34,8 @@ OUT_APK = os.path.join(ROOT, "app", "GrammarSimulator.apk")
 MANIFEST_XML = """<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.rajkumar.grammarsimulator"
-    android:versionCode="18"
-    android:versionName="2.4.6">
+    android:versionCode="19"
+    android:versionName="2.4.7">
 
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -752,13 +752,13 @@ public class MainActivity extends Activity {
         public String getAppVersionInfo() {
             try {
                 JSONObject o = new JSONObject();
-                o.put("versionCode", 18);
-                o.put("versionName", "2.4.6");
+                o.put("versionCode", 19);
+                o.put("versionName", "2.4.7");
                 o.put("isNativeApk", true);
                 o.put("repo", "ALEX-ER97/GrammarSimulator");
                 return o.toString();
             } catch (Exception e) {
-                return "{\\"versionCode\\":18,\\"versionName\\":\\"2.4.6\\",\\"isNativeApk\\":true}";
+                return "{\\"versionCode\\":19,\\"versionName\\":\\"2.4.7\\",\\"isNativeApk\\":true}";
             }
         }
 
@@ -836,7 +836,7 @@ public class MainActivity extends Activity {
                                         String html = "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
                                             + "<title>GrammarSimulator APK Share</title>"
                                             + "<style>body{font-family:sans-serif;background:#0b2152;color:#fff;text-align:center;padding:32px 16px;} .card{max-width:420px;margin:auto;background:#fff;color:#0f172a;padding:24px;border-radius:18px;} .btn{display:inline-block;margin-top:16px;padding:14px 24px;border-radius:999px;background:#16a34a;color:#fff;font-weight:800;text-decoration:none;font-size:1.05rem;}</style></head>"
-                                            + "<body><div class='card'><h2>GrammarSimulator v2.4.6</h2><p>Offline English + हिंदी Grammar, 87k+ Vocab &amp; GK<br><b>Developer: RAJ KUMAR</b></p>"
+                                            + "<body><div class='card'><h2>GrammarSimulator v2.4.7</h2><p>Offline English + हिंदी Grammar, 87k+ Vocab &amp; GK<br><b>Developer: RAJ KUMAR</b></p>"
                                             + "<p>APK Size: " + sizeStr + "</p>"
                                             + "<a class='btn' href='/GrammarSimulator.apk'>Download GrammarSimulator.apk</a>"
                                             + "</div></body></html>";

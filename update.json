@@ -1,8 +1,8 @@
 {
-  "versionCode": 18,
-  "versionName": "2.4.6",
+  "versionCode": 19,
+  "versionName": "2.4.7",
   "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
   "releasePage": "https://github.com/ALEX-ER97/GrammarSimulator/releases",
-  "notes": "Individual ON/OFF Gesture Toggles in Settings (Top Ribbon Swipe, Bottom Bar Swipe, Sidebar Swipe, Scroll Auto-Hide) + Sticky Closed Ribbons that reopen ONLY via Show Pill or Top/Bottom Edge Swipe.",
-  "notesHi": "नया वर्ज़न 2.4.6: Settings में हर स्वाइप जेस्चर के अलग-अलग ON/OFF स्विच, और बंद होने के बाद रिबन केवल 'Show Top/Menu Bar' बटन या बिल्कुल ऊपर/नीचे किनारे पर स्वाइप करने से ही वापस आएंगे।"
+  "notes": "Fix Eye-Care & Focus Studio Popover, Aa Display Popover, and Live Search dropdown visibility on Web Version + smooth GrammarSimulator Marquee across all desktop widths.",
+  "notesHi": "नया वर्ज़न 2.4.7: वेब वर्ज़न में Eye-Care & Focus Studio, Aa डिस्प्ले पॉपओवर और लाइव सर्च ड्रॉपडाउन पूरी तरह दिखने लगे हैं + सभी डेस्कटॉप आकारों पर GrammarSimulator Marquee सक्रिय है।"
 }

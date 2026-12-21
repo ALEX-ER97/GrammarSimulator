@@ -433,7 +433,7 @@ code {
   z-index: 100;
   background: var(--bg-surface);
   transform: translate3d(0, 0, 0);
-  contain: layout style;
+  overflow: visible;
   border-bottom: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-sm);
   transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
@@ -522,7 +522,7 @@ body.is-sidebar-collapsed .desktop-sidebar {
 body.is-sidebar-collapsed .mobile-brand-link {
   display: flex;
   flex: 0 1 auto;
-  max-width: 196px;
+  max-width: 172px;
   overflow: hidden;
 }
 
@@ -535,7 +535,37 @@ body.is-sidebar-collapsed .mobile-brand-link {
     font-size: 0.96rem;
     white-space: nowrap;
     overflow: hidden;
+    text-overflow: clip;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+  }
+  body.is-sidebar-collapsed .brand-marquee-track {
+    will-change: transform;
+    animation: gsBrandMarquee 6.8s linear infinite;
+  }
+  body.is-sidebar-collapsed .brand-marquee-copy {
+    padding-right: 26px;
+  }
+  body.is-sidebar-collapsed .brand-marquee-track::after {
+    content: attr(data-marquee-text);
+    display: inline-block;
+    padding-right: 26px;
+  }
+  html[data-reduced-motion="true"] body.is-sidebar-collapsed .brand-marquee,
+  html[data-reduced-motion="true"] .brand-marquee {
     text-overflow: ellipsis;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  html[data-reduced-motion="true"] .brand-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+  html[data-reduced-motion="true"] .brand-marquee-copy {
+    padding-right: 0;
+  }
+  html[data-reduced-motion="true"] .brand-marquee-track::after {
+    content: none;
   }
   body.is-sidebar-collapsed .header-search-wrap {
     flex: 1 1 140px;
@@ -555,22 +585,6 @@ body.is-sidebar-collapsed .mobile-brand-link {
 @media (min-width: 1024px) and (max-width: 1380px) {
   body.is-sidebar-collapsed .mobile-brand-link {
     max-width: 160px;
-  }
-  body.is-sidebar-collapsed .brand-marquee {
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
-    mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
-  }
-  body.is-sidebar-collapsed .brand-marquee-track {
-    will-change: transform;
-    animation: gsBrandMarquee 6.8s linear infinite;
-  }
-  body.is-sidebar-collapsed .brand-marquee-copy {
-    padding-right: 26px;
-  }
-  body.is-sidebar-collapsed .brand-marquee-track::after {
-    content: attr(data-marquee-text);
-    display: inline-block;
-    padding-right: 26px;
   }
   body.is-sidebar-collapsed .desktop-ribbon .ribbon-link .icon-slot {
     display: none;
@@ -1375,7 +1389,7 @@ body.is-sidebar-collapsed .mobile-brand-link {
   justify-content: space-between;
   gap: clamp(6px, 0.9vw, 12px);
   min-width: 0;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .brand-group {
