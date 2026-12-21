@@ -1,0 +1,13 @@
+# Signing keystores must NEVER be uploaded to a public repository
+*.keystore
+*.jks
+
+# Temporary build outputs, old archives & large local reference materials
+android-build/
+examples_gui/
+GrammarSetu-Mobile.html
+prompt.md
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

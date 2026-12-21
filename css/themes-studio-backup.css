@@ -1,0 +1,369 @@
+/* ==========================================================================
+   GrammarSetu — Studio Design Tokens & Light / Dark Themes
+   Inspired by Vyakaran Studio Desktop & Mobile Reference Palettes
+   High-contrast WCAG AA compliant surfaces, zero external CDN dependencies
+   ========================================================================== */
+
+:root {
+  /* Fonts (with system + Devanagari fallbacks for 100% offline rendering) */
+  --font-headline: 'Gelasio', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Merriweather Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, 'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif;
+  --font-hi: 'Noto Sans Devanagari', 'Nirmala UI', 'Kohinoor Devanagari', 'Mangal', 'Merriweather Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Source Code Pro', 'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace;
+
+  /* Type scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-2xl: 1.65rem;
+  --text-3xl: 2.05rem;
+
+  /* Studio Brand & Accent Tokens (Shared across Light/Dark) */
+  --sidebar-navy: #0B2152;
+  --sidebar-navy-hover: #132F6E;
+  --sidebar-navy-border: rgba(255, 255, 255, 0.14);
+  --on-sidebar-navy: #FFFFFF;
+  --amber-cta: #FBBF24;
+  --amber-cta-hover: #F59E0B;
+  --on-amber-cta: #0B1C30;
+  --purple-tile: #9333EA;
+  --on-purple-tile: #FFFFFF;
+  --indigo-tile: #4F46E5;
+  --on-indigo-tile: #FFFFFF;
+
+  /* Layout & Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  --header-height: 64px;
+  --sidebar-width: 268px;
+  --reading-max-width: 860px;
+  --container-max-width: 1380px;
+
+  /* Motion */
+  --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-med: 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Light Theme (Studio Day — Crisp Glacier Surface, Royal Indigo & Warm Amber) */
+:root,
+html[data-theme="light"] {
+  --bg-page: #F8F9FF;
+  --bg-surface: #FFFFFF;
+  --bg-surface-2: #EFF4FF;
+  --bg-surface-3: #E5EEFF;
+  --bg-header: #FFFFFF;
+  --bg-code: #EFF4FF;
+  --quote-warm: #FEF7E6;
+  --on-quote-warm: #1E293B;
+
+  --text-primary: #0B1C30;
+  --text-secondary: #434655;
+  --text-muted: #5A5E70;
+  --text-hindi: #1E293B;
+  --text-tertiary-accent: #8F000A;
+  --text-inverse: #FFFFFF;
+
+  --border-subtle: #C4C5D7;
+  --border-strong: #9BA0B8;
+
+  /* Primary, Secondary & Tertiary Studio Colors */
+  --primary: #0037B0;
+  --primary-container: #1D4ED8;
+  --primary-hover: #173FA8;
+  --primary-soft: #EFF4FF;
+  --primary-border: #B7C4FF;
+  --on-primary-container: #FFFFFF;
+
+  --secondary: #006D30;
+  --secondary-hover: #005725;
+  --secondary-soft: #E4FCE9;
+  --secondary-border: #62C379;
+
+  --tertiary: #8F000A;
+  --tertiary-container: #B6191A;
+  --tertiary-soft: #FFEDEA;
+
+  /* Semantic Learning Card Tokens (Distinct & Vibrant Academic Tones) */
+  --def-bg: linear-gradient(135deg, #EFF4FF 0%, #FFFFFF 100%);
+  --def-border: #1D4ED8;
+  --def-accent: #0037B0;
+
+  --rule-bg: linear-gradient(135deg, #E8FDF0 0%, #F6FFF9 100%);
+  --rule-border: #006D30;
+  --rule-accent: #005725;
+
+  --example-bg: linear-gradient(135deg, #E5EEFF 0%, #F8F9FF 100%);
+  --example-border: #0037B0;
+  --example-accent: #1D4ED8;
+
+  --success-bg: linear-gradient(135deg, #E6FCEE 0%, #F4FEF7 100%);
+  --success-border: #006D30;
+  --success-text: #004A1F;
+
+  --warn-bg: linear-gradient(135deg, #FEF7E6 0%, #FFFDF6 100%);
+  --warn-border: #D97706;
+  --warn-text: #7C4403;
+
+  --error-bg: linear-gradient(135deg, #FFEDEA 0%, #FFF7F6 100%);
+  --error-border: #B6191A;
+  --error-text: #8F000A;
+
+  --tip-bg: linear-gradient(135deg, #F5ECFF 0%, #FBF8FF 100%);
+  --tip-border: #9333EA;
+  --tip-text: #6B21A8;
+
+  --exam-bg: linear-gradient(135deg, #FEF7E6 0%, #FFFBEF 100%);
+  --exam-border: #B45309;
+  --exam-text: #78350F;
+
+  --rose-bg: linear-gradient(135deg, #FFF0F5 0%, #FFF8FA 100%);
+  --rose-border: #BE185D;
+  --rose-text: #831843;
+
+  /* SVG Diagram Tokens */
+  --svg-bg: #F8F9FF;
+  --svg-node-fill: #FFFFFF;
+  --svg-node-alt: #EFF4FF;
+  --svg-node-teal: #E4FCE9;
+  --svg-node-amber: #FEF7E6;
+  --svg-node-violet: #F5ECFF;
+  --svg-stroke: #1D4ED8;
+  --svg-text: #0B1C30;
+  --svg-muted: #434655;
+
+  --shadow-sm: 0 1px 3px rgba(11, 28, 48, 0.06);
+  --shadow-md: 0 8px 22px rgba(11, 33, 82, 0.10);
+  --focus-ring: 0 0 0 3px rgba(29, 78, 216, 0.34);
+}
+
+/* Dark Theme (Studio Night — Deep Abyss Navy & High-Legibility Luminous Tones) */
+html[data-theme="dark"] {
+  --bg-page: #031427;
+  --bg-surface: #0B1C30;
+  --bg-surface-2: #102034;
+  --bg-surface-3: #1B2B3F;
+  --bg-header: #0B1C30;
+  --bg-code: #000F21;
+  --quote-warm: #102034;
+  --on-quote-warm: #D3E4FE;
+
+  --text-primary: #D3E4FE;
+  --text-secondary: #C4C5D7;
+  --text-muted: #8E90A0;
+  --text-hindi: #E2EDFF;
+  --text-tertiary-accent: #FFB4AB;
+  --text-inverse: #002682;
+
+  --border-subtle: #26364A;
+  --border-strong: #434655;
+
+  --primary: #B7C4FF;
+  --primary-container: #1D4ED8;
+  --primary-hover: #D0D8FF;
+  --primary-soft: #10254D;
+  --primary-border: #3657B5;
+  --on-primary-container: #FFFFFF;
+
+  --secondary: #79DB8D;
+  --secondary-hover: #9BF0AC;
+  --secondary-soft: #0C2E1F;
+  --secondary-border: #1C6E42;
+
+  --tertiary: #FFB4AB;
+  --tertiary-container: #B6191A;
+  --tertiary-soft: #3B1217;
+
+  --def-bg: linear-gradient(135deg, #10254D 0%, #0B1C30 100%);
+  --def-border: #748FFC;
+  --def-accent: #B7C4FF;
+
+  --rule-bg: linear-gradient(135deg, #0C2E1F 0%, #0B1E22 100%);
+  --rule-border: #79DB8D;
+  --rule-accent: #9BF0AC;
+
+  --example-bg: linear-gradient(135deg, #102034 0%, #0B1C30 100%);
+  --example-border: #60A5FA;
+  --example-accent: #B7C4FF;
+
+  --success-bg: linear-gradient(135deg, #0C2E1F 0%, #0A2018 100%);
+  --success-border: #79DB8D;
+  --success-text: #B8F5C5;
+
+  --warn-bg: linear-gradient(135deg, #33240C 0%, #21190B 100%);
+  --warn-border: #FBBF24;
+  --warn-text: #FDE68A;
+
+  --error-bg: linear-gradient(135deg, #3B1217 0%, #241016 100%);
+  --error-border: #F87171;
+  --error-text: #FFB4AB;
+
+  --tip-bg: linear-gradient(135deg, #27184A 0%, #171230 100%);
+  --tip-border: #C084FC;
+  --tip-text: #E9D5FF;
+
+  --exam-bg: linear-gradient(135deg, #30230D 0%, #201A0D 100%);
+  --exam-border: #FBBF24;
+  --exam-text: #FEF08A;
+
+  --rose-bg: linear-gradient(135deg, #381529 0%, #21111E 100%);
+  --rose-border: #F472B6;
+  --rose-text: #FBCFE8;
+
+  --svg-bg: #0B1C30;
+  --svg-node-fill: #102034;
+  --svg-node-alt: #162B4D;
+  --svg-node-teal: #0C2E1F;
+  --svg-node-amber: #2B200D;
+  --svg-node-violet: #23183E;
+  --svg-stroke: #8DA8FF;
+  --svg-text: #D3E4FE;
+  --svg-muted: #9DB2D1;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.48);
+  --focus-ring: 0 0 0 3px rgba(183, 196, 255, 0.42);
+}
+
+/* Warm Paper Sepia Theme (Eye-Comfort Extended Reading Mode) */
+html[data-theme="sepia"] {
+  --bg-page: #F6EFE2;
+  --bg-surface: #FFFBF2;
+  --bg-surface-2: #EFE5D3;
+  --bg-surface-3: #E6D8C2;
+  --bg-header: #FAF3E6;
+  --bg-code: #EFE5D3;
+  --quote-warm: #F5E7CC;
+  --on-quote-warm: #2B2118;
+
+  --text-primary: #2B2118;
+  --text-secondary: #544434;
+  --text-muted: #705D4B;
+  --text-hindi: #33271D;
+  --text-tertiary-accent: #8B2E1E;
+  --text-inverse: #FFFBF2;
+
+  --border-subtle: #D5C5AC;
+  --border-strong: #B59F7E;
+
+  --primary: #7C3E18;
+  --primary-container: #9A4E1E;
+  --primary-hover: #643011;
+  --primary-soft: #F3E4D2;
+  --primary-border: #D9B694;
+  --on-primary-container: #FFFFFF;
+
+  --secondary: #1E6B47;
+  --secondary-hover: #175437;
+  --secondary-soft: #E5F3EA;
+  --secondary-border: #76B894;
+
+  --tertiary: #9B2C1B;
+  --tertiary-container: #B63A26;
+  --tertiary-soft: #FAE8E4;
+
+  --def-bg: linear-gradient(135deg, #F6EAD8 0%, #FFFBF2 100%);
+  --def-border: #9A4E1E;
+  --def-accent: #7C3E18;
+
+  --rule-bg: linear-gradient(135deg, #E8F3E9 0%, #FBF8EF 100%);
+  --rule-border: #1E6B47;
+  --rule-accent: #175437;
+
+  --example-bg: linear-gradient(135deg, #EFE5D3 0%, #FFFBF2 100%);
+  --example-border: #7C3E18;
+  --example-accent: #9A4E1E;
+
+  --success-bg: linear-gradient(135deg, #E5F3EA 0%, #F7FAF5 100%);
+  --success-border: #1E6B47;
+  --success-text: #14492F;
+
+  --warn-bg: linear-gradient(135deg, #F8E7C8 0%, #FFF8EC 100%);
+  --warn-border: #B4690E;
+  --warn-text: #6B3C05;
+
+  --error-bg: linear-gradient(135deg, #FAE8E4 0%, #FFF7F5 100%);
+  --error-border: #B63A26;
+  --error-text: #7F1D1D;
+
+  --tip-bg: linear-gradient(135deg, #F1E8F8 0%, #FBF6F1 100%);
+  --tip-border: #7C3AED;
+  --tip-text: #5B21B6;
+
+  --exam-bg: linear-gradient(135deg, #F5E6C8 0%, #FFF9EC 100%);
+  --exam-border: #9A5B13;
+  --exam-text: #683B09;
+
+  --rose-bg: linear-gradient(135deg, #F8E5EA 0%, #FDF5F7 100%);
+  --rose-border: #9D174D;
+  --rose-text: #701038;
+
+  --svg-bg: #FAF3E6;
+  --svg-node-fill: #FFFBF2;
+  --svg-node-alt: #EFE5D3;
+  --svg-node-teal: #E5F3EA;
+  --svg-node-amber: #F5E7CC;
+  --svg-node-violet: #EFE6F5;
+  --svg-stroke: #8C4A1F;
+  --svg-text: #2B2118;
+  --svg-muted: #544434;
+
+  --shadow-sm: 0 1px 3px rgba(66, 46, 26, 0.08);
+  --shadow-md: 0 8px 22px rgba(66, 46, 26, 0.12);
+  --focus-ring: 0 0 0 3px rgba(154, 78, 30, 0.32);
+}
+
+/* Text-size, Font Style & Reading Width Overrides from User Settings */
+html[data-font-size="small"] { font-size: 15px; }
+html[data-font-size="normal"] { font-size: 16px; }
+html[data-font-size="large"] { font-size: 18px; }
+html[data-font-size="xlarge"] { font-size: 19.5px; }
+
+html[data-font-style="serif"] body {
+  font-family: var(--font-headline);
+}
+
+html[data-reading-width="compact"] { --reading-max-width: 700px; }
+html[data-reading-width="comfortable"] { --reading-max-width: 860px; }
+html[data-reading-width="wide"] { --reading-max-width: 1060px; }
+
+/* Hindi-Prominent UI Mode (keeps English first, makes Devanagari Hindi bolder/larger) */
+html[data-ui-mode="hi-priority"] .bilingual-pair .hi-line {
+  font-size: 1.08em;
+  font-weight: 600;
+  border-left-width: 4px;
+  border-left-color: var(--secondary);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}

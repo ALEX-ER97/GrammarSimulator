@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="GrammarSimulator App Icon">
+  <defs>
+    <linearGradient id="gsBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="55%" stop-color="#0B2152"/>
+      <stop offset="100%" stop-color="#071330"/>
+    </linearGradient>
+    <linearGradient id="gsGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="gsEmerald" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#gsBg)"/>
+  <path d="M56 120 Q256 44 456 120 L456 56 Q256 0 56 56 Z" fill="#FFFFFF" opacity="0.07"/>
+
+  <!-- Open Bilingual Book / Simulator Core -->
+  <rect x="86" y="102" width="340" height="304" rx="34" fill="#FFFFFF" opacity="0.97"/>
+  <rect x="252" y="102" width="8" height="304" fill="#E2E8F0"/>
+
+  <!-- Left Page: Grammar Lines -->
+  <rect x="116" y="148" width="112" height="22" rx="10" fill="#1D4ED8"/>
+  <rect x="116" y="190" width="96" height="16" rx="8" fill="#60A5FA"/>
+  <rect x="116" y="222" width="108" height="16" rx="8" fill="#93C5FD"/>
+  <rect x="116" y="254" width="84" height="16" rx="8" fill="url(#gsEmerald)"/>
+  <text x="172" y="344" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="900" fill="#0B2152">EN</text>
+
+  <!-- Right Page: Simulator Play & Hindi Cue -->
+  <rect x="284" y="148" width="112" height="22" rx="10" fill="#7C3AED"/>
+  <rect x="284" y="190" width="104" height="16" rx="8" fill="#A78BFA"/>
+  <rect x="284" y="222" width="92" height="16" rx="8" fill="#C4B5FD"/>
+  <circle cx="340" cy="322" r="56" fill="url(#gsGold)"/>
+  <polygon points="326,298 368,322 326,346" fill="#0B2152"/>
+
+  <!-- Corner Spark Badge -->
+  <circle cx="404" cy="112" r="34" fill="url(#gsGold)" stroke="#0B2152" stroke-width="8"/>
+  <text x="404" y="123" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="900" fill="#0B2152">GS</text>
+</svg>

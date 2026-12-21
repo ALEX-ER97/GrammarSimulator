@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=4.0, user-scalable=yes">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="description" content="Complete bilingual English grammar learning web application with English and Devanagari Hindi explanations from zero/Class 1 through PhD-level linguistics.">
+  <title>GrammarSimulator Studio — Complete Bilingual English Grammar (English + हिंदी)</title>
+  <meta name="theme-color" content="#273C75">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+  <script>
+    (function(){try{var raw=localStorage.getItem('grammarsetu_state_v1');if(!raw)return;var s=(JSON.parse(raw)||{}).settings||{};var valid=['light','sepia','dark','glass','frost','bento','motorsport','oled','sage'];var t=s.theme;if(!valid.includes(t)){if(t==='auto-schedule'){var hr=new Date().getHours();t=(hr>=6&&hr<17)?'frost':(hr>=17&&hr<21)?'sepia':'motorsport';}else{t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}}var h=document.documentElement;h.setAttribute('data-theme',t);h.setAttribute('data-wallpaper',s.wallpaperBg||'none');h.setAttribute('data-font-size',s.fontSize==='xl'?'xlarge':(s.fontSize||'normal'));h.setAttribute('data-font-style',s.fontStyle||'sans');h.setAttribute('data-corner-style',s.cornerStyle||'standard');h.setAttribute('data-reading-width',s.readingWidth||'comfortable');}catch(_){}})();
+  </script>
+  <link rel="stylesheet" href="css/themes.css?v=64">
+  <link rel="stylesheet" href="css/styles.css?v=81">
+  <link rel="stylesheet" href="css/components.css?v=87">
+  <link rel="stylesheet" href="css/responsive.css?v=77">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content / मुख्य सामग्री पर जाएँ</a>
+
+  <!-- Studio Dual Shell: Persistent Navy Desktop Sidebar + Main Right Workspace -->
+  <div class="app-shell">
+
+    <!-- DESKTOP LEFT NAVY SIDEBAR (>= 1024px) -->
+    <aside id="desktop-sidebar" class="desktop-sidebar" aria-label="Course sidebar navigation">
+      <a href="#/home" class="sidebar-brand-bar" aria-label="GrammarSimulator Home">
+        <span class="sidebar-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 512 512" width="34" height="34" aria-hidden="true">
+            <rect width="512" height="512" rx="116" fill="#0B2152"/>
+            <rect x="86" y="102" width="340" height="304" rx="34" fill="#FFFFFF"/>
+            <rect x="252" y="102" width="8" height="304" fill="#E2E8F0"/>
+            <rect x="116" y="150" width="110" height="24" rx="10" fill="#1D4ED8"/>
+            <rect x="116" y="196" width="94" height="18" rx="8" fill="#60A5FA"/>
+            <rect x="116" y="234" width="102" height="18" rx="8" fill="#10B981"/>
+            <rect x="284" y="150" width="110" height="24" rx="10" fill="#7C3AED"/>
+            <rect x="284" y="196" width="96" height="18" rx="8" fill="#A78BFA"/>
+            <circle cx="340" cy="322" r="56" fill="#FBBF24"/>
+            <polygon points="326,298 368,322 326,346" fill="#0B2152"/>
+          </svg>
+        </span>
+        <span class="sidebar-brand-text">
+          <span class="sidebar-brand-title">GrammarSimulator</span>
+          <span class="sidebar-brand-sub" lang="hi">English + हिंदी • Class 1–PhD</span>
+        </span>
+      </a>
+
+      <div class="sidebar-home-wrap">
+        <a href="#/home" class="sidebar-home-btn ribbon-link" data-route="home">
+          <span class="icon-slot" data-icon="home"></span>
+          <span>Home / होम डैशबोर्ड</span>
+        </a>
+        <a href="#/curriculum" class="sidebar-all-btn ribbon-link" data-route="curriculum">
+          <span class="icon-slot" data-icon="layers"></span>
+          <span>All 75 Chapters / पाठ्यक्रम</span>
+        </a>
+      </div>
+
+      <div class="sidebar-section-label">Core Chapters / प्रमुख अध्याय</div>
+      <nav class="sidebar-chapters-nav" id="sidebar-chapters-nav" aria-label="Key chapters list">
+        <!-- Populated by GrammarNav.init() with color-coded circular numbers -->
+      </nav>
+
+      <div class="sidebar-utility-nav" aria-label="Study tools">
+        <a href="#/learn" class="sidebar-util-link ribbon-link" data-route="chapter"><span class="icon-slot" data-icon="book"></span><span>Current Lesson / पाठ</span></a>
+        <a href="#/tenses" class="sidebar-util-link ribbon-link" data-route="tenses"><span class="icon-slot" data-icon="repeat"></span><span>All 12 Tenses (7.4k+)</span></a>
+        <a href="#/vocab" class="sidebar-util-link ribbon-link" data-route="vocab"><span class="icon-slot" data-icon="list"></span><span>Verbs &amp; 33k+ Vocab</span></a>
+        <a href="#/vocab?tab=master" class="sidebar-util-link"><span class="icon-slot" data-icon="book"></span><span>Grammar Master List</span></a>
+        <a href="#/gk" class="sidebar-util-link ribbon-link" data-route="gk"><span class="icon-slot" data-icon="award"></span><span>General Knowledge (GK)</span></a>
+        <a href="#/practice" class="sidebar-util-link ribbon-link" data-route="practice"><span class="icon-slot" data-icon="checkSquare"></span><span>Practice Zone / अभ्यास</span></a>
+        <a href="#/studio" class="sidebar-util-link ribbon-link" data-route="studio"><span class="icon-slot" data-icon="book"></span><span>Language Studio / भाषा लैब</span></a>
+        <a href="#/lab" class="sidebar-util-link ribbon-link" data-route="lab"><span class="icon-slot" data-icon="spark"></span><span>Interactive Lab (9 Tools)</span></a>
+        <a href="#/mock-exam" class="sidebar-util-link ribbon-link" data-route="mock-exam"><span class="icon-slot" data-icon="award"></span><span>Mock Exam Arena / मॉक टेस्ट</span></a>
+        <a href="#/games" class="sidebar-util-link ribbon-link" data-route="games"><span class="icon-slot" data-icon="puzzle"></span><span>Games &amp; Quizzes / खेल</span></a>
+        <a href="#/flashcards" class="sidebar-util-link ribbon-link" data-route="flashcards"><span class="icon-slot" data-icon="cards"></span><span>Flashcards / फ़्लैशकार्ड</span></a>
+        <a href="#/revision" class="sidebar-util-link ribbon-link" data-route="revision"><span class="icon-slot" data-icon="repeat"></span><span>Revision Due / पुनरावृत्ति</span></a>
+        <a href="#/notes" class="sidebar-util-link ribbon-link" data-route="notes"><span class="icon-slot" data-icon="bookmark"></span><span>Notes &amp; Bookmarks</span></a>
+        <a href="#/glossary" class="sidebar-util-link ribbon-link" data-route="glossary"><span class="icon-slot" data-icon="list"></span><span>Glossary / शब्दावली</span></a>
+        <a href="#/progress" class="sidebar-util-link ribbon-link" data-route="progress"><span class="icon-slot" data-icon="chart"></span><span>Progress / प्रगति</span></a>
+        <a href="#/settings" class="sidebar-util-link ribbon-link" data-route="settings"><span class="icon-slot" data-icon="settings"></span><span>Settings / सेटिंग्स</span></a>
+        <a href="#/about" class="sidebar-util-link ribbon-link" data-route="about"><span class="icon-slot" data-icon="info"></span><span>About / ऐप जानकारी</span></a>
+      </div>
+
+      <div class="sidebar-about-card" id="sidebar-about-card">
+        <div class="sidebar-about-title">About GrammarSimulator</div>
+        <div class="sidebar-about-desc" lang="hi">100% Offline English Grammar, Tenses, Vocab &amp; GK Simulator (Class 1–PhD)</div>
+        <div class="sidebar-about-dev">Developer: <strong>RAJ KUMAR</strong></div>
+        <a href="#/about" class="sidebar-about-link">View App Info →</a>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE COLUMN -->
+    <div class="app-main-wrap">
+
+      <!-- TOP HEADER: Studio Search/Ribbon Bar (Desktop) + Compact Bar (Mobile) -->
+      <header class="app-header" id="app-header">
+        <div class="header-inner">
+          <div class="brand-group">
+            <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+              <span class="icon-slot" data-icon="menu"></span>
+            </button>
+            <button type="button" class="icon-btn desktop-collapse-btn" id="sidebar-collapse-btn" aria-label="Collapse sidebar for Focus Mode" aria-expanded="true" title="Toggle Sidebar / Focus Mode">
+              <span class="icon-slot" data-icon="menu"></span>
+            </button>
+            <a href="#/home" class="brand-link mobile-brand-link" aria-label="GrammarSimulator Home">
+              <span class="brand-logo" aria-hidden="true">
+                <svg viewBox="0 0 512 512" width="26" height="26" aria-hidden="true">
+                  <rect width="512" height="512" rx="116" fill="#0B2152"/>
+                  <rect x="86" y="102" width="340" height="304" rx="34" fill="#FFFFFF"/>
+                  <rect x="252" y="102" width="8" height="304" fill="#E2E8F0"/>
+                  <rect x="116" y="150" width="110" height="24" rx="10" fill="#1D4ED8"/>
+                  <rect x="116" y="196" width="94" height="18" rx="8" fill="#60A5FA"/>
+                  <rect x="116" y="234" width="102" height="18" rx="8" fill="#10B981"/>
+                  <rect x="284" y="150" width="110" height="24" rx="10" fill="#7C3AED"/>
+                  <rect x="284" y="196" width="96" height="18" rx="8" fill="#A78BFA"/>
+                  <circle cx="340" cy="322" r="56" fill="#FBBF24"/>
+                  <polygon points="326,298 368,322 326,346" fill="#0B2152"/>
+                </svg>
+              </span>
+              <span class="brand-text">
+                <span class="brand-title">GrammarSimulator</span>
+                <span class="brand-sub" lang="hi">अंग्रेज़ी व्याकरण • EN + हिंदी</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- Top Global Search Bar (Desktop & Tablet) + Live Command-Palette Dropdown -->
+          <div class="header-search-wrap" role="search">
+            <span class="header-search-icon icon-slot" data-icon="search" aria-hidden="true"></span>
+            <label for="top-search-input" class="sr-only">Search chapters, rules, or Hindi topics</label>
+            <input type="search" id="top-search-input" class="header-search-input" placeholder="Press / or Ctrl+K to search..." autocomplete="off">
+            <button type="button" class="header-search-go" id="top-search-go" aria-label="Search">Go</button>
+            <div class="live-search-dropdown" id="live-search-dropdown" role="listbox" aria-label="Instant search suggestions" hidden></div>
+          </div>
+
+          <!-- Desktop Quick Ribbon Links -->
+          <nav class="desktop-ribbon" id="desktop-ribbon" aria-label="Quick ribbon navigation">
+            <a href="#/curriculum" class="ribbon-link" data-route="curriculum"><span class="icon-slot" data-icon="layers"></span><span>Curriculum</span></a>
+            <a href="#/tenses" class="ribbon-link" data-route="tenses"><span class="icon-slot" data-icon="repeat"></span><span>12 Tenses</span></a>
+            <a href="#/vocab" class="ribbon-link" data-route="vocab"><span class="icon-slot" data-icon="list"></span><span>Vocab 33k+</span></a>
+            <a href="#/gk" class="ribbon-link" data-route="gk"><span class="icon-slot" data-icon="award"></span><span>GK Hub</span></a>
+            <a href="#/practice" class="ribbon-link" data-route="practice"><span class="icon-slot" data-icon="checkSquare"></span><span>Practice</span></a>
+          </nav>
+
+          <!-- Header Actions: Quick Lookup, Display Prefs, Theme Toggle & Progress Pill -->
+          <div class="header-actions" style="position:relative;">
+            <button type="button" class="icon-btn quick-lookup-btn" id="quick-lookup-btn" aria-label="Quick Dictionary & Word Web Lookup" title="Quick Word & Verb Lookup / शब्द खोजें">
+              <span style="font-weight:900; font-size:0.86rem;">?</span>
+            </button>
+            <button type="button" class="icon-btn eyecare-btn" id="eyecare-btn" aria-label="Eye-care screen filter and ambient focus sounds" aria-expanded="false" aria-controls="eyecare-popover" title="Eye-Care Light & Focus Sounds / स्क्रीन व ध्यान ध्वनि">
+              <span aria-hidden="true">🕯️</span>
+              <span class="ec-timer-badge" id="eyecare-timer-badge" hidden></span>
+            </button>
+            <div class="eyecare-popover" id="eyecare-popover" role="dialog" aria-label="Eye-Care & Focus Audio Controls" hidden></div>
+            <button type="button" class="icon-btn display-prefs-btn" id="display-prefs-btn" aria-label="Display and font preferences" aria-expanded="false" aria-controls="display-prefs-popover" title="Font Size & Hindi Mode / फ़ॉन्ट व भाषा">
+              <span style="font-weight:800; font-size:0.84rem; letter-spacing:-0.03em;">Aa</span>
+            </button>
+            <div class="display-prefs-popover" id="display-prefs-popover" role="dialog" aria-label="Quick display settings" hidden>
+              <div class="dp-group">
+                <div class="dp-title">Theme / थीम (9 Designs + Auto)</div>
+                <div class="dp-theme-grid">
+                  <button type="button" class="btn btn-sm btn-outline dp-opt-btn dp-theme-btn" data-dp-theme="light"><span class="dp-swatch-pair"><span class="dp-swatch-dot" style="background:#F7F9FF;"></span><span class="dp-swatch-dot" style="background:#1D4ED8;"></span></span><span>Light</span></button>
+                  <button type="button" class="btn btn-sm btn-outline dp-opt-btn dp-theme-btn" data-dp-theme="dark"><span class="dp-swatch-pair"><span class="dp-swatch-dot" style="background:#031427;"></span><span class="dp-swatch-dot" style="background:#B7C4FF;"></span></span><span>Dark</span></button>
+                  <button type="button" class="btn btn-sm btn-outline dp-opt-btn dp-theme-btn" data-dp-theme="sepia"><span class="dp-swatch-pair"><span class="dp-swatch-dot" style="background:#FAF3E6;"></span><span class="dp-swatch-dot" style="background:#8A5628;"></span></span><span>Sepia</span></button>
+                  <button type="button" class="btn btn-sm btn-outline dp-opt-btn dp-theme-btn" data-dp-theme="oled"><span class="dp-swatch-pair"><span class="dp-swatch-dot" style="background:#000000;"></span><span class="dp-swatch-dot" style="background:#38BDF8;"></span></span><span>🌑 OLED</span></button>
+                  <button type="button" class="btn btn-sm btn-outline dp-opt-btn dp-theme-btn" data-dp-theme="sage"><span class="dp-swatch-pair"><span class="dp-swatch-dot" style="background:#ECF3EE;"></span><span class="dp-swatch-dot" style="background:#15803D;"></span></span><span>🌿 Sage</span></button>
+                  <button type="button" class="btn btn-sm btn-outline dp-opt-btn dp-theme-btn" data-dp-theme="motorsport"><span class="dp-swatch-pair"><span class="dp-swatch-dot" style="background:#090A0C;"></span><span class="dp-swatch-dot" style="background:#E10600;"></span></span><span>🏁 Race</span></button>
+                  <button type="button" class="btn btn-sm btn-outline dp-opt-btn dp-theme-btn" data-dp-theme="glass"><span class="dp-swatch-pair"><span class="dp-swatch-dot" style="background:#EAEAF3;"></span><span class="dp-swatch-dot" style="background:#5B46F6;"></span></span><span>🔮 Glass</span></button>
+                  <button type="button" class="btn btn-sm btn-outline dp-opt-btn dp-theme-btn" data-dp-theme="frost"><span class="dp-swatch-pair"><span class="dp-swatch-dot" style="background:#F6F7FB;"></span><span class="dp-swatch-dot" style="background:#0A84FF;"></span></span><span>🧊 Frost</span></button>
+                  <button type="button" class="btn btn-sm btn-outline dp-opt-btn dp-theme-btn" data-dp-theme="bento"><span class="dp-swatch-pair"><span class="dp-swatch-dot" style="background:#F4F5F7;"></span><span class="dp-swatch-dot" style="background:#10B981;"></span></span><span>✨ Bento</span></button>
+                  <button type="button" class="btn btn-sm btn-outline dp-opt-btn dp-theme-btn" data-dp-theme="auto-schedule"><span class="dp-swatch-pair"><span class="dp-swatch-dot" style="background:#FAF3E6;"></span><span class="dp-swatch-dot" style="background:#0A84FF;"></span></span><span>🕒 Auto</span></button>
+                </div>
+                <div class="dp-accent-bar">
+                  <span class="dp-accent-lbl">Accent:</span>
+                  <button type="button" class="dp-accent-dot is-default" data-dp-accent="theme" title="Theme Default" aria-label="Theme Default Accent">A</button>
+                  <button type="button" class="dp-accent-dot" data-dp-accent="indigo" style="background:#1D4ED8;" title="Royal Indigo" aria-label="Indigo Accent"></button>
+                  <button type="button" class="dp-accent-dot" data-dp-accent="emerald" style="background:#059669;" title="Emerald Mint" aria-label="Emerald Accent"></button>
+                  <button type="button" class="dp-accent-dot" data-dp-accent="violet" style="background:#5B46F6;" title="Electric Violet" aria-label="Violet Accent"></button>
+                  <button type="button" class="dp-accent-dot" data-dp-accent="crimson" style="background:#E10600;" title="Crimson" aria-label="Crimson Accent"></button>
+                  <button type="button" class="dp-accent-dot" data-dp-accent="amber" style="background:#D97706;" title="Warm Amber" aria-label="Amber Accent"></button>
+                  <button type="button" class="dp-accent-dot" data-dp-accent="teal" style="background:#0D9488;" title="Ocean Teal" aria-label="Teal Accent"></button>
+                </div>
+              </div>
+              <div class="dp-group">
+                <div class="dp-title">Text Size &amp; Font / फ़ॉन्ट व आकार</div>
+                <div class="dp-btn-row">
+                  <button type="button" class="btn btn-sm btn-outline dp-opt-btn" data-dp-font="normal">Regular</button>
+                  <button type="button" class="btn btn-sm btn-outline dp-opt-btn" data-dp-font="large">Large</button>
+                  <button type="button" class="btn btn-sm btn-outline dp-opt-btn" data-dp-font="xlarge">XL</button>
+                </div>
+                <div class="dp-btn-row" style="margin-top:4px;">
+                  <button type="button" class="btn btn-sm btn-outline dp-opt-btn" data-dp-style="sans">Sans-Serif</button>
+                  <button type="button" class="btn btn-sm btn-outline dp-opt-btn" data-dp-style="serif">Serif Book</button>
+                </div>
+              </div>
+              <div class="dp-group">
+                <div class="dp-title">Reading Width / पढ़ने की चौड़ाई</div>
+                <div class="dp-btn-row">
+                  <button type="button" class="btn btn-sm btn-outline dp-opt-btn" data-dp-width="compact">Compact</button>
+                  <button type="button" class="btn btn-sm btn-outline dp-opt-btn" data-dp-width="comfortable">Comfort</button>
+                  <button type="button" class="btn btn-sm btn-outline dp-opt-btn" data-dp-width="wide">Wide</button>
+                </div>
+              </div>
+              <div class="dp-group">
+                <div class="dp-title">Reading Mode / भाषा प्राथमिकता</div>
+                <div class="dp-btn-row">
+                  <button type="button" class="btn btn-sm btn-outline dp-opt-btn" data-dp-mode="bilingual">EN + हिंदी</button>
+                  <button type="button" class="btn btn-sm btn-outline dp-opt-btn" data-dp-mode="hi-priority">हिंदी प्रमुख</button>
+                  <button type="button" class="btn btn-sm btn-outline dp-opt-btn" id="dp-sunlight-btn" data-dp-sunlight="toggle">☀️ Sunlight Boost</button>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="theme-pill-btn" id="theme-toggle-btn" aria-label="Toggle light and dark theme" title="Switch theme">
+              <span class="icon-slot" id="theme-toggle-icon" data-icon="moon"></span>
+              <span class="theme-pill-label" id="theme-toggle-label">Dark Mode</span>
+            </button>
+            <a href="#/progress" class="header-progress-pill" id="header-progress-pill" title="Overall course progress">
+              <span class="pill-avatar" aria-hidden="true">L</span>
+              <span class="pill-meta">
+                <span class="pill-label" id="header-level-label">Band 0</span>
+                <span class="pill-pct" id="header-progress-pct">0%</span>
+              </span>
+            </a>
+          </div>
+        </div>
+        <div class="reading-progress-track" aria-hidden="true">
+          <div class="reading-progress-bar" id="reading-progress-bar"></div>
+        </div>
+      </header>
+
+      <!-- Main Content Region -->
+      <main id="main-content" class="main-content" tabindex="-1">
+        <div id="view-container" class="view-container">
+          <section class="card loading-state" aria-live="polite">
+            <h1>Loading GrammarSimulator...</h1>
+            <p lang="hi">पाठ्यक्रम लोड हो रहा है...</p>
+          </section>
+        </div>
+      </main>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        <div class="footer-inner">
+          <div class="footer-meta">
+            <strong>GrammarSimulator Studio</strong> — Bilingual English Grammar Course (English + <span lang="hi">हिंदी</span>) • Stages 0–5 (Bands 0–8) • Developer: <strong>RAJ KUMAR</strong>
+          </div>
+          <div class="footer-links">
+            <a href="#/curriculum">All 75 Chapters</a>
+            <a href="#/tenses">All 12 Tenses (7,400+ Sentences)</a>
+            <a href="#/vocab">Verbs (V1–V3) &amp; 33k+ Vocab</a>
+            <a href="#/vocab?tab=master">Grammar Vocab Master List</a>
+            <a href="#/gk">General Knowledge (21k+) &amp; Games</a>
+            <a href="#/glossary">Grammar Glossary</a>
+            <a href="#/notes">Bookmarks &amp; Notes</a>
+            <a href="#/diagnostic">Diagnostic Test</a>
+            <a href="#/settings">Settings &amp; Data</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Mobile / Tablet Collapsible Navy Studio Sidebar Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-label="Course navigation drawer" aria-hidden="true" hidden>
+    <div class="drawer-header">
+      <div class="drawer-brand">
+        <strong>GrammarSimulator</strong>
+        <span lang="hi">अंग्रेज़ी व्याकरण • Dev: RAJ KUMAR</span>
+      </div>
+      <button type="button" class="icon-btn drawer-close-btn" id="drawer-close-btn" aria-label="Close navigation menu">
+        <span class="icon-slot" data-icon="close"></span>
+      </button>
+    </div>
+
+    <div class="drawer-search-box">
+      <label for="drawer-search-input" class="sr-only">Quick search curriculum</label>
+      <input type="search" id="drawer-search-input" class="input-field" placeholder="Search topic / विषय खोजें...">
+      <button type="button" class="btn btn-sm btn-amber" id="drawer-search-go">Go</button>
+    </div>
+
+    <div class="drawer-subhead">Chapters Quick Jump / प्रमुख अध्याय</div>
+    <div class="drawer-chapters-grid" id="drawer-chapters-grid">
+      <!-- Populated by GrammarNav.init() with 2-col colored circular number chips -->
+    </div>
+
+    <div class="drawer-subhead">Navigation / मेनू</div>
+    <nav class="drawer-nav" aria-label="Drawer links">
+      <a href="#/home" class="drawer-link" data-route="home"><span class="icon-slot" data-icon="home"></span><span>Home / होम</span></a>
+      <a href="#/curriculum" class="drawer-link" data-route="curriculum"><span class="icon-slot" data-icon="layers"></span><span>All 75 Chapters / पाठ्यक्रम</span></a>
+      <a href="#/learn" class="drawer-link" data-route="chapter"><span class="icon-slot" data-icon="book"></span><span>Current Lesson / पाठ</span></a>
+      <a href="#/tenses" class="drawer-link" data-route="tenses"><span class="icon-slot" data-icon="repeat"></span><span>All 12 Tenses / काल (7.4k+)</span></a>
+      <a href="#/vocab" class="drawer-link" data-route="vocab"><span class="icon-slot" data-icon="list"></span><span>Verbs &amp; 33k+ Vocab / शब्द-कोश</span></a>
+      <a href="#/gk" class="drawer-link" data-route="gk"><span class="icon-slot" data-icon="award"></span><span>General Knowledge / सामान्य ज्ञान</span></a>
+      <a href="#/studio" class="drawer-link" data-route="studio"><span class="icon-slot" data-icon="book"></span><span>Language Studio / भाषा लैब</span></a>
+      <a href="#/lab" class="drawer-link" data-route="lab"><span class="icon-slot" data-icon="spark"></span><span>Interactive Lab / लैब</span></a>
+      <a href="#/practice" class="drawer-link" data-route="practice"><span class="icon-slot" data-icon="checkSquare"></span><span>Practice / अभ्यास</span></a>
+      <a href="#/games" class="drawer-link" data-route="games"><span class="icon-slot" data-icon="puzzle"></span><span>Games / खेल</span></a>
+      <a href="#/flashcards" class="drawer-link" data-route="flashcards"><span class="icon-slot" data-icon="cards"></span><span>Flashcards / फ़्लैशकार्ड</span></a>
+      <a href="#/revision" class="drawer-link" data-route="revision"><span class="icon-slot" data-icon="repeat"></span><span>Revision / पुनरावृत्ति</span></a>
+      <a href="#/notes" class="drawer-link" data-route="notes"><span class="icon-slot" data-icon="bookmark"></span><span>Bookmarks &amp; Notes</span></a>
+      <a href="#/glossary" class="drawer-link" data-route="glossary"><span class="icon-slot" data-icon="list"></span><span>Glossary / शब्दावली</span></a>
+      <a href="#/progress" class="drawer-link" data-route="progress"><span class="icon-slot" data-icon="chart"></span><span>Progress / प्रगति</span></a>
+      <a href="#/search" class="drawer-link" data-route="search"><span class="icon-slot" data-icon="search"></span><span>Search / खोज</span></a>
+      <a href="#/settings" class="drawer-link" data-route="settings"><span class="icon-slot" data-icon="settings"></span><span>Settings / सेटिंग्स</span></a>
+      <a href="#/about" class="drawer-link" data-route="about"><span class="icon-slot" data-icon="info"></span><span>About · RAJ KUMAR</span></a>
+    </nav>
+
+    <div class="drawer-footer">
+      <div class="drawer-progress-summary" id="drawer-progress-summary">
+        <span>Progress: 0 / 75 chapters</span>
+      </div>
+      <button type="button" class="btn btn-amber btn-block" id="drawer-theme-btn">
+        <span class="icon-slot" data-icon="moon"></span>
+        <span>Toggle Theme / थीम बदलें</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Mobile Thumb-Friendly Scrollable Sticky Bottom Navigation Bar (< 1024px) -->
+  <nav class="mobile-bottom-nav no-print" id="mobile-bottom-nav" aria-label="Mobile quick navigation">
+    <a href="#/home" class="mb-nav-item" data-route="home"><span class="icon-slot" data-icon="home"></span><span>Home</span></a>
+    <a href="#/learn" class="mb-nav-item" data-route="chapter"><span class="icon-slot" data-icon="book"></span><span>Learn</span></a>
+    <a href="#/curriculum" class="mb-nav-item" data-route="curriculum"><span class="icon-slot" data-icon="layers"></span><span>75 Ch</span></a>
+    <a href="#/tenses" class="mb-nav-item" data-route="tenses"><span class="icon-slot" data-icon="repeat"></span><span>Tenses</span></a>
+    <a href="#/vocab" class="mb-nav-item" data-route="vocab"><span class="icon-slot" data-icon="list"></span><span>Vocab</span></a>
+    <a href="#/vocab?tab=swipe" class="mb-nav-item" data-route="vocab-swipe"><span class="icon-slot" data-icon="cards"></span><span>Swipe</span></a>
+    <a href="#/practice" class="mb-nav-item" data-route="practice"><span class="icon-slot" data-icon="checkSquare"></span><span>Practice</span></a>
+    <a href="#/studio" class="mb-nav-item" data-route="studio"><span class="icon-slot" data-icon="spark"></span><span>Studio</span></a>
+    <a href="#/lab" class="mb-nav-item" data-route="lab"><span class="icon-slot" data-icon="layers"></span><span>Lab</span></a>
+    <a href="#/gk" class="mb-nav-item" data-route="gk"><span class="icon-slot" data-icon="info"></span><span>GK Hub</span></a>
+    <a href="#/games" class="mb-nav-item" data-route="games"><span class="icon-slot" data-icon="puzzle"></span><span>Games</span></a>
+    <a href="#/mock-exam" class="mb-nav-item" data-route="mock-exam"><span class="icon-slot" data-icon="checkSquare"></span><span>Mock</span></a>
+    <a href="#/flashcards" class="mb-nav-item" data-route="flashcards"><span class="icon-slot" data-icon="cards"></span><span>Cards</span></a>
+    <a href="#/progress" class="mb-nav-item" data-route="progress"><span class="icon-slot" data-icon="chart"></span><span>Progress</span></a>
+    <a href="#/notes" class="mb-nav-item" data-route="notes"><span class="icon-slot" data-icon="bookmark"></span><span>Notes</span></a>
+    <a href="#/settings" class="mb-nav-item" data-route="settings"><span class="icon-slot" data-icon="settings"></span><span>Settings</span></a>
+    <a href="#/about" class="mb-nav-item" data-route="about"><span class="icon-slot" data-icon="info"></span><span>About</span></a>
+  </nav>
+  <button type="button" class="mobile-nav-swipe-hint no-print" id="mobile-nav-swipe-hint" aria-label="Scroll more tabs">›</button>
+
+  <!-- Floating Zoom Reset Pill (shown when double-tap zoomed) -->
+  <button type="button" class="zoom-reset-pill no-print" id="zoom-reset-pill" aria-label="Reset zoom to 100%" hidden>🔍 Reset Zoom 100%</button>
+
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" class="back-to-top-btn no-print" id="back-to-top-btn" aria-label="Scroll back to top" title="Back to Top / ऊपर जाएँ" hidden>
+    <span>↑ Top</span>
+  </button>
+
+  <!-- Floating Mini Audio Dock (Compact single-line playback controller) -->
+  <div class="mini-audio-dock no-print" id="mini-audio-dock" role="region" aria-label="Audio playback controller" hidden>
+    <span class="mini-audio-label" id="mini-audio-label">Audio</span>
+    <button type="button" class="mini-dock-btn" id="mini-audio-speed" title="Playback Speed / आवाज़ की गति">1×</button>
+    <button type="button" class="mini-dock-btn" id="mini-audio-repeat" title="Repeat Mode / दोहराव">↻1</button>
+    <button type="button" class="mini-dock-btn" id="mini-audio-pause" title="Pause / Resume">⏸</button>
+    <button type="button" class="mini-dock-btn is-stop" id="mini-audio-stop" title="Stop Audio / रोकें">■ Stop</button>
+  </div>
+
+  <!-- Toast & Modal Regions -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <div id="modal-root" class="modal-root" hidden></div>
+
+  <!-- Core Data & Application Scripts (Ordered, works on both file:// and http://, cache-busted) -->
+  <script defer src="data/curriculum.js?v=10"></script>
+  <script defer src="data/chapters/chapter-boost.js?v=48"></script>
+  <script defer src="data/grammar-master-list.js?v=9"></script>
+  <script defer src="data/vocab-verbs.js?v=9"></script>
+  <script defer src="data/vocab-verbs-2.js?v=9"></script>
+  <script defer src="data/vocab-words-1.js?v=9"></script>
+  <script defer src="data/vocab-words-2.js?v=9"></script>
+  <script defer src="data/vocab-words-3.js?v=9"></script>
+  <script defer src="data/vocab-extra.js?v=9"></script>
+  <script defer src="data/vocab-idioms-2.js?v=9"></script>
+  <script defer src="data/vocab-syn-2.js?v=10"></script>
+  <script defer src="data/vocab-situational.js?v=13"></script>
+  <script defer src="data/vocab-more-categories.js?v=13"></script>
+  <script defer src="data/vocab-more-categories-2.js?v=14"></script>
+  <script defer src="data/vocab-spices-pulses.js?v=14"></script>
+  <script defer src="data/vocab-silent-words.js?v=42"></script>
+  <script defer src="data/vocab-silent-words-2000.js?v=43"></script>
+  <script defer src="data/vocab-words-20000.js?v=44"></script>
+  <script defer src="data/vocab-helping-words-plus.js?v=20"></script>
+  <script defer src="data/vocab-engineering-sectors.js?v=54"></script>
+  <script defer src="data/ncert-class1-12-vocab.js?v=55"></script>
+  <script defer src="data/ncert-expanded-20000.js?v=55"></script>
+  <script defer src="data/vocab-oxford-3000.js?v=65"></script>
+  <script defer src="data/vocab-oxford-3000-part2.js?v=65"></script>
+  <script defer src="data/vocab-newspaper-global.js?v=65"></script>
+  <script defer src="data/vocab-newspaper-10yr.js?v=66"></script>
+  <script defer src="data/vocab-vault.js?v=70"></script>
+  <script defer src="data/vocab-roots-collocations.js?v=47"></script>
+  <script defer src="data/tenses-bank.js?v=14"></script>
+  <script defer src="data/tenses-more-categories.js?v=14"></script>
+  <script defer src="data/tenses-more-categories-2.js?v=16"></script>
+  <script defer src="data/tenses-spices-kitchen.js?v=16"></script>
+  <script defer src="data/tenses-expanded.js?v=16"></script>
+  <script defer src="data/tenses-expanded-5000.js?v=20"></script>
+  <script defer src="data/gk-bank.js?v=16"></script>
+  <script defer src="data/gk-expanded-part1.js?v=21"></script>
+  <script defer src="data/gk-expanded-part2.js?v=21"></script>
+  <script defer src="data/gk-expanded-part3.js?v=21"></script>
+  <script defer src="data/gk-expanded-part4.js?v=70"></script>
+  <script defer src="data/gk-expanded-part5.js?v=70"></script>
+  <script defer src="data/gk-expanded-part6.js?v=70"></script>
+  <script defer src="data/studio-data.js?v=33"></script>
+  <script defer src="data/exam-speech-extras.js?v=54"></script>
+  <script defer src="js/utils.js?v=86"></script></script>
+  <script defer src="js/storage.js?v=81"></script>
+  <script defer src="js/settings.js?v=81"></script>
+  <script defer src="js/progress.js?v=81"></script>
+  <script defer src="js/curriculum.js?v=48"></script>
+  <script defer src="js/diagrams.js?v=35"></script>
+  <script defer src="js/simulations.js?v=47"></script>
+  <script defer src="js/activity-engine.js?v=52"></script>
+  <script defer src="js/flashcards.js?v=78"></script>
+  <script defer src="js/lesson-renderer.js?v=81"></script>
+  <script defer src="js/games-arcade.js?v=81"></script>
+  <script defer src="js/games.js?v=81"></script>
+  <script defer src="js/mock-exam.js?v=81"></script>
+  <script defer src="js/vocab-vault.js?v=87"></script></script>
+  <script defer src="js/tenses-hub.js?v=81"></script>
+  <script defer src="js/gk-hub.js?v=81"></script>
+  <script defer src="js/language-studio.js?v=81"></script>
+  <script defer src="js/power-features.js?v=81"></script>
+  <script defer src="js/views.js?v=88"></script></script>
+  <script defer src="js/navigation.js?v=81"></script>
+  <script defer src="js/eyecare.js?v=68"></script>
+  <script defer src="js/router.js?v=73"></script>
+  <script defer src="js/app.js?v=70"></script>
+</body>
+</html>

@@ -1,0 +1,1265 @@
+#!/usr/bin/env python3
+"""
+Builds GrammarSimulator.apk — Standalone Signed Offline Android APK
+Upgraded with:
+  - Branded Splash Screen (GrammarSimulator • Dev: RAJ KUMAR)
+  - Native Android TextToSpeech Bridge (AndroidBridge.speak / stopSpeak)
+  - Native Android File Save Bridge (AndroidBridge.saveBase64File -> Downloads/GrammarSimulator)
+  - Daily Study Reminder Alarm & NotificationChannel (ReminderReceiver)
+  - Android Launcher Long-Press App Shortcuts (Tenses, Vocab Swipe, Interactive Lab, Mock Exam)
+Using Android SDK Build-Tools 36.1.0 + Platform 36 + JDK.
+"""
+import os
+import shutil
+import subprocess
+import zipfile
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SDK_DIR = os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT") or os.path.join(
+    os.path.expanduser("~"), "AppData", "Local", "Android", "Sdk"
+)
+BUILD_TOOLS = os.path.join(SDK_DIR, "build-tools", "36.1.0")
+PLATFORM_JAR = os.path.join(SDK_DIR, "platforms", "android-36", "android.jar")
+
+AAPT2 = os.path.join(BUILD_TOOLS, "aapt2.exe")
+D8 = os.path.join(BUILD_TOOLS, "d8.bat")
+ZIPALIGN = os.path.join(BUILD_TOOLS, "zipalign.exe")
+APKSIGNER = os.path.join(BUILD_TOOLS, "apksigner.bat")
+
+WORK_DIR = os.path.join(ROOT, "android-build")
+KEYSTORE_PATH = os.path.join(ROOT, "grammarsimulator-release.keystore")
+OUT_APK = os.path.join(ROOT, "app", "GrammarSimulator.apk")
+
+MANIFEST_XML = """<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.rajkumar.grammarsimulator"
+    android:versionCode="12"
+    android:versionName="2.4.0">
+
+    <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="35" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <application
+        android:label="GrammarSimulator"
+        android:icon="@mipmap/ic_launcher"
+        android:hardwareAccelerated="true"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+
+        <receiver
+            android:name=".ReminderReceiver"
+            android:exported="false" />
+
+        <provider
+            android:name=".ApkFileProvider"
+            android:authorities="com.rajkumar.grammarsimulator.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>
+"""
+
+STRINGS_XML = """<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GrammarSimulator</string>
+    <string name="sc_tenses">12 Tenses Hub</string>
+    <string name="sc_swipe">Vocab Card Swipe</string>
+    <string name="sc_lab">Interactive Lab</string>
+    <string name="sc_mock">Mock Exam Arena</string>
+</resources>
+"""
+
+SHORTCUTS_XML = """<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="sc_tenses"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/sc_tenses">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.rajkumar.grammarsimulator"
+            android:targetClass="com.rajkumar.grammarsimulator.MainActivity">
+            <extra android:name="route" android:value="tenses" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="sc_swipe"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/sc_swipe">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.rajkumar.grammarsimulator"
+            android:targetClass="com.rajkumar.grammarsimulator.MainActivity">
+            <extra android:name="route" android:value="vocab?tab=swipe" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="sc_lab"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/sc_lab">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.rajkumar.grammarsimulator"
+            android:targetClass="com.rajkumar.grammarsimulator.MainActivity">
+            <extra android:name="route" android:value="lab" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="sc_mock"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/sc_mock">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.rajkumar.grammarsimulator"
+            android:targetClass="com.rajkumar.grammarsimulator.MainActivity">
+            <extra android:name="route" android:value="mock-exam" />
+        </intent>
+    </shortcut>
+</shortcuts>
+"""
+
+REMINDER_RECEIVER_JAVA = """package com.rajkumar.grammarsimulator;
+
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Build;
+
+public class ReminderReceiver extends BroadcastReceiver {
+    public static final String CHANNEL_ID = "grammarsimulator_study_reminder";
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm == null) return;
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel ch = new NotificationChannel(
+                CHANNEL_ID,
+                "Daily Study Reminder",
+                NotificationManager.IMPORTANCE_DEFAULT
+            );
+            nm.createNotificationChannel(ch);
+        }
+
+        Intent openApp = new Intent(context, MainActivity.class);
+        openApp.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        int piFlags = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT : PendingIntent.FLAG_UPDATE_CURRENT;
+        PendingIntent pi = PendingIntent.getActivity(context, 101, openApp, piFlags);
+
+        Notification.Builder builder = Build.VERSION.SDK_INT >= Build.VERSION_CODES.O
+            ? new Notification.Builder(context, CHANNEL_ID)
+            : new Notification.Builder(context);
+
+        builder.setSmallIcon(R.mipmap.ic_launcher)
+            .setContentTitle("GrammarSimulator Study Time")
+            .setContentText("Practice 10 minutes today: Tenses, Vocab & Grammar! (Dev: RAJ KUMAR)")
+            .setAutoCancel(true)
+            .setContentIntent(pi);
+
+        nm.notify(7001, builder.build());
+    }
+}
+"""
+
+APK_PROVIDER_JAVA = """package com.rajkumar.grammarsimulator;
+
+import android.content.ContentProvider;
+import android.content.ContentValues;
+import android.content.Context;
+import android.database.Cursor;
+import android.database.MatrixCursor;
+import android.net.Uri;
+import android.os.ParcelFileDescriptor;
+import android.provider.OpenableColumns;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+
+public class ApkFileProvider extends ContentProvider {
+    public static final String AUTHORITY = "com.rajkumar.grammarsimulator.fileprovider";
+
+    private File resolveTargetFile(Uri uri) {
+        Context ctx = getContext();
+        if (ctx == null || uri == null) return null;
+        String path = uri.getPath();
+        if ("/updates/GrammarSimulator-update.apk".equals(path)) {
+            return new File(new File(ctx.getFilesDir(), "updates"), "GrammarSimulator-update.apk");
+        }
+        if ("/shared/GrammarSimulator.apk".equals(path)) {
+            File f = new File(new File(ctx.getFilesDir(), "shared"), "GrammarSimulator.apk");
+            if (f.exists()) return f;
+            return new File(ctx.getApplicationInfo().sourceDir);
+        }
+        return null;
+    }
+
+    @Override
+    public boolean onCreate() {
+        return true;
+    }
+
+    @Override
+    public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder) {
+        File f = resolveTargetFile(uri);
+        String[] cols = (projection != null && projection.length > 0)
+            ? projection
+            : new String[]{OpenableColumns.DISPLAY_NAME, OpenableColumns.SIZE};
+        MatrixCursor mc = new MatrixCursor(cols, 1);
+        if (f != null && f.exists()) {
+            Object[] row = new Object[cols.length];
+            for (int i = 0; i < cols.length; i++) {
+                if (OpenableColumns.DISPLAY_NAME.equals(cols[i])) {
+                    row[i] = f.getName();
+                } else if (OpenableColumns.SIZE.equals(cols[i])) {
+                    row[i] = f.length();
+                }
+            }
+            mc.addRow(row);
+        }
+        return mc;
+    }
+
+    @Override
+    public String getType(Uri uri) {
+        return "application/vnd.android.package-archive";
+    }
+
+    @Override
+    public Uri insert(Uri uri, ContentValues values) {
+        return null;
+    }
+
+    @Override
+    public int delete(Uri uri, String selection, String[] selectionArgs) {
+        return 0;
+    }
+
+    @Override
+    public int update(Uri uri, ContentValues values, String selection, String[] selectionArgs) {
+        return 0;
+    }
+
+    @Override
+    public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {
+        File f = resolveTargetFile(uri);
+        if (f == null || !f.exists()) {
+            throw new FileNotFoundException("APK file not found for URI: " + uri);
+        }
+        return ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY);
+    }
+}
+"""
+
+MAIN_ACTIVITY_JAVA = """package com.rajkumar.grammarsimulator;
+
+import android.Manifest;
+import android.app.Activity;
+import android.app.AlarmManager;
+import android.app.PendingIntent;
+import android.content.ClipData;
+import android.content.ContentValues;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
+import android.provider.Settings;
+import android.speech.tts.TextToSpeech;
+import android.speech.tts.UtteranceProgressListener;
+import android.util.Base64;
+import android.view.Gravity;
+import android.view.View;
+import android.view.Window;
+import android.webkit.DownloadListener;
+import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import org.json.JSONObject;
+
+import java.io.BufferedInputStream;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.Inet4Address;
+import java.net.InetAddress;
+import java.net.NetworkInterface;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.util.Calendar;
+import java.util.Enumeration;
+import java.util.Locale;
+import java.io.OutputStream;
+import java.util.Calendar;
+import java.util.Locale;
+
+public class MainActivity extends Activity {
+    private static final int FILE_CHOOSER_REQ = 1001;
+    private static final int NOTIF_PERM_REQ = 1002;
+    private WebView webView;
+    private LinearLayout splashOverlay;
+    private ValueCallback<Uri[]> filePathCallback;
+    private TextToSpeech tts;
+    private boolean ttsReady = false;
+    private String pendingSpeakText = null;
+    private String pendingSpeakLang = "en";
+    private String pendingSpeakUid = "pending";
+    private float pendingSpeakRate = 0.92f;
+    private long lastBackPressMs = 0L;
+    private volatile ServerSocket wifiShareServer = null;
+    private volatile boolean wifiShareRunning = false;
+
+    private static void copyStreamToFile(File src, File dst) throws Exception {
+        File parent = dst.getParentFile();
+        if (parent != null && !parent.exists()) parent.mkdirs();
+        if (dst.exists() && dst.length() == src.length() && dst.lastModified() >= src.lastModified()) {
+            return;
+        }
+        byte[] buf = new byte[16384];
+        try (InputStream in = new FileInputStream(src); OutputStream out = new FileOutputStream(dst)) {
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+        }
+    }
+
+    private File prepareSharedApkFile() throws Exception {
+        File src = new File(getApplicationInfo().sourceDir);
+        File dst = new File(new File(getFilesDir(), "shared"), "GrammarSimulator.apk");
+        copyStreamToFile(src, dst);
+        return dst;
+    }
+
+    private static String resolveLocalIpv4() {
+        String fallback = null;
+        try {
+            Enumeration<NetworkInterface> ifaces = NetworkInterface.getNetworkInterfaces();
+            while (ifaces != null && ifaces.hasMoreElements()) {
+                NetworkInterface ni = ifaces.nextElement();
+                if (!ni.isUp() || ni.isLoopback()) continue;
+                Enumeration<InetAddress> addrs = ni.getInetAddresses();
+                while (addrs.hasMoreElements()) {
+                    InetAddress addr = addrs.nextElement();
+                    if (addr instanceof Inet4Address && !addr.isLoopbackAddress()) {
+                        String ip = addr.getHostAddress();
+                        if (ip != null && ip.startsWith("192.168.43.")) return ip;
+                        if (ip != null && (ip.startsWith("192.168.") || ip.startsWith("10.") || ip.startsWith("172."))) {
+                            if (fallback == null) fallback = ip;
+                        }
+                    }
+                }
+            }
+        } catch (Exception ignored) {}
+        return fallback != null ? fallback : "192.168.43.1";
+    }
+
+    private static HttpURLConnection openFollowingRedirects(String rawUrl) throws Exception {
+        String current = rawUrl;
+        for (int hop = 0; hop < 6; hop++) {
+            HttpURLConnection conn = (HttpURLConnection) new URL(current).openConnection();
+            conn.setInstanceFollowRedirects(false);
+            conn.setConnectTimeout(10000);
+            conn.setReadTimeout(25000);
+            conn.setRequestProperty("User-Agent", "GrammarSimulator-Android/2.4.0");
+            int code = conn.getResponseCode();
+            if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
+                String loc = conn.getHeaderField("Location");
+                conn.disconnect();
+                if (loc == null || loc.isEmpty()) throw new Exception("Empty redirect");
+                current = new URL(new URL(current), loc).toString();
+                continue;
+            }
+            return conn;
+        }
+        throw new Exception("Too many redirects");
+    }
+
+    private void launchApkInstaller(File apkFile) {
+        if (apkFile == null || !apkFile.exists()) return;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && !getPackageManager().canRequestPackageInstalls()) {
+            Toast.makeText(MainActivity.this, "Please allow 'Install unknown apps' for GrammarSimulator, then tap Install again.", Toast.LENGTH_LONG).show();
+            try {
+                Intent permIt = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()));
+                permIt.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(permIt);
+            } catch (Exception ignored) {}
+            return;
+        }
+        Uri apkUri = Uri.parse("content://" + ApkFileProvider.AUTHORITY + "/updates/GrammarSimulator-update.apk");
+        Intent installIt = new Intent(Intent.ACTION_VIEW);
+        installIt.setDataAndType(apkUri, "application/vnd.android.package-archive");
+        installIt.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_ACTIVITY_NEW_TASK);
+        startActivity(installIt);
+    }
+
+    private void stopWifiServerInternal() {
+        wifiShareRunning = false;
+        if (wifiShareServer != null) {
+            try { wifiShareServer.close(); } catch (Exception ignored) {}
+            wifiShareServer = null;
+        }
+    }
+
+    public class AndroidBridge {
+        @JavascriptInterface
+        public void speak(final String text, final String langTag, final float rate) {
+            speakWithId(text, langTag, rate, "gs_" + System.currentTimeMillis());
+        }
+
+        @JavascriptInterface
+        public void speakWithId(final String text, final String langTag, final float rate, final String uid) {
+            runOnUiThread(() -> {
+                if (text == null || text.trim().isEmpty()) return;
+                final String safeUid = (uid == null || uid.trim().isEmpty()) ? ("gs_" + System.currentTimeMillis()) : uid.replaceAll("[^a-zA-Z0-9_.-]", "_");
+                if (tts == null || !ttsReady) {
+                    pendingSpeakText = text;
+                    pendingSpeakLang = langTag;
+                    pendingSpeakRate = rate;
+                    pendingSpeakUid = safeUid;
+                    return;
+                }
+                try {
+                    String l = (langTag != null && langTag.toLowerCase(Locale.ROOT).startsWith("hi")) ? "hi" : "en";
+                    Locale loc = l.equals("hi") ? new Locale("hi", "IN") : new Locale("en", "IN");
+                    int res = tts.setLanguage(loc);
+                    if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
+                        res = tts.setLanguage(l.equals("hi") ? new Locale("hi") : Locale.US);
+                    }
+                    if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
+                        tts.setLanguage(Locale.getDefault());
+                    }
+                    tts.setSpeechRate(Math.max(0.5f, Math.min(2.0f, rate > 0 ? rate : 0.92f)));
+                    tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, safeUid);
+                } catch (Exception e) {
+                    if (webView != null) {
+                        webView.evaluateJavascript("window.__onNativeTtsEvent && window.__onNativeTtsEvent('error','" + safeUid + "')", null);
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void shareText(final String title, final String text) {
+            runOnUiThread(() -> {
+                try {
+                    Intent sendIntent = new Intent(Intent.ACTION_SEND);
+                    sendIntent.setType("text/plain");
+                    sendIntent.putExtra(Intent.EXTRA_SUBJECT, title != null ? title : "GrammarSimulator Studio");
+                    sendIntent.putExtra(Intent.EXTRA_TEXT, text != null ? text : "");
+                    startActivity(Intent.createChooser(sendIntent, title != null ? title : "Share via GrammarSimulator"));
+                } catch (Exception e) {
+                    Toast.makeText(MainActivity.this, "Share unavailable on this device.", Toast.LENGTH_SHORT).show();
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public boolean sharePngBase64(final String title, final String caption, final String base64Data) {
+            try {
+                byte[] bytes = Base64.decode(base64Data, Base64.DEFAULT);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    ContentValues cv = new ContentValues();
+                    cv.put(MediaStore.Images.Media.DISPLAY_NAME, "grammarsimulator-share-" + System.currentTimeMillis() + ".png");
+                    cv.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
+                    cv.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/GrammarSimulator");
+                    Uri imgUri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, cv);
+                    if (imgUri != null) {
+                        try (OutputStream os = getContentResolver().openOutputStream(imgUri)) {
+                            if (os != null) os.write(bytes);
+                        }
+                        runOnUiThread(() -> {
+                            Intent shareIt = new Intent(Intent.ACTION_SEND);
+                            shareIt.setType("image/png");
+                            shareIt.putExtra(Intent.EXTRA_STREAM, imgUri);
+                            if (caption != null && !caption.isEmpty()) shareIt.putExtra(Intent.EXTRA_TEXT, caption);
+                            shareIt.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                            startActivity(Intent.createChooser(shareIt, title != null ? title : "Share Progress Card"));
+                        });
+                        return true;
+                    }
+                }
+                shareText(title, caption);
+                return true;
+            } catch (Exception e) {
+                shareText(title, caption);
+                return false;
+            }
+        }
+
+        @JavascriptInterface
+        public void stopSpeak() {
+            runOnUiThread(() -> {
+                try {
+                    if (tts != null) tts.stop();
+                } catch (Exception ignored) {}
+            });
+        }
+
+        @JavascriptInterface
+        public boolean saveBase64File(final String filename, final String mimeType, final String base64Data) {
+            try {
+                byte[] bytes = Base64.decode(base64Data, Base64.DEFAULT);
+                String safeName = (filename == null || filename.trim().isEmpty()) ? "grammarsimulator-export.dat" : filename.replaceAll("[^a-zA-Z0-9._-]", "_");
+                String safeMime = (mimeType == null || mimeType.trim().isEmpty()) ? "application/octet-stream" : mimeType;
+
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    ContentValues cv = new ContentValues();
+                    cv.put(MediaStore.Downloads.DISPLAY_NAME, safeName);
+                    cv.put(MediaStore.Downloads.MIME_TYPE, safeMime);
+                    cv.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/GrammarSimulator");
+                    Uri uri = getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, cv);
+                    if (uri != null) {
+                        try (OutputStream os = getContentResolver().openOutputStream(uri)) {
+                            if (os != null) os.write(bytes);
+                        }
+                        runOnUiThread(() -> Toast.makeText(MainActivity.this, "Saved to Downloads/GrammarSimulator/" + safeName, Toast.LENGTH_LONG).show());
+                        return true;
+                    }
+                }
+                File dir = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS);
+                if (dir != null) {
+                    if (!dir.exists()) dir.mkdirs();
+                    File out = new File(dir, safeName);
+                    try (FileOutputStream fos = new FileOutputStream(out)) {
+                        fos.write(bytes);
+                    }
+                    runOnUiThread(() -> Toast.makeText(MainActivity.this, "Saved: " + out.getAbsolutePath(), Toast.LENGTH_LONG).show());
+                    return true;
+                }
+            } catch (Exception e) {
+                runOnUiThread(() -> Toast.makeText(MainActivity.this, "Export error: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+            }
+            return false;
+        }
+
+        @JavascriptInterface
+        public void scheduleReminder(final int hour, final int minute) {
+            runOnUiThread(() -> {
+                try {
+                    if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                        requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, NOTIF_PERM_REQ);
+                    }
+                    AlarmManager am = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+                    if (am == null) return;
+                    Intent it = new Intent(MainActivity.this, ReminderReceiver.class);
+                    int piFlags = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT : PendingIntent.FLAG_UPDATE_CURRENT;
+                    PendingIntent pi = PendingIntent.getBroadcast(MainActivity.this, 7001, it, piFlags);
+
+                    Calendar cal = Calendar.getInstance();
+                    cal.set(Calendar.HOUR_OF_DAY, Math.max(0, Math.min(23, hour)));
+                    cal.set(Calendar.MINUTE, Math.max(0, Math.min(59, minute)));
+                    cal.set(Calendar.SECOND, 0);
+                    if (cal.getTimeInMillis() <= System.currentTimeMillis()) {
+                        cal.add(Calendar.DAY_OF_YEAR, 1);
+                    }
+                    am.setRepeating(AlarmManager.RTC_WAKEUP, cal.getTimeInMillis(), AlarmManager.INTERVAL_DAY, pi);
+                } catch (Exception ignored) {}
+            });
+        }
+
+        @JavascriptInterface
+        public void cancelReminder() {
+            runOnUiThread(() -> {
+                try {
+                    AlarmManager am = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+                    if (am == null) return;
+                    Intent it = new Intent(MainActivity.this, ReminderReceiver.class);
+                    int piFlags = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_NO_CREATE : PendingIntent.FLAG_NO_CREATE;
+                    PendingIntent pi = PendingIntent.getBroadcast(MainActivity.this, 7001, it, piFlags);
+                    if (pi != null) am.cancel(pi);
+                } catch (Exception ignored) {}
+            });
+        }
+
+        @JavascriptInterface
+        public void setZoomEnabled(final boolean enabled) {
+            runOnUiThread(() -> {
+                try {
+                    if (webView == null) return;
+                    WebSettings ws = webView.getSettings();
+                    ws.setSupportZoom(enabled);
+                    ws.setBuiltInZoomControls(enabled);
+                    ws.setDisplayZoomControls(false);
+                    if (!enabled) {
+                        while (webView.zoomOut()) {}
+                    }
+                } catch (Exception ignored) {}
+            });
+        }
+
+        @JavascriptInterface
+        public void setNativeSwipeActive(final boolean active) {
+            runOnUiThread(() -> {
+                try {
+                    if (webView != null) {
+                        webView.requestDisallowInterceptTouchEvent(active);
+                        if (webView.getParent() != null) {
+                            webView.getParent().requestDisallowInterceptTouchEvent(active);
+                        }
+                    }
+                } catch (Exception ignored) {}
+            });
+        }
+
+        @JavascriptInterface
+        public String getAppVersionInfo() {
+            try {
+                JSONObject o = new JSONObject();
+                o.put("versionCode", 12);
+                o.put("versionName", "2.4.0");
+                o.put("isNativeApk", true);
+                o.put("repo", "ALEX-ER97/GrammarSimulator");
+                return o.toString();
+            } catch (Exception e) {
+                return "{\\"versionCode\\":12,\\"versionName\\":\\"2.4.0\\",\\"isNativeApk\\":true}";
+            }
+        }
+
+        @JavascriptInterface
+        public boolean shareApk() {
+            try {
+                prepareSharedApkFile();
+                Uri apkUri = Uri.parse("content://" + ApkFileProvider.AUTHORITY + "/shared/GrammarSimulator.apk");
+                runOnUiThread(() -> {
+                    try {
+                        Intent sendIt = new Intent(Intent.ACTION_SEND);
+                        sendIt.setType("application/vnd.android.package-archive");
+                        sendIt.putExtra(Intent.EXTRA_STREAM, apkUri);
+                        sendIt.putExtra(Intent.EXTRA_SUBJECT, "GrammarSimulator Offline Android App (.apk)");
+                        sendIt.putExtra(Intent.EXTRA_TEXT, "Install GrammarSimulator — Offline English + Hindi Grammar, 87k+ Vocab & GK App (Dev: RAJ KUMAR)");
+                        sendIt.setClipData(ClipData.newRawUri("GrammarSimulator.apk", apkUri));
+                        sendIt.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        startActivity(Intent.createChooser(sendIt, "Share GrammarSimulator.apk (Bluetooth / Quick Share / Wi-Fi)"));
+                    } catch (Exception ex) {
+                        Toast.makeText(MainActivity.this, "Share failed: " + ex.getMessage(), Toast.LENGTH_SHORT).show();
+                    }
+                });
+                return true;
+            } catch (Exception e) {
+                runOnUiThread(() -> Toast.makeText(MainActivity.this, "Could not prepare APK: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+                return false;
+            }
+        }
+
+        @JavascriptInterface
+        public String startWifiShareServer() {
+            try {
+                stopWifiServerInternal();
+                final File apkFile = prepareSharedApkFile();
+                ServerSocket ss;
+                try {
+                    ss = new ServerSocket(8765);
+                } catch (Exception busy) {
+                    ss = new ServerSocket(0);
+                }
+                wifiShareServer = ss;
+                wifiShareRunning = true;
+                final int port = ss.getLocalPort();
+                final String ip = resolveLocalIpv4();
+                final String baseUrl = "http://" + ip + ":" + port + "/";
+                final String apkDirectUrl = baseUrl + "GrammarSimulator.apk";
+
+                Thread srvThread = new Thread(() -> {
+                    while (wifiShareRunning && wifiShareServer != null && !wifiShareServer.isClosed()) {
+                        try {
+                            final Socket client = wifiShareServer.accept();
+                            Thread worker = new Thread(() -> {
+                                try (Socket s = client) {
+                                    s.setSoTimeout(15000);
+                                    BufferedReader br = new BufferedReader(new InputStreamReader(s.getInputStream(), StandardCharsets.UTF_8));
+                                    String reqLine = br.readLine();
+                                    if (reqLine == null) return;
+                                    OutputStream out = s.getOutputStream();
+                                    if (reqLine.contains("/GrammarSimulator.apk")) {
+                                        String hdr = "HTTP/1.1 200 OK\\r\\n"
+                                            + "Content-Type: application/vnd.android.package-archive\\r\\n"
+                                            + "Content-Disposition: attachment; filename=\\"GrammarSimulator.apk\\"\\r\\n"
+                                            + "Content-Length: " + apkFile.length() + "\\r\\n"
+                                            + "Connection: close\\r\\n\\r\\n";
+                                        out.write(hdr.getBytes(StandardCharsets.US_ASCII));
+                                        byte[] buf = new byte[16384];
+                                        try (InputStream fis = new FileInputStream(apkFile)) {
+                                            int n;
+                                            while ((n = fis.read(buf)) > 0) out.write(buf, 0, n);
+                                        }
+                                        out.flush();
+                                    } else {
+                                        double mb = apkFile.length() / (1024.0 * 1024.0);
+                                        String sizeStr = String.format(Locale.US, "%.2f MB", mb);
+                                        String html = "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
+                                            + "<title>GrammarSimulator APK Share</title>"
+                                            + "<style>body{font-family:sans-serif;background:#0b2152;color:#fff;text-align:center;padding:32px 16px;} .card{max-width:420px;margin:auto;background:#fff;color:#0f172a;padding:24px;border-radius:18px;} .btn{display:inline-block;margin-top:16px;padding:14px 24px;border-radius:999px;background:#16a34a;color:#fff;font-weight:800;text-decoration:none;font-size:1.05rem;}</style></head>"
+                                            + "<body><div class='card'><h2>GrammarSimulator v2.4.0</h2><p>Offline English + हिंदी Grammar, 87k+ Vocab &amp; GK<br><b>Developer: RAJ KUMAR</b></p>"
+                                            + "<p>APK Size: " + sizeStr + "</p>"
+                                            + "<a class='btn' href='/GrammarSimulator.apk'>Download GrammarSimulator.apk</a>"
+                                            + "</div></body></html>";
+                                        byte[] hb = html.getBytes(StandardCharsets.UTF_8);
+                                        String hdr = "HTTP/1.1 200 OK\\r\\nContent-Type: text/html; charset=utf-8\\r\\nContent-Length: " + hb.length + "\\r\\nConnection: close\\r\\n\\r\\n";
+                                        out.write(hdr.getBytes(StandardCharsets.US_ASCII));
+                                        out.write(hb);
+                                        out.flush();
+                                    }
+                                } catch (Exception ignored) {}
+                            });
+                            worker.setDaemon(true);
+                            worker.start();
+                        } catch (Exception ignored) {
+                            break;
+                        }
+                    }
+                });
+                srvThread.setDaemon(true);
+                srvThread.start();
+
+                JSONObject res = new JSONObject();
+                res.put("ok", true);
+                res.put("url", baseUrl);
+                res.put("apkUrl", apkDirectUrl);
+                res.put("port", port);
+                return res.toString();
+            } catch (Exception e) {
+                try {
+                    JSONObject err = new JSONObject();
+                    err.put("ok", false);
+                    err.put("error", String.valueOf(e.getMessage()));
+                    return err.toString();
+                } catch (Exception ignored) {
+                    return "{\\"ok\\":false}";
+                }
+            }
+        }
+
+        @JavascriptInterface
+        public void stopWifiShareServer() {
+            stopWifiServerInternal();
+        }
+
+        @JavascriptInterface
+        public void checkForAppUpdate(final String manifestUrl) {
+            Thread t = new Thread(() -> {
+                HttpURLConnection conn = null;
+                try {
+                    String target = (manifestUrl == null || manifestUrl.trim().isEmpty())
+                        ? "https://raw.githubusercontent.com/ALEX-ER97/GrammarSimulator/main/update.json"
+                        : manifestUrl.trim();
+                    conn = openFollowingRedirects(target);
+                    int code = conn.getResponseCode();
+                    if (code < 200 || code >= 300) throw new Exception("HTTP " + code);
+                    StringBuilder sb = new StringBuilder();
+                    try (BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
+                        String line;
+                        while ((line = br.readLine()) != null) sb.append(line).append('\\n');
+                    }
+                    final String quoted = JSONObject.quote(sb.toString());
+                    runOnUiThread(() -> {
+                        if (webView != null) webView.evaluateJavascript("window.__onAppUpdateCheckResult && window.__onAppUpdateCheckResult(true," + quoted + ")", null);
+                    });
+                } catch (Exception e) {
+                    final String errQ = JSONObject.quote(String.valueOf(e.getMessage()));
+                    runOnUiThread(() -> {
+                        if (webView != null) webView.evaluateJavascript("window.__onAppUpdateCheckResult && window.__onAppUpdateCheckResult(false," + errQ + ")", null);
+                    });
+                } finally {
+                    if (conn != null) conn.disconnect();
+                }
+            });
+            t.setDaemon(true);
+            t.start();
+        }
+
+        @JavascriptInterface
+        public void downloadAndInstallUpdate(final String apkUrl) {
+            Thread t = new Thread(() -> {
+                HttpURLConnection conn = null;
+                try {
+                    if (apkUrl == null || apkUrl.trim().isEmpty()) throw new Exception("Missing APK URL");
+                    File dir = new File(getFilesDir(), "updates");
+                    if (!dir.exists()) dir.mkdirs();
+                    File tmp = new File(dir, "GrammarSimulator-update.apk.tmp");
+                    File finalApk = new File(dir, "GrammarSimulator-update.apk");
+
+                    conn = openFollowingRedirects(apkUrl.trim());
+                    int code = conn.getResponseCode();
+                    if (code < 200 || code >= 300) throw new Exception("Download HTTP " + code);
+                    long total = conn.getContentLengthLong();
+                    long readBytes = 0;
+                    int lastPct = -1;
+                    byte[] buf = new byte[16384];
+                    try (InputStream in = new BufferedInputStream(conn.getInputStream()); FileOutputStream fos = new FileOutputStream(tmp)) {
+                        int n;
+                        while ((n = in.read(buf)) > 0) {
+                            fos.write(buf, 0, n);
+                            readBytes += n;
+                            if (total > 0) {
+                                int pct = (int) Math.min(100, (readBytes * 100L) / total);
+                                if (pct != lastPct && (pct % 5 == 0 || pct == 100)) {
+                                    lastPct = pct;
+                                    final int pNow = pct;
+                                    runOnUiThread(() -> {
+                                        if (webView != null) webView.evaluateJavascript("window.__onAppUpdateDownloadProgress && window.__onAppUpdateDownloadProgress(" + pNow + ")", null);
+                                    });
+                                }
+                            }
+                        }
+                    }
+                    if (readBytes < 50000) throw new Exception("Downloaded file too small");
+                    if (finalApk.exists()) finalApk.delete();
+                    if (!tmp.renameTo(finalApk)) copyStreamToFile(tmp, finalApk);
+                    runOnUiThread(() -> {
+                        if (webView != null) webView.evaluateJavascript("window.__onAppUpdateDownloadDone && window.__onAppUpdateDownloadDone(true,'OK')", null);
+                        launchApkInstaller(finalApk);
+                    });
+                } catch (Exception e) {
+                    final String errQ = JSONObject.quote(String.valueOf(e.getMessage()));
+                    runOnUiThread(() -> {
+                        if (webView != null) webView.evaluateJavascript("window.__onAppUpdateDownloadDone && window.__onAppUpdateDownloadDone(false," + errQ + ")", null);
+                    });
+                } finally {
+                    if (conn != null) conn.disconnect();
+                }
+            });
+            t.setDaemon(true);
+            t.start();
+        }
+    }
+
+    private String resolveInitialRoute(Intent intent) {
+        if (intent != null && intent.hasExtra("route")) {
+            String r = intent.getStringExtra("route");
+            if (r != null && !r.trim().isEmpty()) {
+                return "file:///android_asset/index.html#/" + r.trim();
+            }
+        }
+        return "file:///android_asset/index.html#/home";
+    }
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        Window win = getWindow();
+        win.setStatusBarColor(Color.parseColor("#0B2152"));
+
+        tts = new TextToSpeech(this, status -> {
+            ttsReady = (status == TextToSpeech.SUCCESS);
+            if (ttsReady && tts != null) {
+                tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
+                    @Override public void onStart(String utteranceId) {}
+                    @Override public void onDone(String utteranceId) {
+                        final String sid = utteranceId == null ? "" : utteranceId.replaceAll("[^a-zA-Z0-9_.-]", "_");
+                        runOnUiThread(() -> {
+                            if (webView != null) webView.evaluateJavascript("window.__onNativeTtsEvent && window.__onNativeTtsEvent('done','" + sid + "')", null);
+                        });
+                    }
+                    @Override public void onError(String utteranceId) {
+                        final String sid = utteranceId == null ? "" : utteranceId.replaceAll("[^a-zA-Z0-9_.-]", "_");
+                        runOnUiThread(() -> {
+                            if (webView != null) webView.evaluateJavascript("window.__onNativeTtsEvent && window.__onNativeTtsEvent('error','" + sid + "')", null);
+                        });
+                    }
+                });
+                if (pendingSpeakText != null) {
+                    String pt = pendingSpeakText;
+                    String pl = pendingSpeakLang;
+                    float pr = pendingSpeakRate;
+                    String pu = pendingSpeakUid;
+                    pendingSpeakText = null;
+                    new AndroidBridge().speakWithId(pt, pl, pr, pu);
+                }
+            }
+        });
+
+        FrameLayout root = new FrameLayout(this);
+        webView = new WebView(this);
+        webView.setBackgroundColor(Color.parseColor("#F7F9FF"));
+
+        WebSettings ws = webView.getSettings();
+        ws.setJavaScriptEnabled(true);
+        ws.setDomStorageEnabled(true);
+        ws.setDatabaseEnabled(true);
+        ws.setAllowFileAccess(true);
+        ws.setAllowFileAccessFromFileURLs(true);
+        ws.setAllowUniversalAccessFromFileURLs(true);
+        ws.setMediaPlaybackRequiresUserGesture(false);
+        ws.setUseWideViewPort(true);
+        ws.setLoadWithOverviewMode(true);
+        ws.setSupportZoom(true);
+        ws.setBuiltInZoomControls(true);
+        ws.setDisplayZoomControls(false);
+
+        webView.addJavascriptInterface(new AndroidBridge(), "AndroidBridge");
+
+        webView.setDownloadListener((url, userAgent, contentDisposition, mimetype, contentLength) -> {
+            Toast.makeText(MainActivity.this, "Use Export / Download PNG buttons inside app to save cleanly.", Toast.LENGTH_SHORT).show();
+        });
+
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                if (splashOverlay != null && splashOverlay.getVisibility() == View.VISIBLE) {
+                    splashOverlay.animate().alpha(0f).setDuration(260).withEndAction(() -> splashOverlay.setVisibility(View.GONE)).start();
+                }
+            }
+
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                if (url != null && (url.startsWith("file:///android_asset/") || url.startsWith("about:") || url.startsWith("data:") || url.startsWith("blob:"))) {
+                    return false;
+                }
+                if (url != null && (url.startsWith("http://") || url.startsWith("https://"))) {
+                    try {
+                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                        return true;
+                    } catch (Exception ignored) {}
+                }
+                return false;
+            }
+        });
+
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> filePathCallbackIn, FileChooserParams fileChooserParams) {
+                if (filePathCallback != null) filePathCallback.onReceiveValue(null);
+                filePathCallback = filePathCallbackIn;
+                try {
+                    startActivityForResult(fileChooserParams.createIntent(), FILE_CHOOSER_REQ);
+                    return true;
+                } catch (Exception e) {
+                    filePathCallback = null;
+                    return false;
+                }
+            }
+        });
+
+        // Branded Splash Overlay with App Logo
+        splashOverlay = new LinearLayout(this);
+        splashOverlay.setOrientation(LinearLayout.VERTICAL);
+        splashOverlay.setGravity(Gravity.CENTER);
+        splashOverlay.setBackgroundColor(Color.parseColor("#0B2152"));
+
+        ImageView logoIv = new ImageView(this);
+        logoIv.setImageResource(R.mipmap.ic_launcher);
+        int logoPx = Math.round(92 * getResources().getDisplayMetrics().density);
+        LinearLayout.LayoutParams logoLp = new LinearLayout.LayoutParams(logoPx, logoPx);
+        logoLp.bottomMargin = Math.round(18 * getResources().getDisplayMetrics().density);
+        logoIv.setLayoutParams(logoLp);
+
+        TextView titleTv = new TextView(this);
+        titleTv.setText("GrammarSimulator");
+        titleTv.setTextColor(Color.WHITE);
+        titleTv.setTextSize(28f);
+        titleTv.setTypeface(Typeface.DEFAULT_BOLD);
+        titleTv.setGravity(Gravity.CENTER);
+
+        TextView subTv = new TextView(this);
+        subTv.setText("Bilingual English + हिंदी Studio\\n75 Chapters · 87k+ Vocab · 21k+ GK\\n\\nDeveloper: RAJ KUMAR");
+        subTv.setTextColor(Color.parseColor("#FBBF24"));
+        subTv.setTextSize(14f);
+        subTv.setGravity(Gravity.CENTER);
+        subTv.setPadding(36, 22, 36, 12);
+
+        splashOverlay.addView(logoIv);
+        splashOverlay.addView(titleTv);
+        splashOverlay.addView(subTv);
+
+        root.addView(webView, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        root.addView(splashOverlay, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        setContentView(root);
+
+        if (savedInstanceState != null) {
+            webView.restoreState(savedInstanceState);
+        } else {
+            webView.loadUrl(resolveInitialRoute(getIntent()));
+        }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        if (intent != null && intent.hasExtra("route") && webView != null) {
+            webView.loadUrl(resolveInitialRoute(intent));
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (webView != null) webView.saveState(outState);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == FILE_CHOOSER_REQ && filePathCallback != null) {
+            Uri[] results = WebChromeClient.FileChooserParams.parseResult(resultCode, data);
+            filePathCallback.onReceiveValue(results);
+            filePathCallback = null;
+            return;
+        }
+        super.onActivityResult(requestCode, resultCode, data);
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (webView == null) {
+            super.onBackPressed();
+            return;
+        }
+        webView.evaluateJavascript("(window.__handleAndroidBack ? window.__handleAndroidBack() : 'NO_JS')", result -> {
+            String clean = result != null ? result.replace("\\\"", "") : "";
+            if ("HANDLED".equals(clean)) {
+                return;
+            }
+            if (webView.canGoBack() && !"EXIT_OK".equals(clean)) {
+                webView.goBack();
+                return;
+            }
+            long now = System.currentTimeMillis();
+            if (now - lastBackPressMs < 2000L) {
+                finish();
+            } else {
+                lastBackPressMs = now;
+                Toast.makeText(MainActivity.this, "Press Back again to exit GrammarSimulator", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    @Override
+    protected void onDestroy() {
+        stopWifiServerInternal();
+        if (tts != null) {
+            try { tts.stop(); tts.shutdown(); } catch (Exception ignored) {}
+        }
+        super.onDestroy();
+    }
+}
+"""
+
+
+def run(cmd, cwd=None):
+    print("RUN:", " ".join(cmd))
+    return subprocess.run(cmd, cwd=cwd, check=True)
+
+
+def generate_launcher_icons(res_dir: str):
+    from playwright.sync_api import sync_playwright
+    svg_path = os.path.join(ROOT, "assets", "icon.svg")
+    with open(svg_path, "r", encoding="utf-8") as f:
+        svg_text = f.read()
+
+    sizes = [
+        ("mipmap-mdpi", 48),
+        ("mipmap-hdpi", 72),
+        ("mipmap-xhdpi", 96),
+        ("mipmap-xxhdpi", 144),
+        ("mipmap-xxxhdpi", 192),
+    ]
+    with sync_playwright() as p:
+        b = p.chromium.launch(headless=True)
+        for folder, px in sizes:
+            out_dir = os.path.join(res_dir, folder)
+            os.makedirs(out_dir, exist_ok=True)
+            pg = b.new_page(viewport={"width": px, "height": px}, device_scale_factor=1)
+            pg.set_content(
+                f"<html><body style='margin:0;padding:0;background:transparent;overflow:hidden;'>"
+                f"<div style='width:{px}px;height:{px}px;'>{svg_text}</div></body></html>"
+            )
+            pg.screenshot(path=os.path.join(out_dir, "ic_launcher.png"), omit_background=True)
+            pg.close()
+        b.close()
+
+
+def stage_web_assets(assets_dir: str):
+    os.makedirs(assets_dir, exist_ok=True)
+    for fname in ["index.html", "manifest.json"]:
+        shutil.copy2(os.path.join(ROOT, fname), os.path.join(assets_dir, fname))
+    for folder in ["assets", "css", "data", "js"]:
+        shutil.copytree(os.path.join(ROOT, folder), os.path.join(assets_dir, folder))
+
+
+def main():
+    for tool in [AAPT2, D8, ZIPALIGN, APKSIGNER, PLATFORM_JAR]:
+        if not os.path.exists(tool):
+            raise FileNotFoundError(f"Required Android SDK tool not found: {tool}")
+
+    if os.path.exists(WORK_DIR):
+        shutil.rmtree(WORK_DIR)
+    os.makedirs(WORK_DIR, exist_ok=True)
+
+    manifest_path = os.path.join(WORK_DIR, "AndroidManifest.xml")
+    with open(manifest_path, "w", encoding="utf-8") as f:
+        f.write(MANIFEST_XML)
+
+    java_src_dir = os.path.join(WORK_DIR, "src", "com", "rajkumar", "grammarsimulator")
+    os.makedirs(java_src_dir, exist_ok=True)
+    main_java_path = os.path.join(java_src_dir, "MainActivity.java")
+    receiver_java_path = os.path.join(java_src_dir, "ReminderReceiver.java")
+    provider_java_path = os.path.join(java_src_dir, "ApkFileProvider.java")
+    with open(main_java_path, "w", encoding="utf-8") as f:
+        f.write(MAIN_ACTIVITY_JAVA)
+    with open(receiver_java_path, "w", encoding="utf-8") as f:
+        f.write(REMINDER_RECEIVER_JAVA)
+    with open(provider_java_path, "w", encoding="utf-8") as f:
+        f.write(APK_PROVIDER_JAVA)
+
+    res_dir = os.path.join(WORK_DIR, "res")
+    values_dir = os.path.join(res_dir, "values")
+    xml_dir = os.path.join(res_dir, "xml")
+    assets_dir = os.path.join(WORK_DIR, "assets")
+    compiled_dir = os.path.join(WORK_DIR, "compiled")
+    gen_dir = os.path.join(WORK_DIR, "gen")
+    classes_dir = os.path.join(WORK_DIR, "classes")
+    dex_dir = os.path.join(WORK_DIR, "dex")
+    for d in [res_dir, values_dir, xml_dir, compiled_dir, gen_dir, classes_dir, dex_dir]:
+        os.makedirs(d, exist_ok=True)
+
+    with open(os.path.join(values_dir, "strings.xml"), "w", encoding="utf-8") as f:
+        f.write(STRINGS_XML)
+    with open(os.path.join(xml_dir, "shortcuts.xml"), "w", encoding="utf-8") as f:
+        f.write(SHORTCUTS_XML)
+
+    print("1/7 Generating launcher icons from assets/icon.svg...")
+    generate_launcher_icons(res_dir)
+
+    print("2/7 Staging offline web assets into APK assets/...")
+    stage_web_assets(assets_dir)
+
+    print("3/7 Compiling Android resources with aapt2...")
+    res_zip = os.path.join(compiled_dir, "res.zip")
+    run([AAPT2, "compile", "--dir", res_dir, "-o", res_zip])
+
+    print("4/7 Linking resources & assets with aapt2...")
+    unaligned_apk = os.path.join(WORK_DIR, "unaligned.apk")
+    run([
+        AAPT2, "link",
+        "-o", unaligned_apk,
+        "-I", PLATFORM_JAR,
+        "--manifest", manifest_path,
+        "-A", assets_dir,
+        "--java", gen_dir,
+        "--min-sdk-version", "24",
+        "--target-sdk-version", "35",
+        res_zip,
+    ])
+
+    print("5/7 Compiling Java sources & R.java with javac...")
+    r_java = os.path.join(gen_dir, "com", "rajkumar", "grammarsimulator", "R.java")
+    run([
+        "javac",
+        "--release", "11",
+        "-classpath", PLATFORM_JAR,
+        "-d", classes_dir,
+        main_java_path,
+        receiver_java_path,
+        provider_java_path,
+        r_java,
+    ])
+
+    print("6/7 Converting class files to classes.dex with d8...")
+    class_files = []
+    for root_d, _, files in os.walk(classes_dir):
+        for fn in files:
+            if fn.endswith(".class"):
+                class_files.append(os.path.join(root_d, fn))
+    run([
+        D8,
+        "--min-api", "24",
+        "--lib", PLATFORM_JAR,
+        "--output", dex_dir,
+    ] + class_files)
+
+    dex_file = os.path.join(dex_dir, "classes.dex")
+    with zipfile.ZipFile(unaligned_apk, "a", compression=zipfile.ZIP_DEFLATED) as zf:
+        zf.write(dex_file, "classes.dex")
+
+    aligned_apk = os.path.join(WORK_DIR, "aligned.apk")
+    run([ZIPALIGN, "-f", "-p", "4", unaligned_apk, aligned_apk])
+
+    print("7/7 Signing APK with apksigner...")
+    if not os.path.exists(KEYSTORE_PATH):
+        run([
+            "keytool", "-genkeypair", "-v",
+            "-keystore", KEYSTORE_PATH,
+            "-alias", "grammarsimulator",
+            "-keyalg", "RSA",
+            "-keysize", "2048",
+            "-validity", "10000",
+            "-storepass", "grammarsimulator",
+            "-keypass", "grammarsimulator",
+            "-dname", "CN=RAJ KUMAR, OU=GrammarSimulator, O=GrammarSimulator Studio, L=India, C=IN",
+        ])
+
+    os.makedirs(os.path.dirname(OUT_APK), exist_ok=True)
+    run([
+        APKSIGNER, "sign",
+        "--v1-signing-enabled", "true",
+        "--v2-signing-enabled", "true",
+        "--v3-signing-enabled", "true",
+        "--ks", KEYSTORE_PATH,
+        "--ks-key-alias", "grammarsimulator",
+        "--ks-pass", "pass:grammarsimulator",
+        "--key-pass", "pass:grammarsimulator",
+        "--out", OUT_APK,
+        aligned_apk,
+    ])
+    run([APKSIGNER, "verify", "--verbose", OUT_APK])
+
+    shutil.rmtree(WORK_DIR, ignore_errors=True)
+    size_mb = os.path.getsize(OUT_APK) / (1024 * 1024)
+    print(f"Built signed {OUT_APK} ({size_mb:.2f} MB) cleanly!")
+
+
+if __name__ == "__main__":
+    main()
