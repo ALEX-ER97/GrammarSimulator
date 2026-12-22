@@ -179,7 +179,7 @@ def main():
         assert mp.locator("#app-clear-update-cache-btn").count() == 1
         mp.click("#app-history-toggle-btn")
         hist_n = mp.locator("#app-version-history-list .us-ver-card").count()
-        assert hist_n >= 17, f"Expected >= 17 versions in history, got {hist_n}"
+        assert hist_n >= 21, f"Expected >= 21 versions in history, got {hist_n}"
         assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
         report["update_history_count"] = hist_n
 
@@ -286,17 +286,23 @@ def main():
         mp.wait_for_selector("#ch-easy-learning-suite")
         assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
 
-        # v3.1.0 PDF-Style Zero-to-Master Flexible Engine & 10 Single-Source Pilot Chapters validation
+        # v3.2.0 PDF-Style Zero-to-Master Flexible Engine — ALL 75/75 Chapters validation
         mp.goto(base + "#/chapter/ch-26-present-simple")
         mp.wait_for_selector("[data-focus-mode='pdf']")
-        pilot_check = mp.evaluate("""() => {
-          const ids = (window.GrammarData && window.GrammarData.pdfPilotIds) || [];
+        all75_check = mp.evaluate("""() => {
+          const meta = window.GrammarCurriculum.getCurriculumMeta();
+          const allIds = (meta.chapters || []).map((c) => c.id);
           const reg = (window.GrammarData && window.GrammarData.pdfLessonsById) || {};
-          const unique = new Set(ids).size === ids.length;
+          const regIds = Object.keys(reg);
+          const missing = allIds.filter((id) => !reg[id]);
+          const unique = new Set(allIds).size === allIds.length;
           const issues = [];
-          ids.forEach((id) => {
+          allIds.forEach((id) => {
             const c = reg[id];
-            if (!c) { issues.push(id + ':missing'); return; }
+            if (!c) return;
+            if (!c.titleEn || !c.titleHi) issues.push(id + ':title');
+            if (!Array.isArray(c.learningObjectives) || !c.learningObjectives.length) issues.push(id + ':obj');
+            if (!Array.isArray(c.sections) || !c.sections.length) issues.push(id + ':sections');
             if (!c.summary || !c.summary.en || !c.summary.hi) issues.push(id + ':summary');
             ['beginner', 'intermediate', 'advanced'].forEach((lv) => {
               const qs = (c.quiz && c.quiz[lv]) || [];
@@ -307,9 +313,9 @@ def main():
               });
             });
           });
-          return { count: ids.length, unique, issues };
+          return { totalCurriculum: allIds.length, totalPdfLessons: regIds.length, unique, missing, issues };
         }""")
-        assert pilot_check["count"] == 10 and pilot_check["unique"] and not pilot_check["issues"], f"PDF pilot validation failed: {pilot_check}"
+        assert all75_check["totalCurriculum"] == 75 and all75_check["totalPdfLessons"] == 75 and all75_check["unique"] and not all75_check["missing"] and not all75_check["issues"], f"PDF 75/75 validation failed: {all75_check}"
         mp.click("[data-focus-mode='pdf']")
         mp.wait_for_selector("#ch-pdf-lesson-view")
         assert mp.locator("#pdf-print-sheet-btn").count() == 1
@@ -318,14 +324,15 @@ def main():
         assert "Score:" in mp.inner_text(".pdf-quiz-result")
         assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
 
-        # Beginner foundation pilot (Ch 7) check
-        mp.goto(base + "#/chapter/ch-07-basic-sentence-building")
-        mp.wait_for_selector("[data-focus-mode='pdf']")
-        mp.click("[data-focus-mode='pdf']")
-        mp.wait_for_selector("#ch-pdf-lesson-view")
-        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
-        report["v31_pdf_pilot_count"] = pilot_check["count"]
-        report["v31_pdf_pilot_ok"] = True
+        # Spot-check PDF-Style view across Stages 0–5 at 360x800
+        for spot_id in ["ch-01-how-to-use", "ch-10-articles", "ch-30-tense-contrast", "ch-35-passive-voice", "ch-50-punctuation", "ch-56-hindi-errors", "ch-64-syntax-depth", "ch-75-analysis-projects"]:
+            mp.goto(base + "#/chapter/" + spot_id)
+            mp.wait_for_selector("[data-focus-mode='pdf']")
+            mp.click("[data-focus-mode='pdf']")
+            mp.wait_for_selector("#ch-pdf-lesson-view")
+            assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1, f"Overflow on {spot_id}"
+        report["v32_pdf_total_chapters"] = all75_check["totalPdfLessons"]
+        report["v32_pdf_all75_ok"] = True
 
         # Eye-Care popover touch isolation check
         mp.goto(base + "#/home")

@@ -17248,6 +17248,1847 @@ body,
 })(window);
 
   </script>
+  <!-- Inlined data/pdf-lessons-stage0-1.js -->
+  <script>
+/* ==========================================================================
+   GrammarSimulator Studio v3.2.0 — PDF-Style Zero-to-Master: Stage 0 & 1
+   15 Chapters (Ch 1–6, Ch 8–13, Ch 17–19) — Zero overlap with pilot pack!
+   Covers Alphabet, Sounds, Word Classes, Nouns, Pronouns, Articles,
+   Demonstratives, Quantifiers, Adjectives, Adverbs, Prepositions,
+   Conjunctions, Interjections & Word Families.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+  global.GrammarData = global.GrammarData || {};
+  const byId = global.GrammarData.pdfLessonsById = global.GrammarData.pdfLessonsById || {};
+
+  function add(ch) {
+    if (byId[ch.id]) throw new Error('Duplicate PDF lesson id: ' + ch.id);
+    byId[ch.id] = ch;
+  }
+
+  add({
+    id: 'ch-01-how-to-use', chapterId: 1, level: 'Beginner (Zero Level)',
+    titleEn: 'How to Use This Course Effectively',
+    titleHi: 'इस पाठ्यक्रम से अंग्रेज़ी तेज़ और पक्की कैसे सीखें?',
+    prerequisites: [],
+    learningObjectives: ['रोज़ केवल 20 मिनट में पढ़ने-बोलने-दोहराने की सही आदत बनाना।', 'Complete, Fast 5-Min और Easy Zero-to-Master टैब का सही उपयोग जानना।'],
+    sections: [
+      { type: 'welcome', num: '1', titleEn: 'Start Calmly from Zero', titleHi: 'बिना डरे शून्य से शुरुआत',
+        content: { en: 'You do not need to memorize thick books in one week. Small daily steps build lasting fluency.', hi: 'अंग्रेज़ी सीखने का सबसे आसान नियम है: रोज़ 1 छोटा पाठ पढ़ो, 5 वाक्य बोलो, और क्विज़ से तुरंत जाँचो।',
+          examples: [{ en: 'Read 10 min → Practice 5 min → Speak 5 min', hi: '10 मिनट पढ़ो → 5 मिनट अभ्यास → 5 मिनट बोलकर दोहराओ' }] } },
+      { type: 'cards', num: '2', titleEn: '3 Golden Study Habits', titleHi: 'सफलता की 3 आदतें',
+        content: { items: [
+          { num: '01', tone: 'emerald', titleEn: 'Understand, Don\'t Cram', titleHi: 'रटें नहीं, समझें', descHi: 'नियम के पीछे का "क्यों" जानें।' },
+          { num: '02', tone: 'sky', titleEn: 'Speak Out Loud', titleHi: 'बोलकर अभ्यास करें', descHi: 'हर उदाहरण को कम-से-कम 2 बार आवाज़ से पढ़ें।' },
+          { num: '03', tone: 'amber', titleEn: 'Spaced Revision', titleHi: '1·3·7·14·30 दिन दोहराव', descHi: 'SM-2 Hub में कठिन नियम जोड़कर रखें।' }
+        ] } },
+      { type: 'memoryTrick', num: '3', titleEn: 'Daily Mantra', titleHi: 'याद रखने का मंत्र',
+        content: { lines: ['• 1 दिन में 1 अध्याय > 1 दिन में 10 अधूरे अध्याय!', '• गलती होना सीखने की निशानी है, डरने की नहीं।'] } }
+    ],
+    quiz: {
+      beginner: [{ q: 'रोज़ अंग्रेज़ी सुधारने का सबसे अच्छा तरीका क्या है?', options: ['महीने में एक बार 6 घंटे पढ़ना', 'रोज़ 20 मिनट पढ़ना व बोलना', 'सिर्फ़ नियम देखना'], answer: 1, whyHi: 'नियमित छोटे अभ्यास से मस्तिष्क भाषा जल्दी पकड़ता है।' }],
+      intermediate: [{ q: 'भूलने से बचने के लिए कौन-सा अंतराल सबसे प्रभावी है?', options: ['1·3·7·14·30 दिन (SM-2)', 'सिर्फ़ परीक्षा की रात'], answer: 0, whyHi: 'Spaced Repetition से शब्द लंबी याददाश्त में जाते हैं।' }],
+      advanced: [{ q: 'सक्रिय सीखने (Active Recall) का सही उदाहरण क्या है?', options: ['पन्ने को चुपचाप घूरना', 'खुद से सवाल पूछकर उत्तर लिखना/बोलना'], answer: 1, whyHi: 'खुद उत्तर याद करने की कोशिश से याददाश्त दोगुनी मज़बूत होती है।' }]
+    },
+    summary: { en: 'Consistency beats intensity: learn one concept, practise actively, and revise on the SM-2 schedule.', hi: 'नियमितता ही असली कुंजी है — रोज़ थोड़ा पढ़ें, बोलें और SM-2 से दोहराएँ।', nextHi: 'अगला पाठ: Ch 2 (English Alphabet)!' }
+  });
+
+  add({
+    id: 'ch-02-alphabet', chapterId: 2, level: 'Beginner (Zero Level)',
+    titleEn: 'Letters and the English Alphabet',
+    titleHi: '26 अक्षर — Capital (बड़े) और Small (छोटे) अक्षरों का सही उपयोग',
+    prerequisites: ['Ch 1'],
+    learningObjectives: ['26 English अक्षरों को सही क्रम व उच्चारण में पहचानना।', 'कब Capital Letter लगाना है यह स्पष्ट समझना।'],
+    sections: [
+      { type: 'cards', num: '1', titleEn: '26 Letters Split', titleHi: '26 अक्षरों का बँटवारा',
+        content: { items: [
+          { num: '5', tone: 'emerald', titleEn: 'Vowels (स्वर)', titleHi: 'A, E, I, O, U', descHi: 'इनसे शब्द को स्वर ध्वनि मिलती है।' },
+          { num: '21', tone: 'sky', titleEn: 'Consonants (व्यंजन)', titleHi: 'B, C, D ... Z', descHi: 'बाकी सभी 21 अक्षर व्यंजन हैं।' },
+          { num: '2', tone: 'amber', titleEn: 'Letter Cases', titleHi: 'Capital & Small', descHi: 'A–Z (बड़े) और a–z (छोटे) अक्षर।' }
+        ] } },
+      { type: 'table', num: '2', titleEn: 'When to Use Capital Letters', titleHi: 'कब बड़ा अक्षर (Capital) लगाएँ?',
+        content: { headers: ['नियम', 'Example', 'हिंदी नोट'], rows: [
+          ['वाक्य का पहला अक्षर', 'She is reading.', 'हर वाक्य Capital से शुरू होता है।'],
+          ['अंग्रेज़ी का "I" (मैं)', 'Yesterday I went home.', '"I" अकेले हमेशा बड़ा लिखा जाता है।'],
+          ['व्यक्ति/शहर/देश का नाम', 'Rahul, India, Jaipur', 'Proper Noun हमेशा Capital।'],
+          ['दिन और महीने', 'Monday, January', 'वार और महीनों के नाम बड़े अक्षर से।']
+        ] } },
+      { type: 'goldenRule', num: '3', titleEn: 'Small "i" Mistake', titleHi: '"I" को कभी छोटा न लिखें',
+        content: { ruleHi: 'जब "I" का अर्थ "मैं" हो तो वाक्य के बीच में भी बड़ा "I" लिखें।', wrong: 'Today i am happy.', right: 'Today I am happy.', whyHi: 'अंग्रेज़ी में प्रथम पुरुष सर्वनाम "I" सदा Capital होता है।' } }
+    ],
+    quiz: {
+      beginner: [{ q: 'English Alphabet में कुल कितने अक्षर होते हैं?', options: ['24', '26', '28'], answer: 1, whyHi: '5 स्वर + 21 व्यंजन = 26 अक्षर।' }],
+      intermediate: [{ q: 'शुद्ध वाक्य चुनें:', options: ['ram and i went to delhi.', 'Ram and I went to Delhi.', 'Ram and i went to Delhi.'], answer: 1, whyHi: 'नाम (Ram, Delhi) और "I" हमेशा Capital होते हैं।' }],
+      advanced: [{ q: 'कौन-सा शब्द किसी दिन/महीने के नियम से Capital होना चाहिए?', options: ['winter', 'tuesday', 'morning'], answer: 1, whyHi: 'दिन का नाम (Tuesday) Capital होता है, जबकि मौसम (winter) सामान्यतः नहीं।' }]
+    },
+    summary: { en: 'English has 26 letters (5 vowels, 21 consonants). Always capitalize sentence starts, "I", proper names, days, and months.', hi: '26 अक्षरों में से 5 स्वर व 21 व्यंजन हैं। वाक्य की शुरुआत, "I", नाम, दिन और महीने सदा बड़े अक्षर में लिखें।', nextHi: 'अगला पाठ: Ch 3 (Vowels & Consonants — अक्षर नहीं ध्वनि नियम)!' }
+  });
+
+  add({
+    id: 'ch-03-vowels-consonants', chapterId: 3, level: 'Beginner (Zero Level)',
+    titleEn: 'Vowels & Consonants (Letters vs Sounds)',
+    titleHi: 'स्वर और व्यंजन — अक्षर नहीं, "ध्वनि" (Sound) असली चाबी है!',
+    prerequisites: ['Ch 2'],
+    learningObjectives: ['A, E, I, O, U अक्षरों और स्वर ध्वनियों (a/an नियम के आधार) में अंतर समझना।', 'Y को कब semi-vowel कहते हैं, यह जानना।'],
+    sections: [
+      { type: 'welcome', num: '1', titleEn: 'Letter ≠ Sound!', titleHi: 'अक्षर और आवाज़ का फर्क',
+        content: { en: 'English has only 5 vowel letters (a, e, i, o, u), yet around 20 vowel sounds!', hi: 'अंग्रेज़ी में स्वर अक्षर सिर्फ़ 5 हैं, लेकिन आवाज़ें कई होती हैं। इसीलिए "an hour" और "a university" बनता है!',
+          examples: [{ en: 'an hour (ह शांत → "आउर" स्वर आवाज़)', hi: 'h व्यंजन अक्षर है, पर आवाज़ स्वर है → an' }, { en: 'a university ("यूनिवर्सिटी" → "य" आवाज़)', hi: 'u स्वर अक्षर है, पर आवाज़ व्यंजन (य) है → a' }] } },
+      { type: 'table', num: '2', titleEn: 'Short vs Long Vowel Sounds', titleHi: 'छोटी बनाम लंबी स्वर ध्वनि',
+        content: { headers: ['Vowel', 'Short Sound', 'Long Sound'], rows: [
+          ['A', 'cat (कैट)', 'cake (केक)'],
+          ['E', 'pen (पेन)', 'see (सी)'],
+          ['I', 'sit (सिट)', 'kite (काइट)'],
+          ['O', 'hot (हॉट)', 'home (होम)'],
+          ['U', 'cup (कप)', 'cute (क्यूट)']
+        ] } },
+      { type: 'goldenRule', num: '3', titleEn: 'Check the Sound, Not the Spelling', titleHi: 'हमेशा पहली "आवाज़" सुनो',
+        content: { ruleHi: 'a या an चुनते समय अक्षर नहीं, बोलने पर निकलने वाली पहली हिंदी ध्वनि (अ–अः → an, क–ह → a) देखें।', wrong: 'He is a honest man.', right: 'He is an honest man.', whyHi: '"honest" की शुरुआत "ऑ" स्वर ध्वनि से होती है।' } }
+    ],
+    quiz: {
+      beginner: [{ q: 'इनमें से Vowel अक्षर कौन-सा समूह है?', options: ['A, E, I, O, U', 'B, C, D, F, G'], answer: 0, whyHi: 'A, E, I, O, U अंग्रेज़ी के 5 स्वर अक्षर हैं।' }],
+      intermediate: [{ q: '"___ umbrella" में क्या लगेगा?', options: ['a', 'an'], answer: 1, whyHi: 'umbrella ("अम्ब्रेला") स्वर ध्वनि "अ" से शुरू होता है।' }],
+      advanced: [{ q: 'किस शब्द में "Y" स्वर ध्वनि (/aɪ/ या /i/) देता है?', options: ['yes', 'happy', 'yellow'], answer: 1, whyHi: 'happy के अंत में "y" ई-स्वर ध्वनि देता है।' }]
+    },
+    summary: { en: 'Always distinguish letters from sounds — English vowel sounds guide spelling, pronunciation, and choosing a vs an.', hi: 'अक्षर (5 vowels) और ध्वनि (sound) को अलग पहचानें — यही a/an और सही उच्चारण की नींव है।', nextHi: 'अगला पाठ: Ch 4 (Basic Sounds & Silent Letters)!' }
+  });
+
+  add({
+    id: 'ch-04-sounds-pronunciation', chapterId: 4, level: 'Beginner (Zero Level)',
+    titleEn: 'Basic Sounds & Silent Letters Awareness',
+    titleHi: 'सही अंग्रेज़ी उच्चारण, Silent Letters और हिंदी तुलना',
+    prerequisites: ['Ch 3'],
+    learningObjectives: ['v/w, s/sh, j/z जैसे हिंदी भाषियों के लिए कठिन अंतर पहचानना।', 'K (knife), B (comb), W (write), H (hour) जैसे मूक अक्षर सही बोलना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'English Sounds Compared with Hindi', titleHi: 'अंग्रेज़ी बनाम हिंदी उच्चारण अंतर',
+        content: { headers: ['Sound Pair', 'Example 1', 'Example 2', 'बोलने की ट्रिक'], rows: [
+          ['v vs w', 'very (निचला होंठ दाँत से)', 'west (दोनों होंठ गोल)', 'v में हल्का कंपन, w में गोल होंठ "उव"'],
+          ['s vs sh', 'see (सी)', 'she (शी)', 'sh बोलते समय हवा जीभ के बीच से'],
+          ['j vs z', 'jam (ज)', 'zoo (ज़ू)', 'z में हल्की भिनभिनाहट (ज़) ध्वनि']
+        ] } },
+      { type: 'table', num: '2', titleEn: 'Common Silent Letters', titleHi: 'चुप रहने वाले अक्षर (Silent Letters)',
+        content: { headers: ['Silent Letter', 'Words', 'सही हिंदी उच्चारण'], rows: [
+          ['Silent K', 'knife, know, knee', 'नाइफ़, नो, नी'],
+          ['Silent B', 'comb, thumb, climb', 'कोम, थम, क्लाइम्ब'],
+          ['Silent W', 'write, wrong, answer', 'राइट, रॉन्ग, आन्सर'],
+          ['Silent H', 'hour, honest, ghost', 'आउर, ऑनेस्ट, घोस्ट'],
+          ['Silent L', 'walk, talk, half', 'वॉक, टॉक, हाफ़']
+        ] } },
+      { type: 'note', num: '3', titleEn: 'Interactive Phonics Lab', titleHi: 'और अभ्यास के लिए',
+        content: { label: '44 Phonics Board', en: 'Open #/lab?tab=phonics to tap and hear all 44 English phonics sounds & trace letters.', hi: 'सभी 44 अंग्रेज़ी ध्वनियाँ सुनने के लिए #/lab?tab=phonics खोलें (डिवाइस TTS उपलब्धता पर निर्भर)।' } }
+    ],
+    quiz: {
+      beginner: [{ q: '"knife" में कौन-सा अक्षर चुप (silent) है?', options: ['n', 'k', 'f'], answer: 1, whyHi: '"kn" की शुरुआत में K हमेशा चुप रहता है → नाइफ़।' }],
+      intermediate: [{ q: '"west" और "vest" में होंठ गोल किसमें होते हैं?', options: ['west', 'vest'], answer: 0, whyHi: '"W" ध्वनि के लिए होंठ गोल होते हैं।' }],
+      advanced: [{ q: '"subtle" और "debt" दोनों में कौन-सा अक्षर silent है?', options: ['t', 'b', 'e'], answer: 1, whyHi: 'दोनों में "b" नहीं बोला जाता (सटल / डेट)।' }]
+    },
+    summary: { en: 'Mastering tricky sound pairs (v/w, s/sh, j/z) and silent letters makes your English instantly clearer.', hi: 'सही ध्वनि अंतर (v/w, s/sh, j/z) और silent letters जानने से उच्चारण एकदम साफ़ व आत्मविश्वासी बनता है।', nextHi: 'अगला पाठ: Ch 5 (Words & Word Classes)!' }
+  });
+
+  add({
+    id: 'ch-05-words-word-classes', chapterId: 5, level: 'Beginner (Zero Level)',
+    titleEn: 'Words, Word Classes & Word Families',
+    titleHi: 'शब्द-भेद (8 Parts of Speech) और एक शब्द से पूरा परिवार',
+    prerequisites: ['Ch 4'],
+    learningObjectives: ['8 Parts of Speech का 1-लाइन में काम समझना।', 'Word Family (Act → Action → Active → Activity → Actively) सीखना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'The 8 Parts of Speech', titleHi: 'सभी 8 शब्द-भेद एक नज़र में',
+        content: { headers: ['Word Class', 'क्या काम करता है?', 'Examples'], rows: [
+          ['Noun (संज्ञा)', 'नाम (व्यक्ति, जगह, चीज़, भाव)', 'Rahul, school, honesty'],
+          ['Pronoun (सर्वनाम)', 'Noun की जगह आने वाला शब्द', 'he, she, they, it'],
+          ['Verb (क्रिया)', 'काम या अवस्था', 'eat, go, play, is'],
+          ['Adjective (विशेषण)', 'Noun की विशेषता', 'good, tall, bright'],
+          ['Adverb (क्रियाविशेषण)', 'Verb/Adj को गहरा बनाए', 'quickly, very, always'],
+          ['Preposition', 'स्थान/समय का संबंध', 'in, on, under, at'],
+          ['Conjunction', 'शब्द/वाक्य जोड़ता है', 'and, but, because'],
+          ['Interjection', 'अचानक भावना', 'Oh! Wow! Hurrah!']
+        ] } },
+      { type: 'table', num: '2', titleEn: 'Word Family Power', titleHi: '1 शब्द सीखो → 5 शब्द पाओ!',
+        content: { headers: ['Verb', 'Noun', 'Adjective', 'Adverb'], rows: [
+          ['Act (कार्य करना)', 'Action / Activity', 'Active (सक्रिय)', 'Actively'],
+          ['Create (बनाना)', 'Creation', 'Creative (रचनात्मक)', 'Creatively'],
+          ['Educate (शिक्षित करना)', 'Education', 'Educational', 'Educationally'],
+          ['Help (मदद करना)', 'Helper / Help', 'Helpful (मददगार)', 'Helpfully']
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: '"Rahul" कौन-सा Part of Speech है?', options: ['Verb', 'Noun', 'Adverb'], answer: 1, whyHi: 'किसी व्यक्ति का नाम Noun (संज्ञा) है।' }],
+      intermediate: [{ q: '"Actively" किस शब्द-वर्ग में आता है?', options: ['Adjective', 'Adverb', 'Noun'], answer: 1, whyHi: '-ly अंत सामान्यतः Adverb बताता है।' }],
+      advanced: [{ q: '"fast" शब्द "He runs fast." में क्या है?', options: ['Adjective', 'Adverb', 'Preposition'], answer: 1, whyHi: 'यहाँ fast क्रिया (runs) की विशेषता बता रहा है → Adverb!' }]
+    },
+    summary: { en: 'Every word has a job inside a sentence. Learning word families multiplies your vocabulary 4× faster.', hi: 'वाक्य में हर शब्द का एक काम है — Word Family (Act→Action→Active→Actively) से शब्द-भंडार तेज़ी से बढ़ता है।', nextHi: 'अगला पाठ: Ch 6 (What Is a Sentence?)!' }
+  });
+
+  add({
+    id: 'ch-06-what-is-sentence', chapterId: 6, level: 'Beginner (Zero Level)',
+    titleEn: 'What Is a Sentence?',
+    titleHi: 'पूर्ण वाक्य (Sentence) बनाम अधूरे शब्द-समूह (Fragment)',
+    prerequisites: ['Ch 5'],
+    learningObjectives: ['पूर्ण वाक्य के लिए 3 ज़रूरी शर्तें (Subject + Verb + Complete Sense) पहचानना।', 'Capital से शुरू व Period/Question Mark/?/! से अंत नियम।'],
+    sections: [
+      { type: 'cards', num: '1', titleEn: '3 Rules of a Real Sentence', titleHi: 'पूर्ण वाक्य की 3 शर्तें',
+        content: { items: [
+          { num: '01', tone: 'emerald', titleEn: 'Subject + Verb', titleHi: 'कर्ता और क्रिया', descHi: 'कोई काम करने वाला और काम।' },
+          { num: '02', tone: 'sky', titleEn: 'Complete Meaning', titleHi: 'पूरा स्पष्ट अर्थ', descHi: 'बात अधूरी न लगे।' },
+          { num: '03', tone: 'amber', titleEn: 'Capital + End Mark', titleHi: 'बड़ा अक्षर + चिह्न (. ? !)', descHi: 'अंत में पूर्णविराम/प्रश्नचिह्न।' }
+        ] } },
+      { type: 'goldenRule', num: '2', titleEn: 'Fragment vs Complete Sentence', titleHi: 'अधूरा समूह वाक्य नहीं है',
+        content: { ruleHi: 'केवल "In the morning" या "Because I was late" पूर्ण वाक्य नहीं हैं।', wrong: 'In the park every day.', right: 'I walk in the park every day.', whyHi: 'पहले समूह में न Subject है न Verb।' } },
+      { type: 'arrangeGame', num: '3', titleEn: 'Make a Complete Sentence', titleHi: 'सही वाक्य जोड़ो',
+        content: { promptHi: 'मेरी माँ बहुत अच्छा खाना पकाती हैं।', words: ['My', 'mother', 'cooks', 'well.'], answer: 'My mother cooks well.' } }
+    ],
+    quiz: {
+      beginner: [{ q: 'इनमें से पूर्ण वाक्य कौन-सा है?', options: ['On the table.', 'The book is on the table.'], answer: 1, whyHi: 'इसमें Subject (book) और Verb (is) दोनों हैं।' }],
+      intermediate: [{ q: '"Because it rained." को क्या कहते हैं?', options: ['Complete sentence', 'Fragment (अधूरा)'], answer: 1, whyHi: 'मुख्य परिणाम वाला हिस्सा छूटा है।' }],
+      advanced: [{ q: '"Stop!" एक पूर्ण वाक्य क्यों है?', options: ['क्योंकि इसमें Subject "You" छिपा (understood) है', 'गलती से'], answer: 0, whyHi: 'Imperative वाक्यों में Subject "You" अंतर्निहित होता है।' }]
+    },
+    summary: { en: 'A complete sentence expresses one full thought with a Subject, a Verb, a capital start, and proper ending punctuation.', hi: 'संपूर्ण वाक्य में Subject, Verb और पूरा अर्थ होता है — शुरुआत Capital और अंत (. / ? / !) से करें।', nextHi: 'अगला पाठ: Ch 7 (Basic SVO Building — पहले से PDF Style में तैयार!)।' }
+  });
+
+  add({
+    id: 'ch-08-nouns', chapterId: 8, level: 'Beginner',
+    titleEn: 'Nouns (Types · Singular/Plural · Countability)',
+    titleHi: 'संज्ञा — व्यक्ति, वस्तु, स्थान और भाव के नाम + एकवचन/बहुवचन नियम',
+    prerequisites: ['Ch 7'],
+    learningObjectives: ['Proper, Common, Collective, Abstract, Material Nouns पहचानना।', 'Countable बनाम Uncountable संज्ञाओं की आम गलतियों से बचना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: '5 Main Types of Nouns', titleHi: 'संज्ञा के 5 मुख्य प्रकार',
+        content: { headers: ['Type', 'अर्थ', 'Examples'], rows: [
+          ['Proper Noun', 'खास नाम (Capital)', 'India, Rahul, Ganga'],
+          ['Common Noun', 'जाति/सामान्य नाम', 'boy, city, river, book'],
+          ['Collective Noun', 'समूह नाम', 'team, family, class, crowd'],
+          ['Material Noun', 'पदार्थ / द्रव्य', 'gold, water, wood, milk'],
+          ['Abstract Noun', 'भाव / गुण', 'honesty, courage, love']
+        ] } },
+      { type: 'goldenRule', num: '2', titleEn: 'Uncountable Nouns Never Take "s"', titleHi: 'इन शब्दों में कभी "s" न लगाएँ!',
+        content: { ruleHi: 'advice, information, furniture, luggage, news, knowledge सामान्यतः Uncountable हैं।', wrong: 'He gave me many advices.', right: 'He gave me some advice / pieces of advice.', whyHi: 'ये गिने नहीं जा सकते, इसलिए plural "-s" गलत है।' } },
+      { type: 'fillBlank', num: '3', titleEn: 'Irregular Plurals Check', titleHi: 'सही बहुवचन भरो',
+        content: { items: [
+          { en: 'One child → two ___', hi: 'अनियमित बहुवचन', answer: 'children' },
+          { en: 'One tooth → many ___', hi: 'अनियमित बहुवचन', answer: 'teeth' }
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: '"honesty" कौन-सा Noun है?', options: ['Common', 'Abstract', 'Proper'], answer: 1, whyHi: 'ईमानदारी एक गुण/भाव है → Abstract Noun।' }],
+      intermediate: [{ q: 'कौन-सा वाक्य शुद्ध है?', options: ['I bought two furnitures.', 'I bought some furniture.'], answer: 1, whyHi: 'furniture Uncountable संज्ञा है।' }],
+      advanced: [{ q: '"The jury ___ divided in their opinions."', options: ['is', 'are'], answer: 1, whyHi: 'जब समूह के सदस्य अलग-अलग राय रखें तब Plural verb ("are") लगती है।' }]
+    },
+    summary: { en: 'Know the 5 noun types, learn irregular plurals, and keep uncountable nouns (advice, news, information) singular.', hi: '5 प्रकार के Nouns पहचानें और advice/information/furniture में कभी "s" न लगाएँ।', nextHi: 'अगला पाठ: Ch 9 (Pronouns & Confusing Words)!' }
+  });
+
+  add({
+    id: 'ch-09-pronouns', chapterId: 9, level: 'Beginner',
+    titleEn: 'Pronouns, WH-Family & Confusing Words',
+    titleHi: 'सर्वनाम (I/Me/My/Mine), WH-शब्द और Their/There/Your जैसे अंतर',
+    prerequisites: ['Ch 8'],
+    learningObjectives: ['Subject, Object, Possessive और Reflexive सर्वनामों का सही उपयोग।', 'WH-Family और Their/There, Your/You\'re में कभी गलती न करना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'Pronoun Case Master Table', titleHi: 'सर्वनाम के चारों रूप',
+        content: { headers: ['Subject', 'Object', 'Possessive Adj', 'Possessive Pron', 'Reflexive'], rows: [
+          ['I', 'me', 'my + N', 'mine', 'myself'],
+          ['We', 'us', 'our + N', 'ours', 'ourselves'],
+          ['You', 'you', 'your + N', 'yours', 'yourself'],
+          ['He', 'him', 'his + N', 'his', 'himself'],
+          ['She', 'her', 'her + N', 'hers', 'herself'],
+          ['They', 'them', 'their + N', 'theirs', 'themselves']
+        ] } },
+      { type: 'table', num: '2', titleEn: 'WH-Family Vocabulary', titleHi: 'प्रश्न पूछने वाले सभी 9 WH शब्द',
+        content: { headers: ['WH Word', 'हिंदी अर्थ', 'Use / Example'], rows: [
+          ['What / Which', 'क्या / कौन-सा', 'What is your name? · Which pen?'],
+          ['Who / Whom / Whose', 'कौन / किसे / किसका', 'Who called? · Whose bag?'],
+          ['Where / When / Why / How', 'कहाँ / कब / क्यों / कैसे', 'Where do you live? · How are you?']
+        ] } },
+      { type: 'goldenRule', num: '3', titleEn: 'Confusing Pairs: Their vs There · Your vs You\'re', titleHi: 'बोलने में एक जैसे पर अर्थ अलग!',
+        content: { ruleHi: 'Their = उनका · There = वहाँ · Your = तुम्हारा · You\'re = You are.', wrong: 'There bags are here. / Your late.', right: 'Their bags are here. / You\'re late.', whyHi: 'अर्थ देखकर सही वर्तनी चुनें।' } }
+    ],
+    quiz: {
+      beginner: [{ q: 'This pen is ___.', options: ['my', 'mine'], answer: 1, whyHi: 'अंत में अकेले अधिकार दिखाने के लिए "mine" लगता है।' }],
+      intermediate: [{ q: '___ bag is on the desk?', options: ['Who', 'Whose', 'Whom'], answer: 1, whyHi: '"किसका" पूछने हेतु "Whose" लगता है।' }],
+      advanced: [{ q: 'Between you and ___, this plan works.', options: ['I', 'me'], answer: 1, whyHi: 'Preposition (between) के बाद Object Pronoun ("me") आता है।' }]
+    },
+    summary: { en: 'Use Subject pronouns before verbs, Object pronouns after verbs/prepositions, and watch confusing pairs (their/there, your/you\'re).', hi: 'Verb से पहले Subject (I/he/she), बाद में Object (me/him/her) और WH-शब्द + Their/There अंतर हमेशा याद रखें।', nextHi: 'अगला पाठ: Ch 10 (Articles: a, an, the)!' }
+  });
+
+  add({
+    id: 'ch-10-articles', chapterId: 10, level: 'Beginner',
+    titleEn: 'Articles (a · an · the · Zero Article)',
+    titleHi: 'a, an, the का सही नियम — ध्वनि (Sound) से पहचानो!',
+    prerequisites: ['Ch 3', 'Ch 8'],
+    learningObjectives: ['a बनाम an में पहली "आवाज़" से सही चुनाव।', 'निश्चित वस्तु/अद्वितीय नाम के लिए "the" और सामान्य बहुवचन/भाव के लिए Ø।'],
+    sections: [
+      { type: 'cards', num: '1', titleEn: '3 Articles + Zero', titleHi: 'Articles के 3 प्रकार',
+        content: { items: [
+          { num: 'A', tone: 'emerald', titleEn: 'a + Consonant Sound', titleHi: 'व्यंजन ध्वनि', descHi: 'a boy, a university, a European' },
+          { num: 'AN', tone: 'sky', titleEn: 'an + Vowel Sound', titleHi: 'स्वर ध्वनि', descHi: 'an apple, an hour, an MBA' },
+          { num: 'THE', tone: 'amber', titleEn: 'Specific / Unique', titleHi: 'खास / एकमात्र', descHi: 'the sun, the Ganga, the book I bought' },
+          { num: 'Ø', tone: 'rose', titleEn: 'Zero Article', titleHi: 'कोई Article नहीं', descHi: 'Gold is costly. / I love music.' }
+        ] } },
+      { type: 'goldenRule', num: '2', titleEn: 'Sound Trap: University vs Hour', titleHi: 'अक्षर से धोखा न खाएँ',
+        content: { ruleHi: '"University" (य — व्यंजन ध्वनि) = a · "Hour" (आ — स्वर ध्वनि) = an.', wrong: 'He waited for a hour in an university.', right: 'He waited for an hour in a university.', whyHi: 'Article का फ़ैसला हमेशा उच्चारण ध्वनि करती है।' } },
+      { type: 'fillBlank', num: '3', titleEn: 'Fill a / an / the', titleHi: 'सही आर्टिकल भरो',
+        content: { items: [
+          { en: 'She is ___ honest officer.', hi: '"ऑनेस्ट" स्वर ध्वनि', answer: 'an' },
+          { en: '___ earth moves around the sun.', hi: 'अद्वितीय ग्रह', answer: 'the' }
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: 'He bought ___ orange.', options: ['a', 'an', 'the'], answer: 1, whyHi: '"orange" स्वर ध्वनि "ऑ" से शुरू है।' }],
+      intermediate: [{ q: 'She is ___ MLA from Jaipur.', options: ['a', 'an'], answer: 1, whyHi: 'M = /em/ ("ए" स्वर ध्वनि) → "an MLA"।' }],
+      advanced: [{ q: '___ Honesty is the best policy.', options: ['A', 'The', 'No Article (Ø)'], answer: 2, whyHi: 'सामान्य भाववाचक संज्ञा से पहले Article नहीं लगता।' }]
+    },
+    summary: { en: 'Pick a/an strictly by first SOUND, use "the" for specific/unique nouns, and omit articles for general plurals or abstract nouns.', hi: 'a/an हमेशा ध्वनि से चुनें, खास/एकमात्र चीज़ के लिए the, और सामान्य भाव/बहुवचन में Ø।', nextHi: 'अगला पाठ: Ch 11 (Determiners, Demonstratives & Quantifiers)!' }
+  });
+
+  add({
+    id: 'ch-11-determiners', chapterId: 11, level: 'Beginner–Intermediate',
+    titleEn: 'Determiners, Demonstratives & Quantifiers',
+    titleHi: 'This/That/These/Those + Some/Any/Much/Many/Few/Little',
+    prerequisites: ['Ch 8', 'Ch 10'],
+    learningObjectives: ['Demonstratives (यह/वह/ये/वे) सही दूरी और संख्या के अनुसार लगाना।', 'Many/Few (गिनने योग्य) बनाम Much/Little (मात्रा) का सटीक अंतर।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'Demonstratives (Distance × Number)', titleHi: 'This · That · These · Those',
+        content: { headers: ['दूरी', 'एकवचन (Singular)', 'बहुवचन (Plural)'], rows: [
+          ['पास (Near)', 'This (यह) — This book', 'These (ये) — These books'],
+          ['दूर (Far)', 'That (वह) — That tree', 'Those (वे) — Those trees']
+        ] } },
+      { type: 'table', num: '2', titleEn: 'Quantifiers Matrix', titleHi: 'Countable बनाम Uncountable मात्रा शब्द',
+        content: { headers: ['Usage', 'Countable Plural', 'Uncountable'], rows: [
+          ['बहुत (Many/Much)', 'many books, many friends', 'much water, much time'],
+          ['थोड़ा (नगण्य/नकारात्मक)', 'few doubts (लगभग नहीं)', 'little hope (लगभग नहीं)'],
+          ['थोड़ा-सा (सकारात्मक)', 'a few doubts (कुछ हैं)', 'a little hope (कुछ उम्मीद है)']
+        ] } },
+      { type: 'goldenRule', num: '3', titleEn: 'Some vs Any', titleHi: 'Some (+) बनाम Any (− / ?)',
+        content: { ruleHi: 'सकारात्मक में "some", और नकारात्मक/प्रश्न में सामान्यतः "any" लगाएँ।', wrong: 'I do not have some money.', right: 'I do not have any money.', whyHi: 'Negative वाक्य में "any" स्वाभाविक होता है।' } }
+    ],
+    quiz: {
+      beginner: [{ q: '___ books on that shelf are mine. (दूर व बहुवचन)', options: ['These', 'Those', 'That'], answer: 1, whyHi: 'दूर + बहुवचन = "Those"।' }],
+      intermediate: [{ q: 'How ___ water do you drink daily?', options: ['many', 'much'], answer: 1, whyHi: 'water Uncountable है → "much"।' }],
+      advanced: [{ q: '"___ knowledge is a dangerous thing." (थोड़ा-सा ज्ञान)', options: ['Little', 'A little'], answer: 1, whyHi: 'कुछ मात्रा के सकारात्मक अर्थ हेतु "A little" लगता है।' }]
+    },
+    summary: { en: 'Use this/these for near items and that/those for far; pick many/few for countable plurals and much/little for uncountables.', hi: 'पास=this/these, दूर=that/those; गिनने में many/few, मात्रा में much/little और कुछ सकारात्मक के लिए a few/a little।', nextHi: 'अगला पाठ: Ch 12 (Adjectives — विशेषण)!' }
+  });
+
+  add({
+    id: 'ch-12-adjectives', chapterId: 12, level: 'Beginner',
+    titleEn: 'Adjectives (Describing Words & Order)',
+    titleHi: 'विशेषण — रंग, आकार, गुण व तुलना से वाक्य सुंदर बनाएँ',
+    prerequisites: ['Ch 8'],
+    learningObjectives: ['Noun की विशेषता बताने वाले शब्द पहचानना।', 'OSASCOMP विशेषण क्रम और Then बनाम Than का अंतर जानना।'],
+    sections: [
+      { type: 'cards', num: '1', titleEn: 'What Adjectives Describe', titleHi: 'Adjective क्या बताते हैं?',
+        content: { items: [
+          { num: '01', tone: 'emerald', titleEn: 'Quality', titleHi: 'गुण / स्वभाव', descHi: 'honest, smart, brave, calm' },
+          { num: '02', tone: 'sky', titleEn: 'Size & Age', titleHi: 'आकार व उम्र', descHi: 'tall, tiny, ancient, young' },
+          { num: '03', tone: 'amber', titleEn: 'Color & Number', titleHi: 'रंग व संख्या', descHi: 'blue sky, three apples' }
+        ] } },
+      { type: 'goldenRule', num: '2', titleEn: 'Confusing Pair: Than vs Then', titleHi: 'Than (तुलना) बनाम Then (तब/फिर)',
+        content: { ruleHi: 'तुलना करते समय "than" लिखें, समय दिखाते समय "then" लिखें।', wrong: 'She is taller then me.', right: 'She is taller than me.', whyHi: 'Comparative degree के बाद हमेशा "than" लगता है।' } }
+    ],
+    quiz: {
+      beginner: [{ q: '"a bright student" में Adjective कौन है?', options: ['a', 'bright', 'student'], answer: 1, whyHi: '"bright" छात्र की विशेषता बता रहा है।' }],
+      intermediate: [{ q: 'Gold is costlier ___ silver.', options: ['then', 'than'], answer: 1, whyHi: 'तुलना में हमेशा "than" आता है।' }],
+      advanced: [{ q: 'शुद्ध क्रम चुनें:', options: ['a red big car', 'a big red car'], answer: 1, whyHi: 'Size (big) हमेशा Color (red) से पहले आता है।' }]
+    },
+    summary: { en: 'Adjectives modify nouns. Follow natural order (size before color) and always use "than" for comparisons.', hi: 'Adjective संज्ञा की विशेषता बताते हैं। Size को Color से पहले रखें और तुलना के लिए "than" लिखें।', nextHi: 'अगला पाठ: Ch 13 (Adverbs — क्रियाविशेषण)!' }
+  });
+
+  add({
+    id: 'ch-13-adverbs', chapterId: 13, level: 'Beginner–Intermediate',
+    titleEn: 'Adverbs (How · When · Where · How Often)',
+    titleHi: 'क्रियाविशेषण — काम कैसे, कब, कहाँ और कितनी बार हुआ',
+    prerequisites: ['Ch 12'],
+    learningObjectives: ['Manner (-ly), Time, Place व Frequency Adverbs पहचानना।', 'Good (Adjective) बनाम Well (Adverb) में सही चुनाव।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: '4 Types of Adverbs', titleHi: 'Adverbs के 4 मुख्य प्रकार',
+        content: { headers: ['Type', 'Question', 'Examples'], rows: [
+          ['Manner (ढंग)', 'How?', 'slowly, neatly, bravely, well'],
+          ['Time (समय)', 'When?', 'today, yesterday, soon, now'],
+          ['Place (स्थान)', 'Where?', 'here, there, outside, upstairs'],
+          ['Frequency (कितनी बार)', 'How often?', 'always, usually, often, never']
+        ] } },
+      { type: 'goldenRule', num: '2', titleEn: 'Good vs Well', titleHi: 'Good (विशेषण) बनाम Well (क्रियाविशेषण)',
+        content: { ruleHi: 'Noun की विशेषता = good · Verb कैसे की = well।', wrong: 'She speaks English very good.', right: 'She speaks English very well.', whyHi: 'यहाँ बोलने के तरीके (Verb) का वर्णन हो रहा है।' } }
+    ],
+    quiz: {
+      beginner: [{ q: '"He writes neatly." में Adverb कौन है?', options: ['He', 'writes', 'neatly'], answer: 2, whyHi: '"neatly" लिखने का ढंग बताता है।' }],
+      intermediate: [{ q: 'The team played really ___.', options: ['good', 'well'], answer: 1, whyHi: 'Verb "played" हेतु Adverb "well" लगेगा।' }],
+      advanced: [{ q: 'Frequency adverb (always/never) सामान्यतः कहाँ आता है?', options: ['Main Verb से पहले', 'वाक्य के सबसे अंत में हमेशा'], answer: 0, whyHi: 'She always studies. (be verb के बाद: She is always calm.)' }]
+    },
+    summary: { en: 'Adverbs tell how, when, where, or how often an action occurs. Use "well" (not "good") to describe actions.', hi: 'Adverb काम का ढंग/समय/जगह/आवृत्ति बताते हैं — काम अच्छा करने के लिए "well" बोलें।', nextHi: 'अगला पाठ: Ch 14 (Verbs — पहले से PDF Style में तैयार!)।' }
+  });
+
+  add({
+    id: 'ch-17-prepositions', chapterId: 17, level: 'Beginner–Intermediate',
+    titleEn: 'Prepositions (IN · ON · AT · Time & Place)',
+    titleHi: 'पूर्वसर्ग — in, on, at, between, among, into का पक्का अंतर',
+    prerequisites: ['Ch 8'],
+    learningObjectives: ['समय व स्थान का IN → ON → AT पिरामिड नियम सीखना।', 'Between (2) बनाम Among (3+) और In बनाम Into का सही उपयोग।'],
+    sections: [
+      { type: 'cards', num: '1', titleEn: 'IN · ON · AT Triangle', titleHi: 'बड़ा → मध्यम → सटीक नियम',
+        content: { items: [
+          { num: 'IN', tone: 'emerald', titleEn: 'Big / Enclosed', titleHi: 'महीना, साल, बड़ा शहर, अंदर', descHi: 'in 2026, in May, in India, in the box' },
+          { num: 'ON', tone: 'sky', titleEn: 'Surface / Day', titleHi: 'दिन, तारीख़, सतह पर', descHi: 'on Monday, on 15 Aug, on the table' },
+          { num: 'AT', tone: 'amber', titleEn: 'Exact Point', titleHi: 'सटीक समय या बिंदु', descHi: 'at 7 AM, at night, at the door' }
+        ] } },
+      { type: 'goldenRule', num: '2', titleEn: 'In vs Into · Between vs Among', titleHi: 'गति और संख्या की पहचान',
+        content: { ruleHi: 'अंदर स्थिर = in · बाहर से अंदर गति = into · दो के बीच = between · तीन+ के बीच = among।', wrong: 'He jumped in the pool.', right: 'He jumped into the pool.', whyHi: 'कूदने में बाहर से अंदर की गति है।' } }
+    ],
+    quiz: {
+      beginner: [{ q: 'The meeting is ___ Monday.', options: ['in', 'on', 'at'], answer: 1, whyHi: 'दिन/तारीख़ के साथ "on" लगता है।' }],
+      intermediate: [{ q: 'Share these sweets ___ three friends.', options: ['between', 'among'], answer: 1, whyHi: 'दो से अधिक लोगों हेतु "among"।' }],
+      advanced: [{ q: 'I am good ___ Mathematics.', options: ['in', 'at', 'on'], answer: 1, whyHi: 'किसी विषय में निपुण = "good at"।' }]
+    },
+    summary: { en: 'Use the IN (broad) → ON (days/surfaces) → AT (exact point) rule for clear time and place prepositions.', hi: 'IN (साल/महीना/अंदर), ON (दिन/तारीख़/सतह), AT (सटीक समय/स्थान) याद रखें।', nextHi: 'अगला पाठ: Ch 18 (Conjunctions & Connectors)!' }
+  });
+
+  add({
+    id: 'ch-18-conjunctions', chapterId: 18, level: 'Beginner–Intermediate',
+    titleEn: 'Conjunctions & Connectors (FANBOYS)',
+    titleHi: 'वाक्य जोड़ने वाले शब्द — and, but, because, although, so',
+    prerequisites: ['Ch 7'],
+    learningObjectives: ['FANBOYS संयोजकों का सही अर्थ व विराम चिह्न जानना।', 'Although के साथ कभी "but" न लगाने का नियम।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'Key Everyday Connectors', titleHi: 'ज़रूरी संयोजक शब्द',
+        content: { headers: ['Connector', 'हिंदी अर्थ', 'Example'], rows: [
+          ['and / but / or', 'और / लेकिन / या', 'I read and write. · Tired, but happy.'],
+          ['because / so', 'क्योंकि / इसलिए', 'She passed because she worked hard.'],
+          ['although / though', 'यद्यपि / हालाँकि', 'Although it rained, we played.']
+        ] } },
+      { type: 'goldenRule', num: '2', titleEn: 'Although + Yet (NEVER But!)', titleHi: 'Although के साथ कभी "but" न लगाएँ',
+        content: { ruleHi: 'अंग्रेज़ी में "Although ... but ..." गलत जोड़ी है; सिर्फ़ कॉमा या "yet" लगाएँ।', wrong: 'Although he was tired, but he studied.', right: 'Although he was tired, he studied.', whyHi: 'एक ही वाक्य में दो विपरीत संयोजक (although + but) साथ नहीं लगते।' } }
+    ],
+    quiz: {
+      beginner: [{ q: 'I stayed home ___ it was raining.', options: ['because', 'but'], answer: 0, whyHi: 'कारण बताने हेतु "because" लगता है।' }],
+      intermediate: [{ q: 'Although he tried hard, ___ he failed.', options: ['but', 'yet / (nothing)'], answer: 1, whyHi: 'Although के साथ "but" नहीं लगता।' }],
+      advanced: [{ q: '"Not only ... ___ also ..." सही जोड़ी पूरी करें।', options: ['and', 'but'], answer: 1, whyHi: 'सही Correlative जोड़ी: Not only ... but also ...' }]
+    },
+    summary: { en: 'Use connectors to join ideas smoothly, and never pair "although" with "but" in the same sentence.', hi: 'कारण=because, परिणाम=so, विरोध=but/although। Although के साथ कभी but न लगाएँ।', nextHi: 'अगला पाठ: Ch 19 (Interjections & Discourse Markers)!' }
+  });
+
+  add({
+    id: 'ch-19-interjections', chapterId: 19, level: 'Beginner',
+    titleEn: 'Interjections & Spoken Discourse Markers',
+    titleHi: 'भावनाएँ व स्वाभाविक बोलचाल संकेत — Wow!, Well, Actually, Oh!',
+    prerequisites: ['Ch 18'],
+    learningObjectives: ['अचानक भावना व्यक्त करने वाले शब्दों पर विस्मयादिबोधक (!) लगाना।', 'Well, Actually, By the way, You see से स्वाभाविक अंग्रेज़ी बोलना।'],
+    sections: [
+      { type: 'cards', num: '1', titleEn: 'Feelings & Spoken Glue', titleHi: 'भावना व बातचीत संकेत',
+        content: { items: [
+          { num: '!', tone: 'emerald', titleEn: 'Joy / Praise', titleHi: 'खुशी व सराहना', descHi: 'Hurrah! · Wow! · Well done!' },
+          { num: '!', tone: 'rose', titleEn: 'Surprise / Oops', titleHi: 'आश्चर्य / गलती', descHi: 'Oh! · Oops! · Alas!' },
+          { num: '…', tone: 'sky', titleEn: 'Discourse Markers', titleHi: 'बोलचाल जोड़ने वाले', descHi: 'Well, · Actually, · By the way,' }
+        ] } },
+      { type: 'dialogue', num: '2', titleEn: 'Natural Spoken English', titleHi: 'स्वाभाविक बातचीत का नमूना',
+        content: { lines: [
+          { speaker: 'Aarav', en: 'Hey! Guess what? I scored 95% in the mock test!', hi: 'अरे वाह! जानते हो? मॉक टेस्ट में मेरे 95% आए!' },
+          { speaker: 'Meera', en: 'Wow! Congratulations! Well, your daily practice paid off.', hi: 'वाह! बधाई हो! तुम्हारा रोज़ का अभ्यास रंग लाया।' }
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: 'गलती हो जाने पर हल्की प्रतिक्रिया क्या होगी?', options: ['Hurrah!', 'Oops!', 'Alas!'], answer: 1, whyHi: 'छोटी गलती पर "Oops!" बोलते हैं।' }],
+      intermediate: [{ q: '"___, I prefer tea over coffee." (विनम्रता से सही बात बताना)', options: ['Actually', 'Oops'], answer: 0, whyHi: 'विचार स्पष्ट करने हेतु "Actually," का उपयोग होता है।' }],
+      advanced: [{ q: 'Discourse markers बोलचाल में क्या काम करते हैं?', options: ['बात का प्रवाह व लहज़ा स्पष्ट करते हैं', 'Verb का काल बदलते हैं'], answer: 0, whyHi: 'ये वाक्य के व्याकरणिक काल को नहीं, बल्कि संवाद प्रवाह को दिशा देते हैं।' }]
+    },
+    summary: { en: 'Interjections add emotion and discourse markers (Well, Actually, By the way) make spoken English sound natural.', hi: 'Interjections भावना और Discourse Markers बोलचाल में स्वाभाविक लय लाते हैं।', nextHi: '🎉 Stage 0–1 पूर्ण! अगला: Stage 2 (Ch 20 Sentence Elements)!' }
+  });
+})(window);
+
+  </script>
+  <!-- Inlined data/pdf-lessons-stage2.js -->
+  <script>
+/* ==========================================================================
+   GrammarSimulator Studio v3.2.0 — PDF-Style Zero-to-Master: Stage 2 (Rest)
+   14 Chapters (Ch 20–23, Ch 30–39) — Zero overlap with pilot pack!
+   Includes Question Tags, Short Answers, Causative Verbs (make/have/get/let),
+   Tense Contrast, Passive Voice, Reported Speech, Conditionals & Degrees.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+  global.GrammarData = global.GrammarData || {};
+  const byId = global.GrammarData.pdfLessonsById = global.GrammarData.pdfLessonsById || {};
+
+  function add(ch) {
+    if (byId[ch.id]) throw new Error('Duplicate PDF lesson id: ' + ch.id);
+    byId[ch.id] = ch;
+  }
+
+  add({
+    id: 'ch-20-sentence-elements', chapterId: 20, level: 'Intermediate',
+    titleEn: 'Subject · Predicate · Object · Complement',
+    titleHi: 'वाक्य के 4 असली अंगों की सटीक पहचान',
+    prerequisites: ['Ch 7'],
+    learningObjectives: ['Subject बनाम Predicate को तुरंत अलग करना।', 'Direct Object, Indirect Object और Complement का अंतर जानना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: '4 Core Elements', titleHi: 'चार मुख्य अंग',
+        content: { headers: ['Element', 'पहचान प्रश्न', 'Example ("Riya gave me a book.")'], rows: [
+          ['Subject', 'कौन? / किसने?', 'Riya'],
+          ['Predicate', 'Subject को छोड़ बाकी पूरा हिस्सा', 'gave me a book'],
+          ['Indirect Object', 'किसे?', 'me'],
+          ['Direct Object', 'क्या?', 'a book']
+        ] } },
+      { type: 'stepAnalysis', num: '2', titleEn: 'Analyse This Sentence', titleHi: '4 चरण जाँच',
+        content: { sentence: 'The teacher made the lesson simple.', steps: [
+          { label: 'Subject', answer: 'The teacher', noteHi: 'कर्ता।' },
+          { label: 'Verb', answer: 'made', noteHi: 'मुख्य क्रिया।' },
+          { label: 'Object', answer: 'the lesson', noteHi: 'क्या बनाया?' },
+          { label: 'Object Complement', answer: 'simple', noteHi: 'Object की स्थिति बताता है।' }
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: '"Aarav is a doctor." में "a doctor" क्या है?', options: ['Object', 'Subject Complement'], answer: 1, whyHi: '"is" के बाद जो Subject की पहचान बताए वह Complement है।' }],
+      intermediate: [{ q: '"She sent him an email." में Indirect Object कौन है?', options: ['him', 'an email'], answer: 0, whyHi: 'किसे भेजा? → him (Indirect Object)।' }],
+      advanced: [{ q: 'Predicate हमेशा किससे शुरू होता है?', options: ['Noun', 'Verb (finite)'], answer: 1, whyHi: 'Predicate में क्रिया अनिवार्य होती है।' }]
+    },
+    summary: { en: 'Split sentences into Subject + Predicate, then separate Objects (receivers) from Complements (descriptions).', hi: 'पहले Subject और Predicate अलग करें, फिर Object (किसे/क्या) व Complement (पहचान/गुण) समझें।', nextHi: 'अगला पाठ: Ch 21 (Sentence Patterns)!' }
+  });
+
+  add({
+    id: 'ch-21-sentence-patterns', chapterId: 21, level: 'Intermediate',
+    titleEn: '5 Basic Sentence Patterns',
+    titleHi: 'SV · SVO · SVC · SVOO · SVOC — हर वाक्य के 5 ढाँचे',
+    prerequisites: ['Ch 20'],
+    learningObjectives: ['अंग्रेज़ी के 5 आधारभूत वाक्य पैटर्न तुरंत पहचानना और बनाना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'The 5 Universal Patterns', titleHi: '5 मुख्य वाक्य पैटर्न',
+        content: { headers: ['Pattern', 'Example', 'हिंदी अर्थ'], rows: [
+          ['SV', 'Birds fly.', 'पक्षी उड़ते हैं।'],
+          ['SVO', 'I learn English.', 'मैं अंग्रेज़ी सीखता हूँ।'],
+          ['SVC', 'She is kind.', 'वह दयालु है।'],
+          ['SVOO', 'He gave me a pen.', 'उसने मुझे एक पेन दिया।'],
+          ['SVOC', 'We elected him leader.', 'हमने उसे नेता चुना।']
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: '"Sky is blue." कौन-सा पैटर्न है?', options: ['SVO', 'SVC'], answer: 1, whyHi: 'blue = sky का गुण (Complement)।' }],
+      intermediate: [{ q: '"Mom cooked us pasta." कौन-सा पैटर्न है?', options: ['SVOO', 'SVOC'], answer: 0, whyHi: 'us (IO) + pasta (DO) = SVOO।' }],
+      advanced: [{ q: '"They named the baby Asha." कौन-सा पैटर्न है?', options: ['SVOO', 'SVOC'], answer: 1, whyHi: 'Asha, baby का नाम/Complement है।' }]
+    },
+    summary: { en: 'Almost all everyday English statements fit inside 5 patterns: SV, SVO, SVC, SVOO, or SVOC.', hi: 'दैनिक अंग्रेज़ी के लगभग सभी वाक्य इन 5 साँचों (SV/SVO/SVC/SVOO/SVOC) में बनते हैं।', nextHi: 'अगला पाठ: Ch 22 (Sentence Types by Purpose)!' }
+  });
+
+  add({
+    id: 'ch-22-sentence-purpose', chapterId: 22, level: 'Beginner–Intermediate',
+    titleEn: 'Sentence Types by Purpose',
+    titleHi: 'उद्देश्य के अनुसार 4 वाक्य प्रकार (Statement · Question · Order · Feeling)',
+    prerequisites: ['Ch 6'],
+    learningObjectives: ['Declarative, Interrogative, Imperative और Exclamatory वाक्य पहचानना और सही चिह्न लगाना।'],
+    sections: [
+      { type: 'cards', num: '1', titleEn: '4 Sentence Purposes', titleHi: '4 प्रकार',
+        content: { items: [
+          { num: '.', tone: 'emerald', titleEn: 'Declarative', titleHi: 'सामान्य कथन', descHi: 'I study daily.' },
+          { num: '?', tone: 'sky', titleEn: 'Interrogative', titleHi: 'प्रश्न वाक्य', descHi: 'Do you study daily?' },
+          { num: '!', tone: 'amber', titleEn: 'Imperative', titleHi: 'आज्ञा / अनुरोध', descHi: 'Please open your book.' },
+          { num: '!', tone: 'rose', titleEn: 'Exclamatory', titleHi: 'आश्चर्य / खुशी', descHi: 'What a clear rule!' }
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: '"Close the door." कौन-सा वाक्य प्रकार है?', options: ['Declarative', 'Imperative'], answer: 1, whyHi: 'आदेश/अनुरोध = Imperative।' }],
+      intermediate: [{ q: '"How fast she runs!" के अंत में क्या लगेगा?', options: ['.', '?', '!'], answer: 2, whyHi: 'यह विस्मयादिबोधक वाक्य है।' }],
+      advanced: [{ q: 'Imperative वाक्य में छिपा Subject कौन होता है?', options: ['I', 'You', 'They'], answer: 1, whyHi: 'आज्ञा हमेशा सुनने वाले (You) को दी जाती है।' }]
+    },
+    summary: { en: 'Match punctuation to sentence purpose: statements end with (.), questions with (?), and exclamations with (!).', hi: 'कथन=., प्रश्न=?, आज्ञा/अनुरोध=., भावना=!' , nextHi: 'अगला पाठ: Ch 23 (Sentence Types by Structure)!' }
+  });
+
+  add({
+    id: 'ch-23-sentence-structure', chapterId: 23, level: 'Intermediate',
+    titleEn: 'Sentence Types by Structure',
+    titleHi: 'Simple · Compound · Complex वाक्यों की पहचान',
+    prerequisites: ['Ch 18', 'Ch 22'],
+    learningObjectives: ['1 स्वतंत्र उपवाक्य (Simple), FANBOYS से जुड़े (Compound) और because/who/if वाले (Complex) वाक्यों का अंतर।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: '3 Structure Types', titleHi: 'सरल, संयुक्त व मिश्रित वाक्य',
+        content: { headers: ['Type', 'पहचान सूत्र', 'Example'], rows: [
+          ['Simple', '1 main clause', 'She reads books daily.'],
+          ['Compound', '2 main clauses + FANBOYS', 'She reads daily, and she writes notes.'],
+          ['Complex', '1 main + 1 subordinate clause', 'She reads because she loves learning.']
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: '"I tried hard, but I missed the bus." कैसा वाक्य है?', options: ['Simple', 'Compound'], answer: 1, whyHi: '"but" (FANBOYS) ने दो स्वतंत्र वाक्य जोड़े हैं।' }],
+      intermediate: [{ q: '"When the bell rang, we left." कैसा वाक्य है?', options: ['Compound', 'Complex'], answer: 1, whyHi: '"When the bell rang" अधीन उपवाक्य है।' }],
+      advanced: [{ q: 'अच्छे निबंध में किस शैली का उपयोग बेहतर होता है?', options: ['केवल Simple', 'Simple + Compound + Complex का संतुलित मिश्रण'], answer: 1, whyHi: 'विविध वाक्य संरचना लेखन को प्रभावी बनाती है।' }]
+    },
+    summary: { en: 'Mix Simple, Compound (FANBOYS), and Complex (subordinators) sentences to make writing clear and rhythmic.', hi: 'Simple (1), Compound (FANBOYS से 2), और Complex (मुख्य + अधीन) का संतुलित मिश्रण करें।', nextHi: 'अगला मुख्य: Ch 30 (Tense Contrast — सभी 12 कालों की तुलना)!' }
+  });
+
+  add({
+    id: 'ch-30-tense-contrast', chapterId: 30, level: 'Intermediate',
+    titleEn: 'Tense & Aspect Contrast (All Confusing Pairs)',
+    titleHi: 'सभी उलझाने वाले Tenses की सीधी तुलना (कभी गलती नहीं होगी!)',
+    prerequisites: ['Ch 26', 'Ch 27', 'Ch 28', 'Ch 29'],
+    learningObjectives: ['Simple Present बनाम Continuous, Simple Past बनाम Present Perfect, व Past Simple बनाम Past Perfect में सही चुनाव।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'Top 4 Tense Pairs Contrasted', titleHi: 'परीक्षा की 4 सबसे बड़ी तुलनाएँ',
+        content: { headers: ['Pair', 'Choice A', 'Choice B', 'चाबी (Key Clue)'], rows: [
+          ['Habit vs Now', 'I read daily. (Present Simple)', 'I am reading now. (Continuous)', 'daily vs now/right now'],
+          ['Past vs Present Link', 'I lost my key yesterday. (V2)', 'I have lost my key! (have+V3)', 'निश्चित समय = V2'],
+          ['Two Past Events', 'Before I reached (V2)', 'the train had left (had+V3)', 'पहले हुआ = had+V3'],
+          ['Duration in Present', 'She reads (habit)', 'She has been reading for 2h', 'since/for = Perfect Cont.']
+        ] } },
+      { type: 'goldenRule', num: '2', titleEn: 'Never Mix "Yesterday" with "Have + V3"', titleHi: 'yesterday / ago / last week के साथ केवल V2',
+        content: { ruleHi: 'निश्चित बीता समय (yesterday, last year, in 2020) दिखते ही Simple Past (V2) लगाएँ।', wrong: 'I have met him yesterday.', right: 'I met him yesterday.', whyHi: 'Present Perfect में निश्चित भूत समय नहीं लिखा जाता।' } }
+    ],
+    quiz: {
+      beginner: [{ q: 'Look! The baby ___ now.', options: ['sleeps', 'is sleeping'], answer: 1, whyHi: '"Look! / now" अभी जारी काम दिखाता है।' }],
+      intermediate: [{ q: 'We ___ that movie last Sunday.', options: ['saw', 'have seen'], answer: 0, whyHi: '"last Sunday" निश्चित भूत समय → V2 ("saw")।' }],
+      advanced: [{ q: 'By 2030, engineers ___ faster trains.', options: ['build', 'will have built'], answer: 1, whyHi: '"By + future time" → Future Perfect (will have + V3)।' }]
+    },
+    summary: { en: 'Use time clues honestly: "daily" → Simple, "now" → Continuous, "yesterday" → Past Simple, "since/for" → Perfect Continuous.', hi: 'समय-संकेत से काल चुनें: daily=Simple, now=Cont., yesterday=V2, पहले बीता=had+V3, since/for=Perf. Cont.।', nextHi: 'अगला पाठ: Ch 31 (Negatives, Questions, Question Tags & Short Answers)!' }
+  });
+
+  add({
+    id: 'ch-31-negatives-questions', chapterId: 31, level: 'Intermediate',
+    titleEn: 'Negatives, Questions, Question Tags & Short Answers',
+    titleHi: 'Question Tags (Isn\'t it?, Don\'t you?) और Short Answers',
+    prerequisites: ['Ch 15', 'Ch 26'],
+    learningObjectives: ['Positive→Negative/Question रूपांतरण।', 'Question Tags और प्राकृतिक Short Answers (Yes, I do / No, I don\'t) सीखना।'],
+    sections: [
+      { type: 'cards', num: '1', titleEn: 'Question Tag Flip Rule', titleHi: 'उल्टा Tag नियम',
+        content: { items: [
+          { num: '+→−', tone: 'emerald', titleEn: 'Positive → Negative Tag', titleHi: 'सकारात्मक वाक्य', descHi: 'You study daily, don\'t you?' },
+          { num: '−→+', tone: 'sky', titleEn: 'Negative → Positive Tag', titleHi: 'नकारात्मक वाक्य', descHi: 'She isn\'t tired, is she?' }
+        ] } },
+      { type: 'table', num: '2', titleEn: 'Short Answers (Natural Spoken English)', titleHi: 'बोलचाल में संक्षिप्त उत्तर',
+        content: { headers: ['Question', 'Natural Short Yes', 'Natural Short No'], rows: [
+          ['Do you like tea?', 'Yes, I do.', 'No, I don\'t.'],
+          ['Is he coming?', 'Yes, he is.', 'No, he isn\'t.'],
+          ['Have they finished?', 'Yes, they have.', 'No, they haven\'t.'],
+          ['Can she drive?', 'Yes, she can.', 'No, she can\'t.']
+        ] } },
+      { type: 'goldenRule', num: '3', titleEn: 'Question Tag for "I am"', titleHi: '"I am" का Question Tag = "aren\'t I?"',
+        content: { ruleHi: 'सकारात्मक "I am" का Tag "amn\'t I?" नहीं बल्कि "aren\'t I?" होता है!', wrong: 'I am right, amn\'t I?', right: 'I am right, aren\'t I?', whyHi: 'मानक अंग्रेज़ी में यही स्वीकृत संक्षिप्त रूप है।' } }
+    ],
+    quiz: {
+      beginner: [{ q: 'Do you speak Hindi? का सही संक्षिप्त उत्तर:', options: ['Yes, I speak.', 'Yes, I do.'], answer: 1, whyHi: 'सहायक क्रिया (do) दोहराते हैं।' }],
+      intermediate: [{ q: 'He plays cricket, ___?', options: ['doesn\'t he', 'don\'t he', 'isn\'t he'], answer: 0, whyHi: 'plays (V5) → सहायक क्रिया "does" → Tag "doesn\'t he?"।' }],
+      advanced: [{ q: 'Let us go now, ___?', options: ['will we', 'shall we'], answer: 1, whyHi: '"Let us / Let\'s" का मानक Tag "shall we?" है।' }]
+    },
+    summary: { en: 'Flip polarity for question tags (+→−, −→+) and echo the helping verb in short answers.', hi: 'Positive वाक्य में Negative Tag, Negative में Positive Tag; और "I am" का Tag "aren\'t I?" याद रखें।', nextHi: 'अगला पाठ: Ch 32 (Non-finite Verb Forms)!' }
+  });
+
+  add({
+    id: 'ch-32-non-finite', chapterId: 32, level: 'Intermediate',
+    titleEn: 'Non-finite Verb Forms (Causative Verbs Included)',
+    titleHi: 'Non-finite Verbs + Causative Verbs (Make · Have · Get · Let)',
+    prerequisites: ['Ch 14', 'Ch 16'],
+    learningObjectives: ['Finite (काल से बदलने वाली) और Non-finite (अपरिवर्तनीय) क्रिया में अंतर।', 'दूसरों से काम करवाने वाले Causative Verbs (make, have, get, let) सीखना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'Causative Verbs (Get Things Done!)', titleHi: 'दूसरों से काम करवाने के 4 जादुई शब्द',
+        content: { headers: ['Verb', 'Pattern', 'Example', 'हिंदी भाव'], rows: [
+          ['Make', 'make + person + V1', 'She made me laugh.', 'मुझे हँसाया (ज़ोर/कारण)'],
+          ['Let', 'let + person + V1', 'Let him speak.', 'उसे बोलने दो (अनुमति)'],
+          ['Have', 'have + person + V1', 'I had him fix it.', 'उससे ठीक करवाया'],
+          ['Get', 'get + person + TO V1 / thing + V3', 'Get your bike repaired.', 'बाइक ठीक करवा लो']
+        ] } },
+      { type: 'goldenRule', num: '2', titleEn: 'No "to" after make / let', titleHi: 'make और let के बाद "to" नहीं लगता',
+        content: { ruleHi: 'Active voice में make व let के बाद सीधा V1 आता है।', wrong: 'He made me to wait.', right: 'He made me wait.', whyHi: 'make + object + bare infinitive (बिना to के V1)।' } }
+    ],
+    quiz: {
+      beginner: [{ q: '___ me help you.', options: ['Let', 'To let'], answer: 0, whyHi: 'अनुमति/प्रस्ताव हेतु सीधा "Let"।' }],
+      intermediate: [{ q: 'The joke made everyone ___.', options: ['to laugh', 'laugh'], answer: 1, whyHi: 'Active "make" के बाद बिना "to" की V1।' }],
+      advanced: [{ q: 'I need to get my watch ___.', options: ['repair', 'repaired'], answer: 1, whyHi: 'get + thing + V3 (passive causative)!' }]
+    },
+    summary: { en: 'Causative verbs express causing or allowing an action: make/let/have + person + V1, and get + thing + V3.', hi: 'make/let + V1 (बिना to), और वस्तु का काम किसी से करवाने हेतु get + thing + V3 लगाएँ।', nextHi: 'अगला पाठ: Ch 33 (Gerunds & Infinitives)!' }
+  });
+
+  add({
+    id: 'ch-33-gerunds-infinitives', chapterId: 33, level: 'Intermediate',
+    titleEn: 'Gerunds (V-ing) vs Infinitives (to + V1)',
+    titleHi: 'कब V-ing (Gerund) लगाएँ और कब to + V1 (Infinitive)?',
+    prerequisites: ['Ch 32'],
+    learningObjectives: ['enjoy/avoid/finish/mind के बाद V-ing और want/decide/hope/plan के बाद to + V1।', 'Preposition के तुरंत बाद सदा Gerund (V-ing) का नियम।'],
+    sections: [
+      { type: 'cards', num: '1', titleEn: '2 Golden Buckets', titleHi: '2 आसान ग्रुप',
+        content: { items: [
+          { num: 'ING', tone: 'emerald', titleEn: 'Gerund (V-ing)', titleHi: 'enjoy, avoid, finish, keep, mind', descHi: 'I enjoy reading. / Keep practising.' },
+          { num: 'TO', tone: 'sky', titleEn: 'Infinitive (to + V1)', titleHi: 'want, decide, plan, hope, learn', descHi: 'I want to learn. / She decided to go.' }
+        ] } },
+      { type: 'goldenRule', num: '2', titleEn: 'Preposition + V-ing Always!', titleHi: 'Preposition के बाद हमेशा V-ing',
+        content: { ruleHi: 'good at, interested in, look forward to, used to के बाद V-ing आती है।', wrong: 'I look forward to meet you.', right: 'I look forward to meeting you.', whyHi: 'यहाँ "to" Preposition है, इसलिए बाद में Gerund ("meeting") लगता है।' } }
+    ],
+    quiz: {
+      beginner: [{ q: 'I enjoy ___ music.', options: ['listen', 'listening', 'to listening'], answer: 1, whyHi: '"enjoy" के बाद Gerund (-ing) आता है।' }],
+      intermediate: [{ q: 'They decided ___ early.', options: ['leave', 'to leave', 'leaving'], answer: 1, whyHi: '"decide" के बाद "to + V1" लगता है।' }],
+      advanced: [{ q: 'He is used to ___ early.', options: ['wake up', 'waking up'], answer: 1, whyHi: '"be used to" में "to" preposition है → V-ing।' }]
+    },
+    summary: { en: 'Use V-ing after prepositions and verbs like enjoy/avoid/mind; use to + V1 after want/decide/hope/promise.', hi: 'Preposition व enjoy/avoid/mind के बाद V-ing, और want/decide/plan के बाद to + V1।', nextHi: 'अगला पाठ: Ch 34 (Phrasal Verbs)!' }
+  });
+
+  add({
+    id: 'ch-34-phrasal-verbs', chapterId: 34, level: 'Intermediate',
+    titleEn: 'Phrasal & Prepositional Verbs',
+    titleHi: '1 क्रिया + अलग Preposition = बिल्कुल नया अर्थ!',
+    prerequisites: ['Ch 17', 'Ch 33'],
+    learningObjectives: ['Give up, Look after, Call off, Put off, Find out जैसे रोज़ के फ़्रेज़ल वर्ब्स।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'Top 8 Everyday Phrasal Verbs', titleHi: 'सबसे ज़रूरी 8 Phrasal Verbs',
+        content: { headers: ['Phrasal Verb', 'अर्थ (Meaning)', 'Example'], rows: [
+          ['give up', 'हार मान लेना / छोड़ना', 'Never give up learning.'],
+          ['look after', 'देखभाल करना', 'She looks after her plants.'],
+          ['call off', 'रद्द करना', 'They called off the match.'],
+          ['put off', 'टालना / स्थगित करना', 'Do not put off revision.'],
+          ['find out', 'पता लगाना', 'Find out the real rule.'],
+          ['run out of', 'खत्म हो जाना', 'We ran out of ink.'],
+          ['turn down', 'अस्वीकार करना / आवाज़ कम करना', 'Please turn down the volume.'],
+          ['bring up', 'पालन-पोषण / विषय उठाना', 'Good habits bring up confidence.']
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: '"give up" का सही अर्थ क्या है?', options: ['देना', 'हार मान लेना / छोड़ना'], answer: 1, whyHi: 'Preposition "up" लगते ही अर्थ बदल जाता है।' }],
+      intermediate: [{ q: 'The meeting was ___ due to rain.', options: ['called off', 'looked after'], answer: 0, whyHi: 'रद्द करना = call off।' }],
+      advanced: [{ q: 'Separable phrasal verb में Pronoun ("it") कहाँ रखते हैं?', options: ['बीच में: turn it off', 'अंत में: turn off it'], answer: 0, whyHi: 'Pronoun हमेशा क्रिया और particle के बीच में आता है।' }]
+    },
+    summary: { en: 'Small particles (up, off, after, out) transform verb meanings completely. Learn them in real sentences.', hi: 'एक ही क्रिया के साथ up/off/out जुड़ने पर नया अर्थ बनता है — पूरे वाक्य में याद करें।', nextHi: 'अगला पाठ: Ch 35 (Passive Voice)!' }
+  });
+
+  add({
+    id: 'ch-35-passive-voice', chapterId: 35, level: 'Intermediate',
+    titleEn: 'Passive Voice (Active ↔ Passive Formula)',
+    titleHi: 'कर्मवाच्य — जब काम करने वाले से ज़्यादा "काम" महत्वपूर्ण हो',
+    prerequisites: ['Ch 14', 'Ch 26', 'Ch 28'],
+    learningObjectives: ['Object को Subject बनाना और "be form + V3" लगाना।', 'Passive बनाते समय Tense कभी न बदलना।'],
+    sections: [
+      { type: 'formula', num: '1', titleEn: 'Universal Passive Formula', titleHi: 'हर Tense का एक ही महा-सूत्र',
+        content: { main: 'New Subject (Object) + be-form + V3 + (by + Agent)', legendHi: 'Active का Object आगे आता है, Main Verb हमेशा V3 बनती है!' } },
+      { type: 'table', num: '2', titleEn: 'Active → Passive Chart', titleHi: 'मुख्य Tenses में बदलाव',
+        content: { headers: ['Tense', 'Active', 'Passive (हमेशा V3!)'], rows: [
+          ['Present Simple', 'Riya writes a letter.', 'A letter is written by Riya.'],
+          ['Present Cont.', 'Riya is writing a letter.', 'A letter is being written by Riya.'],
+          ['Present Perfect', 'Riya has written a letter.', 'A letter has been written by Riya.'],
+          ['Past Simple', 'Riya wrote a letter.', 'A letter was written by Riya.'],
+          ['Future Simple', 'Riya will write a letter.', 'A letter will be written by Riya.'],
+          ['Modal', 'Riya can write it.', 'It can be written by Riya.']
+        ] } },
+      { type: 'goldenRule', num: '3', titleEn: 'V3 Is Mandatory in Passive!', titleHi: 'Passive में हमेशा V3 लगती है',
+        content: { ruleHi: 'Passive बनाते समय मुख्य क्रिया का केवल तीसरा रूप (V3) ही प्रयोग होता है।', wrong: 'The cake was eat by him.', right: 'The cake was eaten by him.', whyHi: 'was + V3 ("eaten") = शुद्ध Passive Voice।' } }
+    ],
+    quiz: {
+      beginner: [{ q: '"He reads a book." का Passive:', options: ['A book is read by him.', 'A book was read by him.'], answer: 0, whyHi: 'Tense वही (Present Simple → is + V3) रहता है।' }],
+      intermediate: [{ q: '"They are building a bridge." का Passive:', options: ['A bridge is built.', 'A bridge is being built.'], answer: 1, whyHi: 'Continuous Passive में "being + V3" जुड़ता है।' }],
+      advanced: [{ q: 'क्या "He sleeps." का Passive बनता है?', options: ['हाँ', 'नहीं (sleep अकर्मक है)'], answer: 1, whyHi: 'Intransitive verbs में Object न होने से Passive नहीं बनता।' }]
+    },
+    summary: { en: 'Passive shifts focus to the receiver of the action using [be + V3] while preserving the original tense.', hi: 'Passive में Object आगे आता है, Tense वही रहता है, और क्रिया हमेशा V3 रहती है।', nextHi: 'अगला पाठ: Ch 36 (Reported / Indirect Speech)!' }
+  });
+
+  add({
+    id: 'ch-36-reported-speech', chapterId: 36, level: 'Intermediate',
+    titleEn: 'Reported Speech (Direct ↔ Indirect)',
+    titleHi: 'परोक्ष कथन — किसी की बात अपने शब्दों में कैसे कहें',
+    prerequisites: ['Ch 28', 'Ch 35'],
+    learningObjectives: ['Reporting verb Past होने पर Tense एक कदम पीछे (Backshift) ले जाना।', 'Pronoun और Time words (today→that day, tomorrow→the next day) बदलना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'Tense Backshift Chart (said that...)', titleHi: 'Past Reporting पर काल बदलाव',
+        content: { headers: ['Direct Speech', 'Indirect Speech'], rows: [
+          ['"I am happy."', 'He said that he was happy.'],
+          ['"I play cricket."', 'He said that he played cricket.'],
+          ['"I have finished."', 'He said that he had finished.'],
+          ['"I will come tomorrow."', 'He said that he would come the next day.']
+        ] } },
+      { type: 'goldenRule', num: '2', titleEn: 'Universal Truth Never Changes Tense!', titleHi: 'सार्वभौमिक सत्य का Tense नहीं बदलता',
+        content: { ruleHi: 'यदि कहा गया कथन वैज्ञानिक/सदा सत्य हो, तो Present Simple वही रहता है।', wrong: 'He said that the earth moved round the sun.', right: 'He said that the earth moves round the sun.', whyHi: 'पृथ्वी हमेशा घूमती है, केवल पहले नहीं।' } }
+    ],
+    quiz: {
+      beginner: [{ q: 'Direct "today" Indirect में क्या बनता है?', options: ['yesterday', 'that day'], answer: 1, whyHi: 'today → that day · tomorrow → the next day।' }],
+      intermediate: [{ q: 'She said, "I can swim." →', options: ['She said that she could swim.', 'She said that she can swam.'], answer: 0, whyHi: 'can → could (V1 वही रहती है)।' }],
+      advanced: [{ q: 'He asked, "Where do you live?" →', options: ['He asked where did I live.', 'He asked where I lived.'], answer: 1, whyHi: 'Indirect question सामान्य Statement क्रम (S + V) में बनता है।' }]
+    },
+    summary: { en: 'With past reporting verbs, shift tenses one step back, adjust pronouns/time words, and keep statement word order in questions.', hi: 'said होने पर काल एक कदम पीछे ले जाएँ, सार्वभौमिक सत्य न बदलें, और Indirect सवाल में S+V क्रम रखें।', nextHi: 'अगला पाठ: Ch 37 (Conditionals 0, 1, 2, 3)!' }
+  });
+
+  add({
+    id: 'ch-37-conditionals', chapterId: 37, level: 'Intermediate',
+    titleEn: 'Conditionals (Types 0 · 1 · 2 · 3)',
+    titleHi: 'शर्त सूचक वाक्य — "अगर ऐसा हो, तो वैसा होगा"',
+    prerequisites: ['Ch 26', 'Ch 28', 'Ch 29'],
+    learningObjectives: ['चारों Conditional सूत्र आसानी से पहचानना और परीक्षा में हल करना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'All 4 Conditional Formulas', titleHi: 'चारों शर्त वाक्य एक नज़र में',
+        content: { headers: ['Type', 'If-Clause', 'Result Clause', 'Example'], rows: [
+          ['Type 0 (Fact)', 'If + Present', 'Present Simple', 'If you heat ice, it melts.'],
+          ['Type 1 (Likely)', 'If + Present', 'will + V1', 'If it rains, I will stay home.'],
+          ['Type 2 (Imaginary)', 'If + Past (V2/were)', 'would + V1', 'If I were rich, I would travel.'],
+          ['Type 3 (Past Regret)', 'If + had + V3', 'would have + V3', 'If I had studied, I would have passed.']
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: 'If it rains, we ___ home.', options: ['will stay', 'would have stayed'], answer: 0, whyHi: 'Type 1: If + Present → will + V1।' }],
+      intermediate: [{ q: 'If I ___ a bird, I would fly.', options: ['am', 'were'], answer: 1, whyHi: 'काल्पनिक स्थिति में सभी Subjects संग "were"।' }],
+      advanced: [{ q: 'If she had left early, she ___ the train.', options: ['would catch', 'would have caught'], answer: 1, whyHi: 'Type 3: If + had + V3 → would have + V3।' }]
+    },
+    summary: { en: 'Match both halves of a conditional accurately: 0 (fact), 1 (possible), 2 (unreal now), 3 (unreal past).', hi: 'If हिस्से का काल देखकर परिणाम तय करें — 0 सत्य, 1 संभावित, 2 काल्पनिक, 3 बीता पछतावा।', nextHi: 'अगला पाठ: Ch 38 (Mood & Modality)!' }
+  });
+
+  add({
+    id: 'ch-38-mood-modality', chapterId: 38, level: 'Intermediate–Upper',
+    titleEn: 'Mood & Modality (Tone · Wishes · Certainty)',
+    titleHi: 'तथ्य, आदेश, इच्छा और संभावना के सूक्ष्म लहज़े',
+    prerequisites: ['Ch 16', 'Ch 37'],
+    learningObjectives: ['Indicative, Imperative व Subjunctive भाव पहचानना।', 'must be (पक्का अनुमान) बनाम might be (हल्की संभावना) का सही प्रयोग।'],
+    sections: [
+      { type: 'cards', num: '1', titleEn: '3 Grammatical Moods', titleHi: '3 मुख्य भाव',
+        content: { items: [
+          { num: '01', tone: 'emerald', titleEn: 'Indicative', titleHi: 'तथ्य या सवाल', descHi: 'She works hard.' },
+          { num: '02', tone: 'sky', titleEn: 'Imperative', titleHi: 'आदेश या सलाह', descHi: 'Stay focused!' },
+          { num: '03', tone: 'amber', titleEn: 'Subjunctive', titleHi: 'इच्छा / कल्पना', descHi: 'I wish he were here.' }
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: 'सबसे पक्का अनुमान (certainty) कौन-सा है?', options: ['might be', 'must be'], answer: 1, whyHi: '"must be" लगभग 95% पक्का तर्क बताता है।' }],
+      intermediate: [{ q: '"I wish I ___ taller."', options: ['was', 'were'], answer: 1, whyHi: 'अवास्तविक इच्छा (Subjunctive) → "were"।' }],
+      advanced: [{ q: '"It is vital that he ___ on time."', options: ['is', 'be'], answer: 1, whyHi: 'Formal mandative subjunctive में bare base form ("be") लगती है।' }]
+    },
+    summary: { en: 'Mood shapes how real or urgent a message feels — from facts (Indicative) to commands (Imperative) and wishes (Subjunctive).', hi: 'Mood तय करता है कि वाक्य तथ्य है, आदेश है या इच्छा/अनुमान।', nextHi: 'अगला पाठ: Ch 39 (Degrees of Comparison)!' }
+  });
+
+  add({
+    id: 'ch-39-comparison', chapterId: 39, level: 'Intermediate',
+    titleEn: 'Degrees of Comparison (Positive · Comparative · Superlative)',
+    titleHi: 'तुलना की 3 अवस्थाएँ — tall · taller · tallest और double comparative से बचाव',
+    prerequisites: ['Ch 12'],
+    learningObjectives: ['as...as (Positive), -er/more + than (Comparative), the + -est/most (Superlative)।', 'more better / most tallest जैसी गलतियाँ रोकना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: '3 Degrees Chart', titleHi: 'तुलना की तीनों अवस्थाएँ',
+        content: { headers: ['Positive', 'Comparative (2 में)', 'Superlative (3+ में)'], rows: [
+          ['tall', 'taller than', 'the tallest'],
+          ['good', 'better than', 'the best'],
+          ['bad', 'worse than', 'the worst'],
+          ['useful', 'more useful than', 'the most useful']
+        ] } },
+      { type: 'goldenRule', num: '2', titleEn: 'Never Double Comparative!', titleHi: '"more better" कभी न बोलें',
+        content: { ruleHi: 'एक ही शब्द में -er और more या -est और most कभी साथ न लगाएँ।', wrong: 'This method is more better.', right: 'This method is much better.', whyHi: '"better" पहले से Comparative है।' } }
+    ],
+    quiz: {
+      beginner: [{ q: 'Mount Everest is ___ peak.', options: ['higher', 'the highest'], answer: 1, whyHi: 'सभी में सबसे ऊँचा → "the + Superlative"।' }],
+      intermediate: [{ q: 'Tea is ___ than cold water right now.', options: ['more better', 'better'], answer: 1, whyHi: 'Double comparative गलत है।' }],
+      advanced: [{ q: 'Between the two plans, this one is ___.', options: ['better', 'best'], answer: 0, whyHi: 'दो में तुलना के लिए हमेशा Comparative ("better")।' }]
+    },
+    summary: { en: 'Use Positive (as...as) for equality, Comparative (-er/more + than) for two, and "the" + Superlative (-est/most) for three or more.', hi: 'बराबरी=as...as, दो में=Comparative+than, सबमें=the+Superlative; कभी "more better" न बोलें।', nextHi: '🎉 Stage 2 पूर्ण! अगला: Stage 3 (Ch 40 Phrases & Clauses)!' }
+  });
+})(window);
+
+  </script>
+  <!-- Inlined data/pdf-lessons-stage3.js -->
+  <script>
+/* ==========================================================================
+   GrammarSimulator Studio v3.2.0 — PDF-Style Zero-to-Master: Stage 3
+   11 Chapters (Ch 40–50): Phrases, Clauses, Transformation, Emphasis,
+   Parallelism & Punctuation in Depth — Easy Devanagari Hindi + English.
+   Single source of truth; throws error on duplicate IDs.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+  global.GrammarData = global.GrammarData || {};
+  const byId = global.GrammarData.pdfLessonsById = global.GrammarData.pdfLessonsById || {};
+
+  function add(ch) {
+    if (byId[ch.id]) throw new Error('Duplicate PDF lesson id: ' + ch.id);
+    byId[ch.id] = ch;
+  }
+
+  add({
+    id: 'ch-40-phrases', chapterId: 40, level: 'Intermediate',
+    titleEn: 'Phrases (Word Groups Without Finite Verb)',
+    titleHi: 'वाक्यांश — शब्दों के अर्थपूर्ण समूह (जिनमें Subject+Verb जोड़ी नहीं होती)',
+    prerequisites: ['Ch 6', 'Ch 20'],
+    learningObjectives: [
+      'Noun, Verb, Adjective, Adverb और Prepositional Phrase पहचानना।',
+      'Phrase और Clause के बीच का असली अंतर एक नज़र में पकड़ना।'
+    ],
+    sections: [
+      { type: 'welcome', num: '1', titleEn: 'What Is a Phrase?', titleHi: 'वाक्यांश क्या है?',
+        content: {
+          en: 'A phrase is a small team of words that works like one part of speech and has NO finite Subject + Verb pair.',
+          hi: 'Phrase (वाक्यांश) ऐसे शब्दों का छोटा समूह है जो मिलकर एक शब्द जैसा काम करता है — पर इसमें "कर्ता + मुख्य क्रिया" (Subject + Finite Verb) की पूरी जोड़ी नहीं होती।',
+          examples: [
+            { en: 'in the morning (Prepositional Phrase)', hi: 'सुबह में — समय बता रहा है, क्रिया नहीं है।' },
+            { en: 'the red brick house (Noun Phrase)', hi: 'लाल ईंटों वाला घर — पूरा एक संज्ञा जैसा काम करता है।' },
+            { en: 'very carefully (Adverb Phrase)', hi: 'बहुत सावधानी से — क्रिया का तरीका बताता है।' }
+          ],
+          takeawayHi: 'Phrase हमेशा वाक्य का टुकड़ा होता है; यह अकेला पूरा वाक्य नहीं बन सकता।'
+        } },
+      { type: 'cards', num: '2', titleEn: '5 Common Phrase Types', titleHi: '5 प्रमुख वाक्यांश प्रकार',
+        content: { items: [
+          { num: 'NP', tone: 'emerald', titleEn: 'Noun Phrase', titleHi: 'संज्ञा वाक्यांश', descHi: 'Subject या Object बनता है।', exampleEn: 'A glass of cold water' },
+          { num: 'VP', tone: 'sky', titleEn: 'Verb Phrase', titleHi: 'क्रिया वाक्यांश', descHi: 'Helping + Main Verb की टीम।', exampleEn: 'has been working' },
+          { num: 'Adj', tone: 'amber', titleEn: 'Adjective Phrase', titleHi: 'विशेषण वाक्यांश', descHi: 'Noun की विशेषता बताता है।', exampleEn: 'full of energy' },
+          { num: 'Adv', tone: 'rose', titleEn: 'Adverb Phrase', titleHi: 'क्रियाविशेषण वाक्यांश', descHi: 'कब / कहाँ / कैसे बताए।', exampleEn: 'with great patience' }
+        ] } },
+      { type: 'goldenRule', num: '3', titleEn: 'Phrase vs Clause', titleHi: 'सबसे ज़रूरी अंतर',
+        content: {
+          ruleHi: 'अगर समूह में Subject + Finite Verb हो तो वह Clause है, वरना वह Phrase है।',
+          wrong: '"on the wooden table" is a Clause.',
+          right: '"on the wooden table" is a Prepositional Phrase.',
+          whyHi: 'इसमें कोई Subject या Finite Verb नहीं है; बस Preposition + Noun Phrase है।'
+        } },
+      { type: 'fillBlank', num: '4', titleEn: 'Quick Practice', titleHi: 'खाली स्थान भरें',
+        content: { items: [
+          { en: 'She sat ___ the quiet corner. (in / because)', hi: 'Prepositional phrase बनाने के लिए उपयुक्त शब्द लिखें।', answer: 'in' },
+          { en: 'Does a phrase contain a Subject + Finite Verb? (yes / no)', hi: 'हाँ या ना लिखें।', answer: 'no' }
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: '"under the blue sky" क्या है?', options: ['Phrase', 'Full Sentence'], answer: 0, whyHi: 'इसमें कोई क्रिया नहीं है, इसलिए यह Prepositional Phrase है।' }],
+      intermediate: [{ q: '"The boy with curly hair won." में "with curly hair" कौन-सा Phrase है?', options: ['Adjective Phrase', 'Verb Phrase'], answer: 0, whyHi: 'यह "boy" (Noun) की पहचान/विशेषता बता रहा है।' }],
+      advanced: [{ q: '"Running in the park daily keeps him fit." में Subject क्या है?', options: ['the park', 'Running in the park daily'], answer: 1, whyHi: 'पूरा Gerund Noun Phrase मिलकर Subject का काम कर रहा है।' }]
+    },
+    summary: { en: 'A phrase is a team of words acting as one unit without a Subject + finite Verb pair.', hi: 'Phrase शब्दों का ऐसा समूह है जिसमें Subject + मुख्य क्रिया की जोड़ी नहीं होती।', nextHi: 'अगला पाठ: Ch 41 (Clauses: Introduction)!' }
+  });
+
+  add({
+    id: 'ch-41-clauses-intro', chapterId: 41, level: 'Intermediate',
+    titleEn: 'Clauses: Independent vs Dependent',
+    titleHi: 'उपवाक्य — आज़ाद (Independent) बनाम आश्रित (Dependent) उपवाक्य',
+    prerequisites: ['Ch 40', 'Ch 23'],
+    learningObjectives: [
+      'हर Clause में Subject + Finite Verb खोजकर पहचानना।',
+      'Independent (Main) और Dependent (Subordinate) Clause को अलग करना।'
+    ],
+    sections: [
+      { type: 'welcome', num: '1', titleEn: 'Clause = Mini Sentence', titleHi: 'उपवाक्य = छोटा वाक्य',
+        content: {
+          en: 'A clause always contains its own Subject + Finite Verb. Some clauses stand alone; others need support.',
+          hi: 'Clause (उपवाक्य) के पास हमेशा अपना Subject और Finite Verb होता है। आज़ाद उपवाक्य अकेले पूरा अर्थ देता है, जबकि आश्रित उपवाक्य (because / when / if से शुरू) अधूरा लगता है।',
+          examples: [
+            { en: 'Independent: I stayed home.', hi: 'मैं घर पर रहा। (पूरा अर्थ ✓)' },
+            { en: 'Dependent: because it was raining.', hi: 'क्योंकि बारिश हो रही थी। (अधूरा — आगे क्या हुआ?)' }
+          ],
+          takeawayHi: 'दोनों को जोड़ने पर पूरा वाक्य बनता है: I stayed home because it was raining.'
+        } },
+      { type: 'table', num: '2', titleEn: 'Independent vs Dependent', titleHi: 'तुलना तालिका',
+        content: { headers: ['Type', 'Starts With', 'Standalone?', 'Example'], rows: [
+          ['Independent (Main)', 'Subject', 'Yes ✓', 'We started early.'],
+          ['Dependent (Subordinate)', 'because, when, if, that, who', 'No ✗', 'when the train arrived']
+        ] } },
+      { type: 'errorDetect', num: '3', titleEn: 'Fix the Fragment Error', titleHi: 'अधूरा वाक्य सुधारें',
+        content: { items: [
+          { wrong: 'Because I was tired. I slept early.', correct: 'Because I was tired, I slept early.', whyHi: 'Dependent Clause को अकेले Full Stop से नहीं काटते; इसे Main Clause से कॉमा लगाकर जोड़ें।' }
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: '"If you work hard" कौन-सा Clause है?', options: ['Independent', 'Dependent'], answer: 1, whyHi: '"If" से शुरू होने वाला भाग अकेले पूरा अर्थ नहीं देता।' }],
+      intermediate: [{ q: 'एक Clause में क्या होना अनिवार्य है?', options: ['Adjective + Noun', 'Subject + Finite Verb'], answer: 1, whyHi: 'Clause की मुख्य पहचान Subject + Finite Verb है।' }],
+      advanced: [{ q: '"She smiled although she was nervous." में कितने Clauses हैं?', options: ['1', '2'], answer: 1, whyHi: '1) She smiled (Main) + 2) although she was nervous (Subordinate)।' }]
+    },
+    summary: { en: 'Every clause has Subject + Verb; independent clauses stand alone, dependent clauses lean on main clauses.', hi: 'हर Clause में Subject+Verb होता है। Independent अकेले पूरा है; Dependent को सहारा चाहिए।', nextHi: 'अगला पाठ: Ch 42 (Noun Clauses)!' }
+  });
+
+  add({
+    id: 'ch-42-noun-clauses', chapterId: 42, level: 'Intermediate',
+    titleEn: 'Noun Clauses',
+    titleHi: 'संज्ञा उपवाक्य — जो पूरा वाक्य मिलकर "क्या?" का जवाब दे',
+    prerequisites: ['Ch 41'],
+    learningObjectives: ['that / what / whether / why से शुरू होने वाले Noun Clause को पहचानना।'],
+    sections: [
+      { type: 'memoryTrick', num: '1', titleEn: 'The "IT" Replacement Test', titleHi: '"IT" रखकर जाँचने की ट्रिक',
+        content: { lines: [
+          'अगर पूरे उपवाक्य की जगह "IT" या "something" रखने पर वाक्य सही लगे, तो वह Noun Clause है!',
+          'Example: I know [that you are honest]. → I know [IT]. ✓',
+          'हिंदी में अक्सर "कि ..." या "जो कुछ ..." जैसा अर्थ आता है।'
+        ] } },
+      { type: 'table', num: '2', titleEn: 'Roles of Noun Clauses', titleHi: 'Noun Clause के 3 काम',
+        content: { headers: ['Role', 'Example', 'हिंदी अर्थ'], rows: [
+          ['Subject', 'What you said is true.', 'जो तुमने कहा वह सच है।'],
+          ['Object', 'She believes that practice works.', 'वह मानती है कि अभ्यास काम करता है।'],
+          ['Complement', 'The truth is that he tried.', 'सच यह है कि उसने कोशिश की।']
+        ] } },
+      { type: 'goldenRule', num: '3', titleEn: 'Statement Word Order Inside Clause', titleHi: 'प्रश्न जैसा क्रम नहीं लगाएँ',
+        content: {
+          ruleHi: 'Noun Clause के अंदर Subject हमेशा Helping Verb से पहले आता है।',
+          wrong: 'I do not know where does she live.',
+          right: 'I do not know where she lives.',
+          whyHi: 'यह मुख्य प्रश्न नहीं, बल्कि Noun Clause (Object) है।'
+        } }
+    ],
+    quiz: {
+      beginner: [{ q: '"I know ___ you like music." में सही जोड़ने वाला शब्द क्या है?', options: ['that', 'but'], answer: 0, whyHi: '"I know that..." पूरा Noun Clause बनाता है।' }],
+      intermediate: [{ q: 'सही वाक्य चुनें:', options: ['Tell me what is your name.', 'Tell me what your name is.'], answer: 1, whyHi: 'Embedded clause में सामान्य Subject + Verb क्रम रहता है।' }],
+      advanced: [{ q: '"Whether he comes or not does not matter." में Noun Clause की भूमिका क्या है?', options: ['Subject', 'Object'], answer: 0, whyHi: 'पूरा उपवाक्य "does not matter" क्रिया का Subject है।' }]
+    },
+    summary: { en: 'Noun clauses answer "what?" and pass the "IT" replacement test while keeping statement word order.', hi: 'Noun Clause "क्या?" का जवाब देता है और इसमें सामान्य Subject+Verb क्रम रहता है।', nextHi: 'अगला पाठ: Ch 43 (Relative Clauses)!' }
+  });
+
+  add({
+    id: 'ch-43-relative-clauses', chapterId: 43, level: 'Intermediate',
+    titleEn: 'Adjective / Relative Clauses',
+    titleHi: 'विशेषण / संबंधवाचक उपवाक्य (who · which · that · whose · where)',
+    prerequisites: ['Ch 9', 'Ch 41'],
+    learningObjectives: ['who, whom, whose, which, that और where का सही चुनाव करना।', 'Defining और Non-defining (कॉमा वाले) Clause का अंतर जानना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'Relative Pronoun Guide', titleHi: 'कब कौन-सा शब्द लगाएँ?',
+        content: { headers: ['Word', 'Use For', 'Example'], rows: [
+          ['who / that', 'Person (Subject)', 'The girl who called you is my sister.'],
+          ['whom', 'Person (Object, formal)', 'The student whom we praised won.'],
+          ['whose', 'Possession (किसका)', 'The boy whose bag was lost cried.'],
+          ['which / that', 'Thing / Animal', 'The book which I bought is useful.'],
+          ['where', 'Place', 'The school where I studied is big.']
+        ] } },
+      { type: 'goldenRule', num: '2', titleEn: 'Commas Change Meaning!', titleHi: 'कॉमा से अर्थ बदलता है',
+        content: {
+          ruleHi: 'Non-defining (अतिरिक्त जानकारी) Clause में कॉमा लगता है और "that" नहीं लगता।',
+          wrong: 'My mother, that lives in Jaipur, is visiting.',
+          right: 'My mother, who lives in Jaipur, is visiting.',
+          whyHi: 'दो कॉमा के बीच अतिरिक्त जानकारी में "who/which" आता है, "that" नहीं।'
+        } },
+      { type: 'arrangeGame', num: '3', titleEn: 'Build the Relative Sentence', titleHi: 'शब्द जोड़कर वाक्य बनाएँ',
+        content: { promptHi: 'वह आदमी जिसने मेरी मदद की, दयालु है।', words: ['The', 'man', 'who', 'helped', 'me', 'is', 'kind.'], answer: 'The man who helped me is kind.' } }
+    ],
+    quiz: {
+      beginner: [{ q: '"The pen ___ is on the desk is mine."', options: ['who', 'which'], answer: 1, whyHi: 'pen वस्तु है, इसलिए which/that लगेगा।' }],
+      intermediate: [{ q: '"The girl ___ brother is a pilot joined us."', options: ['whose', 'who'], answer: 0, whyHi: 'यहाँ "जिसका भाई" (अधिकार/संबंध) का भाव है।' }],
+      advanced: [{ q: 'कॉमा के बीच Non-defining Clause में किस शब्द का प्रयोग नहीं होता?', options: ['which', 'that'], answer: 1, whyHi: 'Non-defining Clause में "that" वर्जित है।' }]
+    },
+    summary: { en: 'Use who/whose for people, which for things, where for places, and avoid "that" inside commas.', hi: 'व्यक्ति के लिए who/whose, वस्तु के लिए which और स्थान के लिए where लगाएँ। कॉमा के बीच "that" नहीं आता।', nextHi: 'अगला पाठ: Ch 44 (Adverbial Clauses)!' }
+  });
+
+  add({
+    id: 'ch-44-adverbial-clauses', chapterId: 44, level: 'Intermediate',
+    titleEn: 'Adverbial Clauses',
+    titleHi: 'क्रियाविशेषण उपवाक्य — समय, कारण, शर्त, विरोध और परिणाम',
+    prerequisites: ['Ch 13', 'Ch 41'],
+    learningObjectives: ['कब, क्यों, किस शर्त पर और कैसे बताने वाले उपवाक्य पहचानना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: '6 Main Adverbial Types', titleHi: '6 प्रमुख प्रकार',
+        content: { headers: ['Meaning', 'Connectors', 'Example'], rows: [
+          ['Time (समय)', 'when, while, before, after, until', 'Call me when you reach home.'],
+          ['Reason (कारण)', 'because, since, as', 'I rested because I was tired.'],
+          ['Contrast (विरोध)', 'although, though, even though', 'Although it rained, we played.'],
+          ['Condition (शर्त)', 'if, unless, provided that', 'Unless you hurry, you will miss it.'],
+          ['Purpose (उद्देश्य)', 'so that, in order that', 'Speak loudly so that all can hear.'],
+          ['Result (परिणाम)', 'so...that, such...that', 'He was so happy that he jumped.']
+        ] } },
+      { type: 'goldenRule', num: '2', titleEn: 'No "but" After "although"', titleHi: 'Exam का सबसे मशहूर Trap',
+        content: {
+          ruleHi: 'Although/Though के साथ "but" नहीं बल्कि "yet" या केवल कॉमा (,) लगाएँ।',
+          wrong: 'Although he is rich, but he is humble.',
+          right: 'Although he is rich, he is humble.',
+          whyHi: 'दोनों शब्द विरोध दिखाते हैं; एक साथ लगाना दोहराव (double connector error) है।'
+        } }
+    ],
+    quiz: {
+      beginner: [{ q: '"___ it was cold, we went for a walk."', options: ['Although', 'Because'], answer: 0, whyHi: 'ठंड होने के बावजूद टहलना = विरोध (Although)।' }],
+      intermediate: [{ q: 'सही वाक्य चुनें:', options: ['Unless you don\'t try, you fail.', 'Unless you try, you fail.'], answer: 1, whyHi: 'unless में "not" पहले से छिपा होता है।' }],
+      advanced: [{ q: '"Call me when you will arrive." में क्या गलती है?', options: ['will हटाएँ → arrive', 'me की जगह I'], answer: 0, whyHi: 'Future Time Clause में "when/before/after" के साथ Present Simple आता है।' }]
+    },
+    summary: { en: 'Adverbial clauses answer when/why/if/contrast; drop "but" after although and drop "will" in time clauses.', hi: 'Adverbial Clause समय/कारण/शर्त/विरोध बताता है। Although के साथ but नहीं, और when वाले भाग में will नहीं लगता।', nextHi: 'अगला पाठ: Ch 45 (Reduced Clauses)!' }
+  });
+
+  add({
+    id: 'ch-45-reduced-clauses', chapterId: 45, level: 'Upper-Intermediate',
+    titleEn: 'Reduced & Non-finite Clauses',
+    titleHi: 'संक्षिप्त उपवाक्य — बिना Subject/Verb दोहराए छोटा व स्मार्ट वाक्य',
+    prerequisites: ['Ch 32', 'Ch 43', 'Ch 44'],
+    learningObjectives: ['V-ing, V3 और To-infinitive से लंबे वाक्यों को संक्षिप्त करना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'How Clauses Shrink Cleanly', titleHi: 'लंबे से छोटा रूप',
+        content: { headers: ['Full Clause', 'Reduced Clause', 'Pattern'], rows: [
+          ['The man who is standing there is Ravi.', 'The man standing there is Ravi.', 'Active → V-ing'],
+          ['The book which was written in 1990 is rare.', 'The book written in 1990 is rare.', 'Passive → V3'],
+          ['After she finished work, she left.', 'Having finished work, she left.', 'Earlier action → Having + V3']
+        ] } },
+      { type: 'goldenRule', num: '2', titleEn: 'Watch Dangling Participles!', titleHi: 'दोनों का Subject एक होना चाहिए',
+        content: {
+          ruleHi: 'संक्षिप्त शुरुआत के तुरंत बाद उसी काम को करने वाला सही Subject रखें।',
+          wrong: 'Walking down the road, a tree fell on him.',
+          right: 'While he was walking down the road, a tree fell on him.',
+          whyHi: 'गलत वाक्य में ऐसा लगता है जैसे "पेड़ सड़क पर टहल रहा था"!'
+        } }
+    ],
+    quiz: {
+      beginner: [{ q: '"The girl ___ near the window is reading."', options: ['sitting', 'sat'], answer: 0, whyHi: 'खुद बैठने वाली (Active) → V-ing (sitting)।' }],
+      intermediate: [{ q: '"The letters ___ yesterday arrived today."', options: ['posting', 'posted'], answer: 1, whyHi: 'चिट्ठी भेजी गई (Passive) → V3 (posted)।' }],
+      advanced: [{ q: 'दोनों में से कौन-सा वाक्य स्पष्ट है?', options: ['Opening the door, the cat jumped out.', 'When I opened the door, the cat jumped out.'], answer: 1, whyHi: 'दरवाज़ा मैंने खोला, बिल्ली ने नहीं — Subject स्पष्ट रखें।' }]
+    },
+    summary: { en: 'Reduce active clauses to V-ing, passive clauses to V3, and keep the main subject clearly matched.', hi: 'Active छोटा होकर V-ing और Passive छोटा होकर V3 बनता है; Subject का मेल हमेशा साफ़ रखें।', nextHi: 'अगला पाठ: Ch 46 (Coordination & Subordination)!' }
+  });
+
+  add({
+    id: 'ch-46-coordination-subordination', chapterId: 46, level: 'Upper-Intermediate',
+    titleEn: 'Coordination & Subordination',
+    titleHi: 'समन्वय (बराबरी का जोड़) और अधीनता (मुख्य + आश्रित जोड़)',
+    prerequisites: ['Ch 18', 'Ch 23', 'Ch 41'],
+    learningObjectives: ['FANBOYS से Compound और Subordinators से Complex वाक्य कुशलतापूर्वक बनाना।'],
+    sections: [
+      { type: 'cards', num: '1', titleEn: 'Two Ways to Connect Ideas', titleHi: 'विचार जोड़ने के 2 तरीके',
+        content: { items: [
+          { num: '=', tone: 'sky', titleEn: 'Coordination (Compound)', titleHi: 'बराबर दर्जे के 2 वाक्य', descHi: 'FANBOYS (for, and, nor, but, or, yet, so) से जोड़ते हैं।', exampleEn: 'I studied hard, and I passed.' },
+          { num: '>', tone: 'emerald', titleEn: 'Subordination (Complex)', titleHi: '1 मुख्य + 1 आश्रित वाक्य', descHi: 'because, although, if, when से महत्व स्पष्ट करते हैं।', exampleEn: 'Because I studied hard, I passed.' }
+        ] } },
+      { type: 'clues', num: '2', titleEn: 'FANBOYS Formula', titleHi: 'याद रखने का कोड',
+        content: { endings: ['For (क्योंकि)', 'And (और)', 'Nor (न ही)', 'But (लेकिन)', 'Or (या)', 'Yet (फिर भी)', 'So (इसलिए)'], exceptionHi: 'दो पूरे वाक्यों को अकेले कॉमा (,) से जोड़ना Comma Splice गलती है।' } }
+    ],
+    quiz: {
+      beginner: [{ q: 'FANBOYS में "Y" का अर्थ क्या है?', options: ['Yesterday', 'Yet'], answer: 1, whyHi: 'Yet = फिर भी।' }],
+      intermediate: [{ q: 'कौन-सा वाक्य Comma Splice गलती है?', options: ['I ran, I missed the bus.', 'I ran, yet I missed the bus.'], answer: 0, whyHi: 'दो आज़ाद वाक्यों को बिना conjunction/semicolon सिर्फ कॉमा से नहीं जोड़ते।' }],
+      advanced: [{ q: 'एक मुख्य विचार को ज़्यादा ज़ोर देने के लिए क्या बेहतर है?', options: ['Subordination', 'Random simple list'], answer: 0, whyHi: 'Subordination से कारण/शर्त/मुख्य बिंदु साफ़ उभरता है।' }]
+    },
+    summary: { en: 'Coordinate equal ideas with FANBOYS; subordinate supporting ideas with because/although/when/if.', hi: 'बराबर विचारों के लिए FANBOYS और मुख्य-गौण संबंध के लिए Subordinators चुनें।', nextHi: 'अगला पाठ: Ch 47 (Sentence Transformation)!' }
+  });
+
+  add({
+    id: 'ch-47-sentence-transformation', chapterId: 47, level: 'Upper-Intermediate',
+    titleEn: 'Sentence Transformation',
+    titleHi: 'वाक्य रूपांतरण — अर्थ वही रहे, ढाँचा बदल जाए (Board & SSC Special)',
+    prerequisites: ['Ch 35', 'Ch 36', 'Ch 39', 'Ch 46'],
+    learningObjectives: ['too...to → so...that, Simple ↔ Compound ↔ Complex और Affirmative ↔ Negative बदलना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'High-Frequency Exam Conversions', titleHi: 'परीक्षा के 5 सबसे ज़्यादा पूछे जाने वाले बदलाव',
+        content: { headers: ['Original', 'Transformed (Same Meaning)'], rows: [
+          ['He is too weak to walk.', 'He is so weak that he cannot walk.'],
+          ['As soon as I arrived, it rained.', 'No sooner did I arrive than it rained.'],
+          ['Only God knows the truth.', 'None but God knows the truth.'],
+          ['She is always polite.', 'She is never rude.'],
+          ['In spite of rain, they played.', 'Although it rained, they played.']
+        ] } },
+      { type: 'goldenRule', num: '2', titleEn: '"No sooner" Takes "did" + "than"', titleHi: 'जब-तब वाली सबसे आम गलती',
+        content: {
+          ruleHi: 'No sooner के बाद "than" आता है (when या then नहीं) और पहली क्रिया inversion लेती है।',
+          wrong: 'No sooner he saw me when he ran.',
+          right: 'No sooner did he see me than he ran.',
+          whyHi: 'No sooner...than निश्चित जोड़ी है।'
+        } }
+    ],
+    quiz: {
+      beginner: [{ q: '"He is too busy to talk." = ?', options: ['He is so busy that he cannot talk.', 'He is very busy to talk.'], answer: 0, whyHi: 'too...to का सही अर्थ so...that...cannot है।' }],
+      intermediate: [{ q: '"No sooner had the bell rung ___ students left."', options: ['when', 'than'], answer: 1, whyHi: 'No sooner के साथ हमेशा than लगता है।' }],
+      advanced: [{ q: '"Every mother loves her child." का Negative (बिना अर्थ बदले) क्या होगा?', options: ['No mother hates her child.', 'There is no mother who does not love her child.'], answer: 1, whyHi: 'अर्थ-संरक्षण रूपांतरण में "There is no...who does not..." सटीक है।' }]
+    },
+    summary: { en: 'Transformation changes grammar structure while protecting 100% of the original meaning.', hi: 'वाक्य रूपांतरण में रूप बदलता है, लेकिन असली अर्थ बिल्कुल नहीं बदलता।', nextHi: 'अगला पाठ: Ch 48 (Ellipsis & Emphasis)!' }
+  });
+
+  add({
+    id: 'ch-48-ellipsis-emphasis', chapterId: 48, level: 'Upper-Intermediate–Advanced',
+    titleEn: 'Ellipsis, Substitution & Emphasis',
+    titleHi: 'लोप, प्रतिस्थापन और ज़ोर देना (Clefts · Inversion · Do-Support)',
+    prerequisites: ['Ch 47'],
+    learningObjectives: ['दोहराव घटाने के लिए Ellipsis व do/one/so और ज़ोर देने के लिए It is... / Never have I... सीखना।'],
+    sections: [
+      { type: 'cards', num: '1', titleEn: '3 Power Tools for Natural Fluency', titleHi: 'प्रभावशाली अंग्रेज़ी के 3 तरीके',
+        content: { items: [
+          { num: '1', tone: 'emerald', titleEn: 'Ellipsis (छोड़ना)', titleHi: 'स्पष्ट शब्द दोबारा न कहना', descHi: 'समझे हुए शब्द हटाना।', exampleEn: 'I like tea, and she [likes] coffee.' },
+          { num: '2', tone: 'sky', titleEn: 'Substitution (बदले में रखना)', titleHi: 'one / ones / do / so का उपयोग', descHi: 'बार-बार वही संज्ञा/क्रिया न बोलें।', exampleEn: 'I need a pen. Do you have one?' },
+          { num: '3', tone: 'amber', titleEn: 'Emphasis (ज़ोर देना)', titleHi: 'Cleft व Inversion', descHi: 'खास हिस्से को हाइलाइट करें।', exampleEn: 'It was Riya who solved it.' }
+        ] } },
+      { type: 'stepAnalysis', num: '2', titleEn: 'Negative Inversion Spotlight', titleHi: 'ज़ोर के लिए Helping Verb आगे लाना',
+        content: { sentence: 'Never have I seen such clarity.', steps: [
+          { label: 'Normal Order', answer: 'I have never seen such clarity.', noteHi: 'सामान्य वाक्य।' },
+          { label: 'Front Negative', answer: 'Never', noteHi: 'ज़ोर देने को सबसे आगे लाया।' },
+          { label: 'Invert Aux + Subj', answer: 'have I', noteHi: 'प्रश्न जैसा क्रम बनता है (पर ? नहीं लगता)।' }
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: '"I wanted a blue shirt, so I bought a red ___."', options: ['one', 'do'], answer: 0, whyHi: 'एकवचन Noun (shirt) के बदले "one" आता है।' }],
+      intermediate: [{ q: '"___ was my teacher who inspired me."', options: ['It', 'There'], answer: 0, whyHi: 'Cleft emphasis वाक्य "It is/was ... who/that" से बनते हैं।' }],
+      advanced: [{ q: 'सही Inversion वाक्य चुनें:', options: ['Rarely he makes a mistake.', 'Rarely does he make a mistake.'], answer: 1, whyHi: 'Rarely/Seldom/Never आगे आने पर Auxiliary Verb Subject से पहले आता है।' }]
+    },
+    summary: { en: 'Cut repetition with ellipsis/substitution (one, so, do) and spotlight key points with clefts and inversion.', hi: 'दोहराव घटाने को one/so/do और बात पर ज़ोर देने को It was... व Never have I... सीखें।', nextHi: 'अगला पाठ: Ch 49 (Parallelism & Modifiers)!' }
+  });
+
+  add({
+    id: 'ch-49-parallelism-modifiers', chapterId: 49, level: 'Upper-Intermediate–Advanced',
+    titleEn: 'Parallelism & Modifier Placement',
+    titleHi: 'समांतरता (एक जैसा रूप) और विशेषक की सही जगह',
+    prerequisites: ['Ch 45', 'Ch 46'],
+    learningObjectives: ['सूचियों में व्याकरण का एकसमान रूप रखना और Misplaced/Dangling Modifiers हटाना।'],
+    sections: [
+      { type: 'goldenRule', num: '1', titleEn: 'Keep List Items in the Same Shape', titleHi: 'सूची के हर शब्द का एक-सा रूप',
+        content: {
+          ruleHi: 'and / or / both...and से जुड़े शब्दों का व्याकरण रूप (Noun / V-ing / to-V) समान रखें।',
+          wrong: 'I like reading, writing, and to swim.',
+          right: 'I like reading, writing, and swimming.',
+          whyHi: 'तीनों Gerund (V-ing) होने से वाक्य साफ़ और लयबद्ध बनता है।'
+        } },
+      { type: 'errorDetect', num: '2', titleEn: 'Fix Misplaced Modifiers', titleHi: 'भ्रम पैदा करने वाले विशेषक ठीक करें',
+        content: { items: [
+          { wrong: 'He almost ate all the apples.', correct: 'He ate almost all the apples.', whyHi: '"almost" जिस शब्द को सीमित करे, ठीक उसी के पहले रखो।' },
+          { wrong: 'She saw a dog driving a car.', correct: 'While driving a car, she saw a dog.', whyHi: 'वरना ऐसा लगता है जैसे कुत्ता कार चला रहा था!' }
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: 'सही समांतर वाक्य चुनें:', options: ['He is honest, kind, and works hard.', 'He is honest, kind, and hardworking.'], answer: 1, whyHi: 'तीनों Adjective होने से Parallelism सही रहता है।' }],
+      intermediate: [{ q: '"Not only ___ smart but also polite."', options: ['is she', 'she is'], answer: 0, whyHi: 'Not only आगे हो या balanced हो — दोनों जोड़े समान संरचना में रहें।' }],
+      advanced: [{ q: '"Only" को "₹500" के पहले क्यों रखते हैं?', options: ['ताकि स्पष्ट हो कि कीमत सिर्फ ₹500 है', 'केवल सजावट के लिए'], answer: 0, whyHi: 'Only का स्थान वाक्य का पूरा अर्थ बदल देता है।' }]
+    },
+    summary: { en: 'Match grammar forms across lists (Parallelism) and place modifiers right beside what they describe.', hi: 'सूची के सभी भाग एक ही रूप में रखें और only/almost जैसे शब्दों को सही शब्द के ठीक पास रखें।', nextHi: 'अगला पाठ: Ch 50 (Punctuation in Depth)!' }
+  });
+
+  add({
+    id: 'ch-50-punctuation', chapterId: 50, level: 'Intermediate–Advanced',
+    titleEn: 'Punctuation & Capitalisation in Depth',
+    titleHi: 'विराम चिह्न और बड़े अक्षर — कॉमा, अपॉस्ट्रॉफ़ी, कोटेशन, सेमीकोलन',
+    prerequisites: ['Ch 22', 'Ch 41'],
+    learningObjectives: [
+      'Comma, Apostrophe (it\'s बनाम its), Quotation Marks, Semicolon और Colon का सटीक उपयोग।',
+      'वाक्य में Capital Letter कहाँ अनिवार्य है यह जानना।'
+    ],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'Essential Punctuation Marks', titleHi: 'प्रमुख विराम चिह्नों का उपयोग',
+        content: { headers: ['Mark', 'Main Job', 'Example'], rows: [
+          ['. Full stop', 'सामान्य वाक्य समाप्त', 'I love learning.'],
+          [', Comma', 'सूची, ठहराव, Clause अलग करना', 'After lunch, we resumed.'],
+          ['\' Apostrophe', 'संक्षिप्त रूप या अधिकार', 'Riya\'s bag · don\'t'],
+          ['; Semicolon', 'दो करीबी पूरे वाक्य जोड़ना', 'He studied; he passed.'],
+          [': Colon', 'सूची या व्याख्या शुरू करना', 'Bring three things: pen, book, ID.'],
+          ['" " Quotes', 'सीधा बोला गया वाक्य', 'She said, "Start now."']
+        ] } },
+      { type: 'goldenRule', num: '2', titleEn: 'it\'s vs its (No. 1 Punctuation Mistake)', titleHi: 'सबसे ज़्यादा होने वाली अपॉस्ट्रॉफ़ी गलती',
+        content: {
+          ruleHi: 'it\'s = it is / it has · its = इसका (अधिकार, बिना अपॉस्ट्रॉफ़ी)!',
+          wrong: 'The dog wagged it\'s tail.',
+          right: 'The dog wagged its tail.',
+          whyHi: 'पूँछ पर कुत्ते का अधिकार है; "it is tail" का कोई अर्थ नहीं।'
+        } },
+      { type: 'errorDetect', num: '3', titleEn: 'Comma & Capital Check', titleHi: 'बड़े अक्षर व कॉमा सुधारें',
+        content: { items: [
+          { wrong: 'lets eat grandma!', correct: 'Let\'s eat, Grandma!', whyHi: 'एक कॉमा वाक्य का पूरा अर्थ (और दादी की जान!) बचा लेता है।' },
+          { wrong: 'i live in india and speak hindi.', correct: 'I live in India and speak Hindi.', whyHi: 'I, देश, भाषा और वाक्य का पहला अक्षर हमेशा Capital होता है।' }
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: 'कौन-सा सही है: "___ raining today."', options: ['Its', 'It\'s'], answer: 1, whyHi: 'It\'s = It is।' }],
+      intermediate: [{ q: 'सूची शुरू करने से पहले कौन-सा चिह्न लगता है?', options: ['Colon (:)', 'Apostrophe (\')'], answer: 0, whyHi: 'दो बिंदु (:) सूची या स्पष्टीकरण पेश करते हैं।' }],
+      advanced: [{ q: 'दो जुड़े आज़ाद वाक्यों के बीच बिना conjunction के क्या लग सकता है?', options: ['Comma (,)', 'Semicolon (;)'], answer: 1, whyHi: 'Semicolon दो आज़ाद वाक्यों को सही तरह जोड़ता है।' }]
+    },
+    summary: { en: 'Punctuation directs the reader like traffic lights—master commas, apostrophes (it\'s/its), colons, semicolons and capitals.', hi: 'विराम चिह्न पढ़ने की ट्रैफ़िक लाइट हैं। कॉमा, it\'s बनाम its, कोटेशन, सेमीकोलन और Capital Letters को स्पष्ट रखें।', nextHi: 'Stage 3 पूर्ण! अब Stage 4 शुरू: Ch 51 (Word Formation)!' }
+  });
+})(window);
+
+  </script>
+  <!-- Inlined data/pdf-lessons-stage4-5.js -->
+  <script>
+/* ==========================================================================
+   GrammarSimulator Studio v3.2.0 — PDF-Style Zero-to-Master: Stage 4 & Stage 5
+   25 Chapters (Ch 51–60 Practical Mastery + Ch 61–75 Friendly Linguistics)
+   Easy Devanagari Hindi + English analogies, crisp tables & 3-level quizzes.
+   Single source of truth; throws error on duplicate IDs.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+  global.GrammarData = global.GrammarData || {};
+  const byId = global.GrammarData.pdfLessonsById = global.GrammarData.pdfLessonsById || {};
+
+  function add(ch) {
+    if (byId[ch.id]) throw new Error('Duplicate PDF lesson id: ' + ch.id);
+    byId[ch.id] = ch;
+  }
+
+  /* ========================= STAGE 4 (Ch 51–60) ========================= */
+
+  add({
+    id: 'ch-51-morphology', chapterId: 51, level: 'Upper-Intermediate',
+    titleEn: 'Word Formation: Prefixes, Suffixes & Roots',
+    titleHi: 'शब्द निर्माण — एक रूट से 10 नए अंग्रेज़ी शब्द बनाना सीखें',
+    prerequisites: ['Ch 5'],
+    learningObjectives: ['Prefix (उपसर्ग) से अर्थ बदलना और Suffix (प्रत्यय) से शब्द-वर्ग (Noun/Adj/Adv) पहचानना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'Prefix + Root + Suffix', titleHi: 'शब्द के 3 हिस्से',
+        content: { headers: ['Part', 'Role', 'Examples'], rows: [
+          ['Prefix (आगे)', 'अर्थ उलटा या नया करता है', 'un-happy · dis-agree · re-write · pre-view'],
+          ['Root (जड़)', 'असली मुख्य अर्थ', 'act · care · port · bio · graph'],
+          ['Suffix (पीछे)', 'Part of Speech बदलता है', '-tion (Noun) · -ful (Adj) · -ly (Adv) · -ize (Verb)']
+        ] } },
+      { type: 'memoryTrick', num: '2', titleEn: '1 Root = Whole Word Family', titleHi: 'ACT से 5 शब्द एक साथ',
+        content: { lines: [
+          'act (Verb: काम करना) → action (Noun: कार्य) → active (Adj: सक्रिय) → actively (Adv: सक्रियता से) → actor (Noun: अभिनेता)।',
+          'नया शब्द पढ़ते समय पहले Prefix और Suffix अलग कर दो — 70% अर्थ खुद समझ आ जाएगा!'
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: '"un-" जोड़ने पर happy का अर्थ क्या होता है?', options: ['ज़्यादा खुश', 'दुखी / नाखुश'], answer: 1, whyHi: 'un- एक नकारात्मक Prefix है।' }],
+      intermediate: [{ q: '"-ment" और "-tion" अंत वाले शब्द सामान्यतः क्या होते हैं?', options: ['Nouns', 'Verbs'], answer: 0, whyHi: 'development, education दोनों संज्ञा (Noun) हैं।' }],
+      advanced: [{ q: '"Rewrite" में "re-" का अर्थ क्या है?', options: ['फिर से (again)', 'पहले (before)'], answer: 0, whyHi: 're- हमेशा दोहराने का भाव देता है।' }]
+    },
+    summary: { en: 'Prefixes flip meaning, roots hold the core idea, and suffixes decide the part of speech.', hi: 'Prefix अर्थ बदलता है, Root मूल अर्थ रखता है और Suffix शब्द का वर्ग (Noun/Adj/Adv) तय करता है।', nextHi: 'अगला पाठ: Ch 52 (Spelling Rules)!' }
+  });
+
+  add({
+    id: 'ch-52-spelling', chapterId: 52, level: 'Intermediate',
+    titleEn: 'Spelling & Orthographic Patterns',
+    titleHi: 'वर्तनी के सुनहरे नियम — बिना रटे सही Spelling लिखें',
+    prerequisites: ['Ch 3', 'Ch 51'],
+    learningObjectives: ['Silent-e drop, y→ies/ied, doubling rule और i before e नियमों का अभ्यास।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: '4 Golden Spelling Rules', titleHi: '4 सबसे उपयोगी वर्तनी नियम',
+        content: { headers: ['Rule', 'Example', 'हिंदी ट्रिक'], rows: [
+          ['Drop silent -e + ing', 'make → making · write → writing', 'ing से पहले अंतिम e हटाओ'],
+          ['Consonant + y → ies/ied', 'baby → babies · try → tried', 'y से पहले व्यंजन हो तो i बनाओ'],
+          ['Vowel + y → just +s/+ed', 'play → plays · enjoy → enjoyed', 'y से पहले स्वर हो तो कुछ मत बदलो'],
+          ['CVC doubling (1 syllable)', 'run → running · stop → stopped', 'अंतिम व्यंजन डबल करो']
+        ] } },
+      { type: 'errorDetect', num: '2', titleEn: 'Top Spelling Traps', titleHi: 'सबसे ज़्यादा गलत लिखे जाने वाले शब्द',
+        content: { items: [
+          { wrong: 'I am writeing a letter.', correct: 'I am writing a letter.', whyHi: 'silent -e हटाकर ing लगता है।' },
+          { wrong: 'He recieved the parcel.', correct: 'He received the parcel.', whyHi: 'c के बाद "ei" आता है (i before e except after c)।' }
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: 'सही स्पेलिंग चुनें:', options: ['runing', 'running'], answer: 1, whyHi: 'run (CVC) में अंतिम n डबल होता है।' }],
+      intermediate: [{ q: '"study + ed" का सही रूप क्या है?', options: ['studyed', 'studied'], answer: 1, whyHi: 'व्यंजन (d) के बाद y बदलकर i बनता है।' }],
+      advanced: [{ q: 'कौन-सा शब्द सही लिखा है?', options: ['beleive', 'believe'], answer: 1, whyHi: 'c के बिना i पहले और e बाद में (believe)।' }]
+    },
+    summary: { en: 'Drop silent e before -ing, swap consonant+y to i, double short CVC endings, and check "ei" after c.', hi: 'ये 4 नियम याद रखकर हज़ारों अंग्रेज़ी शब्दों की स्पेलिंग बिना रटे सही लिख सकते हैं।', nextHi: 'अगला पाठ: Ch 53 (Countability & Complex Noun Phrases)!' }
+  });
+
+  add({
+    id: 'ch-53-countability-np', chapterId: 53, level: 'Upper-Intermediate',
+    titleEn: 'Countability & Complex Noun Phrases',
+    titleHi: 'गणनीय/अगणनीय संज्ञाएँ और लंबे Noun Phrases (information · advice · furniture)',
+    prerequisites: ['Ch 8', 'Ch 11'],
+    learningObjectives: ['Uncountable nouns को गिनने के सही तरीके (a piece of...) और लंबे Noun Phrase का Head Noun पहचानना।'],
+    sections: [
+      { type: 'goldenRule', num: '1', titleEn: 'No Plural "-s" on Uncountable Nouns', titleHi: 'इन शब्दों में कभी "s" मत लगाएँ',
+        content: {
+          ruleHi: 'advice, information, furniture, luggage, news, scenery — ये अनगिनत हैं। गिनने के लिए "a piece of / some" लगाएँ।',
+          wrong: 'He gave me many good advices.',
+          right: 'He gave me many pieces of good advice.',
+          whyHi: 'advice का plural "advices" नहीं होता।'
+        } },
+      { type: 'stepAnalysis', num: '2', titleEn: 'Find the Real Head Noun', titleHi: 'Verb किसके हिसाब से लगेगी?',
+        content: { sentence: 'The quality of these apples is great.', steps: [
+          { label: 'Full Subject NP', answer: 'The quality of these apples', noteHi: 'पूरा लंबा Subject।' },
+          { label: 'Head Noun', answer: 'quality', noteHi: 'मुख्य शब्द एकवचन (Singular) है।' },
+          { label: 'Correct Verb', answer: 'is', noteHi: 'apples देखकर are नहीं लगाना!' }
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: 'सही वाक्य चुनें:', options: ['I bought new furnitures.', 'I bought new furniture.'], answer: 1, whyHi: 'furniture uncountable है।' }],
+      intermediate: [{ q: '"The news ___ very encouraging."', options: ['is', 'are'], answer: 0, whyHi: 'news देखने में plural है पर एकवचन है।' }],
+      advanced: [{ q: '"A box of twelve chocolates ___ on the table."', options: ['is', 'are'], answer: 0, whyHi: 'Head Noun "box" एकवचन है, इसलिए "is" लगेगा।' }]
+    },
+    summary: { en: 'Count uncountable nouns with "a piece of..." and always match the verb to the Head Noun, not the nearest word.', hi: 'Uncountable शब्दों के आगे "s" न लगाएँ और Verb हमेशा मुख्य (Head) Noun के अनुसार लगाएँ।', nextHi: 'अगला पाठ: Ch 54 (Collocations)!' }
+  });
+
+  add({
+    id: 'ch-54-collocations', chapterId: 54, level: 'Upper-Intermediate',
+    titleEn: 'Collocations & Natural Word Pairs',
+    titleHi: 'शब्द-संगति — कौन-सा शब्द किसके साथ प्राकृतिक लगता है (make vs do)',
+    prerequisites: ['Ch 14', 'Ch 34'],
+    learningObjectives: ['make/do, heavy/strong, take/have के प्राकृतिक अंग्रेज़ी जोड़े बोलना और लिखना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'High-Value Daily Collocations', titleHi: 'रोज़मर्रा की सही जोड़ियाँ',
+        content: { headers: ['❌ Unnatural', '✅ Natural Collocation', 'हिंदी अर्थ'], rows: [
+          ['do a mistake', 'make a mistake', 'गलती करना'],
+          ['make homework', 'do homework', 'होमवर्क करना'],
+          ['strong rain', 'heavy rain', 'तेज़ बारिश'],
+          ['say the truth', 'tell the truth', 'सच बोलना'],
+          ['make a photo', 'take a photo', 'फ़ोटो खींचना'],
+          ['give an exam (student)', 'take an exam', 'परीक्षा देना']
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: '"Please ___ a decision quickly."', options: ['do', 'make'], answer: 1, whyHi: 'निर्णय लेने के लिए "make a decision" स्वाभाविक है।' }],
+      intermediate: [{ q: 'तेज़ बारिश को अंग्रेज़ी में क्या कहते हैं?', options: ['strong rain', 'heavy rain'], answer: 1, whyHi: 'rain/traffic के साथ heavy आता है।' }],
+      advanced: [{ q: 'छात्र परीक्षा देता है — अंग्रेज़ी में सही जोड़ी क्या है?', options: ['take an exam', 'give an exam'], answer: 0, whyHi: 'शिक्षक give करता है, छात्र take करता है।' }]
+    },
+    summary: { en: 'Collocations are natural word partnerships (make a mistake, heavy rain, tell the truth) that make English sound fluent.', hi: 'शब्दों की सही जोड़ी (Collocation) जानने से अंग्रेज़ी अनुवाद जैसी नहीं, प्राकृतिक लगती है।', nextHi: 'अगला पाठ: Ch 55 (Idioms)!' }
+  });
+
+  add({
+    id: 'ch-55-idioms', chapterId: 55, level: 'Upper-Intermediate',
+    titleEn: 'Idioms & Fixed Expressions',
+    titleHi: 'मुहावरे और स्थिर अभिव्यक्तियाँ — शब्दों के पार छिपा असली अर्थ',
+    prerequisites: ['Ch 34', 'Ch 54'],
+    learningObjectives: ['रोज़मर्रा व प्रतियोगी परीक्षाओं के प्रमुख अंग्रेज़ी मुहावरों को संदर्भ में प्रयोग करना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: '8 Must-Know Idioms', titleHi: '8 ज़रूरी मुहावरे',
+        content: { headers: ['Idiom', 'Real Meaning (EN)', 'हिंदी अर्थ / भाव'], rows: [
+          ['Piece of cake', 'Very easy task', 'बहुत आसान काम'],
+          ['Break the ice', 'Start a friendly talk', 'बातचीत शुरू करना / झिझक तोड़ना'],
+          ['Once in a blue moon', 'Very rarely', 'ईद का चाँद (कभी-कभार)'],
+          ['Hit the books', 'Study seriously', 'मन लगाकर पढ़ना'],
+          ['Under the weather', 'Slightly unwell', 'तबीयत ठीक न होना'],
+          ['Cost an arm and a leg', 'Very expensive', 'बहुत महँगा पड़ना'],
+          ['Spill the beans', 'Reveal a secret', 'राज़ खोल देना'],
+          ['Blessing in disguise', 'Good hidden in bad', 'छुपा हुआ वरदान']
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: '"This test was a piece of cake." का क्या मतलब है?', options: ['केक मिला', 'परीक्षा बहुत आसान थी'], answer: 1, whyHi: 'मुहावरे का सीधा शाब्दिक अर्थ नहीं लेते।' }],
+      intermediate: [{ q: '"Once in a blue moon" का सही हिंदी अर्थ?', options: ['हर रोज़', 'बहुत कभी-कभार'], answer: 1, whyHi: 'अत्यंत दुर्लभ घटना।' }],
+      advanced: [{ q: 'राज़ खोल देने के लिए कौन-सा मुहावरा है?', options: ['Spill the beans', 'Break a leg'], answer: 0, whyHi: 'Break a leg = शुभकामनाएँ; Spill the beans = राज़ खोलना।' }]
+    },
+    summary: { en: 'Never translate idioms word-for-word; learn their figurative meaning and situation.', hi: 'मुहावरों का शब्द-दर-शब्द अनुवाद न करें, उनका छिपा भाव और परिस्थिति याद रखें।', nextHi: 'अगला पाठ: Ch 56 (Common Errors by Hindi Speakers)!' }
+  });
+
+  add({
+    id: 'ch-56-hindi-errors', chapterId: 56, level: 'All Levels',
+    titleEn: 'Top Errors by Hindi Speakers (Hinglish Fixes)',
+    titleHi: 'हिंदी भाषियों की 8 सबसे आम अंग्रेज़ी गलतियाँ और उनका पक्का इलाज',
+    prerequisites: ['Ch 17', 'Ch 24', 'Ch 26'],
+    learningObjectives: ['सीधे हिंदी से अनुवाद करने पर होने वाली आम गलतियों को तुरंत सुधारना।'],
+    sections: [
+      { type: 'errorDetect', num: '1', titleEn: 'Fix Classic Indian-English Mistakes', titleHi: 'गलत बनाम सही — खुद जाँचें',
+        content: { items: [
+          { wrong: 'Myself Raj from Delhi.', correct: 'My name is Raj. I am from Delhi.', whyHi: 'Myself से परिचय नहीं देते; My name is / I am सही है।' },
+          { wrong: 'Please return back my book.', correct: 'Please return my book.', whyHi: 'return में "back" पहले से शामिल है।' },
+          { wrong: 'I am having two brothers.', correct: 'I have two brothers.', whyHi: 'रिश्ता/स्वामित्व बताने वाले have को Continuous में नहीं लगाते।' },
+          { wrong: 'He didn\'t told me.', correct: 'He didn\'t tell me.', whyHi: 'didn\'t के बाद हमेशा V1 आता है।' },
+          { wrong: 'She is more taller than me.', correct: 'She is taller than me.', whyHi: 'डबल comparative (more taller) गलत है।' },
+          { wrong: 'We discussed about the plan.', correct: 'We discussed the plan.', whyHi: 'discuss के साथ about नहीं लगता।' }
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: 'परिचय देने का सही तरीका क्या है?', options: ['Myself Riya.', 'I am Riya. / My name is Riya.'], answer: 1, whyHi: 'Myself एक reflexive pronoun है, Subject नहीं।' }],
+      intermediate: [{ q: 'सही वाक्य चुनें:', options: ['Repeat again please.', 'Please repeat.'], answer: 1, whyHi: 'repeat में "again" छिपा है।' }],
+      advanced: [{ q: 'कौन-सा वाक्य व्याकरण की दृष्टि से पूरी तरह सही है?', options: ['He entered into the room.', 'He entered the room.'], answer: 1, whyHi: 'कमरे में शारीरिक प्रवेश के लिए enter के बाद into नहीं लगता।' }]
+    },
+    summary: { en: 'Drop redundant pairs (return back, repeat again), avoid "Myself" introductions, and use V1 after did/didn\'t.', hi: 'return back, repeat again, Myself और discuss about जैसी सीधी अनुवाद गलतियाँ छोड़कर तुरंत स्मार्ट बोलें।', nextHi: 'अगला पाठ: Ch 57 (Editing & Proofreading)!' }
+  });
+
+  add({
+    id: 'ch-57-editing', chapterId: 57, level: 'Upper-Intermediate',
+    titleEn: 'Editing & Proofreading Checklist',
+    titleHi: 'संपादन और प्रूफ़रीडिंग — अपना उत्तर या निबंध भेजने से पहले 5-मिनट जाँच',
+    prerequisites: ['Ch 50', 'Ch 56'],
+    learningObjectives: ['CUPS (Capitalisation, Usage, Punctuation, Spelling) चेकलिस्ट से लेख की हर गलती पकड़ना।'],
+    sections: [
+      { type: 'cards', num: '1', titleEn: 'The C-U-P-S Editing Formula', titleHi: '4-चरणीय प्रूफ़रीडिंग जाँच',
+        content: { items: [
+          { num: 'C', tone: 'sky', titleEn: 'Capitalisation', titleHi: 'बड़े अक्षर', descHi: 'पहला अक्षर, नाम, देश, I।' },
+          { num: 'U', tone: 'emerald', titleEn: 'Usage & Grammar', titleHi: 'व्याकरण व काल', descHi: 'Tense, Subject-Verb, Article, Preposition।' },
+          { num: 'P', tone: 'amber', titleEn: 'Punctuation', titleHi: 'विराम चिह्न', descHi: 'Full stop, Comma, Question mark, Apostrophe।' },
+          { num: 'S', tone: 'rose', titleEn: 'Spelling', titleHi: 'वर्तनी जाँच', descHi: 'there/their, your/you\'re, silent letters।' }
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: 'CUPS में "U" का अर्थ क्या है?', options: ['Underline', 'Usage (Grammar)'], answer: 1, whyHi: 'Usage = व्याकरण और शब्द-प्रयोग की जाँच।' }],
+      intermediate: [{ q: 'एक पैराग्राफ़ में कितने मुख्य विचार होना अच्छा है?', options: ['एक स्पष्ट मुख्य विचार', 'सब कुछ उलझाकर'], answer: 0, whyHi: 'एक पैराग्राफ़ = एक मुख्य विषय।' }],
+      advanced: [{ q: 'लंबे लेख को प्रूफ़रीड करते समय क्या सबसे असरदार है?', options: ['ज़ोर से पढ़कर देखना (Read aloud)', 'आँख बंद करके छोड़ना'], answer: 0, whyHi: 'बोलकर पढ़ने से छूटे शब्द और अटपटे वाक्य तुरंत पकड़ में आते हैं।' }]
+    },
+    summary: { en: 'Always run a quick C-U-P-S pass (Capitals, Usage, Punctuation, Spelling) before submitting any writing.', hi: 'कोई भी ईमेल, पत्र या उत्तर जमा करने से पहले C-U-P-S जाँच जरूर करें।', nextHi: 'अगला पाठ: Ch 58 (Practical Writing)!' }
+  });
+
+  add({
+    id: 'ch-58-practical-writing', chapterId: 58, level: 'Intermediate–Advanced',
+    titleEn: 'Practical English Writing (Email · Letter · Notice · Resume)',
+    titleHi: 'व्यावहारिक लेखन — ईमेल, आवेदन पत्र, नोटिस और रिज़्यूमे का साफ़ ढाँचा',
+    prerequisites: ['Ch 50', 'Ch 57'],
+    learningObjectives: ['Formal Email और Application में सही अभिवादन (Yours faithfully बनाम sincerely) चुनना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: '5 Real-Life Formats at a Glance', titleHi: '5 ज़रूरी फ़ॉर्मेट',
+        content: { headers: ['Format', 'Opening', 'Closing Tip'], rows: [
+          ['Formal Email', 'Dear Sir/Madam, / Dear Mr. Rao,', 'Subject clear रखें; छोटा व सभ्य लिखें'],
+          ['Leave Application', 'To The Principal / Manager', 'तारीख़ और कारण एक लाइन में स्पष्ट'],
+          ['Notice', 'NOTICE (Box + Date + Heading)', 'Who · What · When · Where जरूर दें'],
+          ['Resume / CV', 'Name · Contact · Objective · Skills', 'Action verbs (Led, Built, Managed) लगाएँ'],
+          ['Paragraph', 'Topic → Evidence → Conclusion', 'सरल व जुड़े हुए वाक्य (however, therefore)']
+        ] } },
+      { type: 'goldenRule', num: '2', titleEn: 'Yours faithfully vs Yours sincerely', titleHi: 'सबसे मशहूर पत्र नियम',
+        content: {
+          ruleHi: 'नाम नहीं पता (Dear Sir/Madam) → Yours faithfully · नाम पता है (Dear Mr. Sharma) → Yours sincerely।',
+          wrong: 'Dear Sir/Madam, ... Yours sincerely',
+          right: 'Dear Sir/Madam, ... Yours faithfully',
+          whyHi: 'अज्ञात प्राप्तकर्ता के लिए faithfully और नामित व्यक्ति के लिए sincerely मानक नियम है।'
+        } }
+    ],
+    quiz: {
+      beginner: [{ q: '"Dear Mr. Verma," से शुरू पत्र का समापन कैसे करें?', options: ['Yours faithfully', 'Yours sincerely'], answer: 1, whyHi: 'जब नाम लिखा हो तो sincerely लगता है।' }],
+      intermediate: [{ q: 'औपचारिक ईमेल में सबसे पहले पाठक क्या देखता है?', options: ['Subject Line', 'Footer'], answer: 0, whyHi: 'स्पष्ट Subject ईमेल का उद्देश्य तुरंत बताता है।' }],
+      advanced: [{ q: 'Notice में "W" जानकारी कौन-सी ज़रूरी है?', options: ['What, When, Where', 'Only jokes'], answer: 0, whyHi: 'क्या, कब और कहाँ — नोटिस के तीन स्तंभ हैं।' }]
+    },
+    summary: { en: 'Match greeting to closing (Sir/Madam → faithfully; Name → sincerely) and keep messages clear and structured.', hi: 'पत्र और ईमेल में छोटा, स्पष्ट व विनम्र ढाँचा रखें और Sir/Madam के साथ faithfully लगाएँ।', nextHi: 'अगला पाठ: Ch 59 (Academic & Professional Grammar)!' }
+  });
+
+  add({
+    id: 'ch-59-academic-grammar', chapterId: 59, level: 'Advanced',
+    titleEn: 'Academic & Professional Grammar',
+    titleHi: 'शैक्षणिक व ऑफिस अंग्रेज़ी — सभ्य, निष्पक्ष और प्रभावशाली भाषा',
+    prerequisites: ['Ch 35', 'Ch 46', 'Ch 58'],
+    learningObjectives: ['Hedging (may/suggests), Formal Connectors (however/therefore) और Nominalisation समझना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'Upgrade Everyday → Academic English', titleHi: 'सामान्य से पेशेवर रूप',
+        content: { headers: ['Casual', 'Academic / Formal', 'हिंदी भाव'], rows: [
+          ['a lot of', 'numerous / significant', 'काफ़ी अधिक'],
+          ['but', 'however / nevertheless', 'फिर भी / तथापि'],
+          ['so', 'therefore / consequently', 'इसलिए / फलस्वरूप'],
+          ['shows 100%', 'suggests / indicates (hedging)', 'संकेत देता है'],
+          ['get better', 'improve / enhance', 'सुधार करना']
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: 'औपचारिक लेखन में "but" की जगह क्या अच्छा है?', options: ['however', 'gonna'], answer: 0, whyHi: 'however मानक औपचारिक संयोजक है।' }],
+      intermediate: [{ q: 'Academic writing में "hedging" (may, appears to) क्यों प्रयोग होती है?', options: ['अति-दावे से बचकर सटीक रहने के लिए', 'वाक्य लंबा करने के लिए'], answer: 0, whyHi: 'शोध व रिपोर्ट में संतुलित दावा करना सही माना जाता है।' }],
+      advanced: [{ q: 'रिपोर्ट में contractions (don\'t, can\'t) का क्या नियम है?', options: ['अक्सर पूरा रूप (do not, cannot) लिखते हैं', 'हमेशा emoji लगाते हैं'], answer: 0, whyHi: 'पूर्ण रूप औपचारिक स्पष्टता बढ़ाते हैं।' }]
+    },
+    summary: { en: 'Formal writing avoids slang/contractions, uses precise verbs, connectors (however/therefore), and balanced hedging.', hi: 'ऑफ़िस और शैक्षणिक लेखन में पूरा रूप (do not), सटीक शब्द व संतुलित तर्क (indicates/however) प्रयोग करें।', nextHi: 'अगला पाठ: Ch 60 (Style & Register)!' }
+  });
+
+  add({
+    id: 'ch-60-style-register', chapterId: 60, level: 'Advanced',
+    titleEn: 'Style, Register & Tone Choices',
+    titleHi: 'शैली व टोन — दोस्त, शिक्षक और बॉस से अलग-अलग ढंग से बात करना',
+    prerequisites: ['Ch 58', 'Ch 59'],
+    learningObjectives: ['Casual, Neutral और Formal register के बीच स्थिति के अनुसार भाषा चुनना।'],
+    sections: [
+      { type: 'cards', num: '1', titleEn: 'One Request in 3 Registers', titleHi: 'एक ही बात — 3 अलग स्तर',
+        content: { items: [
+          { num: '1', tone: 'emerald', titleEn: 'Casual (दोस्त)', titleHi: 'बोलचाल', descHi: '"Hey, send me the notes!"' },
+          { num: '2', tone: 'sky', titleEn: 'Neutral (सहकर्मी)', titleHi: 'सामान्य सभ्य', descHi: '"Could you share the notes today?"' },
+          { num: '3', tone: 'amber', titleEn: 'Formal (बॉस/प्रिंसिपल)', titleHi: 'औपचारिक', descHi: '"I would appreciate it if you could share the notes."' }
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: 'बॉस से छुट्टी माँगते समय कौन-सा Register चुनेंगे?', options: ['Casual', 'Formal'], answer: 1, whyHi: 'कार्यस्थल पर औपचारिक और सभ्य भाषा उपयुक्त है।' }],
+      intermediate: [{ q: '"Hey buddy, what\'s up?" किस Register का उदाहरण है?', options: ['Casual', 'Academic'], answer: 0, whyHi: 'यह दोस्तों के बीच अनौपचारिक बोलचाल है।' }],
+      advanced: [{ q: 'Register का चुनाव किस पर निर्भर करता है?', options: ['श्रोता, उद्देश्य और संदर्भ', 'केवल शब्द की लंबाई'], answer: 0, whyHi: 'Audience + Purpose + Context से टोन तय होता है।' }]
+    },
+    summary: { en: 'Great English is not always fancy—it matches the right register (casual, neutral, or formal) to the audience.', hi: 'अच्छी अंग्रेज़ी का अर्थ कठिन शब्द नहीं, बल्कि सही श्रोता व माहौल के अनुसार सही टोन चुनना है।', nextHi: 'Stage 4 पूर्ण! अब Stage 5 (Linguistics — आसान भाषा में): Ch 61!' }
+  });
+
+  /* ========================= STAGE 5 (Ch 61–75) ========================= */
+
+  add({
+    id: 'ch-61-descriptive-prescriptive', chapterId: 61, level: 'Advanced (Linguistics)',
+    titleEn: 'Descriptive vs Prescriptive Grammar',
+    titleHi: 'वर्णनात्मक बनाम निर्देशात्मक — लोग असल में कैसे बोलते हैं बनाम किताब क्या कहती है',
+    prerequisites: ['Ch 60'],
+    learningObjectives: ['School rules (Prescriptive) और Real usage study (Descriptive) का अंतर स्पष्ट करना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'Two Lenses on Grammar', titleHi: 'व्याकरण देखने के 2 चश्मे',
+        content: { headers: ['Approach', 'Question It Asks', 'Example'], rows: [
+          ['Prescriptive (निर्देशात्मक)', '"सही नियम क्या होना चाहिए?"', 'Don\'t end a sentence with a preposition.'],
+          ['Descriptive (वर्णनात्मक)', '"लोग असल में कैसे बोलते हैं?"', 'Who are you talking to? (सभी बोलते हैं!)']
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: 'भाषाविद् (Linguists) किस दृष्टिकोण को अपनाते हैं?', options: ['Descriptive', 'सिर्फ डांटने वाला'], answer: 0, whyHi: 'भाषाविद् असली भाषा प्रयोग का निष्पक्ष अध्ययन करते हैं।' }],
+      intermediate: [{ q: 'परीक्षा व औपचारिक लेखन के लिए क्या ज़रूरी है?', options: ['Prescriptive / Standard norms', 'कोई भी गलत रूप'], answer: 0, whyHi: 'मानक नियम परीक्षा व प्रोफ़ेशनल लेखन में अपेक्षित होते हैं।' }],
+      advanced: [{ q: 'कहावत "Grammar evolves with speakers" किस विचार से जुड़ी है?', options: ['Descriptive view', 'Rigid view'], answer: 0, whyHi: 'जीवित भाषा समय के साथ बदलती है।' }]
+    },
+    summary: { en: 'Prescriptive grammar guides formal standards; descriptive grammar records how people really speak.', hi: 'Prescriptive बताता है कि मानक नियम क्या हैं; Descriptive दिखाता है कि समाज वास्तव में कैसे बोलता है।', nextHi: 'अगला पाठ: Ch 62 (Traditional vs Modern Grammar)!' }
+  });
+
+  add({
+    id: 'ch-62-traditional-modern', chapterId: 62, level: 'Advanced (Linguistics)',
+    titleEn: 'Traditional vs Modern Grammar',
+    titleHi: 'पारंपरिक बनाम आधुनिक व्याकरण (12 Tenses स्कूल मॉडल बनाम Tense+Aspect)',
+    prerequisites: ['Ch 25', 'Ch 61'],
+    learningObjectives: ['Traditional Latin-based rules और Modern Cambridge/Huddleston विश्लेषण की तुलना समझना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'How Views Differ', titleHi: 'स्कूल और आधुनिक दृष्टि की तुलना',
+        content: { headers: ['Topic', 'Traditional School Model', 'Modern Linguistics'], rows: [
+          ['Tenses', '12 Tenses (Present/Past/Future × 4)', '2 Grammatical Tenses (Past/Non-past) + Aspect + Modals'],
+          ['Word Classes', '8 Parts of Speech', 'Determiners, Auxiliaries आदि अलग वर्ग'],
+          ['Future "will"', 'Future Tense', 'Modal Auxiliary expressing future time']
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: 'स्कूल और प्रतियोगी परीक्षाओं में कौन-सा ढाँचा प्रचलित है?', options: ['12 Tense Forms', 'सिर्फ 2 रूप'], answer: 0, whyHi: '12 Tense मॉडल सीखने के लिए सबसे सरल है।' }],
+      intermediate: [{ q: 'आधुनिक भाषाविज्ञान "will" को क्या मानता है?', options: ['Modal Auxiliary', 'Noun'], answer: 0, whyHi: 'will के रूप can/may जैसे होते हैं (no -s/-ing)।' }],
+      advanced: [{ q: 'Traditional grammar पर किस प्राचीन भाषा का बड़ा असर था?', options: ['Latin', 'Binary code'], answer: 0, whyHi: 'शुरुआती अंग्रेज़ी व्याकरण लैटिन मॉडल पर आधारित था।' }]
+    },
+    summary: { en: 'Use the 12-tense framework for clear study, and understand modern Tense+Aspect analysis for advanced reading.', hi: 'सीखने के लिए 12-Tense मॉडल बेहतरीन है; गहन पढ़ाई के लिए आधुनिक Tense + Aspect दृष्टि जान लें।', nextHi: 'अगला पाठ: Ch 63 (Morphology in Depth)!' }
+  });
+
+  add({
+    id: 'ch-63-morphology-depth', chapterId: 63, level: 'Advanced (Linguistics)',
+    titleEn: 'Morphology in Depth (Morphemes)',
+    titleHi: 'गहन रूपविज्ञान — भाषा के सबसे छोटे अर्थपूर्ण टुकड़े (Free & Bound Morphemes)',
+    prerequisites: ['Ch 51'],
+    learningObjectives: ['Morpheme, Free vs Bound, Inflectional बनाम Derivational affixes पहचानना।'],
+    sections: [
+      { type: 'cards', num: '1', titleEn: 'Morpheme Building Blocks', titleHi: 'शब्द के परमाणु टुकड़े',
+        content: { items: [
+          { num: 'F', tone: 'emerald', titleEn: 'Free Morpheme', titleHi: 'अकेले खड़ा हो सके', descHi: 'book · run · happy' },
+          { num: 'B', tone: 'sky', titleEn: 'Bound Morpheme', titleHi: 'दूसरे से जुड़ना ज़रूरी', descHi: 'un- · -s · -ed · -ness' },
+          { num: 'D', tone: 'amber', titleEn: 'Derivational', titleHi: 'नया शब्द/वर्ग बनाए', descHi: 'teach → teacher' },
+          { num: 'I', tone: 'rose', titleEn: 'Inflectional', titleHi: 'केवल Tense/Plural बदले', descHi: 'walk → walked · cat → cats' }
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: '"unhappiness" में कितने morphemes हैं?', options: ['1', '3 (un + happy + ness)'], answer: 1, whyHi: 'तीनों टुकड़ों का अपना अलग काम/अर्थ है।' }],
+      intermediate: [{ q: '"cat → cats" कौन-सा प्रत्यय है?', options: ['Inflectional', 'Derivational'], answer: 0, whyHi: 'शब्द-वर्ग (Noun) नहीं बदला, बस बहुवचन बना।' }],
+      advanced: [{ q: 'क्या "re-" एक Free Morpheme है?', options: ['हाँ', 'नहीं (Bound)'], answer: 1, whyHi: 're- अकेले शब्द के रूप में प्रयोग नहीं होता।' }]
+    },
+    summary: { en: 'A morpheme is the smallest unit of meaning; inflection adjusts grammar while derivation builds new words.', hi: 'Morpheme अर्थ की सबसे छोटी इकाई है — Inflection व्याकरण बदलता है और Derivation नया शब्द बनाता है।', nextHi: 'अगला पाठ: Ch 64 (Syntax in Depth)!' }
+  });
+
+  add({
+    id: 'ch-64-syntax-depth', chapterId: 64, level: 'Advanced (Linguistics)',
+    titleEn: 'Syntax in Depth (Trees & Constituents)',
+    titleHi: 'गहन वाक्यविन्यास — वाक्य एक सीधी लाइन नहीं, पेड़ (Tree) की तरह शाखाओं में बँटता है',
+    prerequisites: ['Ch 40', 'Ch 41'],
+    learningObjectives: ['Sentence = NP + VP, Constituency tests और Structural Ambiguity समझना।'],
+    sections: [
+      { type: 'formula', num: '1', titleEn: 'Phrase Structure Rule', titleHi: 'वाक्य पेड़ का मूल सूत्र',
+        content: { main: 'S → NP + VP   |   VP → V + (NP) + (PP)', legendHi: 'S = Sentence · NP = Noun Phrase · VP = Verb Phrase · PP = Prepositional Phrase' } },
+      { type: 'note', num: '2', titleEn: 'Try Live Tree Visualizer!', titleHi: 'लाइव SVG ट्री देखें',
+        content: { en: 'Open Interactive Lab → Tool 15 (Syntax Tree Visualizer) to draw real SVG trees for any sentence.', hi: 'आप #/lab?tab=syntax-tree में किसी भी वाक्य का रंगीन ट्री डायग्राम तुरंत बना सकते हैं।' } }
+    ],
+    quiz: {
+      beginner: [{ q: 'S → NP + ___ में खाली जगह क्या है?', options: ['VP', 'Adj'], answer: 0, whyHi: 'हर मूल वाक्य Noun Phrase + Verb Phrase से बनता है।' }],
+      intermediate: [{ q: '"I saw the man with a telescope." में दो अर्थ क्यों निकलते हैं?', options: ['Structural Ambiguity', 'Spelling error'], answer: 0, whyHi: 'PP "with a telescope" Verb से भी जुड़ सकता है या Noun से भी।' }],
+      advanced: [{ q: 'Constituent पहचानने का आसान परीक्षण कौन-सा है?', options: ['Pronoun Substitution Test', 'Count vowels'], answer: 0, whyHi: 'अगर पूरा टुकड़ा he/they/there से बदल सके तो वह एक Constituent है।' }]
+    },
+    summary: { en: 'Sentences are hierarchical trees (NP + VP), not flat beads on a string. Try #/lab?tab=syntax-tree!', hi: 'वाक्य शाखाओं वाला पेड़ (Tree) होता है। हर समूह को Pronoun से बदलकर उसकी सीमा पहचानें।', nextHi: 'अगला पाठ: Ch 65 (Category Diagnostics)!' }
+  });
+
+  add({
+    id: 'ch-65-category-diagnostics', chapterId: 65, level: 'Advanced (Linguistics)',
+    titleEn: 'Word Classes & Category Diagnostics',
+    titleHi: 'शब्द-वर्ग जाँच परीक्षण — सिर्फ़ अर्थ नहीं, असली व्यवहार से वर्ग पहचानें',
+    prerequisites: ['Ch 5', 'Ch 63'],
+    learningObjectives: ['Morphological और Syntactic टेस्ट से Noun/Verb/Adj/Adv को वैज्ञानिक ढंग से परखना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'Scientific Diagnostic Tests', titleHi: '4 आसान जाँच परीक्षण',
+        content: { headers: ['Class', 'Morphology Clue', 'Frame Test'], rows: [
+          ['Noun', '-s plural / -\'s possessive', 'The ___ arrived.'],
+          ['Verb', '-ed / -ing / -s', 'They can ___ it.'],
+          ['Adjective', '-er / -est / very ___', 'A very ___ book.'],
+          ['Adverb', 'often -ly / movable', 'She spoke ___.']
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: '"fast" किस वाक्य में Adverb है?', options: ['A fast car.', 'He runs fast.'], answer: 1, whyHi: 'runs (Verb) का ढंग बताने के कारण यहाँ fast Adverb है।' }],
+      intermediate: [{ q: 'क्या "very" किसी Noun के ठीक पहले लगता है ("a very book")?', options: ['हाँ', 'नहीं'], answer: 1, whyHi: '"very" Adjective/Adverb का विशेष परीक्षण है।' }],
+      advanced: [{ q: 'एक ही शब्द "book" का वर्ग "I will book a ticket" में क्या है?', options: ['Noun', 'Verb'], answer: 1, whyHi: 'Position (will ___ a ticket) और अर्थ से यह Verb सिद्ध होता है।' }]
+    },
+    summary: { en: 'Test word classes by position and endings—never by dictionary label alone.', hi: 'शब्द की असली श्रेणी उसका वाक्य में स्थान (Frame Test) और प्रत्यय (Endings) तय करते हैं।', nextHi: 'अगला पाठ: Ch 66 (Semantics)!' }
+  });
+
+  add({
+    id: 'ch-66-semantics', chapterId: 66, level: 'Advanced (Linguistics)',
+    titleEn: 'Semantics (Study of Meaning)',
+    titleHi: 'अर्थविज्ञान — शब्दों के रिश्ते (समानार्थी · विलोम · बहुअर्थ · संदर्भ)',
+    prerequisites: ['Ch 55'],
+    learningObjectives: ['Synonymy, Antonymy, Polysemy, Homonymy और Denotation बनाम Connotation समझना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'Key Semantic Concepts', titleHi: 'अर्थ के 4 प्रमुख पहलू',
+        content: { headers: ['Term', 'Simple Hindi Meaning', 'Example'], rows: [
+          ['Denotation', 'सीधा शब्दकोशीय अर्थ', 'home = रहने की जगह'],
+          ['Connotation', 'जुड़ी भावना/महसूस होना', 'home = अपनापन, सुरक्षा'],
+          ['Polysemy', 'एक शब्द के जुड़े कई अर्थ', 'head (सिर / प्रमुख व्यक्ति)'],
+          ['Homonymy', 'अलग अर्थ, एक जैसी स्पेलिंग/आवाज़', 'bat (बल्ला / चमगादड़)']
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: '"bat" (क्रिकेट बैट बनाम चमगादड़) किसका उदाहरण है?', options: ['Homonymy', 'Antonymy'], answer: 0, whyHi: 'दोनों के अर्थ में कोई रिश्ता नहीं है।' }],
+      intermediate: [{ q: '"childish" और "youthful" में अंतर क्या है?', options: ['Connotation (नकारात्मक बनाम सकारात्मक)', 'कोई अंतर नहीं'], answer: 0, whyHi: 'childish नकारात्मक भाव देता है जबकि youthful सकारात्मक।' }],
+      advanced: [{ q: 'शब्दकोश का तटस्थ अर्थ क्या कहलाता है?', options: ['Denotation', 'Pragmatics'], answer: 0, whyHi: 'Denotation = सीधा मूल अर्थ।' }]
+    },
+    summary: { en: 'Semantics maps literal meaning (denotation), emotional shades (connotation), and word relationships.', hi: 'Semantics शब्दों के सीधे अर्थ (Denotation), जुड़े भाव (Connotation) व आपसी रिश्तों को समझाता है।', nextHi: 'अगला पाठ: Ch 67 (Pragmatics)!' }
+  });
+
+  add({
+    id: 'ch-67-pragmatics', chapterId: 67, level: 'Advanced (Linguistics)',
+    titleEn: 'Pragmatics (Meaning in Real Context)',
+    titleHi: 'प्रयोगविज्ञान — शब्द जो कहें उससे ज़्यादा समझना ("क्या पंखा तेज़ है?" = धीमा करो!)',
+    prerequisites: ['Ch 66'],
+    learningObjectives: ['Speech Acts, Implicature और Politeness Strategies पहचानना।'],
+    sections: [
+      { type: 'cards', num: '1', titleEn: 'Literal vs Intended Meaning', titleHi: 'कहा क्या — मतलब क्या था',
+        content: { items: [
+          { num: '1', tone: 'sky', titleEn: 'Speech Act', titleHi: 'बोलना ही काम है', descHi: '"I promise to help." → वादा किया!' },
+          { num: '2', tone: 'amber', titleEn: 'Implicature', titleHi: 'अप्रत्यक्ष इशारा', descHi: '"It\'s cold in here." → कृपया खिड़की बंद कर दो।' },
+          { num: '3', tone: 'emerald', titleEn: 'Politeness', titleHi: 'शिष्टता रणनीति', descHi: '"Would you mind...?" > "Do this!"' }
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: '"Can you pass the salt?" असल में क्या है?', options: ['ताकत की परीक्षा', 'विनम्र अनुरोध (Request)'], answer: 1, whyHi: 'Pragmatic संदर्भ में यह Polite Request है।' }],
+      intermediate: [{ q: 'संदर्भ से छिपा हुआ अर्थ निकालना क्या कहलाता है?', options: ['Implicature', 'Spelling'], answer: 0, whyHi: 'Gricean Implicature = जो कहा गया उससे परे छिपा आशय।' }],
+      advanced: [{ q: '"I hereby declare you graduated." कौन-सा Speech Act है?', options: ['Performative', 'Question'], answer: 0, whyHi: 'बोलने के साथ ही वास्तविक स्थिति बदल जाती है।' }]
+    },
+    summary: { en: 'Pragmatics explains how context, tone, and politeness shape what speakers really mean.', hi: 'Pragmatics बताता है कि परिस्थिति, टोन और शिष्टता के साथ असली मतलब कैसे बदलता है।', nextHi: 'अगला पाठ: Ch 68 (Discourse Grammar)!' }
+  });
+
+  add({
+    id: 'ch-68-discourse-grammar', chapterId: 68, level: 'Advanced (Linguistics)',
+    titleEn: 'Discourse & Text Grammar (Cohesion)',
+    titleHi: 'पाठ व्याकरण — अलग-अलग वाक्यों को एक बहते लेख की तरह जोड़ना',
+    prerequisites: ['Ch 46', 'Ch 59'],
+    learningObjectives: ['Reference chains (he/this/it), Discourse Markers (however/moreover) और Theme-Rheme प्रवाह सीखना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: '4 Tools That Glue a Paragraph', titleHi: 'पैराग्राफ़ जोड़ने के 4 गोंद',
+        content: { headers: ['Device', 'Example', 'Effect'], rows: [
+          ['Reference', 'Riya opened a shop. It grew fast.', 'नाम दोहराना नहीं पड़ता'],
+          ['Connectors', 'First, Next, However, Finally', 'दिशा व तर्क स्पष्ट रहता है'],
+          ['Lexical Chain', 'doctor → clinic → medicine', 'विषय पर पकड़ बनी रहती है'],
+          ['Given → New Flow', 'Old info पहले, नई बात बाद में', 'पढ़ने में बहाव आता है']
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: 'नए वाक्य को विपरीत विचार से जोड़ने को क्या लगाएँ?', options: ['However', 'And then'], answer: 0, whyHi: 'However स्पष्ट विरोध संकेत देता है।' }],
+      intermediate: [{ q: 'दो वाक्यों का आपसी व्याकरण जुड़ाव क्या कहलाता है?', options: ['Cohesion', 'Punctuation'], answer: 0, whyHi: 'Cohesion शब्दों व सर्वनामों के जुड़ाव को कहते हैं।' }],
+      advanced: [{ q: 'Coherence का मुख्य अर्थ क्या है?', options: ['विचारों की तार्किक संगति', 'सिर्फ़ फ़ॉन्ट का रंग'], answer: 0, whyHi: 'Cohesion बाहरी जोड़ है; Coherence विचारों की भीतरी एकता है।' }]
+    },
+    summary: { en: 'Use reference pronouns, discourse markers, and Given→New ordering to make paragraphs flow effortlessly.', hi: 'Cohesion और Discourse Markers वाक्यों को मोतियों की माला की तरह जोड़ते हैं।', nextHi: 'अगला पाठ: Ch 69 (Phonetics & Phonology)!' }
+  });
+
+  add({
+    id: 'ch-69-phonetics-phonology', chapterId: 69, level: 'Advanced (Linguistics)',
+    titleEn: 'Phonetics & Phonology for Grammar',
+    titleHi: 'ध्वनिविज्ञान और व्याकरण — -ed और -s की 3 असली आवाज़ें (t / d / ɪd)',
+    prerequisites: ['Ch 4'],
+    learningObjectives: ['Final -ed (/t/, /d/, /ɪd/) और -s (/s/, /z/, /ɪz/) के सही उच्चारण नियम जानना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'The 3 Sounds of "-ed"', titleHi: '-ed की 3 अलग आवाज़ें',
+        content: { headers: ['Sound', 'After Which End?', 'Examples'], rows: [
+          ['/t/', 'Voiceless (k, p, s, sh, ch, f)', 'worked · stopped · washed'],
+          ['/d/', 'Voiced sounds & vowels', 'played · called · cleaned'],
+          ['/ɪd/', 'After t or d only', 'wanted · needed · decided']
+        ] } },
+      { type: 'note', num: '2', titleEn: 'Practice All 44 Sounds', titleHi: '44 ध्वनियों का बोर्ड खोलें',
+        content: { en: 'Use #/lab?tab=phonics to tap and listen to all 44 English phoneme tiles.', hi: 'सभी 44 अंग्रेज़ी ध्वनियों को सुनने के लिए Interactive Lab → Phonics Board खोलें।' } }
+    ],
+    quiz: {
+      beginner: [{ q: '"wanted" में अंतिम -ed की आवाज़ क्या है?', options: ['/t/', '/ɪd/'], answer: 1, whyHi: 't/d के बाद एक अतिरिक्त syllable /ɪd/ बोला जाता है।' }],
+      intermediate: [{ q: '"worked" के अंत में क्या सुनाई देता है?', options: ['/t/', '/ɪd/'], answer: 0, whyHi: 'k voiceless है इसलिए /t/।' }],
+      advanced: [{ q: '"REcord" (Noun) बनाम "reCORD" (Verb) में क्या बदला?', options: ['Word Stress (ज़ोर)', 'Spelling'], answer: 0, whyHi: 'अंग्रेज़ी में Stress से Noun और Verb अलग पहचाने जाते हैं।' }]
+    },
+    summary: { en: 'Pronounce -ed as /t/, /d/, or /ɪd/ depending on the final sound, and note how stress shifts Nouns vs Verbs.', hi: '-ed हमेशा "एड" नहीं होता — अंतिम ध्वनि के अनुसार /t/, /d/ या /ɪd/ बोला जाता है।', nextHi: 'अगला पाठ: Ch 70 (World Englishes)!' }
+  });
+
+  add({
+    id: 'ch-70-world-englishes', chapterId: 70, level: 'Advanced (Linguistics)',
+    titleEn: 'World Englishes (UK · US · Indian)',
+    titleHi: 'विश्व अंग्रेज़ी — British, American और Indian English में अंतर समझें',
+    prerequisites: ['Ch 61'],
+    learningObjectives: ['Spelling (colour/color), Vocabulary (lift/elevator) और Indian English विशेषताएँ पहचानना।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: 'UK vs US vs Indian English', titleHi: '3 प्रमुख किस्मों की तुलना',
+        content: { headers: ['British (UK)', 'American (US)', 'Indian Usage'], rows: [
+          ['colour / centre', 'color / center', 'colour / centre (UK-based)'],
+          ['lift / flat', 'elevator / apartment', 'lift / flat'],
+          ['petrol / lorry', 'gas / truck', 'petrol / truck'],
+          ['schedule (/ʃ/)', 'schedule (/sk/)', 'दोनों समझे जाते हैं']
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: '"color" और "center" किस वर्तनी शैली के हैं?', options: ['American English', 'British English'], answer: 0, whyHi: 'US spelling में "u" हटाकर और "-er" लगाकर लिखते हैं।' }],
+      intermediate: [{ q: 'लिफ़्ट को अमेरिकी अंग्रेज़ी में क्या कहते हैं?', options: ['elevator', 'lorry'], answer: 0, whyHi: 'elevator = lift।' }],
+      advanced: [{ q: 'विश्व में अंग्रेज़ी के बारे में सबसे संतुलित नियम क्या है?', options: ['एक ही दस्तावेज़ में एक ही शैली (US या UK) बनाए रखें', 'हर वाक्य में बदलते रहें'], answer: 0, whyHi: 'Consistency (एकरूपता) पेशेवर मानक है।' }]
+    },
+    summary: { en: 'No single variety owns English—be consistent within one standard (US or UK) per document.', hi: 'एक लेख में शुरू से अंत तक एक ही वर्तनी शैली (UK या US) का पालन करें।', nextHi: 'अगला पाठ: Ch 71 (History of English)!' }
+  });
+
+  add({
+    id: 'ch-71-historical-english', chapterId: 71, level: 'Advanced (Linguistics)',
+    titleEn: 'History of English Grammar',
+    titleHi: 'अंग्रेज़ी का इतिहास — Old, Middle, Early Modern से आज की Global English तक',
+    prerequisites: ['Ch 62', 'Ch 70'],
+    learningObjectives: ['क्यों अंग्रेज़ी की स्पेलिंग अलग और बहुवचन अपवाद (foot/feet, child/children) मौजूद हैं।'],
+    sections: [
+      { type: 'cards', num: '1', titleEn: '4 Eras of English', titleHi: 'अंग्रेज़ी के 4 युग',
+        content: { items: [
+          { num: '1', tone: 'rose', titleEn: 'Old English (450–1100)', titleHi: 'जर्मनिक जड़ें', descHi: 'man→men, foot→feet जैसे अनियमित रूप यहीं से आए।' },
+          { num: '2', tone: 'amber', titleEn: 'Middle English (1100–1500)', titleHi: 'फ़्रेंच का असर', descHi: 'court, judge, beauty जैसे शब्द जुड़े।' },
+          { num: '3', tone: 'sky', titleEn: 'Early Modern (1500–1750)', titleHi: 'Shakespeare काल', descHi: 'printing press से स्पेलिंग स्थिर हुई; thou → you।' },
+          { num: '4', tone: 'emerald', titleEn: 'Modern Global (1750–Now)', titleHi: 'दुनिया की भाषा', descHi: 'हिंदी (guru, jungle, bungalow) सहित अनेक भाषाओं से शब्द आए!' }
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: '"guru", "bungalow" और "jungle" किस भाषा से अंग्रेज़ी में गए?', options: ['Hindi / Indian languages', 'Japanese'], answer: 0, whyHi: 'अंग्रेज़ी एक मिलनसार भाषा है जिसने दुनिया से शब्द अपनाए।' }],
+      intermediate: [{ q: '"foot → feet" जैसा बदलाव किस युग की निशानी है?', options: ['Old English', '2020s'], answer: 0, whyHi: 'पुरानी स्वर-परिवर्तन (Umlaut) प्रणाली से बने रूप।' }],
+      advanced: [{ q: 'स्पेलिंग और उच्चारण में अंतर क्यों बढ़ा?', options: ['Great Vowel Shift के दौरान उच्चारण बदला पर स्पेलिंग पुरानी रह गई', 'लोग लिखना भूल गए'], answer: 0, whyHi: 'प्रिंटिंग प्रेस ने पुरानी स्पेलिंग पक्की कर दी जबकि बोलचाल बदल गई।' }]
+    },
+    summary: { en: 'Irregular plurals and silent letters are living fossils from Old, Middle, and Early Modern English.', hi: 'अनियमित बहुवचन और silent letters अंग्रेज़ी के हज़ार साल पुराने इतिहास के जीते-जागते निशान हैं।', nextHi: 'अगला पाठ: Ch 72 (Corpus Linguistics)!' }
+  });
+
+  add({
+    id: 'ch-72-corpus-linguistics', chapterId: 72, level: 'Advanced (Linguistics)',
+    titleEn: 'Corpus Linguistics & Real Evidence',
+    titleHi: 'कॉर्पस भाषाविज्ञान — करोड़ों असली वाक्यों के डेटा से व्याकरण की सच्चाई जानना',
+    prerequisites: ['Ch 54', 'Ch 61'],
+    learningObjectives: ['Frequency, Collocation strength और Real-data evidence का महत्व समझना।'],
+    sections: [
+      { type: 'welcome', num: '1', titleEn: 'What Is a Corpus?', titleHi: 'कॉर्पस क्या होता है?',
+        content: {
+          en: 'A corpus is a huge searchable digital collection of real newspapers, books, speeches, and conversations.',
+          hi: 'Corpus यानी अख़बारों, किताबों, भाषणों और बातचीत के लाखों-करोड़ों असली वाक्यों का डिजिटल डेटाबेस — जिसकी मदद से हम अनुमान नहीं, असली आँकड़े देखकर नियम व शब्द सीखते हैं।',
+          examples: [{ en: 'Oxford 3000 & News 10-Year Vocab', hi: 'यह ऐप खुद इसी कॉर्पस सिद्धांत से सबसे उपयोगी शब्द चुनता है!' }],
+          takeawayHi: 'जो शब्द बार-बार असली जीवन में आते हैं, उन्हें पहले सीखना सबसे स्मार्ट तरीका है।'
+        } }
+    ],
+    quiz: {
+      beginner: [{ q: 'Corpus का सरल अर्थ क्या है?', options: ['असली वाक्यों का बड़ा डिजिटल संग्रह', 'एक छोटा निबंध'], answer: 0, whyHi: 'लाखों वाक्यों के साक्ष्य से भाषा का व्यवहार परखा जाता है।' }],
+      intermediate: [{ q: 'Oxford 3000 सूची किस आधार पर चुनी गई है?', options: ['Frequency व Utility (प्रयोग की आवृत्ति)', 'केवल लंबाई'], answer: 0, whyHi: 'सबसे ज़्यादा बार आने वाले शब्द पहले सीखना लाभदायक है।' }],
+      advanced: [{ q: 'डेटा से यह देखना कि "heavy" किन शब्दों के साथ बार-बार आता है, क्या कहलाता है?', options: ['Collocation analysis', 'Pronunciation drill'], answer: 0, whyHi: 'कॉर्पस से शब्द-संगति के सटीक आँकड़े मिलते हैं।' }]
+    },
+    summary: { en: 'Corpus linguistics studies millions of real texts to reveal which words, collocations, and structures matter most.', hi: 'कॉर्पस भाषाविज्ञान असली आँकड़ों के आधार पर बताता है कि कौन-से शब्द व संरचनाएँ सबसे उपयोगी हैं।', nextHi: 'अगला पाठ: Ch 73 (Grammar Frameworks)!' }
+  });
+
+  add({
+    id: 'ch-73-grammar-frameworks', chapterId: 73, level: 'Advanced (Linguistics)',
+    titleEn: 'Grammar Frameworks Overview',
+    titleHi: 'व्याकरण के सिद्धांत — एक ही वाक्य को देखने के अलग वैज्ञानिक मॉडल',
+    prerequisites: ['Ch 62', 'Ch 64'],
+    learningObjectives: ['Generative Grammar (Chomsky), Functional Grammar (Halliday) और Cognitive Grammar का परिचय।'],
+    sections: [
+      { type: 'table', num: '1', titleEn: '3 Major Modern Frameworks', titleHi: '3 प्रसिद्ध भाषा सिद्धांत',
+        content: { headers: ['Framework', 'Core Idea (Simple Hindi)', 'Key Thinker'], rows: [
+          ['Generative (Syntax Trees)', 'दिमाग में नियमों का ढाँचा वाक्यों के पेड़ बनाता है', 'Noam Chomsky'],
+          ['Systemic Functional (SFL)', 'भाषा सामाजिक उद्देश्य और अर्थ पूरा करने का औज़ार है', 'M. A. K. Halliday'],
+          ['Cognitive / Usage-Based', 'रोज़ के अनुभव और पैटर्न दोहराने से भाषा बनती है', 'Goldberg / Tomasello']
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: 'Noam Chomsky किस सिद्धांत से जुड़े हैं?', options: ['Generative Grammar', 'Dictionary printing'], answer: 0, whyHi: 'उन्होंने वाक्य संरचना के गहन नियमों का सिद्धांत दिया।' }],
+      intermediate: [{ q: 'Halliday का दृष्टिकोण किस पर ज़्यादा ध्यान देता है?', options: ['सामाजिक संदर्भ और भाषा का काम (Function)', 'सिर्फ अक्षरों की गिनती'], answer: 0, whyHi: 'SFL = Systemic Functional Linguistics।' }],
+      advanced: [{ q: 'छात्र के लिए इन तीनों से क्या सबक है?', options: ['ढाँचा + प्रयोग + दोहराव — तीनों मिलकर भाषा पक्की करते हैं', 'केवल एक रटना'], answer: 0, whyHi: 'अभ्यास में संतुलित तरीका सबसे सफल है।' }]
+    },
+    summary: { en: 'Different frameworks zoom in on structure (Generative), function (Halliday), or real usage patterns (Cognitive).', hi: 'कोई ढाँचा नियम देखता है, कोई उपयोग और कोई मानसिक पैटर्न — तीनों मिलकर पूरा चित्र देते हैं।', nextHi: 'अगला पाठ: Ch 74 (Research Methods)!' }
+  });
+
+  add({
+    id: 'ch-74-research-methods', chapterId: 74, level: 'Advanced (Linguistics)',
+    titleEn: 'Research Methods in Grammar',
+    titleHi: 'व्याकरण में शोध कैसे करें — सवाल, डेटा, तुलना और निष्कर्ष के 4 चरण',
+    prerequisites: ['Ch 72', 'Ch 73'],
+    learningObjectives: ['एक छोटा भाषा-अध्ययन (Mini Research Project) योजनाबद्ध ढंग से तैयार करना।'],
+    sections: [
+      { type: 'cards', num: '1', titleEn: '4 Steps of a Clean Grammar Study', titleHi: 'शोध के 4 सरल कदम',
+        content: { items: [
+          { num: '1', tone: 'sky', titleEn: 'Research Question', titleHi: 'साफ़ सवाल तय करें', descHi: 'जैसे: "क्या छात्र for और since में ज़्यादा उलझते हैं?"' },
+          { num: '2', tone: 'emerald', titleEn: 'Collect Real Data', titleHi: 'उदाहरण जुटाएँ', descHi: 'कॉर्पस, सर्वे या 30 छात्र उत्तर।' },
+          { num: '3', tone: 'amber', titleEn: 'Analyse Patterns', titleHi: 'गलतियों का प्रतिशत निकालें', descHi: 'कब और क्यों गलती हुई?' },
+          { num: '4', tone: 'rose', titleEn: 'Report Honestly', titleHi: 'निष्कर्ष व सीमा लिखें', descHi: 'तथ्य साझा करें, अति-दावा नहीं।' }
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: 'किसी भी शोध का पहला कदम क्या होता है?', options: ['स्पष्ट Research Question बनाना', 'तुरंत निष्कर्ष लिख देना'], answer: 0, whyHi: 'बिना सही प्रश्न के सही डेटा नहीं मिलता।' }],
+      intermediate: [{ q: 'केवल 2 लोगों के जवाब से पूरा देश मान लेना क्या है?', options: ['Over-generalisation त्रुटि', 'पक्का विज्ञान'], answer: 0, whyHi: 'छोटा सैंपल निष्पक्ष निष्कर्ष के लिए कम होता है।' }],
+      advanced: [{ q: 'निष्कर्ष लिखते समय शोधकर्ता को क्या बताना चाहिए?', options: ['अध्ययन की सीमाएँ (Limitations)', 'केवल अपनी पसंद'], answer: 0, whyHi: 'ईमानदारी से सीमाएँ बताना अच्छे शोध की पहचान है।' }]
+    },
+    summary: { en: 'Ask a sharp question, gather unbiased data, count patterns accurately, and state limitations honestly.', hi: 'साफ़ प्रश्न पूछो, निष्पक्ष डेटा जुटाओ, पैटर्न परखो और अपनी सीमाएँ ईमानदारी से बताओ।', nextHi: 'अंतिम पाठ: Ch 75 (Capstone Analysis Projects)!' }
+  });
+
+  add({
+    id: 'ch-75-analysis-projects', chapterId: 75, level: 'Capstone (PhD / Mastery)',
+    titleEn: 'Capstone: Full Grammatical Analysis Projects',
+    titleHi: 'महा-समापन — 1 से 75 तक सीखे सभी नियमों का असली विश्लेषण अभ्यास!',
+    prerequisites: ['Ch 1–74'],
+    learningObjectives: ['किसी भी वास्तविक अंग्रेज़ी पैराग्राफ़ का 5-परतीय विश्लेषण (Words · Syntax · Tense · Meaning · Tone) करना।'],
+    sections: [
+      { type: 'welcome', num: '1', titleEn: 'Congratulations — All 75 Chapters!', titleHi: 'बधाई हो — आपने शून्य से शिखर (75/75) पूरा कर लिया!',
+        content: {
+          en: 'A true master can take any real sentence—from a newspaper, story, or email—and explain its words, structure, tense, tone, and possible upgrades.',
+          hi: 'अब आप किसी भी असली अख़बार की लाइन, कहानी या ईमेल को उठाकर उसके शब्द-वर्ग, वाक्य-ढाँचा, काल, अर्थ, रजिस्टर और बेहतर रूप का पूरा विश्लेषण कर सकते हैं।',
+          examples: [
+            { en: 'Project 1: Analyse 1 newspaper editorial paragraph', hi: 'Tenses + Clauses + Collocations + Academic Tone पहचानें।' },
+            { en: 'Project 2: Edit a 100-word student essay', hi: 'CUPS नियम व Ch 56 गलतियाँ सुधारें।' },
+            { en: 'Project 3: Build a Syntax Tree (#/lab?tab=syntax-tree)', hi: 'NP + VP संरचना लाइव देखें!' }
+          ],
+          takeawayHi: 'हर दिन 10 मिनट अभ्यास + Smart Revision = अँग्रेज़ी पर अजेय पकड़!'
+        } },
+      { type: 'stepAnalysis', num: '2', titleEn: 'Live 5-Layer Capstone Breakdown', titleHi: 'एक वाक्य — 5 परतों की जाँच',
+        content: { sentence: 'Although practice takes patience, consistent learners quietly become fluent.', steps: [
+          { label: 'Structure', answer: 'Complex Sentence (2 clauses)', noteHi: 'Although उपवाक्य + मुख्य उपवाक्य।' },
+          { label: 'Tense & Aspect', answer: 'Present Simple (takes / become)', noteHi: 'सार्वभौमिक सत्य बताने के लिए।' },
+          { label: 'Key Modifier', answer: 'quietly (Adverb)', noteHi: 'become की गति/तरीका बताता है।' },
+          { label: 'Punctuation', answer: 'Comma after dependent clause', noteHi: 'Although वाला भाग पहले है इसलिए कॉमा अनिवार्य।' },
+          { label: 'Register & Tone', answer: 'Encouraging, Neutral–Formal', noteHi: 'स्पष्ट, प्रेरणादायक और परिष्कृत।' }
+        ] } }
+    ],
+    quiz: {
+      beginner: [{ q: 'अंग्रेज़ी में असली महारत किससे आती है?', options: ['रोज़ छोटा अभ्यास + पुनरावृत्ति (SM-2)', 'साल में एक बार रटना'], answer: 0, whyHi: 'नियमित छोटा अभ्यास लंबी याददाश्त बनाता है।' }],
+      intermediate: [{ q: 'किसी वाक्य की 5-परत जाँच में क्या शामिल होता है?', options: ['Words, Structure, Tense, Punctuation, Tone', 'सिर्फ शब्दों की लंबाई'], answer: 0, whyHi: 'पूरा विश्लेषण रूप, अर्थ और उपयोग तीनों को जोड़ता है।' }],
+      advanced: [{ q: '"Although practice takes patience, ..." में कॉमा क्यों लगा है?', options: ['Dependent Clause वाक्य के आरंभ में है', 'अच्छा दिखने के लिए'], answer: 0, whyHi: 'शुरुआती आश्रित उपवाक्य के बाद कॉमा मानक नियम है।' }]
+    },
+    summary: { en: 'You have completed all 75 bilingual chapters from Zero to Linguistics! Keep revising with SM-2, Mock Exams, and Daily Speaking.', hi: 'बधाई! सभी 75 अध्याय (शून्य से भाषाविज्ञान तक) पूर्ण हुए। अब SM-2, Mock Exam और रोज़ के बोलने से अपनी पकड़ अजेय रखें!', nextHi: 'अब Home → Progress पर जाकर अपना Certificate डाउनलोड करें! 🏆' }
+  });
+})(window);
+
+  </script>
   <!-- Inlined data/grammar-master-list.js -->
   <script>
 /* ==========================================================================
@@ -69751,6 +71592,16 @@ body,
     const RELEASE_DL_URL = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
     const FALLBACK_HISTORY = [
       {
+        versionCode: 32,
+        versionName: '3.2.0',
+        date: '2026-12-22',
+        apkUrl: RELEASE_DL_URL,
+        items: [
+          { type: 'add', en: 'Completed ALL 75/75 PDF-Style Zero-to-Master bilingual chapters across Stages 0–5 (stage0-1: 15, stage2: 14, stage3: 11, stage4-5: 25 + 10 pilot) — zero duplicates, single source of truth.', hi: 'सभी 75/75 अध्यायों के PDF-Style पाठ Stage 0–5 में शून्य डुप्लीकेट के साथ पूरे किए — आसान देवनागरी हिंदी + अंग्रेज़ी में।' },
+          { type: 'add', en: 'Added WH-Family, Demonstratives, Quantifiers, Question Tags, Short Answers, Causative Verbs, Confusing Words, Word Families, Punctuation in Depth, Hinglish error fixes, Practical Writing & friendly Linguistics (Ch 61–75).', hi: 'WH-Family, Question Tags, Causative Verbs, Confusing Words, Punctuation, हिंदी-भाषियों की आम गलतियाँ, Writing व सरल Linguistics जोड़े।' }
+        ]
+      },
+      {
         versionCode: 31,
         versionName: '3.1.0',
         date: '2026-12-22',
@@ -69949,7 +71800,7 @@ body,
       }
     ];
 
-    let ver = { versionCode: 31, versionName: '3.1.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 32, versionName: '3.2.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -70454,7 +72305,7 @@ body,
     const U = global.GrammarUtils;
     container.innerHTML = '';
 
-    let ver = { versionCode: 31, versionName: '3.1.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 32, versionName: '3.2.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());

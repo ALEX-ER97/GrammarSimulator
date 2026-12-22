@@ -10,6 +10,16 @@
     const RELEASE_DL_URL = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
     const FALLBACK_HISTORY = [
       {
+        versionCode: 32,
+        versionName: '3.2.0',
+        date: '2026-12-22',
+        apkUrl: RELEASE_DL_URL,
+        items: [
+          { type: 'add', en: 'Completed ALL 75/75 PDF-Style Zero-to-Master bilingual chapters across Stages 0–5 (stage0-1: 15, stage2: 14, stage3: 11, stage4-5: 25 + 10 pilot) — zero duplicates, single source of truth.', hi: 'सभी 75/75 अध्यायों के PDF-Style पाठ Stage 0–5 में शून्य डुप्लीकेट के साथ पूरे किए — आसान देवनागरी हिंदी + अंग्रेज़ी में।' },
+          { type: 'add', en: 'Added WH-Family, Demonstratives, Quantifiers, Question Tags, Short Answers, Causative Verbs, Confusing Words, Word Families, Punctuation in Depth, Hinglish error fixes, Practical Writing & friendly Linguistics (Ch 61–75).', hi: 'WH-Family, Question Tags, Causative Verbs, Confusing Words, Punctuation, हिंदी-भाषियों की आम गलतियाँ, Writing व सरल Linguistics जोड़े।' }
+        ]
+      },
+      {
         versionCode: 31,
         versionName: '3.1.0',
         date: '2026-12-22',
@@ -208,7 +218,7 @@
       }
     ];
 
-    let ver = { versionCode: 31, versionName: '3.1.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 32, versionName: '3.2.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -713,7 +723,7 @@
     const U = global.GrammarUtils;
     container.innerHTML = '';
 
-    let ver = { versionCode: 31, versionName: '3.1.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 32, versionName: '3.2.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());

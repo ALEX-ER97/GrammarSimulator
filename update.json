@@ -1,30 +1,45 @@
 {
-  "versionCode": 31,
-  "versionName": "3.1.0",
-  "sizeMb": "2.04",
-  "sha256": "8aa2433e79e71d4bfbd6303e23bd4f3ff6cadc00db6158fc1d48cac8dc81e0ab",
+  "versionCode": 32,
+  "versionName": "3.2.0",
+  "sizeMb": "2.09",
+  "sha256": "2cc88b4615085f8fb3c97dfa57d8da40a0eaad92a8eeca2317aba7f01cd847a9",
   "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
   "releasePage": "https://github.com/ALEX-ER97/GrammarSimulator/releases",
-  "notes": "PDF-Style Zero-to-Master Pilot Release (v3.1.0): Added Flexible Section-Based Lesson Engine (js/pdf-lesson-mode.js) and 10 Single-Source Pilot Chapters (Ch 7 beginner + Ch 14, 15, 16, 24, 25, 26, 27, 28, 29) as a dedicated tab inside each chapter while preserving all 25 detailed sections. Includes interactive Step-by-Step reveal, Word-Arrange Builder, Fill-in-Blanks, Error Detection, 3-Level Quiz (Beginner/Intermediate/Advanced), SM-2 (1·3·7·14·30d) scheduling, honest TTS detection, school-grammar vs linguistics note (Ch 25), and Devanagari Print/PDF stylesheet.",
-  "notesHi": "PDF-Style Zero-to-Master पायलट रिलीज़ (v3.1.0): नया Flexible Section-Based इंजन और 10 सिंगल-सोर्स पायलट अध्याय (Ch 7 + Ch 14–16 + Ch 24–29) हर अध्याय में अलग टैब के रूप में जोड़े गए हैं। इसमें Step-by-Step विश्लेषण, Word-Arrange, Fill-in-Blanks, Error Detection, 3-स्तरीय क्विज़, SM-2 रिवीज़न और Print/PDF शीट शामिल हैं!",
+  "notes": "Complete 75/75 PDF-Style Zero-to-Master Release (v3.2.0): Added all remaining 65 bilingual chapters (Stages 0–5: Ch 1–75, zero duplicates) to the Flexible Section-Based PDF-Style Engine (js/pdf-lesson-mode.js). Covers easy Devanagari Hindi + English explanations, WH-Family, Demonstratives, Quantifiers, Question Tags, Causative Verbs, Confusing Words, Word Families, Punctuation in Depth, Hindi-speaker Hinglish error fixes, Practical Writing, and friendly Linguistics (Ch 61–75), with 3-level quizzes, SM-2 review, and Print/PDF sheet support.",
+  "notesHi": "पूर्ण 75/75 PDF-Style Zero-to-Master रिलीज़ (v3.2.0): अब सभी 75 के 75 अध्याय (Stage 0–5, शून्य डुप्लीकेट) आसान देवनागरी हिंदी + अंग्रेज़ी में PDF-Style टैब के अंदर तैयार हैं! इसमें WH-Family, Question Tags, Causative Verbs, Punctuation, हिंदी-भाषियों की आम गलतियाँ, Writing और सरल Linguistics शामिल हैं — 3-स्तरीय क्विज़, SM-2 व Print/PDF शीट के साथ।",
   "changelog": [
     {
       "type": "add",
-      "en": "Added Flexible Section-Based PDF-Style Engine (js/pdf-lesson-mode.js) with 10 single-source pilot chapters (Ch 7, 14–16, 24–29) preserving all existing 25 sections.",
-      "hi": "Flexible PDF-Style इंजन व 10 सिंगल-सोर्स पायलट अध्याय (Ch 7, 14–16, 24–29) अलग टैब में जोड़े।"
+      "en": "Completed ALL 75/75 PDF-Style Zero-to-Master chapters across 4 modular packs (stage0-1: 15, stage2: 14, stage3: 11, stage4-5: 25) + 10 pilot chapters — zero duplicates, single source of truth.",
+      "hi": "सभी 75/75 अध्यायों के PDF-Style पाठ 4 मॉड्यूलर पैकों (stage0-1, stage2, stage3, stage4-5) + 10 पायलट में शून्य डुप्लीकेट के साथ पूरे किए।"
     },
     {
       "type": "add",
-      "en": "Added interactive Word-Arrange Sentence Builder, Fill-in-Blanks, Error Detection, Tap-to-Reveal Step Analysis, 3-Level Quiz (Beginner/Intermediate/Advanced) & SM-2 scheduling.",
-      "hi": "इंटरैक्टिव Word-Arrange, Fill-in-Blanks, Error Detection, Step Analysis, 3-स्तरीय क्विज़ व SM-2 शेड्यूलिंग जोड़ी।"
+      "en": "Integrated extra core topics inside chapters: WH-Family, Demonstratives, Quantifiers, Question Tags, Short Answers, Causative Verbs, Confusing Words, Word Families & Punctuation in Depth.",
+      "hi": "WH-Family, Demonstratives, Quantifiers, Question Tags, Causative Verbs, Confusing Words, Word Families व Punctuation को संबंधित अध्यायों में शामिल किया।"
     },
     {
-      "type": "add",
-      "en": "Added Devanagari-friendly @media print PDF Sheet stylesheet, honest device TTS detection, and school-grammar vs modern linguistics note inside Ch 25.",
-      "hi": "Print/PDF शीट CSS, वास्तविक TTS जाँच और Ch 25 में स्कूल-व्याकरण बनाम भाषाविज्ञान टिप्पणी जोड़ी।"
+      "type": "improve",
+      "en": "Upgraded automated smoke test to verify all 75/75 curriculum IDs, unique keys, summaries, 3-level quiz answers/explanations & mobile layout across Stages 0–5.",
+      "hi": "ऑटोमेटेड टेस्ट को सभी 75/75 अध्यायों, अद्वितीय ID, सारांश, 3-स्तरीय क्विज़ व मोबाइल लेआउट सत्यापित करने हेतु अपग्रेड किया।"
     }
   ],
   "history": [
+    {
+      "versionCode": 32,
+      "versionName": "3.2.0",
+      "date": "2026-12-22",
+      "sizeMb": "2.09",
+      "sha256": "2cc88b4615085f8fb3c97dfa57d8da40a0eaad92a8eeca2317aba7f01cd847a9",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
+      "items": [
+        {
+          "type": "add",
+          "en": "All 75/75 PDF-Style Zero-to-Master bilingual chapters completed (Stages 0–5, zero duplicates, 3-level quizzes, SM-2 & Print/PDF).",
+          "hi": "सभी 75/75 PDF-Style Zero-to-Master अध्याय पूर्ण (Stages 0–5, शून्य डुप्लीकेट, 3-स्तरीय क्विज़, SM-2 व Print/PDF)।"
+        }
+      ]
+    },
     {
       "versionCode": 31,
       "versionName": "3.1.0",
