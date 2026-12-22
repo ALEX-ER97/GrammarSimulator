@@ -286,6 +286,47 @@ def main():
         mp.wait_for_selector("#ch-easy-learning-suite")
         assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
 
+        # v3.1.0 PDF-Style Zero-to-Master Flexible Engine & 10 Single-Source Pilot Chapters validation
+        mp.goto(base + "#/chapter/ch-26-present-simple")
+        mp.wait_for_selector("[data-focus-mode='pdf']")
+        pilot_check = mp.evaluate("""() => {
+          const ids = (window.GrammarData && window.GrammarData.pdfPilotIds) || [];
+          const reg = (window.GrammarData && window.GrammarData.pdfLessonsById) || {};
+          const unique = new Set(ids).size === ids.length;
+          const issues = [];
+          ids.forEach((id) => {
+            const c = reg[id];
+            if (!c) { issues.push(id + ':missing'); return; }
+            if (!c.summary || !c.summary.en || !c.summary.hi) issues.push(id + ':summary');
+            ['beginner', 'intermediate', 'advanced'].forEach((lv) => {
+              const qs = (c.quiz && c.quiz[lv]) || [];
+              if (!qs.length) issues.push(id + ':no_' + lv);
+              qs.forEach((q, qi) => {
+                if (!Array.isArray(q.options) || q.answer < 0 || q.answer >= q.options.length) issues.push(id + ':ans_' + lv + '_' + qi);
+                if (!q.whyHi) issues.push(id + ':why_' + lv + '_' + qi);
+              });
+            });
+          });
+          return { count: ids.length, unique, issues };
+        }""")
+        assert pilot_check["count"] == 10 and pilot_check["unique"] and not pilot_check["issues"], f"PDF pilot validation failed: {pilot_check}"
+        mp.click("[data-focus-mode='pdf']")
+        mp.wait_for_selector("#ch-pdf-lesson-view")
+        assert mp.locator("#pdf-print-sheet-btn").count() == 1
+        assert mp.locator("#pdf-add-sm2-btn").count() == 1
+        mp.click("#pdf-quiz-check-btn")
+        assert "Score:" in mp.inner_text(".pdf-quiz-result")
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+
+        # Beginner foundation pilot (Ch 7) check
+        mp.goto(base + "#/chapter/ch-07-basic-sentence-building")
+        mp.wait_for_selector("[data-focus-mode='pdf']")
+        mp.click("[data-focus-mode='pdf']")
+        mp.wait_for_selector("#ch-pdf-lesson-view")
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+        report["v31_pdf_pilot_count"] = pilot_check["count"]
+        report["v31_pdf_pilot_ok"] = True
+
         # Eye-Care popover touch isolation check
         mp.goto(base + "#/home")
         mp.wait_for_selector("#eyecare-btn")

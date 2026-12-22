@@ -1,30 +1,45 @@
 {
-  "versionCode": 30,
-  "versionName": "3.0.2",
-  "sizeMb": "2.02",
-  "sha256": "5c01e5db6071f076d7d90ba48cfa351119fbd8bcfa08c7968381218933a1ebda",
+  "versionCode": 31,
+  "versionName": "3.1.0",
+  "sizeMb": "2.04",
+  "sha256": "8aa2433e79e71d4bfbd6303e23bd4f3ff6cadc00db6158fc1d48cac8dc81e0ab",
   "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
   "releasePage": "https://github.com/ALEX-ER97/GrammarSimulator/releases",
-  "notes": "Zero Ctrl+Shift+R Auto-Update Release (v3.0.2): Eliminated stale browser cache forever. sw.js now uses cache: 'no-store' for HTML/CSS/JS/JSON with proper skipWaiting()+clients.claim() and update notification. js/app.js registers SW with updateViaCache: 'none', checks for updates on tab focus/visibilitychange & every 10 minutes, and safely auto-reloads once on new versions. release.py --stamp auto-bumps sw.js CACHE_NAME and all ?v= queries in index.html.",
-  "notesHi": "ऑटो-अपडेट कैश फ़िक्स (v3.0.2): अब ब्राउज़र में Ctrl+Shift+R दबाने की ज़रूरत नहीं पड़ेगी! sw.js व app.js अब नए अपडेट की स्वतः जाँच करके ताज़ा HTML/CSS/JS बिना HTTP कैश के लाएँगे और नए वर्ज़न पर एक बार अपने-आप रीफ़्रेश हो जाएँगे। release.py --stamp हर रिलीज़ पर कैश वर्ज़न स्वतः बढ़ाएगा।",
+  "notes": "PDF-Style Zero-to-Master Pilot Release (v3.1.0): Added Flexible Section-Based Lesson Engine (js/pdf-lesson-mode.js) and 10 Single-Source Pilot Chapters (Ch 7 beginner + Ch 14, 15, 16, 24, 25, 26, 27, 28, 29) as a dedicated tab inside each chapter while preserving all 25 detailed sections. Includes interactive Step-by-Step reveal, Word-Arrange Builder, Fill-in-Blanks, Error Detection, 3-Level Quiz (Beginner/Intermediate/Advanced), SM-2 (1·3·7·14·30d) scheduling, honest TTS detection, school-grammar vs linguistics note (Ch 25), and Devanagari Print/PDF stylesheet.",
+  "notesHi": "PDF-Style Zero-to-Master पायलट रिलीज़ (v3.1.0): नया Flexible Section-Based इंजन और 10 सिंगल-सोर्स पायलट अध्याय (Ch 7 + Ch 14–16 + Ch 24–29) हर अध्याय में अलग टैब के रूप में जोड़े गए हैं। इसमें Step-by-Step विश्लेषण, Word-Arrange, Fill-in-Blanks, Error Detection, 3-स्तरीय क्विज़, SM-2 रिवीज़न और Print/PDF शीट शामिल हैं!",
   "changelog": [
     {
-      "type": "fix",
-      "en": "Zero Ctrl+Shift+R: sw.js bypasses HTTP disk cache (cache: 'no-store') for HTML/CSS/JS/JSON, stays offline-safe on failure, and skips external origins.",
-      "hi": "Ctrl+Shift+R के बिना हमेशा ताज़ा HTML/CSS/JS/JSON लोड करने के लिए sw.js में cache: 'no-store' और सुरक्षित ऑफ़लाइन फ़ॉलबैक जोड़ा।"
+      "type": "add",
+      "en": "Added Flexible Section-Based PDF-Style Engine (js/pdf-lesson-mode.js) with 10 single-source pilot chapters (Ch 7, 14–16, 24–29) preserving all existing 25 sections.",
+      "hi": "Flexible PDF-Style इंजन व 10 सिंगल-सोर्स पायलट अध्याय (Ch 7, 14–16, 24–29) अलग टैब में जोड़े।"
     },
     {
       "type": "add",
-      "en": "app.js registers SW with updateViaCache: 'none', checks updates on focus/visibilitychange/10m timer, and auto-reloads once via sessionStorage guard.",
-      "hi": "app.js में updateViaCache: 'none', फ़ोकस/विज़िबिलिटी अपडेट चेक और 1-बार सुरक्षित ऑटो-रीलोड जोड़ा।"
+      "en": "Added interactive Word-Arrange Sentence Builder, Fill-in-Blanks, Error Detection, Tap-to-Reveal Step Analysis, 3-Level Quiz (Beginner/Intermediate/Advanced) & SM-2 scheduling.",
+      "hi": "इंटरैक्टिव Word-Arrange, Fill-in-Blanks, Error Detection, Step Analysis, 3-स्तरीय क्विज़ व SM-2 शेड्यूलिंग जोड़ी।"
     },
     {
       "type": "add",
-      "en": "release.py --stamp now auto-bumps sw.js CACHE_NAME and every ?v= query string inside index.html.",
-      "hi": "release.py --stamp अब हर बिल्ड में sw.js कैश नाम व index.html के ?v= नंबर स्वतः अपडेट करेगा।"
+      "en": "Added Devanagari-friendly @media print PDF Sheet stylesheet, honest device TTS detection, and school-grammar vs modern linguistics note inside Ch 25.",
+      "hi": "Print/PDF शीट CSS, वास्तविक TTS जाँच और Ch 25 में स्कूल-व्याकरण बनाम भाषाविज्ञान टिप्पणी जोड़ी।"
     }
   ],
   "history": [
+    {
+      "versionCode": 31,
+      "versionName": "3.1.0",
+      "date": "2026-12-22",
+      "sizeMb": "2.04",
+      "sha256": "8aa2433e79e71d4bfbd6303e23bd4f3ff6cadc00db6158fc1d48cac8dc81e0ab",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
+      "items": [
+        {
+          "type": "add",
+          "en": "Flexible PDF-Style Zero-to-Master Engine + 10 Pilot Chapters (Ch 7, 14–16, 24–29), 3-Level Quiz, interactive drills, SM-2 & Print CSS.",
+          "hi": "PDF-Style इंजन + 10 पायलट अध्याय, 3-स्तरीय क्विज़, इंटरैक्टिव अभ्यास, SM-2 व Print CSS।"
+        }
+      ]
+    },
     {
       "versionCode": 30,
       "versionName": "3.0.2",

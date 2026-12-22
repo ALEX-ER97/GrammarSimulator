@@ -5402,3 +5402,381 @@ body,
 .btn {
   transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
+
+/* ==========================================================================
+   v3.1.0 — Flexible PDF-Style Zero-to-Master Lesson Engine & Print Sheet
+   Uses ONLY canonical css/themes.css tokens (100% 9-theme compatible!)
+   ========================================================================== */
+.pdf-lesson-root {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.pdf-hero-banner {
+  background: var(--def-bg, var(--bg-surface));
+  border: 1.5px solid var(--primary-border);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.pdf-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.pdf-hero-title {
+  margin: 4px 0;
+  font-size: 1.38rem;
+  color: var(--text-primary);
+}
+
+.pdf-hero-sub {
+  margin: 2px 0 10px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.pdf-obj-list {
+  margin: 8px 0 12px;
+  padding-left: 18px;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.pdf-obj-list li {
+  margin-bottom: 3px;
+}
+
+.pdf-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pdf-action-bar .btn-primary {
+  background: var(--primary-container) !important;
+  color: #FFFFFF !important;
+  border-color: var(--primary-container) !important;
+}
+
+.pdf-sec {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.pdf-sec-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 10px;
+  font-size: 1.08rem;
+  color: var(--text-primary);
+}
+
+.pdf-sec-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.pdf-sec-title-hi {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.pdf-lead-en {
+  margin: 0 0 4px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.pdf-lead-hi,
+.pdf-body-hi {
+  margin: 0 0 10px;
+  color: var(--text-hindi, var(--text-primary));
+  line-height: 1.6;
+}
+
+.pdf-takeaway {
+  margin: 10px 0 0;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--primary-soft);
+  border-left: 4px solid var(--primary);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.pdf-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 10px;
+}
+
+.pdf-trio-card {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  color: var(--text-primary);
+}
+
+.pdf-tone-emerald { background: var(--success-bg, var(--secondary-soft)); border-color: var(--secondary-border); }
+.pdf-tone-sky { background: var(--def-bg, var(--primary-soft)); border-color: var(--primary-border); }
+.pdf-tone-rose { background: var(--rose-bg, var(--tertiary-soft)); border-color: var(--rose-border, var(--tertiary)); }
+.pdf-tone-amber { background: var(--warn-bg); border-color: var(--warn-border); }
+
+.pdf-trio-num {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: var(--primary);
+}
+
+.pdf-trio-title {
+  font-weight: 800;
+  font-size: 1rem;
+  margin-top: 2px;
+}
+
+.pdf-trio-hi {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.pdf-trio-desc {
+  font-size: 0.83rem;
+  margin-top: 6px;
+  color: var(--text-primary);
+}
+
+.pdf-trio-ex {
+  margin-top: 6px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.pdf-formula-banner {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-code, var(--bg-surface-2));
+  border: 1.5px solid var(--primary-border);
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.pdf-formula-banner code {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--primary);
+  font-family: var(--font-mono);
+}
+
+.pdf-formula-legend {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.pdf-code-cell {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.pdf-clue-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.pdf-clue-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  border: 1px solid var(--primary-border);
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+.pdf-clue-exc {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--warn-bg);
+  border-left: 4px solid var(--warn-border);
+  color: var(--warn-text);
+  font-size: 0.86rem;
+}
+
+.pdf-callout {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-subtle);
+}
+
+.pdf-callout-trick { background: var(--rule-bg, var(--secondary-soft)); border-color: var(--secondary-border); color: var(--text-primary); }
+.pdf-callout-golden { background: var(--warn-bg); border-color: var(--warn-border); color: var(--text-primary); }
+.pdf-callout-info { background: var(--primary-soft); border-color: var(--primary-border); color: var(--text-primary); }
+
+.pdf-callout-badge {
+  font-weight: 800;
+  font-size: 0.88rem;
+  margin-bottom: 4px;
+  color: var(--text-primary);
+}
+
+.pdf-wr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.pdf-wr-wrong,
+.pdf-wr-right,
+.pdf-sum-col {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.pdf-wr-wrong { border-left: 4px solid var(--error-border, var(--tertiary)); color: var(--error-text, var(--tertiary)); font-weight: 700; }
+.pdf-wr-right { border-left: 4px solid var(--secondary); color: var(--secondary); font-weight: 700; }
+.pdf-wr-tag { display: block; font-size: 0.74rem; font-weight: 800; margin-bottom: 2px; }
+.pdf-wr-why { margin: 6px 0 0; font-size: 0.86rem; font-weight: 600; color: var(--text-primary); }
+
+.pdf-moods-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.pdf-mood-card {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+}
+
+.pdf-mood-head { font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+.pdf-mood-formula { display: block; font-size: 0.82rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 8px; }
+.pdf-mood-ex { padding-top: 6px; border-top: 1px dashed var(--border-subtle); }
+
+.pdf-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px;
+}
+
+.pdf-step-card {
+  text-align: left;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-surface-2);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.pdf-step-card.is-open { border-color: var(--primary); background: var(--primary-soft); }
+.pdf-step-badge { display: inline-block; font-size: 0.72rem; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+.pdf-step-ans { font-size: 0.83rem; margin-top: 4px; color: var(--text-secondary); }
+
+.pdf-act-box { display: flex; flex-direction: column; gap: 8px; }
+.pdf-arrange-slot {
+  min-height: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1.5px dashed var(--primary-border);
+  background: var(--primary-soft);
+  align-items: center;
+}
+.pdf-arrange-bank { display: flex; flex-wrap: wrap; gap: 6px; }
+.pdf-word-tile {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+.pdf-word-tile.is-chosen { background: var(--primary-container); color: var(--on-primary-container); border-color: transparent; }
+.pdf-act-fb { font-size: 0.86rem; font-weight: 700; }
+.pdf-act-fb.is-ok, .pdf-fill-fb.is-ok { color: var(--secondary); }
+.pdf-act-fb.is-bad, .pdf-fill-fb.is-bad { color: var(--error-text, var(--tertiary)); }
+
+.pdf-fill-row { display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 10px; background: var(--bg-surface-2); border: 1px solid var(--border-subtle); }
+.pdf-fill-input { max-width: 200px; padding: 6px 10px; }
+.pdf-err-card { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; padding: 10px; border-radius: 10px; background: var(--bg-surface-2); border: 1px solid var(--border-subtle); }
+.pdf-err-ans[hidden] { display: none !important; }
+
+.pdf-dialogue-box { display: flex; flex-direction: column; gap: 8px; }
+.pdf-dialogue-line { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border-radius: 10px; background: var(--bg-surface-2); border: 1px solid var(--border-subtle); }
+.pdf-dialogue-spk { color: var(--primary); min-width: 68px; }
+
+.pdf-aud-mini { padding: 2px 7px !important; font-size: 0.78rem !important; }
+.pdf-tts-fallback { font-size: 0.72rem; color: var(--text-muted); }
+
+.pdf-quiz-lv-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.pdf-q-card { padding: 12px; border-radius: 12px; background: var(--bg-surface-2); border: 1.5px solid var(--border-subtle); margin-bottom: 8px; }
+.pdf-q-card.is-q-ok { border-color: var(--secondary); background: var(--secondary-soft); }
+.pdf-q-card.is-q-bad { border-color: var(--error-border, var(--tertiary)); background: var(--tertiary-soft); }
+.pdf-q-text { font-weight: 800; margin-bottom: 6px; color: var(--text-primary); }
+.pdf-q-opts { display: flex; flex-direction: column; gap: 5px; }
+.pdf-q-opt { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 8px; cursor: pointer; font-size: 0.9rem; color: var(--text-primary); }
+.pdf-q-opt:hover { background: var(--bg-surface); }
+.pdf-q-exp { margin-top: 6px; font-size: 0.84rem; font-weight: 700; color: var(--text-primary); }
+.pdf-quiz-result { font-weight: 800; color: var(--primary); }
+
+.pdf-next-bridge { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-subtle); font-weight: 700; }
+
+/* Dedicated Devanagari-friendly Print / PDF Sheet Stylesheet */
+@media print {
+  .app-header, .desktop-sidebar, .mobile-bottom-nav, .chapter-sidebar, .no-print, .ch-focus-bar, .mini-audio-dock, .back-to-top-btn, .mobile-nav-swipe-hint {
+    display: none !important;
+  }
+  body, .app-shell, .app-main-wrap, .main-content, .view-container, .chapter-shell, .chapter-main {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .pdf-sec, .pdf-hero-banner, .pdf-trio-card, .pdf-mood-card, .pdf-q-card {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border-color: #CBD5E1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

@@ -589,7 +589,14 @@
 
     mainCol.appendChild(headerSec);
 
-    // 3 Focus Modes Switcher Bar (#ch-focus-mode-bar)
+    // 3 Focus Modes Switcher Bar (#ch-focus-mode-bar) + Flexible PDF-Style Zero-to-Master Tab
+    const hasPdfMode = Boolean(global.GrammarPdfLessonMode && typeof global.GrammarPdfLessonMode.hasPdfLesson === 'function' && global.GrammarPdfLessonMode.hasPdfLesson(ch.id));
+    const pdfHost = hasPdfMode ? U.el('div', { id: 'ch-pdf-lesson-host', hidden: true }) : null;
+    if (hasPdfMode && pdfHost) {
+      const renderedPdf = global.GrammarPdfLessonMode.renderPdfLessonPanel(ch, prev, next);
+      if (renderedPdf) pdfHost.appendChild(renderedPdf);
+    }
+
     const focusBar = U.el('div', { class: 'ch-focus-bar no-print', id: 'ch-focus-mode-bar' });
     focusBar.appendChild(U.el('span', { style: 'font-size:0.8rem; font-weight:800; color:var(--text-secondary);', text: 'Study Track / पढ़ने का तरीका:' }));
     const FAST_SET = new Set(['sec-header', 'sec-intro', 'sec-rules', 'sec-forms', 'sec-visual', 'sec-examples', 'sec-mistakes', 'sec-contrast', 'sec-exam', 'sec-complete']);
@@ -597,18 +604,22 @@
     let syncJumpDrawer = null;
     function applyFocusMode(mode) {
       focusBar.querySelectorAll('.ch-focus-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.focusMode === mode));
+      if (pdfHost) pdfHost.hidden = (mode !== 'pdf');
       mainCol.querySelectorAll('.chapter-section').forEach((sec) => {
-        if (mode === 'full') sec.hidden = false;
+        if (mode === 'pdf') sec.hidden = (sec.id !== 'sec-header');
+        else if (mode === 'full') sec.hidden = false;
         else if (mode === 'fast') sec.hidden = !FAST_SET.has(sec.id);
         else if (mode === 'practice') sec.hidden = !PRACTICE_SET.has(sec.id);
       });
       if (typeof syncJumpDrawer === 'function') syncJumpDrawer();
     }
-    [
+    const trackList = [
       ['full', '📖 Complete (All 25)'],
       ['fast', '⚡ Fast 5-Min Track'],
       ['practice', '🎯 Practice & Test Only']
-    ].forEach(([fid, flbl]) => {
+    ];
+    if (hasPdfMode) trackList.unshift(['pdf', '📚 Easy Zero-to-Master (PDF Style)']);
+    trackList.forEach(([fid, flbl]) => {
       const fBtn = U.el('button', {
         type: 'button',
         class: 'ch-focus-btn' + (fid === 'full' ? ' is-active' : ''),
@@ -619,6 +630,7 @@
       focusBar.appendChild(fBtn);
     });
     mainCol.appendChild(focusBar);
+    if (pdfHost) mainCol.appendChild(pdfHost);
 
     // 3. Quick Introduction & Chapter Key Points
     const keyPoints = extractChapterKeyPoints(ch);
