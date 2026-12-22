@@ -67869,6 +67869,16 @@ body,
     const RELEASE_DL_URL = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
     const FALLBACK_HISTORY = [
       {
+        versionCode: 30,
+        versionName: '3.0.2',
+        date: '2026-12-22',
+        apkUrl: RELEASE_DL_URL,
+        items: [
+          { type: 'fix', en: 'Zero Ctrl+Shift+R auto-update engine: sw.js now fetches HTML/CSS/JS with cache: "no-store" + skipWaiting() + clients.claim(), js/app.js registers with updateViaCache: "none", checks updates on focus/visibilitychange & auto-reloads once safely on new deploy.', hi: 'अब Ctrl+Shift+R की ज़रूरत नहीं: sw.js और app.js हर नए अपडेट पर अपने-आप ताज़ा CSS/JS/HTML लोड करके एक बार सुरक्षित रीफ़्रेश कर देंगे।' },
+          { type: 'add', en: 'release.py --stamp now auto-bumps sw.js CACHE_NAME and all ?v= asset query strings in index.html automatically.', hi: 'release.py --stamp अब हर रिलीज़ पर sw.js कैश नाम व index.html के ?v= नंबर स्वतः अपडेट करेगा।' }
+        ]
+      },
+      {
         versionCode: 29,
         versionName: '3.0.1',
         date: '2026-12-22',
@@ -68047,7 +68057,7 @@ body,
       }
     ];
 
-    let ver = { versionCode: 29, versionName: '3.0.1', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 30, versionName: '3.0.2', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -68552,7 +68562,7 @@ body,
     const U = global.GrammarUtils;
     container.innerHTML = '';
 
-    let ver = { versionCode: 29, versionName: '3.0.1', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 30, versionName: '3.0.2', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -76527,9 +76537,66 @@ body,
       global.GrammarUtils.toast('Local storage is restricted; progress will remain for this session only.', 'warn');
     }
 
-    // Progressive Web App offline cache registration (HTTP/HTTPS only — safe no-op on file://)
+    // Zero-Ctrl+Shift+R Progressive Web App Auto-Update (HTTP/HTTPS only — safe no-op on file://)
     if ((window.location.protocol === 'http:' || window.location.protocol === 'https:') && 'serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      let hadController = Boolean(navigator.serviceWorker.controller);
+      let refreshing = false;
+
+      const triggerSafeReload = (cacheTag) => {
+        if (refreshing) return;
+        const guardKey = 'gs_auto_reloaded_v';
+        const tag = String(cacheTag || 'latest');
+        try {
+          if (tag !== 'ctrl' && sessionStorage.getItem(guardKey) === tag) return;
+          if (tag === 'ctrl' && sessionStorage.getItem(guardKey)) return;
+          sessionStorage.setItem(guardKey, tag);
+        } catch (_) {}
+        refreshing = true;
+        if (global.GrammarUtils && typeof global.GrammarUtils.toast === 'function') {
+          global.GrammarUtils.toast('New update ready — refreshing automatically...', 'info');
+        }
+        window.setTimeout(() => window.location.reload(), 250);
+      };
+
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController) {
+          hadController = true;
+          return;
+        }
+        triggerSafeReload('ctrl');
+      });
+
+      navigator.serviceWorker.addEventListener('message', (event) => {
+        if (event.data && event.data.type === 'GS_SW_UPDATED' && hadController) {
+          triggerSafeReload(event.data.cache || 'msg');
+        }
+      });
+
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+        const checkUpdate = () => {
+          try { reg.update().catch(() => {}); } catch (_) {}
+        };
+        checkUpdate();
+        window.addEventListener('focus', checkUpdate);
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') checkUpdate();
+        });
+        // Check silently every 10 minutes while tab stays open
+        window.setInterval(checkUpdate, 600000);
+
+        if (reg.waiting && hadController) {
+          reg.waiting.postMessage({ type: 'GS_SKIP_WAITING' });
+        }
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && hadController) {
+              nw.postMessage({ type: 'GS_SKIP_WAITING' });
+            }
+          });
+        });
+      }).catch(() => {});
     }
   });
 })(window);

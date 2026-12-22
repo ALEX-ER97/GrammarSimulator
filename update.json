@@ -1,25 +1,45 @@
 {
-  "versionCode": 29,
-  "versionName": "3.0.1",
-  "sizeMb": "2.01",
-  "sha256": "180dbbe76d279121079bb23354e6a666614c03d6b97aae2f36119b4114cff7a6",
+  "versionCode": 30,
+  "versionName": "3.0.2",
+  "sizeMb": "2.02",
+  "sha256": "5c01e5db6071f076d7d90ba48cfa351119fbd8bcfa08c7968381218933a1ebda",
   "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
   "releasePage": "https://github.com/ALEX-ER97/GrammarSimulator/releases",
-  "notes": "Theme & Dark/Light Mode Polish Fix (v3.0.1): Fixed the white-box glitch inside Multi-Select Filter Drawer, Category Checkboxes, Active Filter Chips, SM-2 Hub & Mind-Map in Dark/OLED/Motorsport themes. Replaced all undefined CSS variables (--surface-card, --surface-page, --surface-variant, --warning-*, --danger-text, --bg-surface-alt, --bg-subtle) with canonical theme tokens, hid empty [hidden] filter-chip strips, added --shadow-lg, and improved contrast across all 9 themes.",
-  "notesHi": "डार्क/लाइट मोड व थीम फ़िक्स (v3.0.1): Multi-Select फ़िल्टर ड्रॉअर, चेकबॉक्स, फ़िल्टर चिप्स, SM-2 हब व माइंड-मैप में दिखने वाली सफ़ेद बॉक्स व फ़ीके टेक्स्ट की समस्या सभी 9 थीम्स (Light, Dark, Sepia, OLED, Race, Glass, Frost, Bento, Sage) में पूरी तरह ठीक की गई और खाली फ़िल्टर पट्टी को छिपा दिया गया।",
+  "notes": "Zero Ctrl+Shift+R Auto-Update Release (v3.0.2): Eliminated stale browser cache forever. sw.js now uses cache: 'no-store' for HTML/CSS/JS/JSON with proper skipWaiting()+clients.claim() and update notification. js/app.js registers SW with updateViaCache: 'none', checks for updates on tab focus/visibilitychange & every 10 minutes, and safely auto-reloads once on new versions. release.py --stamp auto-bumps sw.js CACHE_NAME and all ?v= queries in index.html.",
+  "notesHi": "ऑटो-अपडेट कैश फ़िक्स (v3.0.2): अब ब्राउज़र में Ctrl+Shift+R दबाने की ज़रूरत नहीं पड़ेगी! sw.js व app.js अब नए अपडेट की स्वतः जाँच करके ताज़ा HTML/CSS/JS बिना HTTP कैश के लाएँगे और नए वर्ज़न पर एक बार अपने-आप रीफ़्रेश हो जाएँगे। release.py --stamp हर रिलीज़ पर कैश वर्ज़न स्वतः बढ़ाएगा।",
   "changelog": [
     {
       "type": "fix",
-      "en": "Fixed Dark/Light Mode white-box glitch inside Multi-Select Filter Drawer & Category Checkboxes by mapping all components to canonical --bg-surface / --bg-surface-2 / --bg-page / --primary-border / --text-primary tokens.",
-      "hi": "Multi-Select ड्रॉअर व चेकबॉक्स की सफ़ेद बॉक्स गड़बड़ी सभी 9 थीम्स के असली वेरिएबल्स से ठीक की।"
+      "en": "Zero Ctrl+Shift+R: sw.js bypasses HTTP disk cache (cache: 'no-store') for HTML/CSS/JS/JSON, stays offline-safe on failure, and skips external origins.",
+      "hi": "Ctrl+Shift+R के बिना हमेशा ताज़ा HTML/CSS/JS/JSON लोड करने के लिए sw.js में cache: 'no-store' और सुरक्षित ऑफ़लाइन फ़ॉलबैक जोड़ा।"
     },
     {
-      "type": "fix",
-      "en": "Cleaned up ALL undefined CSS variables (--warning-* -> --warn-*, --danger-text -> --error-text, --bg-surface-alt/--bg-subtle -> --bg-surface-2) and added [hidden] override for empty chip bars.",
-      "hi": "सभी अपरिभाषित CSS वेरिएबल्स साफ़ किए और खाली [hidden] फ़िल्टर पट्टी छुपाई।"
+      "type": "add",
+      "en": "app.js registers SW with updateViaCache: 'none', checks updates on focus/visibilitychange/10m timer, and auto-reloads once via sessionStorage guard.",
+      "hi": "app.js में updateViaCache: 'none', फ़ोकस/विज़िबिलिटी अपडेट चेक और 1-बार सुरक्षित ऑटो-रीलोड जोड़ा।"
+    },
+    {
+      "type": "add",
+      "en": "release.py --stamp now auto-bumps sw.js CACHE_NAME and every ?v= query string inside index.html.",
+      "hi": "release.py --stamp अब हर बिल्ड में sw.js कैश नाम व index.html के ?v= नंबर स्वतः अपडेट करेगा।"
     }
   ],
   "history": [
+    {
+      "versionCode": 30,
+      "versionName": "3.0.2",
+      "date": "2026-12-22",
+      "sizeMb": "2.02",
+      "sha256": "5c01e5db6071f076d7d90ba48cfa351119fbd8bcfa08c7968381218933a1ebda",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
+      "items": [
+        {
+          "type": "fix",
+          "en": "Zero Ctrl+Shift+R auto-update engine (no-store SW + updateViaCache: none + 1x safe auto-reload + auto cache-bust in release.py).",
+          "hi": "बिना Ctrl+Shift+R के स्वतः ताज़ा अपडेट लोड व सुरक्षित ऑटो-रीलोड।"
+        }
+      ]
+    },
     {
       "versionCode": 29,
       "versionName": "3.0.1",

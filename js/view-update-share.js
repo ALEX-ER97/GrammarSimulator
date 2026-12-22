@@ -10,6 +10,16 @@
     const RELEASE_DL_URL = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
     const FALLBACK_HISTORY = [
       {
+        versionCode: 30,
+        versionName: '3.0.2',
+        date: '2026-12-22',
+        apkUrl: RELEASE_DL_URL,
+        items: [
+          { type: 'fix', en: 'Zero Ctrl+Shift+R auto-update engine: sw.js now fetches HTML/CSS/JS with cache: "no-store" + skipWaiting() + clients.claim(), js/app.js registers with updateViaCache: "none", checks updates on focus/visibilitychange & auto-reloads once safely on new deploy.', hi: 'अब Ctrl+Shift+R की ज़रूरत नहीं: sw.js और app.js हर नए अपडेट पर अपने-आप ताज़ा CSS/JS/HTML लोड करके एक बार सुरक्षित रीफ़्रेश कर देंगे।' },
+          { type: 'add', en: 'release.py --stamp now auto-bumps sw.js CACHE_NAME and all ?v= asset query strings in index.html automatically.', hi: 'release.py --stamp अब हर रिलीज़ पर sw.js कैश नाम व index.html के ?v= नंबर स्वतः अपडेट करेगा।' }
+        ]
+      },
+      {
         versionCode: 29,
         versionName: '3.0.1',
         date: '2026-12-22',
@@ -188,7 +198,7 @@
       }
     ];
 
-    let ver = { versionCode: 29, versionName: '3.0.1', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 30, versionName: '3.0.2', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -693,7 +703,7 @@
     const U = global.GrammarUtils;
     container.innerHTML = '';
 
-    let ver = { versionCode: 29, versionName: '3.0.1', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 30, versionName: '3.0.2', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());

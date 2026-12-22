@@ -41,6 +41,25 @@ def main():
     ap.add_argument("--skip-tests", action="store_true", help="Skip Playwright tests/smoke_test.py")
     args = ap.parse_args()
 
+    # 0. Auto-bump asset cache-buster (?v=...) in index.html & CACHE_NAME in sw.js when --stamp is used
+    if args.stamp:
+        import re
+        sw_path = os.path.join(ROOT, "sw.js")
+        idx_path = os.path.join(ROOT, "index.html")
+        with open(sw_path, "r", encoding="utf-8") as f:
+            sw_txt = f.read()
+        m_sw = re.search(r"grammarsimulator-shell-v(\d+)", sw_txt)
+        next_v = (int(m_sw.group(1)) + 1) if m_sw else 109
+        sw_txt = re.sub(r"grammarsimulator-shell-v\d+", f"grammarsimulator-shell-v{next_v}", sw_txt, count=1)
+        with open(sw_path, "w", encoding="utf-8") as f:
+            f.write(sw_txt)
+        with open(idx_path, "r", encoding="utf-8") as f:
+            idx_txt = f.read()
+        idx_txt = re.sub(r'((?:href|src)="(?:css|js|data)/[^"?]+)\?v=\d+"', rf'\1?v={next_v}"', idx_txt)
+        with open(idx_path, "w", encoding="utf-8") as f:
+            f.write(idx_txt)
+        print(f"AUTO-BUMPED cache version -> v{next_v} (sw.js + index.html)")
+
     # 1. JS Syntax Check
     js_files = sorted(glob.glob(os.path.join(ROOT, "data", "*.js")) + glob.glob(os.path.join(ROOT, "js", "*.js")))
     print(f"==> Syntax checking {len(js_files)} JS/Data files with node --check...")

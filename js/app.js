@@ -54,9 +54,66 @@
       global.GrammarUtils.toast('Local storage is restricted; progress will remain for this session only.', 'warn');
     }
 
-    // Progressive Web App offline cache registration (HTTP/HTTPS only — safe no-op on file://)
+    // Zero-Ctrl+Shift+R Progressive Web App Auto-Update (HTTP/HTTPS only — safe no-op on file://)
     if ((window.location.protocol === 'http:' || window.location.protocol === 'https:') && 'serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      let hadController = Boolean(navigator.serviceWorker.controller);
+      let refreshing = false;
+
+      const triggerSafeReload = (cacheTag) => {
+        if (refreshing) return;
+        const guardKey = 'gs_auto_reloaded_v';
+        const tag = String(cacheTag || 'latest');
+        try {
+          if (tag !== 'ctrl' && sessionStorage.getItem(guardKey) === tag) return;
+          if (tag === 'ctrl' && sessionStorage.getItem(guardKey)) return;
+          sessionStorage.setItem(guardKey, tag);
+        } catch (_) {}
+        refreshing = true;
+        if (global.GrammarUtils && typeof global.GrammarUtils.toast === 'function') {
+          global.GrammarUtils.toast('New update ready — refreshing automatically...', 'info');
+        }
+        window.setTimeout(() => window.location.reload(), 250);
+      };
+
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController) {
+          hadController = true;
+          return;
+        }
+        triggerSafeReload('ctrl');
+      });
+
+      navigator.serviceWorker.addEventListener('message', (event) => {
+        if (event.data && event.data.type === 'GS_SW_UPDATED' && hadController) {
+          triggerSafeReload(event.data.cache || 'msg');
+        }
+      });
+
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then((reg) => {
+        const checkUpdate = () => {
+          try { reg.update().catch(() => {}); } catch (_) {}
+        };
+        checkUpdate();
+        window.addEventListener('focus', checkUpdate);
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') checkUpdate();
+        });
+        // Check silently every 10 minutes while tab stays open
+        window.setInterval(checkUpdate, 600000);
+
+        if (reg.waiting && hadController) {
+          reg.waiting.postMessage({ type: 'GS_SKIP_WAITING' });
+        }
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && hadController) {
+              nw.postMessage({ type: 'GS_SKIP_WAITING' });
+            }
+          });
+        });
+      }).catch(() => {});
     }
   });
 })(window);

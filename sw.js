@@ -1,7 +1,7 @@
 /* ==========================================================================
    GrammarSimulator Studio — Offline Cache Service Worker (HTTP / HTTPS Only)
    ========================================================================== */
-const CACHE_NAME = 'grammarsimulator-shell-v107';
+const CACHE_NAME = 'grammarsimulator-shell-v109';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -90,29 +90,60 @@ const CORE_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {})
+    caches.open(CACHE_NAME)
+      .then((cache) => Promise.all(
+        CORE_ASSETS.map((asset) =>
+          fetch(asset, { cache: 'no-store' })
+            .then((resp) => (resp && resp.ok ? cache.put(asset, resp) : null))
+            .catch(() => cache.add(asset).catch(() => {}))
+        )
+      ))
+      .then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(
-      keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
-    ))
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+      .then(() => self.clients.matchAll({ type: 'window', includeUncontrolled: true }))
+      .then((clients) => clients.forEach((client) => {
+        try { client.postMessage({ type: 'GS_SW_UPDATED', cache: CACHE_NAME }); } catch (_) {}
+      }))
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  const req = event.request;
+  if (req.method !== 'GET') return;
+  let url = null;
+  try { url = new URL(req.url); } catch (_) { return; }
+  // Only intercept same-origin app assets; never stall external APIs (e.g. GitHub update.json)
+  if (url.origin !== self.location.origin) return;
+
+  const isCodeOrShell =
+    req.mode === 'navigate' ||
+    /\.(html|css|js|json)(\?.*)?$/i.test(url.pathname + url.search);
+
+  // Bypass HTTP disk cache for HTML/CSS/JS so users NEVER need Ctrl+Shift+R!
+  const netReq = isCodeOrShell
+    ? new Request(req.url, { cache: 'no-store', credentials: 'same-origin' })
+    : req;
+
   event.respondWith(
-    fetch(event.request).then((resp) => {
+    fetch(netReq).then((resp) => {
       if (resp && resp.status === 200 && resp.type === 'basic') {
         const copy = resp.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
       }
       return resp;
-    }).catch(() => caches.match(event.request, { ignoreSearch: true }))
+    }).catch(() => caches.match(req, { ignoreSearch: true }))
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'GS_SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
