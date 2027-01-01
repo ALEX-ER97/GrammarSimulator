@@ -10,6 +10,16 @@
     const RELEASE_DL_URL = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
     const FALLBACK_HISTORY = [
       {
+        versionCode: 37,
+        versionName: '3.6.1',
+        date: '2027-01-02',
+        apkUrl: RELEASE_DL_URL,
+        items: [
+          { type: 'fix', en: 'Fixed Grammar Games & Arcade not visibly opening on Play click: moved Live #game-arena RIGHT ABOVE the 33-game catalog grid, added automatic scroll-to-arena in router & same-hash Play/switcher click handlers, and added an instant border-pulse cue + "Browse All 33 Games" / "Back to Active Game" buttons.', hi: 'Grammar Games & Arcade के Play क्लिक पर तुरंत न खुलने की समस्या ठीक की: अब लाइव गेम एरिना (#game-arena) 33 कार्ड्स की सूची से ऊपर तुरंत खुलता है, Play/चिप दबाते ही (एक ही खेल दोबारा दबाने पर भी) सीधे गेम स्क्रीन पर स्क्रॉल होता है।' },
+          { type: 'fix', en: 'Fixed #games-search-input losing keyboard focus while typing, and fixed Connect-the-Pairs badge horizontal overflow on 360px phones (plus safe wrapping for option buttons & arcade headers).', hi: 'खेल खोज बॉक्स (#games-search-input) में टाइप करते समय फ़ोकस हटने की समस्या व Connect-the-Pairs का मोबाइल ओवरफ़्लो ठीक किया।' }
+        ]
+      },
+      {
         versionCode: 36,
         versionName: '3.6.0',
         date: '2027-01-02',
@@ -258,7 +268,7 @@
       }
     ];
 
-    let ver = { versionCode: 36, versionName: '3.6.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 37, versionName: '3.6.1', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -783,7 +793,7 @@
     const U = global.GrammarUtils;
     container.innerHTML = '';
 
-    let ver = { versionCode: 36, versionName: '3.6.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 37, versionName: '3.6.1', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -942,7 +952,7 @@
   const LAUNCH_POPUP_FALLBACK_APK = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
 
   function getInstalledAppVersion() {
-    let ver = { versionCode: 36, versionName: '3.6.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 37, versionName: '3.6.1', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());

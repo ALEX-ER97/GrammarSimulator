@@ -358,6 +358,43 @@ def main():
         mp.click("[data-dq-unit='u1-starter']")
         mp.wait_for_selector("#wordpath-quest-root .dq-q-card")
         assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+        # v3.6.1 Verify WordPath Quest advances past 1/8 on real click
+        assert "1/8" in mp.inner_text(".dq-q-head .badge")
+        if mp.locator(".dq-q-card .dq-opt-btn").count() > 0:
+            mp.locator(".dq-q-card .dq-opt-btn").first.click()
+            mp.wait_for_selector("#dq-continue-btn")
+            mp.click("#dq-continue-btn")
+            assert "2/8" in mp.inner_text(".dq-q-head .badge")
+        # v3.6.1 Verify Play click brings #game-arena straight into viewport (cross-game & same-hash)
+        mp.goto(base + "#/games")
+        mp.wait_for_selector("#games-catalog-grid [data-play-game='quest']")
+        mp.locator("#games-catalog-grid [data-play-game='quest']").scroll_into_view_if_needed()
+        mp.locator("#games-catalog-grid [data-play-game='quest']").click()
+        mp.wait_for_timeout(200)
+        arena_top = mp.evaluate("() => Math.round(document.querySelector('#game-arena').getBoundingClientRect().top)")
+        assert -10 <= arena_top <= 260, f"Expected #game-arena in viewport after Play click, got top={arena_top}"
+        # Same-hash re-click on active game card must also scroll straight back to #game-arena
+        mp.locator("#games-catalog-grid [data-play-game='quest']").scroll_into_view_if_needed()
+        mp.locator("#games-catalog-grid [data-play-game='quest']").click()
+        mp.wait_for_timeout(1100)
+        arena_top_same = mp.evaluate("() => Math.round(document.querySelector('#game-arena').getBoundingClientRect().top)")
+        assert -20 <= arena_top_same <= 260, f"Expected #game-arena in viewport after same-hash Play click, got top={arena_top_same}"
+        # Verify #games-search-input retains focus while typing
+        mp.focus("#games-search-input")
+        mp.fill("#games-search-input", "hang")
+        mp.wait_for_timeout(250)
+        assert mp.evaluate("() => document.activeElement && document.activeElement.id") == "games-search-input", "games-search-input lost focus!"
+        assert mp.locator("#games-catalog-grid [data-game-card]").count() == 1
+        mp.fill("#games-search-input", "")
+        mp.wait_for_timeout(200)
+        assert mp.locator("#games-catalog-grid [data-game-card]").count() == 33
+        # Verify connect-pairs has zero horizontal overflow on 360px mobile
+        mp.goto(base + "#/games/connect-pairs")
+        mp.wait_for_selector("#connect-pairs-stage")
+        cp_ov = mp.evaluate("() => { const a = document.querySelector('#game-arena'); return a.scrollWidth - a.clientWidth; }")
+        assert cp_ov <= 2, f"connect-pairs arena overflow: {cp_ov}px"
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+        report["v361_games_instant_open_ok"] = True
         # Verify upgraded Vocab Match, Synonym Duel, Dictation & Hangman
         mp.goto(base + "#/games/vocab-match")
         mp.wait_for_selector("[data-vm-src='verbs']")

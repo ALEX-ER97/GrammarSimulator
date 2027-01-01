@@ -55,20 +55,56 @@
     }
   }
 
+  function scrollToGameArena(behavior) {
+    const arena = document.getElementById('game-arena');
+    if (!arena) return;
+    const header = document.getElementById('app-header') || document.querySelector('.app-header');
+    const offset = (header && header.getBoundingClientRect().height && !document.body.classList.contains('is-top-ribbon-hidden'))
+      ? Math.round(header.getBoundingClientRect().height + 10)
+      : 14;
+    const y = Math.max(0, Math.round(arena.getBoundingClientRect().top + window.scrollY - offset));
+    window.scrollTo({ top: y, behavior: behavior || 'smooth' });
+    arena.classList.remove('is-arena-pulse');
+    void arena.offsetWidth;
+    arena.classList.add('is-arena-pulse');
+  }
+
   function renderGamesHub(container, activeGameId) {
     const U = global.GrammarUtils;
     const settings = global.GrammarSettings.getSettings();
     const allGames = getAllGames();
+    const chosen = activeGameId === 'duo-quest' ? 'wordpath-quest' : (activeGameId || 'wordpath-quest');
+    const P = global.GrammarProgress;
     container.innerHTML = '';
 
-    const header = U.el('div', { class: 'card' });
+    const header = U.el('div', { class: 'card games-hub-header' });
     const hTop = U.el('div', { style: 'display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px;' });
     hTop.appendChild(U.bilingualHeading('h1', { en: 'Grammar Games & Arcade (' + allGames.length + ')', hi: 'व्याकरण खेल व आर्केड (' + allGames.length + ' खेल)' }));
-    hTop.appendChild(U.el('a', { href: '#/mock-exam', class: 'btn btn-sm btn-amber', text: '🎯 Full Mock Exam Arena (25/50 Q) →' }));
+    const hActions = U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:6px;' }, [
+      U.el('button', {
+        type: 'button',
+        id: 'games-jump-arena-btn',
+        class: 'btn btn-xs btn-primary',
+        text: '🎮 Play Active Game',
+        onClick: () => scrollToGameArena('smooth')
+      }),
+      U.el('button', {
+        type: 'button',
+        id: 'games-jump-catalog-btn',
+        class: 'btn btn-xs btn-outline',
+        text: '↓ All ' + allGames.length + ' Games',
+        onClick: () => {
+          const catSec = document.getElementById('games-catalog-section');
+          if (catSec) catSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }),
+      U.el('a', { href: '#/mock-exam', class: 'btn btn-xs btn-amber', text: '🎯 Mock Exam →' })
+    ]);
+    hTop.appendChild(hActions);
     header.appendChild(hTop);
     header.appendChild(U.bilingualPair({
-      en: 'Calm Mode is ' + (settings.timedGames ? 'OFF (Timed 15s progress bar active)' : 'ON (Untimed, no stress)') + '. Switch Difficulty, Round Mode, or Timer directly below.',
-      hi: 'शांत मोड ' + (settings.timedGames ? 'बंद है (15-सेकंड टाइमर चालू)' : 'चालू है (बिना तनाव)') + '। नीचे से कठिनाई और राउंड मोड चुनें।'
+      en: 'Calm Mode is ' + (settings.timedGames ? 'OFF (Timed 15s progress bar active)' : 'ON (Untimed, no stress)') + '. Pick any game below — it opens right here in the Live Game Arena!',
+      hi: 'शांत मोड ' + (settings.timedGames ? 'बंद है (15-सेकंड टाइमर चालू)' : 'चालू है (बिना तनाव)') + '। कोई भी खेल चुनें — वह ठीक यहीं तुरंत खुलकर चलेगा।'
     }));
 
     // Controls bar: Difficulty + Endless / Round of 10 + Quick Timed Toggle
@@ -109,7 +145,7 @@
     ctrlBar.appendChild(modeWrap);
     header.appendChild(ctrlBar);
 
-    // Category Filter Tabs + Search Input
+    // Category Filter Tabs + Search Input (updates catalog in-place so typing never loses focus!)
     const catRow = U.el('div', { class: 'az-pill-bar no-print', id: 'games-cat-filter-bar', style: 'margin-top:8px;' });
     [['all', 'All (' + allGames.length + ')'], ['grammar', 'Grammar'], ['vocab', 'Vocab & Spelling'], ['brain', 'Brain & Speed'], ['speaking', 'Listening & Voice'], ['pinned', '★ Pinned']].forEach(([cid, clbl]) => {
       catRow.appendChild(U.el('button', {
@@ -117,7 +153,11 @@
         class: 'az-pill' + (gameState.cat === cid ? ' is-active' : ''),
         'data-gcat': cid,
         text: clbl,
-        onClick: () => { gameState.cat = cid; renderGamesHub(container, activeGameId); }
+        onClick: () => {
+          gameState.cat = cid;
+          catRow.querySelectorAll('[data-gcat]').forEach((b) => b.classList.toggle('is-active', b.dataset.gcat === cid));
+          renderCatalogGrid();
+        }
       }));
     });
     const gSearch = U.el('input', {
@@ -130,77 +170,136 @@
     });
     gSearch.addEventListener('input', U.debounce(() => {
       gameState.search = gSearch.value || '';
-      renderGamesHub(container, activeGameId);
-    }, 160));
+      renderCatalogGrid();
+    }, 120));
     catRow.appendChild(gSearch);
     header.appendChild(catRow);
     container.appendChild(header);
 
-    const switcher = U.el('div', { class: 'game-switcher-strip no-print', id: 'grammar-game-switcher', style: 'margin-top:14px;' });
-    const chosen = activeGameId === 'duo-quest' ? 'wordpath-quest' : (activeGameId || 'wordpath-quest');
-    const P = global.GrammarProgress;
-    const pinnedSet = new Set(((P && P.getProgress && P.getProgress().pinnedGames) || []));
-    const filteredGames = allGames.filter((g) => {
-      if (gameState.cat === 'pinned' && !pinnedSet.has(g.id)) return false;
-      if (gameState.cat !== 'all' && gameState.cat !== 'pinned' && GAME_CAT_MAP[g.id] !== gameState.cat) return false;
-      if (gameState.search.trim()) {
-        const ql = gameState.search.trim().toLowerCase();
-        if (!(g.title.en + ' ' + g.title.hi + ' ' + g.desc.en).toLowerCase().includes(ql)) return false;
+    const switcher = U.el('div', { class: 'game-switcher-strip no-print', id: 'grammar-game-switcher', style: 'margin-top:12px;' });
+    function paintSwitcher() {
+      switcher.innerHTML = '';
+      const pinSet = new Set(((P && P.getProgress && P.getProgress().pinnedGames) || []));
+      allGames.forEach((g) => {
+        const hs = P && P.getHighScore ? P.getHighScore('game-' + g.id) : null;
+        const chip = U.el('a', {
+          href: '#/games/' + g.id,
+          class: 'game-switch-btn' + (chosen === g.id ? ' is-active' : ''),
+          style: 'text-decoration:none;'
+        }, [
+          U.el('span', { text: (pinSet.has(g.id) ? '★ ' : '') + g.title.en }),
+          (hs && hs.bestScore > 0) ? U.el('span', { class: 'highscore-badge', text: '🏆 ' + hs.bestScore }) : null
+        ]);
+        chip.addEventListener('click', (ev) => {
+          const targetHash = '#/games/' + g.id;
+          if ((window.location.hash || '#/games') === targetHash || (!activeGameId && g.id === 'wordpath-quest')) {
+            ev.preventDefault();
+            scrollToGameArena('smooth');
+          }
+        });
+        switcher.appendChild(chip);
+      });
+      const activeChip = switcher.querySelector('.game-switch-btn.is-active');
+      if (activeChip && activeChip.scrollIntoView) {
+        setTimeout(() => {
+          try {
+            switcher.scrollLeft = Math.max(0, activeChip.offsetLeft - Math.round(switcher.clientWidth / 2 - activeChip.offsetWidth / 2));
+          } catch (_) {}
+        }, 20);
       }
-      return true;
-    }).sort((a, b) => (pinnedSet.has(b.id) ? 1 : 0) - (pinnedSet.has(a.id) ? 1 : 0));
-
-    allGames.forEach((g) => {
-      const hs = P && P.getHighScore ? P.getHighScore('game-' + g.id) : null;
-      const chip = U.el('a', {
-        href: '#/games/' + g.id,
-        class: 'game-switch-btn' + (chosen === g.id ? ' is-active' : ''),
-        style: 'text-decoration:none;'
-      }, [
-        U.el('span', { text: (pinnedSet.has(g.id) ? '★ ' : '') + g.title.en }),
-        (hs && hs.bestScore > 0) ? U.el('span', { class: 'highscore-badge', text: '🏆 ' + hs.bestScore }) : null
-      ]);
-      switcher.appendChild(chip);
-    });
+    }
+    paintSwitcher();
     container.appendChild(switcher);
 
-    const grid = U.el('div', { class: 'grid-3', style: 'margin:12px 0 16px;' });
-    (filteredGames.length ? filteredGames : allGames).forEach((g) => {
-      const hs = P && P.getHighScore ? P.getHighScore('game-' + g.id) : null;
-      const isPin = pinnedSet.has(g.id);
-      const card = U.el('div', { class: 'card', style: chosen === g.id ? 'border:2px solid var(--primary);' : '' });
-      const cHead = U.el('div', { style: 'display:flex; justify-content:space-between; align-items:flex-start; gap:6px;' }, [
-        U.bilingualHeading('h3', g.title),
-        U.el('button', {
-          type: 'button',
-          class: 'btn btn-xs ' + (isPin ? 'btn-amber' : 'btn-outline'),
-          title: 'Pin game to top',
-          text: isPin ? '★' : '☆',
-          onClick: () => {
-            global.GrammarStorage.update((st) => {
-              if (!Array.isArray(st.progress.pinnedGames)) st.progress.pinnedGames = [];
-              if (st.progress.pinnedGames.includes(g.id)) st.progress.pinnedGames = st.progress.pinnedGames.filter((x) => x !== g.id);
-              else st.progress.pinnedGames.push(g.id);
-            });
-            renderGamesHub(container, activeGameId);
-          }
-        })
-      ]);
-      card.appendChild(cHead);
-      if (hs && hs.bestScore > 0) {
-        card.appendChild(U.el('div', { class: 'highscore-badge', style: 'margin-bottom:6px;', text: '🏆 Best Score: ' + hs.bestScore + ' (' + hs.plays + ' plays)' }));
-      }
-      card.appendChild(U.bilingualPair(g.desc));
-      card.appendChild(U.el('div', { style: 'margin-top:12px;' }, [
-        U.el('a', { href: '#/games/' + g.id, class: 'btn btn-sm ' + (chosen === g.id ? 'btn-primary' : 'btn-outline'), text: 'Play / खेलें' })
-      ]));
-      grid.appendChild(card);
-    });
-    container.appendChild(grid);
-
-    const arena = U.el('section', { class: 'card', id: 'game-arena' });
+    // LIVE GAME ARENA RIGHT AT THE TOP (immediately visible & playable!)
+    const arena = U.el('section', { class: 'card games-live-arena', id: 'game-arena', style: 'margin-top:12px;' });
     renderGameArena(arena, chosen);
     container.appendChild(arena);
+
+    // 33-Game Browse Catalog BELOW the active arena
+    const catalogSec = U.el('section', { id: 'games-catalog-section', style: 'margin-top:16px; scroll-margin-top:76px;' });
+    const catHead = U.el('div', { style: 'display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;' }, [
+      U.el('div', { style: 'display:flex; align-items:center; gap:8px; flex-wrap:wrap;' }, [
+        U.el('h2', { style: 'margin:0; font-size:1.1rem;', text: 'Browse All ' + allGames.length + ' Games / सभी खेल देखें' }),
+        U.el('span', { class: 'badge badge-primary', id: 'games-catalog-count', text: 'Showing ' + allGames.length + '/' + allGames.length })
+      ]),
+      U.el('button', {
+        type: 'button',
+        class: 'btn btn-xs btn-outline',
+        text: '↑ Back to Active Game',
+        onClick: () => scrollToGameArena('smooth')
+      })
+    ]);
+    catalogSec.appendChild(catHead);
+    const grid = U.el('div', { class: 'grid-3', id: 'games-catalog-grid', style: 'margin:0;' });
+    catalogSec.appendChild(grid);
+    container.appendChild(catalogSec);
+
+    function renderCatalogGrid() {
+      const pinnedSet = new Set(((P && P.getProgress && P.getProgress().pinnedGames) || []));
+      const filteredGames = allGames.filter((g) => {
+        if (gameState.cat === 'pinned' && !pinnedSet.has(g.id)) return false;
+        if (gameState.cat !== 'all' && gameState.cat !== 'pinned' && GAME_CAT_MAP[g.id] !== gameState.cat) return false;
+        if (gameState.search.trim()) {
+          const ql = gameState.search.trim().toLowerCase();
+          if (!(g.title.en + ' ' + g.title.hi + ' ' + g.desc.en).toLowerCase().includes(ql)) return false;
+        }
+        return true;
+      }).sort((a, b) => (pinnedSet.has(b.id) ? 1 : 0) - (pinnedSet.has(a.id) ? 1 : 0));
+
+      const countEl = document.getElementById('games-catalog-count');
+      if (countEl) {
+        countEl.textContent = filteredGames.length
+          ? ('Showing ' + filteredGames.length + '/' + allGames.length)
+          : ('No match — showing all ' + allGames.length);
+      }
+
+      grid.innerHTML = '';
+      (filteredGames.length ? filteredGames : allGames).forEach((g) => {
+        const hs = P && P.getHighScore ? P.getHighScore('game-' + g.id) : null;
+        const isPin = pinnedSet.has(g.id);
+        const card = U.el('div', { class: 'card', 'data-game-card': g.id, style: chosen === g.id ? 'border:2px solid var(--primary);' : '' });
+        const cHead = U.el('div', { style: 'display:flex; justify-content:space-between; align-items:flex-start; gap:6px;' }, [
+          U.bilingualHeading('h3', g.title),
+          U.el('button', {
+            type: 'button',
+            class: 'btn btn-xs ' + (isPin ? 'btn-amber' : 'btn-outline'),
+            title: 'Pin game to top',
+            text: isPin ? '★' : '☆',
+            onClick: () => {
+              global.GrammarStorage.update((st) => {
+                if (!Array.isArray(st.progress.pinnedGames)) st.progress.pinnedGames = [];
+                if (st.progress.pinnedGames.includes(g.id)) st.progress.pinnedGames = st.progress.pinnedGames.filter((x) => x !== g.id);
+                else st.progress.pinnedGames.push(g.id);
+              });
+              paintSwitcher();
+              renderCatalogGrid();
+            }
+          })
+        ]);
+        card.appendChild(cHead);
+        if (hs && hs.bestScore > 0) {
+          card.appendChild(U.el('div', { class: 'highscore-badge', style: 'margin-bottom:6px;', text: '🏆 Best Score: ' + hs.bestScore + ' (' + hs.plays + ' plays)' }));
+        }
+        card.appendChild(U.bilingualPair(g.desc));
+        const playBtn = U.el('a', {
+          href: '#/games/' + g.id,
+          'data-play-game': g.id,
+          class: 'btn btn-sm ' + (chosen === g.id ? 'btn-primary' : 'btn-outline'),
+          text: chosen === g.id ? '▶ Continue Playing / खेलें' : 'Play / खेलें'
+        });
+        playBtn.addEventListener('click', (ev) => {
+          const targetHash = '#/games/' + g.id;
+          if ((window.location.hash || '#/games') === targetHash || (!activeGameId && g.id === 'wordpath-quest')) {
+            ev.preventDefault();
+            scrollToGameArena('smooth');
+          }
+        });
+        card.appendChild(U.el('div', { style: 'margin-top:12px;' }, [playBtn]));
+        grid.appendChild(card);
+      });
+    }
+    renderCatalogGrid();
   }
 
   function renderGameArena(arena, gameId) {
@@ -214,6 +313,9 @@
       U.createBilingualAudioCell(info.title.en + '. ' + info.desc.en, info.title.hi + '। ' + info.desc.hi)
     ]);
     arena.appendChild(headFlex);
+    if (info && info.desc) {
+      arena.appendChild(U.bilingualPair(info.desc));
+    }
 
     const settings = global.GrammarSettings.getSettings();
     if (settings.timedGames) {

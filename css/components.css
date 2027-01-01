@@ -684,6 +684,9 @@
   text-align: left;
   justify-content: flex-start;
   width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   padding: 0.65rem 0.9rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
@@ -6278,4 +6281,32 @@ html[data-reduced-motion="true"] .dq-prog-fill {
   line-height: 1.55;
   color: var(--text-primary);
   overflow-x: auto;
+}
+
+/* v3.6.1 Games Arena Instant-Open Layout & Safe Mobile Wrapping */
+#game-arena {
+  scroll-margin-top: 76px;
+}
+#game-arena .badge {
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.3;
+  text-align: left;
+}
+#game-arena.is-arena-pulse {
+  animation: gsArenaPulse 0.65s ease;
+}
+@keyframes gsArenaPulse {
+  0% { box-shadow: 0 0 0 0 var(--primary); border-color: var(--primary); }
+  50% { box-shadow: 0 0 0 5px var(--primary-soft); border-color: var(--primary); }
+  100% { box-shadow: none; }
+}
+.games-hub-header h1 {
+  font-size: clamp(1.18rem, 4vw, 1.55rem);
+}
+#games-catalog-section .card h3 {
+  font-size: 0.98rem;
+}
+html[data-reduced-motion="true"] #game-arena.is-arena-pulse {
+  animation: none;
 }

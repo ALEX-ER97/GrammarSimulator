@@ -1,30 +1,45 @@
 {
-  "versionCode": 36,
-  "versionName": "3.6.0",
+  "versionCode": 37,
+  "versionName": "3.6.1",
   "sizeMb": "2.13",
-  "sha256": "df00a153c2ab49180f31d4ad7d233c1ff70973aa1c20011ba0d7cb7726aff64d",
+  "sha256": "12c8070540b98298d0cabc59947b857527448b2b58ea018554d52525d39a34a1",
   "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
   "releasePage": "https://github.com/ALEX-ER97/GrammarSimulator/releases",
-  "notes": "18 Writing Layout Blueprints, 4-Way Live Language Toggle & Deep Web+APK Audit Release (v3.6.0): Added Visual Writing Layout & Structure Blueprints (#/lab?tab=writing-blueprints, 28 Lab Tools total) covering Formal/Informal Letter, Leave Application, Resume/CV/Bio-Data, Email, Notice, Speech, Article, Report, Debate, Essay, Diary, Message, Invitation & Reply, Poster/Classified Ad, Story, Précis/Summary, and Office Memo/Circular with Copy, Live Writer bridge & Print. Upgraded EN/HI toggle into a live 4-way switch (EN + हिंदी · EN Only · हिंदी प्रमुख · हिंदी) in Aa popover & Settings, renamed Ch 35 to Active & Passive Voice, and removed the duplicate search clear icon.",
-  "notesHi": "18 दृश्य लेखन ढाँचे, 4-मोड लाइव भाषा स्विच व डीप Web+APK ऑडिट रिलीज़ (v3.6.0): अब पत्र, आवेदन, CV/रिज़्यूमे, ईमेल, नोटिस बॉक्स, भाषण, लेख, रिपोर्ट, वाद-विवाद, निबंध, डायरी, संदेश, निमंत्रण, पोस्टर/विज्ञापन, कहानी, सार और कार्यालय मेमो के पूरे बॉक्स-दर-बॉक्स ढाँचे तैयार हैं (28 लैब टूल्स)। साथ ही लाइव 4-मोड भाषा स्विच (EN+हिंदी · EN Only · हिंदी प्रमुख · हिंदी), Ch 35 का नया नाम (Active & Passive Voice) और खोज का दोहरा × ठीक किया गया।",
+  "notes": "Instant-Open Games & Arcade Fix (v3.6.1): Moved live #game-arena RIGHT ABOVE the 33-game catalog grid so games open visibly on screen the instant you tap Play or a switcher chip (including same-hash taps!). Added smooth scroll-to-arena with sticky header offset, fixed #games-search-input focus loss while typing, and fixed Connect-the-Pairs horizontal overflow on 360px phones.",
+  "notesHi": "Grammar Games & Arcade त्वरित ओपन फ़िक्स (v3.6.1): अब लाइव गेम एरिना (#game-arena) 33 खेलों के कार्ड्स से ठीक ऊपर खुलता है ताकि Play या कोई भी खेल दबाते ही (एक ही खेल दोबारा दबाने पर भी) खेल तुरंत आपकी स्क्रीन के सामने दिखे। साथ ही खोज बॉक्स का फ़ोकस हटना और Connect-the-Pairs मोबाइल ओवरफ़्लो भी ठीक किया गया।",
   "changelog": [
     {
-      "type": "add",
-      "en": "Added 18 Visual Writing Layout & Structure Blueprints (js/writing-blueprints.js, Lab Tool #28) with Copy, Live Editor bridge & Print.",
-      "hi": "18 दृश्य लेखन ढाँचे (Letter, CV/Resume, Notice, Speech, Article, Report, Debate, Essay, Diary, Message, Invitation, Poster/Ad, Story, Précis, Memo) जोड़े।"
-    },
-    {
-      "type": "improve",
-      "en": "Upgraded Language Mode to a live 4-way switch (EN + हिंदी · EN Only · हिंदी प्रमुख · हिंदी) inside Aa popover & Settings without hiding quiz options.",
-      "hi": "Aa पॉपओवर व Settings में लाइव 4-मोड भाषा स्विच (EN+हिंदी · EN Only · हिंदी प्रमुख · हिंदी) जोड़ा।"
+      "type": "fix",
+      "en": "Moved #game-arena directly above the 33-game catalog grid and added auto scroll-to-arena in router.js + same-hash Play/chip click handlers so every game opens visibly right away.",
+      "hi": "#game-arena को 33-खेल सूची के ऊपर रखा और Play क्लिक/री-क्लिक पर स्वतः स्क्रॉल जोड़ा ताकि हर खेल तुरंत सामने खुले।"
     },
     {
       "type": "fix",
-      "en": "Renamed Ch 35 to Active & Passive Voice, fixed duplicate × inside #cur-search-input, and verified all 28 Lab Tools, 4 language modes & APK.",
-      "hi": "Ch 35 का नाम Active & Passive Voice किया, दोहरा × हटाया व सभी 28 लैब टूल्स और APK जाँचे।"
+      "en": "Fixed #games-search-input losing focus while typing by re-rendering only #games-catalog-grid in-place.",
+      "hi": "खेल खोज बॉक्स (#games-search-input) में टाइप करते समय फ़ोकस हटने की समस्या ठीक की।"
+    },
+    {
+      "type": "fix",
+      "en": "Fixed Connect-the-Pairs badge horizontal overflow on 360px phones and added safe wrapping for .option-btn & arcade badges.",
+      "hi": "360px फ़ोन पर Connect-the-Pairs ओवरफ़्लो ठीक किया व विकल्प बटन सुरक्षित रैपिंग जोड़ी।"
     }
   ],
   "history": [
+    {
+      "versionCode": 37,
+      "versionName": "3.6.1",
+      "date": "2027-01-02",
+      "sizeMb": "2.13",
+      "sha256": "12c8070540b98298d0cabc59947b857527448b2b58ea018554d52525d39a34a1",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
+      "items": [
+        {
+          "type": "fix",
+          "en": "Instant-open Games & Arcade layout (#game-arena above catalog + scroll-to-arena + same-hash fix), in-place #games-search-input, and Connect-the-Pairs 360px overflow fix.",
+          "hi": "तुरंत खुलने वाला गेम एरिना (#game-arena ऊपर + ऑटो स्क्रॉल + री-क्लिक फ़िक्स), खोज फ़ोकस फ़िक्स व Connect-the-Pairs मोबाइल ओवरफ़्लो फ़िक्स।"
+        }
+      ]
+    },
     {
       "versionCode": 36,
       "versionName": "3.6.0",

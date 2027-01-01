@@ -960,7 +960,7 @@
         const dist = U.shuffleArray(allPics.filter((x) => x.word !== target.word)).slice(0, 3);
         const opts = U.shuffleArray([target].concat(dist));
 
-        picBox.appendChild(U.el('div', { style: 'display:flex; justify-content:space-between; margin-bottom:8px;' }, [
+        picBox.appendChild(U.el('div', { style: 'display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:8px;' }, [
           U.el('span', { class: 'badge badge-primary', text: 'Picture ' + ((picIdx % activeList.length) + 1) + ' · Category: ' + target.cat }),
           U.el('span', { class: 'badge badge-success', text: 'Score: ' + picScore })
         ]));
@@ -1504,8 +1504,8 @@
         let selLeft = null;
         const matched = new Set();
 
-        host.appendChild(U.el('div', { style: 'display:flex; justify-content:space-between; margin-bottom:10px;' }, [
-          U.el('span', { class: 'badge badge-primary', text: 'Tap 1 English Word on Left + Matching Hindi on Right' }),
+        host.appendChild(U.el('div', { style: 'display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:10px;' }, [
+          U.el('span', { class: 'badge badge-primary', text: 'Tap Left Word + Matching Hindi' }),
           U.el('span', { class: 'badge badge-success', text: 'Cleared: ' + cpScore })
         ]));
 
@@ -1574,7 +1574,7 @@
         ];
         let opened = 1;
 
-        host.appendChild(U.el('div', { style: 'display:flex; justify-content:space-between; margin-bottom:8px;' }, [
+        host.appendChild(U.el('div', { style: 'display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:8px;' }, [
           U.el('span', { class: 'badge badge-primary', text: 'Fewer Clues = More Points!' }),
           U.el('span', { class: 'badge badge-success', text: 'Score: ' + fcScore })
         ]));

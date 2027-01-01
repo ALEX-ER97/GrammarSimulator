@@ -145,8 +145,29 @@
           views.renderNotFound(container, parsed.route);
       }
 
-      if (!parsed.params.section) {
-        window.scrollTo({ top: 0, behavior: 'auto' });
+      if (parsed.route === 'games' && parsed.arg) {
+        const arenaEl = document.getElementById('game-arena');
+        if (arenaEl) {
+          const hdr = document.getElementById('app-header') || document.querySelector('.app-header');
+          const off = (hdr && hdr.getBoundingClientRect().height && !document.body.classList.contains('is-top-ribbon-hidden'))
+            ? Math.round(hdr.getBoundingClientRect().height + 10)
+            : 14;
+          const targetY = Math.max(0, Math.round(arenaEl.getBoundingClientRect().top + window.scrollY - off));
+          try {
+            window.scrollTo({ top: targetY, behavior: 'instant' });
+          } catch (_) {
+            window.scrollTo(0, targetY);
+          }
+          arenaEl.classList.remove('is-arena-pulse');
+          void arenaEl.offsetWidth;
+          arenaEl.classList.add('is-arena-pulse');
+        }
+      } else if (!parsed.params.section) {
+        try {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        } catch (_) {
+          window.scrollTo(0, 0);
+        }
       }
       if (global.GrammarUtils && global.GrammarUtils.initScrollReveal) {
         global.GrammarUtils.initScrollReveal(container);
