@@ -5,6 +5,7 @@
   'use strict';
 
   const GAMES = [
+    { id: 'wordpath-quest', title: { en: 'WordPath Quest (Levels & Hearts)', hi: 'शब्द-पथ क्वेस्ट (लेवल व हार्ट्स)' }, desc: { en: '12-unit level path, 5 Hearts, XP & Streak mixing Meaning MCQ, V1–V2–V3, Missing-Letter Spelling, Letter Tiles, Audio & Match Pairs from 2.67L+ entries!', hi: '12-लेवल पाथ, 5 Hearts, XP व Streak के साथ एक ही राउंड में शब्दार्थ, V1–V2–V3, वर्तनी, लेटर टाइल्स, ऑडियो व जोड़ी मिलान!' } },
     { id: 'quest', title: { en: 'Grammar Quest', hi: 'व्याकरण यात्रा (क्वेस्ट)' }, desc: { en: 'Complete progressive stages from nouns and articles to clauses.', hi: 'संज्ञा और आर्टिकल से लेकर उपवाक्यों तक क्रमिक चरण पूरे करें।' } },
     { id: 'detective', title: { en: 'Tense Detective', hi: 'काल जासूस (टेंस डिटेक्टिव)' }, desc: { en: 'Read time clues and context to pick the accurate verb form.', hi: 'समय के संकेतों और संदर्भ को देखकर सही क्रिया रूप चुनें।' } },
     { id: 'sorting', title: { en: 'Grammar Sorting', hi: 'व्याकरण वर्गीकरण' }, desc: { en: 'Classify words into parts of speech or countability categories.', hi: 'शब्दों को संज्ञा, क्रिया, विशेषण या गणनीय/अगणनीय में बाँटें।' } },
@@ -13,7 +14,7 @@
     { id: 'clause-connect', title: { en: 'Clause Connect', hi: 'उपवाक्य संयोजक' }, desc: { en: 'Choose the right conjunction to express reason, contrast, or condition.', hi: 'कारण, विरोध या शर्त दिखाने के लिए सही संयोजक चुनें।' } },
     { id: 'helping-verb', title: { en: 'Helping Verb Hero', hi: 'सहायक क्रिया चैंपियन' }, desc: { en: 'Master is/am/are, was/were, do/does/did, has/have/had, and modals.', hi: 'सहायक क्रियाओं (Be, Do, Have, Modals) और संक्षिप्त रूपों का सटीक अभ्यास।' } },
     { id: 'vocab-match', title: { en: 'Vocab & Idiom Sprint', hi: 'शब्दावली व मुहावरा खेल' }, desc: { en: 'Play fresh rounds matching Hindi meanings, idioms, and V1-V2-V3 verb forms.', hi: 'शब्दार्थ, मुहावरों और V1-V2-V3 क्रिया रूपों के साथ नए राउंड खेलें।' } },
-    { id: 'synonym-duel', title: { en: 'Synonym & Antonym Duel', hi: 'पर्यायवाची व विलोम द्वंद्व' }, desc: { en: 'Pick the closest synonym or exact opposite from 590+ word families.', hi: '590+ शब्द परिवारों से सटीक समानार्थी या विलोम शब्द पहचानें।' } },
+    { id: 'synonym-duel', title: { en: 'Synonym & Antonym Duel', hi: 'पर्यायवाची व विलोम द्वंद्व' }, desc: { en: 'Pick the closest synonym or exact opposite from 1,680+ synonyms & 2,048+ antonyms.', hi: '1,680+ समानार्थी और 2,048+ विलोम शब्दों में से सटीक जोड़ी पहचानें।' } },
     { id: 'tense-flip', title: { en: 'Tense Time-Machine', hi: 'काल समय-यात्रा खेल' }, desc: { en: 'Spot the exact tense out of 12 tenses from real flagged bilingual sentences.', hi: '7,400+ द्विभाषी वाक्यों से सभी 12 कालों की सटीक पहचान करें।' } },
     { id: 'dictation', title: { en: 'Audio Dictation Challenge', hi: 'श्रुतलेख (सुनकर लिखें)' }, desc: { en: 'Listen to English words, verbs, or sentences and type the exact spelling.', hi: 'अंग्रेज़ी शब्द, क्रिया या वाक्य सुनकर सही वर्तनी टाइप करें।' } },
     { id: 'translation-lab', title: { en: 'Hindi → English Sandbox', hi: 'अनुवाद अभ्यास प्रयोगशाला' }, desc: { en: 'Translate Hindi sentences into English with instant rule-based Tense, Article & S-V checks.', hi: 'हिंदी वाक्यों का अंग्रेज़ी अनुवाद लिखें और तुरंत नियम-आधारित जाँच पाएँ।' } },
@@ -37,6 +38,7 @@
   let activeTimerId = null;
 
   const GAME_CAT_MAP = {
+    'wordpath-quest': 'vocab',
     quest: 'grammar', detective: 'grammar', sorting: 'grammar', 'error-hunter': 'grammar', 'word-order': 'grammar',
     'clause-connect': 'grammar', 'helping-verb': 'grammar', 'tense-flip': 'grammar', 'spot-error': 'grammar',
     'vocab-match': 'vocab', 'synonym-duel': 'vocab', 'spelling-fixer': 'vocab', 'translation-lab': 'vocab',
@@ -124,7 +126,7 @@
       class: 'input-field',
       style: 'max-width:220px; min-height:34px; padding:4px 10px;',
       value: gameState.search,
-      placeholder: 'Search 32 games...'
+      placeholder: 'Search ' + allGames.length + ' games...'
     });
     gSearch.addEventListener('input', U.debounce(() => {
       gameState.search = gSearch.value || '';
@@ -135,7 +137,7 @@
     container.appendChild(header);
 
     const switcher = U.el('div', { class: 'game-switcher-strip no-print', id: 'grammar-game-switcher', style: 'margin-top:14px;' });
-    const chosen = activeGameId || 'quest';
+    const chosen = activeGameId === 'duo-quest' ? 'wordpath-quest' : (activeGameId || 'wordpath-quest');
     const P = global.GrammarProgress;
     const pinnedSet = new Set(((P && P.getProgress && P.getProgress().pinnedGames) || []));
     const filteredGames = allGames.filter((g) => {
@@ -234,6 +236,11 @@
         if (secEl) secEl.textContent = secs === 0 ? 'Time up! Take your time or refresh round.' : (secs + 's');
         if (secs === 0) clearActiveTimer();
       }, 1000);
+    }
+
+    if ((gameId === 'wordpath-quest' || gameId === 'duo-quest') && global.GrammarWordPathQuest && global.GrammarWordPathQuest.renderWordPathQuest) {
+      global.GrammarWordPathQuest.renderWordPathQuest(arena);
+      return;
     }
 
     if (global.GrammarGamesArcade && global.GrammarGamesArcade.ARCADE_GAMES.some((ag) => ag.id === gameId)) {
@@ -789,8 +796,10 @@
       ];
       mountDynamicActivitySet(hvQ, 'game-helping-verb');
     } else if (gameId === 'vocab-match') {
-      // Dynamic Vocab, Oxford 3000, Newspaper & Idiom Sprint pulling live entries from GrammarData.vocabVault
-      const vault = (global.GrammarData && global.GrammarData.vocabVault) || { words: [], idioms: [], verbs: [] };
+      // Dynamic Vocab, Verbs, Oxford 3000, Newspaper & Idiom Sprint pulling live entries from full 2.67L+ Vault
+      const vault = (global.GrammarData && typeof global.GrammarData.ensureFullVocabVault === 'function')
+        ? global.GrammarData.ensureFullVocabVault()
+        : ((global.GrammarData && global.GrammarData.vocabVault) || { words: [], idioms: [], verbs: [] });
       const owList = (global.GrammarData && global.GrammarData.examSpeechExtras && global.GrammarData.examSpeechExtras.oneWordSubstitutions) || [];
       let vSrc = 'all';
       let vScore = 0;
@@ -798,11 +807,12 @@
       let vStreak = 0;
       const topSrc = U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:6px; margin:8px 0;' });
       [
-        ['all', 'All Words (48k+)'],
-        ['oxford', '📕 Oxford 3000™'],
+        ['all', 'All Words (108k+)'],
+        ['verbs', '⚡ Verbs (V1→V2/V3)'],
+        ['oxford', '📕 Core 3000 Essential'],
         ['newspaper', '📰 10-Yr Newspaper'],
         ['idioms', '💎 Idioms & Editorial'],
-        ['oneword', '🎯 One-Word (1k+)']
+        ['oneword', '🎯 One-Word (1.8k+)']
       ].forEach(([id, lbl]) => {
         topSrc.appendChild(U.el('button', {
           type: 'button',
@@ -823,6 +833,12 @@
       arena.appendChild(vBox);
 
       function getVocabPool() {
+        if (vSrc === 'verbs') {
+          return (vault.verbs || []).filter((x) => x.v1 && x.v2 && x.v3 && x.meaningHi).map((x) => ({
+            word: x.v1 + ' (' + x.meaningHi + ')', pos: x.type || 'Verb', category: 'Verbs V1–V2–V3', pronHi: x.pronHi || '',
+            meaningHi: x.v2 + ' / ' + x.v3, roman: x.pattern || '', exampleEn: x.exampleEn || (x.v1 + ' → ' + x.v2 + ' → ' + x.v3), exampleHi: x.exampleHi || x.meaningHi
+          }));
+        }
         if (vSrc === 'idioms') {
           return (vault.idioms || []).filter((x) => x.meaningHi).map((x) => ({
             word: x.en, pos: 'Idiom / Proverb', category: 'Editorial & Idioms', pronHi: x.pronHi || '',
@@ -878,6 +894,9 @@
               if (global.GrammarProgress && global.GrammarProgress.recordDailyActivity) {
                 global.GrammarProgress.recordDailyActivity('games', 1);
               }
+              if (global.GrammarProgress && global.GrammarProgress.addXp) {
+                global.GrammarProgress.addXp(5 + (vStreak >= 3 ? 2 : 0));
+              }
             } else {
               vStreak = 0;
               if (U.playSfx) U.playSfx('wrong');
@@ -896,24 +915,46 @@
       }
       nextVocabChallenge();
     } else if (gameId === 'synonym-duel') {
-      const vault = (global.GrammarData && global.GrammarData.vocabVault) || { synonyms: [] };
+      const vault = (global.GrammarData && typeof global.GrammarData.ensureFullVocabVault === 'function')
+        ? global.GrammarData.ensureFullVocabVault()
+        : ((global.GrammarData && global.GrammarData.vocabVault) || { synonyms: [] });
       const synPool = (vault.synonyms || []).filter((s) => s.synonyms && s.synonyms.length && s.antonyms && s.antonyms.length);
       let sScore = 0;
       let sTotal = 0;
+      let sStreak = 0;
+      let sMode = 'mix';
+      const sModeBar = U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:6px; margin:8px 0;' });
+      [['mix', 'Mixed (Syn + Ant)'], ['syn', '≈ Synonyms Only'], ['ant', '↔ Antonyms Only']].forEach(([id, lbl]) => {
+        sModeBar.appendChild(U.el('button', {
+          type: 'button',
+          class: 'btn btn-xs ' + (sMode === id ? 'btn-primary' : 'btn-outline'),
+          'data-smode': id,
+          text: lbl,
+          onClick: () => {
+            sMode = id;
+            sModeBar.querySelectorAll('button').forEach((b) => { b.className = 'btn btn-xs ' + (b.dataset.smode === sMode ? 'btn-primary' : 'btn-outline'); });
+            nextSynChallenge();
+          }
+        }));
+      });
+      arena.appendChild(sModeBar);
       const sBox = U.el('div');
       arena.appendChild(sBox);
 
       function nextSynChallenge() {
         sBox.innerHTML = '';
         if (synPool.length < 4) return;
-        const askAnt = Math.random() < 0.5;
+        const askAnt = sMode === 'ant' ? true : (sMode === 'syn' ? false : Math.random() < 0.5);
         const pick = synPool[Math.floor(Math.random() * synPool.length)];
         const targetAns = askAnt ? pick.antonyms[0] : pick.synonyms[0];
         const dist = U.shuffleArray(synPool.filter((x) => x.word !== pick.word)).slice(0, 3).map((x) => (askAnt ? x.antonyms[0] : x.synonyms[0]));
         const opts = U.shuffleArray([targetAns].concat(dist));
         const ansIdx = opts.indexOf(targetAns);
 
-        sBox.appendChild(U.el('div', { class: 'badge badge-primary', style: 'margin-bottom:10px;', text: (askAnt ? 'Antonym (विलोम)' : 'Synonym (पर्यायवाची)') + ' · Score: ' + sScore + ' / ' + sTotal }));
+        sBox.appendChild(U.el('div', { style: 'display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;' }, [
+          U.el('span', { class: 'badge badge-primary', text: (askAnt ? 'Antonym (विलोम)' : 'Synonym (पर्यायवाची)') + ' · Score: ' + sScore + ' / ' + sTotal + ' · 🔥 ' + sStreak }),
+          U.createBilingualAudioCell(pick.word, pick.meaningHi)
+        ]));
         sBox.appendChild(U.bilingualHeading('h3', {
           en: 'Pick the ' + (askAnt ? 'ANTONYM (opposite)' : 'SYNONYM (similar meaning)') + ' of "' + pick.word + '" (' + pick.meaningHi + '):',
           hi: 'शब्द "' + pick.word + '" (' + pick.meaningHi + ') का सही ' + (askAnt ? 'विलोम (विपरीत शब्द)' : 'समानार्थी (पर्यायवाची)') + ' चुनें:'
@@ -931,9 +972,16 @@
             const ok = i === ansIdx;
             if (ok) {
               sScore += 1;
+              sStreak += 1;
+              if (U.playSfx) U.playSfx('correct');
               if (global.GrammarProgress && global.GrammarProgress.recordHighScore) {
-                global.GrammarProgress.recordHighScore('game-synonym-duel', sScore, 0);
+                global.GrammarProgress.recordHighScore('game-synonym-duel', sScore, sStreak);
               }
+              if (global.GrammarProgress && global.GrammarProgress.addXp) global.GrammarProgress.addXp(5 + (sStreak >= 3 ? 2 : 0));
+              if (global.GrammarProgress && global.GrammarProgress.recordDailyActivity) global.GrammarProgress.recordDailyActivity('games', 1);
+            } else {
+              sStreak = 0;
+              if (U.playSfx) U.playSfx('wrong');
             }
             btn.classList.add(ok ? 'is-correct' : 'is-wrong');
             if (!ok) optList.querySelectorAll('.option-btn')[ansIdx].classList.add('is-correct');
@@ -1000,21 +1048,38 @@
       }
       nextTenseFlip();
     } else if (gameId === 'dictation') {
-      const vault = (global.GrammarData && global.GrammarData.vocabVault) || { words: [], verbs: [] };
+      const vault = (global.GrammarData && typeof global.GrammarData.ensureFullVocabVault === 'function')
+        ? global.GrammarData.ensureFullVocabVault()
+        : ((global.GrammarData && global.GrammarData.vocabVault) || { words: [], verbs: [] });
       const tb = (global.GrammarData && global.GrammarData.tensesBank) || { sentences: [] };
       let dScore = 0;
       let dTotal = 0;
       let dStreak = 0;
+      let dSrc = 'mix';
+      const dSrcBar = U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:6px; margin:8px 0;' });
+      [['mix', 'Mixed'], ['words', 'Words (108k+)'], ['verbs', '⚡ Verbs V1–V3'], ['sent', 'Sentences (7.4k+)']].forEach(([id, lbl]) => {
+        dSrcBar.appendChild(U.el('button', {
+          type: 'button',
+          class: 'btn btn-xs ' + (dSrc === id ? 'btn-primary' : 'btn-outline'),
+          'data-dsrc': id,
+          text: lbl,
+          onClick: () => {
+            dSrc = id;
+            dSrcBar.querySelectorAll('button').forEach((b) => { b.className = 'btn btn-xs ' + (b.dataset.dsrc === dSrc ? 'btn-primary' : 'btn-outline'); });
+            nextDictation();
+          }
+        }));
+      });
+      arena.appendChild(dSrcBar);
       const dBox = U.el('div', { id: 'dictation-game-box' });
       arena.appendChild(dBox);
 
       function pickDictationItem() {
-        const useSentence = tb.sentences.length && Math.random() < 0.35;
-        if (useSentence) {
+        if ((dSrc === 'sent' || (dSrc === 'mix' && Math.random() < 0.3)) && tb.sentences.length) {
           const s = tb.sentences[Math.floor(Math.random() * tb.sentences.length)];
           return { text: s.en, hintHi: s.hi, tag: s.tenseName || 'Sentence' };
         }
-        if (vault.verbs && vault.verbs.length && Math.random() < 0.45) {
+        if ((dSrc === 'verbs' || (dSrc === 'mix' && Math.random() < 0.45)) && vault.verbs && vault.verbs.length) {
           const v = vault.verbs[Math.floor(Math.random() * vault.verbs.length)];
           return { text: v.v1, hintHi: (v.meaningHi || '') + ' (Verb V1: ' + v.v1 + ' / ' + v.v2 + ' / ' + v.v3 + ')', tag: 'Verb Spelling' };
         }
@@ -1066,11 +1131,15 @@
           if (ok) {
             dScore += 1;
             dStreak += 1;
+            if (U.playSfx) U.playSfx('correct');
             if (global.GrammarProgress && global.GrammarProgress.recordHighScore) {
               global.GrammarProgress.recordHighScore('game-dictation', dScore, dStreak);
             }
+            if (global.GrammarProgress && global.GrammarProgress.addXp) global.GrammarProgress.addXp(6 + (dStreak >= 3 ? 2 : 0));
+            if (global.GrammarProgress && global.GrammarProgress.recordDailyActivity) global.GrammarProgress.recordDailyActivity('games', 1);
           } else {
             dStreak = 0;
+            if (U.playSfx) U.playSfx('wrong');
           }
           badge.textContent = item.tag + ' · Score: ' + dScore + ' / ' + dTotal + ' · Streak: ' + dStreak;
           fb.innerHTML = '';
@@ -1263,8 +1332,11 @@
         { sentHtml: 'The desert wind blew across the Sahara <del style="color:var(--error-text)">dessert</del>.', answer: 'desert', options: ['desert', 'dessert', 'desart', 'dezert'], hi: 'रेगिस्तान के लिए "desert" (एक s) और मिठाई के लिए "dessert" (दो s) आता है।' }
       ];
 
-      // Add extra shuffled multi-letter words (incl. Oxford 3000 & Newspaper) for endless variety in Mode 1 & 2
-      const eligibleSpellWords = ((global.GrammarData && global.GrammarData.vocabVault && global.GrammarData.vocabVault.words) || [])
+      // Add extra shuffled multi-letter words (incl. Oxford 3000 & Newspaper) from full 2.67L+ Vault
+      const spVault = (global.GrammarData && typeof global.GrammarData.ensureFullVocabVault === 'function')
+        ? global.GrammarData.ensureFullVocabVault()
+        : ((global.GrammarData && global.GrammarData.vocabVault) || { words: [] });
+      const eligibleSpellWords = (spVault.words || [])
         .filter((w) => /^[a-z]{6,13}$/i.test(w.word) && w.meaningHi);
       const newsAndOxPriority = eligibleSpellWords.filter((w) => w.flags && (w.flags.includes('Newspaper & Editorial') || w.flags.includes('Oxford 3000')));
       const vaultWords = U.shuffleArray(newsAndOxPriority).slice(0, 60).concat(U.shuffleArray(eligibleSpellWords).slice(0, 60));
@@ -1330,11 +1402,14 @@
         if (ok) {
           spScore += 1;
           spStreak += 1;
+          if (U.playSfx) U.playSfx('correct');
           if (global.GrammarProgress && global.GrammarProgress.recordHighScore) {
             global.GrammarProgress.recordHighScore('game-spelling-fixer', spScore, spStreak);
           }
+          if (global.GrammarProgress && global.GrammarProgress.addXp) global.GrammarProgress.addXp(5 + (spStreak >= 3 ? 2 : 0));
         } else {
           spStreak = 0;
+          if (U.playSfx) U.playSfx('wrong');
         }
         if (global.GrammarProgress && global.GrammarProgress.recordDailyActivity) {
           global.GrammarProgress.recordDailyActivity('games', 1);

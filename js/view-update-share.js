@@ -10,6 +10,46 @@
     const RELEASE_DL_URL = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
     const FALLBACK_HISTORY = [
       {
+        versionCode: 36,
+        versionName: '3.6.0',
+        date: '2027-01-02',
+        apkUrl: RELEASE_DL_URL,
+        items: [
+          { type: 'add', en: 'Visual Writing Layout & Structure Blueprints (18 Formats, Lab Tool #28): Formal/Informal Letter, Leave Application, Resume/CV/Bio-Data, Email, Notice (box format), Speech, Article, Report, Debate, Essay, Diary, Message, Invitation & Reply, Poster/Classified Ad, Story, Précis/Summary, Memo/Circular — with annotated boxes, rules, ready samples, Copy, Edit in Live Writer & Print.', hi: '18 दृश्य लेखन ढाँचे (#/lab?tab=writing-blueprints): पत्र, आवेदन, CV/रिज़्यूमे, ईमेल, नोटिस बॉक्स, भाषण, लेख, रिपोर्ट, वाद-विवाद, निबंध, डायरी, संदेश, निमंत्रण, पोस्टर/विज्ञापन, कहानी, सार व कार्यालय मेमो — कॉपी, एडिटर व प्रिंट सहित!' },
+          { type: 'improve', en: '4-Way Live Language Mode Toggle (EN + हिंदी · EN Only · हिंदी प्रमुख · हिंदी) in both Top Header Aa popover & Settings, instant zero-reload switching without hiding quiz answers or English examples.', hi: '4-मोड लाइव भाषा स्विच (EN + हिंदी · EN Only · हिंदी प्रमुख · हिंदी) अब Aa पॉपओवर व Settings दोनों में।' },
+          { type: 'fix', en: 'Renamed Ch 35 to "Active & Passive Voice", removed duplicate browser search clear icon in #/curriculum, and ran full Web + APK deep audit.', hi: 'Ch 35 का नाम "Active & Passive Voice" किया, खोज बॉक्स का दोहरा × हटाया व पूरा Web+APK ऑडिट पास किया।' }
+        ]
+      },
+      {
+        versionCode: 35,
+        versionName: '3.5.0',
+        date: '2027-01-02',
+        apkUrl: RELEASE_DL_URL,
+        items: [
+          { type: 'add', en: 'Smart Typo-Tolerant Curriculum Search (js/curriculum-search.js): search all 75 chapters using wrong spellings (pasiv, artical, narasion), Hinglish (kaal, kriya, karmavachya), Devanagari Hindi, chapter numbers, or PDF objectives — with ranked Best Match cards, Match Reason badges, Did-You-Mean suggestions, Quick Topic chips, Recent Searches, Voice Mic & direct Easy PDF Tab (?mode=pdf).', hi: 'स्मार्ट 75-अध्याय खोज (गलत स्पेलिंग सुधार + हिंग्लिश + देवनागरी हिंदी + आवाज़ खोज + Quick Topics + Recent Searches + Match Reason बैज + सीधे Easy PDF Tab बटन)।' }
+        ]
+      },
+      {
+        versionCode: 34,
+        versionName: '3.4.0',
+        date: '2027-01-01',
+        apkUrl: RELEASE_DL_URL,
+        items: [
+          { type: 'add', en: 'Automatic Latest Update Popup on Launch: whenever a newer version is available, a clean popup lists all new features/fixes with Download & Install, Close (✕), Skip This Version, and Settings ON/OFF control.', hi: 'ऐप खुलते ही नया अपडेट आने पर पॉपअप स्क्रीन: सभी नए फ़ीचर्स, Download & Install, Close (✕), Skip This Version और Settings में ON/OFF नियंत्रण!' },
+          { type: 'fix', en: 'Copyright-safe rename pass across entire app (WordPath Quest, Swipeable Card Deck, Core 3000 Essential, Flashcards CSV) with cached quest pools, cleaned quiz distractors, global runtime error buffer, QuotaExceeded storage recovery & Android onTrimMemory/onLowMemory RAM optimization.', hi: 'कॉपीराइट सुरक्षा हेतु सभी बाहरी ऐप नाम बदले (WordPath Quest, Swipeable Card Deck, Core 3000, Flashcards CSV), क्वेस्ट विकल्प साफ़ किए और एरर हैंडलिंग व RAM ऑप्टिमाइज़ेशन मज़बूत किया।' }
+        ]
+      },
+      {
+        versionCode: 33,
+        versionName: '3.3.0',
+        date: '2027-01-01',
+        apkUrl: RELEASE_DL_URL,
+        items: [
+          { type: 'add', en: 'Added WordPath Quest (js/wordpath-quest.js, 33 games total): 12-unit progressive level path, 5 Hearts (auto-refill + instant 3-Q Practice Refill), Daily XP Goal (30/50/100 XP), Gems, Combo Streak, SM-2 weak-word review, and 4 tracks (Beginner / Intermediate / Exam / Custom Category) across 267,753+ entries.', hi: 'नया शब्द-पथ क्वेस्ट (कुल 33 खेल): 12-लेवल पाथ, 5 Hearts, XP व Streak, 6 मिक्स अभ्यास रूप (Meaning, V1–V2–V3, Missing-Letter, Letter Tiles, Audio, Match Pairs), SM-2 रिवीज़न व कस्टम श्रेणी चयन!' },
+          { type: 'fix', en: 'Upgraded Vocab/Verb/Spelling games (vocab-match, synonym-duel, dictation, spelling-fixer & all 16 arcade games) to load the full 267k+ vault via ensureFullVocabVault(), fixed stale 48k+/590+ labels, added Verbs V1→V2/V3 sprint, Dictation source filter, Synonym mode filter & live XP/SFX.', hi: 'सभी Vocab/Verb/Spelling व आर्केड खेलों को पूर्ण 2.67L+ वॉल्ट से जोड़ा, पुराने 48k+/590+ लेबल सुधारे, Verbs स्प्रिंट, Dictation फ़िल्टर व लाइव XP/SFX जोड़ा।' }
+        ]
+      },
+      {
         versionCode: 32,
         versionName: '3.2.0',
         date: '2026-12-22',
@@ -79,7 +119,7 @@
         apkUrl: RELEASE_DL_URL,
         items: [
           { type: 'add', en: '4 New Pro Lab Tools (#/lab → 24 Tools): Self-Voice Recorder (MediaRecorder comparison), Exam Countdown & Auto Timetable, Guided Essay/Letter/Notice/Resume Builder & Friend Challenge PNG Card.', hi: '4 नए प्रो टूल्स (आवाज़ रिकॉर्डर, परीक्षा टाइमटेबल, निबंध/पत्र/रिज़्यूमे बिल्डर व चैलेंज PNG कार्ड) जोड़े।' },
-          { type: 'add', en: 'Offline ISO SVG QR Code generator (js/qr-mini.js) for .gsdeck word decks & Hotspot APK links + 1-click Anki/CSV Flashcard Export + Live Android Widget Streak Sync.', hi: 'ऑफ़लाइन SVG QR कोड (.gsdeck व Hotspot के लिए), Anki/CSV एक्सपोर्ट और Android विजेट लाइव स्ट्रीक सिंक जोड़ा।' },
+          { type: 'add', en: 'Offline ISO SVG QR Code generator (js/qr-mini.js) for .gsdeck word decks & Hotspot APK links + 1-click Flashcard CSV Export + Live Android Widget Streak Sync.', hi: 'ऑफ़लाइन SVG QR कोड (.gsdeck व Hotspot के लिए), Flashcard CSV एक्सपोर्ट और Android विजेट लाइव स्ट्रीक सिंक जोड़ा।' },
           { type: 'fix', en: 'Extracted Update/Share & About out of views.js into modular js/view-update-share.js (cleaner & leaner bundle).', hi: 'views.js से Update/Share व About को अलग मॉड्यूलर फ़ाइल में व्यवस्थित किया।' }
         ]
       },
@@ -186,7 +226,7 @@
         date: '2026-12-21',
         apkUrl: 'https://github.com/ALEX-ER97/GrammarSimulator/raw/b58e827/app/GrammarSimulator.apk',
         items: [
-          { type: 'add', en: 'Tinder-style Update/Share GUI cards, single-bundle fast startup & full GrammarSimulator rebrand.', hi: 'रंगीन Update/Share कार्ड्स, तेज़ स्टार्टअप व GrammarSimulator नाम।' }
+          { type: 'add', en: 'Colorful Update/Share GUI cards, single-bundle fast startup & full GrammarSimulator rebrand.', hi: 'रंगीन Update/Share कार्ड्स, तेज़ स्टार्टअप व GrammarSimulator नाम।' }
         ]
       },
       {
@@ -218,7 +258,7 @@
       }
     ];
 
-    let ver = { versionCode: 32, versionName: '3.2.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 36, versionName: '3.6.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -532,14 +572,34 @@
         global.__onAppUpdateCheckResult = (ok, rawOrErr) => handleManifestPayload(ok, rawOrErr, isSilent);
         global.AndroidBridge.checkForAppUpdate(targetUrl);
       } else if (typeof fetch === 'function') {
-        fetch(targetUrl, { cache: 'no-store' })
+        const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+        const tId = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (_) {} }, 8000) : null;
+        fetch(targetUrl, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
           .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
           .then((txt) => handleManifestPayload(true, txt, isSilent))
-          .catch((err) => handleManifestPayload(false, err && err.message ? err.message : 'Network error', isSilent));
+          .catch((err) => handleManifestPayload(false, err && err.message ? err.message : 'Network error', isSilent))
+          .finally(() => { if (tId) clearTimeout(tId); });
       } else {
         handleManifestPayload(false, 'Fetch API unavailable', isSilent);
       }
     }
+
+    const previewPopupBtn = U.el('button', {
+      type: 'button',
+      id: 'app-preview-update-popup-btn',
+      class: 'btn btn-sm btn-outline',
+      text: '👁️ Preview Popup',
+      onClick: () => {
+        showUpdatePopupModal({
+          versionCode: Number(ver.versionCode) + 1,
+          versionName: ver.versionName + ' (Preview)',
+          sizeMb: (installedEntry && installedEntry.sizeMb) || '2.11',
+          sha256: (installedEntry && installedEntry.sha256) || '',
+          apkUrl: RELEASE_DL_URL,
+          changelog: (installedEntry && installedEntry.items) || [{ type: 'add', en: 'Latest improvements preview.', hi: 'नए सुधारों का प्रिव्यू।' }]
+        }, ver, U, { forcePreview: true });
+      }
+    });
 
     checkBtn.addEventListener('click', () => runUpdateCheck(false));
     renderVersionHistory();
@@ -547,7 +607,7 @@
 
     updBody.appendChild(currentPreview);
     updBody.appendChild(urlIn);
-    updBody.appendChild(U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px; align-items:center;' }, [checkBtn, resetUrlBtn, clearCacheBtn]));
+    updBody.appendChild(U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px; align-items:center;' }, [checkBtn, resetUrlBtn, clearCacheBtn, previewPopupBtn]));
     updBody.appendChild(statusBox);
     updCard.appendChild(updBody);
     cardsGrid.appendChild(updCard);
@@ -723,7 +783,7 @@
     const U = global.GrammarUtils;
     container.innerHTML = '';
 
-    let ver = { versionCode: 32, versionName: '3.2.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    let ver = { versionCode: 36, versionName: '3.6.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
     if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
       try {
         const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
@@ -852,9 +912,9 @@
     const grid = U.el('div', { class: 'grid-2', style: 'margin-top:16px;' });
     const statsList = [
       ['75 Bilingual Chapters', 'Stages 0–5 (Phonics to Academic Syntax), 225+ SVG Infographics, 60-Second Glance Cards & Chapter Tests.'],
-      ['87,550+ Vocabulary & Verbs', 'V1–V5 Verb Forms, NCERT Class 1–12 Science/Maths/English, Engineering & Agri Terms, 7,170+ Silent Words, Tinder Card Swipe.'],
+      ['267,753+ Vocabulary & Verbs', '2,303 V1–V5 Verb Forms, NCERT Class 1–12 Science/Maths/English, Engineering & Agri Terms, 7,170+ Silent Words, Swipeable Card Deck.'],
       ['7,404+ Tense Sentences', 'All 12 Tenses across 35 daily-life categories with time/type flags and EN+HI audio playback.'],
-      ['21,600+ GK & 32 Games', '28 GK categories, Crossword, Word Ladder, Spin Wheel, Hangman, Word Search, PQRS Para-Jumble, Picture Quiz, Dictation & Mock Exam Arena.'],
+      ['21,600+ GK & 33 Games', '28 GK categories, WordPath Quest (12 units & Hearts), Crossword, Word Ladder, Spin Wheel, Hangman, Word Search, PQRS Para-Jumble, Picture Quiz, Dictation & Mock Exam Arena.'],
       ['Eye-Care & Study Audio', '29 Offline Ambient Focus Sounds + Dual Mixer, Auto Voice Ducking, Pomodoro Timer & 9 UI Themes.'],
       ['100% Private & Offline', 'Progress saves locally on your device (localStorage + IndexedDB + GS1 Code + JSON backup). Zero internet needed.']
     ];
@@ -877,9 +937,149 @@
   }
 
 
+  const SKIP_UPDATE_KEY = 'gs_skipped_update_code_v1';
+  const LAUNCH_POPUP_DEFAULT_URL = 'https://raw.githubusercontent.com/ALEX-ER97/GrammarSimulator/main/update.json';
+  const LAUNCH_POPUP_FALLBACK_APK = 'https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk';
+
+  function getInstalledAppVersion() {
+    let ver = { versionCode: 36, versionName: '3.6.0', isNativeApk: false, repo: 'ALEX-ER97/GrammarSimulator' };
+    if (global.AndroidBridge && typeof global.AndroidBridge.getAppVersionInfo === 'function') {
+      try {
+        const parsed = JSON.parse(global.AndroidBridge.getAppVersionInfo());
+        if (parsed && parsed.versionCode) ver = parsed;
+      } catch (_) {}
+    }
+    return ver;
+  }
+
+  function showUpdatePopupModal(data, verObj, U, opts) {
+    if (!data || !U || typeof U.showModal !== 'function') return false;
+    const isPreview = Boolean(opts && opts.forcePreview);
+    const ver = verObj || getInstalledAppVersion();
+    const remoteCode = Number(data.versionCode) || 0;
+    const remoteName = String(data.versionName || remoteCode);
+    const apkUrl = String(data.apkUrl || LAUNCH_POPUP_FALLBACK_APK);
+    const items = Array.isArray(data.changelog) && data.changelog.length
+      ? data.changelog
+      : ((data.notes || data.notesHi) ? [{ type: 'add', en: data.notes || '', hi: data.notesHi || '' }] : []);
+
+    const wrap = U.el('div', { class: 'us-popup-body', id: 'gs-update-popup-modal' });
+    wrap.appendChild(U.el('div', { class: 'us-popup-badges' }, [
+      U.el('span', { class: 'us-mini-chip', text: 'Current: v' + ver.versionName }),
+      U.el('span', { class: 'us-mini-chip us-popup-new-chip', text: 'New: v' + remoteName + ' (Build ' + remoteCode + ')' }),
+      data.sizeMb ? U.el('span', { class: 'us-mini-chip', text: '📦 ' + data.sizeMb + ' MB' }) : null,
+      data.sha256 ? U.el('span', { class: 'us-mini-chip', text: '🔒 ' + String(data.sha256).slice(0, 10) + '…' }) : null
+    ].filter(Boolean)));
+
+    if (items.length) {
+      const ul = U.el('ul', { class: 'us-ver-bullets us-popup-list' });
+      items.forEach((it) => {
+        const isFix = it && it.type === 'fix';
+        ul.appendChild(U.el('li', { class: 'us-ver-bullet' }, [
+          U.el('span', { class: 'us-chg-tag ' + (isFix ? 'is-fix' : 'is-add'), text: isFix ? '🛠️ Fix' : '✨ New' }),
+          U.el('div', { style: 'min-width:0;' }, [
+            U.el('span', { style: 'font-weight:700;', text: it.en || '' }),
+            it.hi ? U.el('span', { class: 'us-ver-hi', lang: 'hi', text: it.hi }) : null
+          ].filter(Boolean))
+        ]));
+      });
+      wrap.appendChild(ul);
+    }
+
+    const progEl = U.el('div', { id: 'gs-popup-dl-status', style: 'font-size:0.8rem; font-weight:700; color:var(--primary); margin-top:6px;' });
+    wrap.appendChild(progEl);
+    wrap.appendChild(U.el('div', { lang: 'hi', style: 'font-size:0.78rem; color:var(--text-muted); margin-top:4px;', text: 'आपकी सारी पढ़ाई, बुकमार्क व प्रोग्रेस सुरक्षित रहेगी।' }));
+
+    U.showModal(
+      { en: isPreview ? 'Update Popup Preview' : ('New Update Available — v' + remoteName), hi: isPreview ? 'अपडेट पॉपअप प्रिव्यू' : 'नया अपडेट उपलब्ध है!' },
+      wrap,
+      [
+        {
+          label: isPreview ? '✓ Close Preview' : '⬇️ Download & Install',
+          className: 'us-btn-emerald',
+          close: isPreview,
+          onClick: () => {
+            if (isPreview) return;
+            if (global.AndroidBridge && typeof global.AndroidBridge.downloadAndInstallUpdateVersionSha === 'function') {
+              progEl.textContent = '⏳ Starting download v' + remoteName + '...';
+              global.__onAppUpdateDownloadProgress = (pct) => { progEl.textContent = 'Downloading v' + remoteName + ': ' + pct + '%'; };
+              global.__onAppUpdateDownloadDone = (ok, msg) => {
+                progEl.textContent = ok ? '✅ Verified! Opening Android installer...' : ('❌ Download error: ' + msg);
+              };
+              global.AndroidBridge.downloadAndInstallUpdateVersionSha(apkUrl, remoteCode, data.sha256 || '');
+            } else {
+              window.open(apkUrl, '_blank', 'noopener');
+              if (U.closeModal) U.closeModal();
+            }
+          }
+        },
+        {
+          label: 'View Details →',
+          className: 'btn-outline',
+          onClick: () => { window.location.hash = '#/update-share'; }
+        },
+        {
+          label: 'Skip This Version',
+          className: 'btn-outline',
+          onClick: () => {
+            if (!isPreview) {
+              try { localStorage.setItem(SKIP_UPDATE_KEY, String(remoteCode)); } catch (_) {}
+              U.toast('Skipped popup for v' + remoteName + '. You can still update from App Update & Share.', 'info');
+            }
+          }
+        },
+        { label: '✕ Later', className: 'btn-outline' }
+      ]
+    );
+    return true;
+  }
+
+  function checkLaunchUpdatePopup() {
+    const U = global.GrammarUtils;
+    if (!U) return;
+    const modalRoot = document.getElementById('modal-root');
+    if (modalRoot && !modalRoot.hidden) return; // Never interrupt an open modal
+
+    const ver = getInstalledAppVersion();
+    let targetUrl = LAUNCH_POPUP_DEFAULT_URL;
+    try { targetUrl = localStorage.getItem('gs_update_manifest_url') || LAUNCH_POPUP_DEFAULT_URL; } catch (_) {}
+
+    const processPayload = (ok, raw) => {
+      if (!ok || !raw) return;
+      try {
+        const data = typeof raw === 'string' ? JSON.parse(raw) : raw;
+        const remoteCode = Number(data && data.versionCode) || 0;
+        let skipped = 0;
+        try { skipped = Number(localStorage.getItem(SKIP_UPDATE_KEY) || '0') || 0; } catch (_) {}
+        if (remoteCode > Number(ver.versionCode) && remoteCode !== skipped) {
+          showUpdatePopupModal(data, ver, U, { forcePreview: false });
+        }
+      } catch (_) {}
+    };
+
+    if (global.AndroidBridge && typeof global.AndroidBridge.checkForAppUpdate === 'function') {
+      const prev = global.__onAppUpdateCheckResult;
+      global.__onAppUpdateCheckResult = (ok, raw) => {
+        if (typeof prev === 'function') { try { prev(ok, raw); } catch (_) {} }
+        processPayload(ok, raw);
+      };
+      try { global.AndroidBridge.checkForAppUpdate(targetUrl); } catch (_) {}
+    } else if (typeof fetch === 'function') {
+      const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+      const tId = ctrl ? setTimeout(() => { try { ctrl.abort(); } catch (_) {} }, 7000) : null;
+      fetch(targetUrl, { cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+        .then((r) => (r.ok ? r.text() : null))
+        .then((txt) => { if (txt) processPayload(true, txt); })
+        .catch(() => {})
+        .finally(() => { if (tId) clearTimeout(tId); });
+    }
+  }
+
   global.GrammarUpdateShareView = {
     buildAppUpdateAndShareCard,
     renderAppUpdateShare,
-    renderAbout
+    renderAbout,
+    showUpdatePopupModal,
+    checkLaunchUpdatePopup
   };
 })(window);

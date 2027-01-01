@@ -80,6 +80,12 @@ def main():
         mock_upd["versionName"] = "9.9.9-test"
         mp.route("https://raw.githubusercontent.com/**", lambda rt: rt.fulfill(status=200, content_type="application/json", body=json.dumps(mock_upd)))
 
+        # Verify automatic Launch Update Popup triggers on newer remote version & Skip persists
+        mp.goto(base + "#/home")
+        mp.wait_for_selector("#gs-update-popup-modal", timeout=6000)
+        mp.locator("#modal-root button", has_text="Skip This Version").click()
+        mp.wait_for_timeout(150)
+
         # Lab: Comprehension & Phonics (44 sounds + tracing canvas)
         mp.goto(base + "#/lab?tab=comprehension")
         mp.wait_for_selector("#lab-comprehension-card")
@@ -96,7 +102,7 @@ def main():
         # v2.6.0 Mega Lab Tools (6 new tools -> 20 total)
         mp.goto(base + "#/lab?tab=syntax-tree")
         mp.wait_for_selector("#syntax-tree-svg-wrap svg")
-        assert mp.locator("#power-lab-tabs button").count() == 27, "Expected 27 Lab tools!"
+        assert mp.locator("#power-lab-tabs button").count() == 28, "Expected 28 Lab tools!"
         assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
 
         mp.goto(base + "#/lab?tab=typing")
@@ -133,7 +139,7 @@ def main():
         assert mp.locator("#deck-qr-host svg.gs-qr-svg").count() == 1, "Offline SVG QR Code not generated for deck!"
         assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
         report["v26_mega_tools_ok"] = True
-        report["lab_tools_count"] = 27
+        report["lab_tools_count"] = 28
         report["podcast_days"] = pod_days
 
         # v2.8.0 Pro Tools (Recorder, Timetable, Essay Writer, Challenge PNG + GSCHAL1, CSV export)
@@ -179,7 +185,10 @@ def main():
         assert mp.locator("#app-clear-update-cache-btn").count() == 1
         mp.click("#app-history-toggle-btn")
         hist_n = mp.locator("#app-version-history-list .us-ver-card").count()
-        assert hist_n >= 21, f"Expected >= 21 versions in history, got {hist_n}"
+        assert hist_n >= 25, f"Expected >= 25 versions in history, got {hist_n}"
+        mp.click("#app-preview-update-popup-btn")
+        mp.wait_for_selector("#gs-update-popup-modal")
+        mp.keyboard.press("Escape")
         assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
         report["update_history_count"] = hist_n
 
@@ -333,6 +342,87 @@ def main():
             assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1, f"Overflow on {spot_id}"
         report["v32_pdf_total_chapters"] = all75_check["totalPdfLessons"]
         report["v32_pdf_all75_ok"] = True
+
+        # v3.4.0 WordPath Quest (copyright-safe rename, cached pools, clean distractors) + upgraded Vocab/Spelling games
+        mp.goto(base + "#/games/wordpath-quest")
+        mp.wait_for_selector("#wordpath-quest-root #dq-level-path")
+        total_games = mp.locator("#grammar-game-switcher .game-switch-btn").count()
+        assert total_games == 33, f"Expected 33 games, got {total_games}"
+        unit_count = mp.locator("#dq-level-path .dq-node").count()
+        assert unit_count == 12, f"Expected 12 Quest units, got {unit_count}"
+        assert "5/5" in mp.inner_text("#dq-hearts-count")
+        mp.click("[data-dq-track='custom']")
+        mp.wait_for_selector("#dq-custom-drawer .dq-cat-chip")
+        mp.click("#dq-unlock-toggle")
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+        mp.click("[data-dq-unit='u1-starter']")
+        mp.wait_for_selector("#wordpath-quest-root .dq-q-card")
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+        # Verify upgraded Vocab Match, Synonym Duel, Dictation & Hangman
+        mp.goto(base + "#/games/vocab-match")
+        mp.wait_for_selector("[data-vm-src='verbs']")
+        assert "108k+" in mp.inner_text("[data-vm-src='all']")
+        mp.click("[data-vm-src='verbs']")
+        mp.wait_for_selector(".option-btn")
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+        mp.goto(base + "#/games/synonym-duel")
+        mp.wait_for_selector("[data-smode='ant']")
+        assert "1,680+" in mp.inner_text("#game-arena") or "1,680+" in mp.inner_text("#view-container")
+        mp.goto(base + "#/games/dictation")
+        mp.wait_for_selector("[data-dsrc='verbs']")
+        mp.goto(base + "#/games/hangman")
+        mp.wait_for_selector("[data-hm-src='all']")
+        assert "108k+" in mp.inner_text("[data-hm-src='all']")
+        # Check Settings Auto-Update Popup switch exists
+        mp.goto(base + "#/settings")
+        mp.wait_for_selector("#sw-auto-update-popup")
+        report["v34_total_games"] = total_games
+        report["v34_wordpath_units"] = unit_count
+        report["v34_update_popup_ok"] = True
+
+        # v3.5.0 Smart Typo-Tolerant Curriculum Search (typos, Hinglish, Hindi, number, ?mode=pdf)
+        mp.goto(base + "#/curriculum")
+        mp.wait_for_selector("#cur-smart-search-box #cur-search-input")
+        for q, expected_id in [
+            ("pasiv", "ch-35-passive-voice"),
+            ("artical", "ch-10-articles"),
+            ("narasion", "ch-36-reported-speech"),
+            ("kaal", "ch-25-tense-big-picture"),
+            ("कर्मवाच्य", "ch-35-passive-voice"),
+            ("ch 50", "ch-50-punctuation"),
+        ]:
+            mp.fill("#cur-search-input", q)
+            mp.wait_for_timeout(240)
+            first_id = mp.locator("#cur-search-results-sec [data-ch-id]").first.get_attribute("data-ch-id")
+            assert first_id == expected_id, f"Search '{q}' expected '{expected_id}', got '{first_id}'"
+            assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+        # Verify ?mode=pdf direct deep-link opens PDF-Style tab automatically
+        mp.goto(base + "#/chapter/ch-35-passive-voice?mode=pdf")
+        mp.wait_for_selector("#ch-pdf-lesson-view")
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+        # v3.6.0 18 Visual Writing Layout Blueprints + Edit in Live Writer + 4-Way Language Toggle
+        mp.goto(base + "#/lab?tab=writing-blueprints")
+        mp.wait_for_selector("#writing-blueprints-card #wb-format-pills")
+        wb_count = mp.locator("#wb-format-pills .wb-format-pill").count()
+        assert wb_count == 18, f"Expected 18 writing blueprints, got {wb_count}"
+        mp.click("[data-wb-id='notice']")
+        assert "NOTICE" in mp.inner_text("#wb-active-sheet")
+        assert mp.evaluate("() => document.documentElement.scrollWidth - window.innerWidth") <= 1
+        mp.click("#wb-open-editor-btn")
+        mp.wait_for_selector("#writer-textarea")
+        assert "NOTICE" in mp.input_value("#writer-textarea")
+        # Check 4-Way Language Mode toggle via Aa popover
+        mp.goto(base + "#/home")
+        mp.wait_for_selector("#display-prefs-btn")
+        mp.click("#display-prefs-btn")
+        mp.wait_for_selector("#display-prefs-popover:not([hidden])")
+        for lmode in ["en-only", "hi-priority", "hi-only", "bilingual"]:
+            mp.click(f"[data-dp-mode='{lmode}']")
+            assert mp.evaluate("() => document.documentElement.getAttribute('data-ui-mode')") == lmode
+        mp.click("#display-prefs-btn")
+        report["v36_writing_blueprints"] = wb_count
+        report["v36_lang_4way_ok"] = True
+        report["v35_smart_cur_search_ok"] = True
 
         # Eye-Care popover touch isolation check
         mp.goto(base + "#/home")

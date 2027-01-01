@@ -912,12 +912,59 @@ html[data-reading-width="compact"] { --reading-max-width: 700px; }
 html[data-reading-width="comfortable"] { --reading-max-width: 860px; }
 html[data-reading-width="wide"] { --reading-max-width: 1060px; }
 
-/* Hindi-Prominent UI Mode (keeps English first, makes Devanagari Hindi bolder/larger) */
+/* 4-Way Live Bilingual Language Modes (EN+हिंदी · हिंदी प्रमुख · EN Only · हिंदी Only)
+   Safe by design: never hides quiz answer choices, dictionary answers, or English examples! */
+.bilingual-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+/* Hindi-Prominent: places Hindi line ABOVE English, larger & bolder */
+html[data-ui-mode="hi-priority"] .bilingual-pair {
+  flex-direction: column-reverse;
+}
 html[data-ui-mode="hi-priority"] .bilingual-pair .hi-line {
-  font-size: 1.08em;
+  font-size: 1.07em;
+  font-weight: 700;
+  color: var(--text-primary);
+  border-left: 4px solid var(--secondary);
+  padding-left: 8px;
+}
+html[data-ui-mode="hi-priority"] .bilingual-pair .en-line {
+  font-size: 0.88em;
+  color: var(--text-secondary);
+}
+html[data-ui-mode="hi-priority"] .hi-text {
+  color: var(--text-primary) !important;
+  font-weight: 700 !important;
+}
+
+/* English Only: hides explanatory Hindi subtitles/headings while keeping Vocab/Quiz answers intact */
+html[data-ui-mode="en-only"] .bilingual-pair .hi-line,
+html[data-ui-mode="en-only"] h1 .hi-text,
+html[data-ui-mode="en-only"] h2 .hi-text,
+html[data-ui-mode="en-only"] h3 .hi-text,
+html[data-ui-mode="en-only"] .pdf-sec-title-hi,
+html[data-ui-mode="en-only"] .pdf-lead-hi {
+  display: none !important;
+}
+
+/* Hindi Only Explanations: hides duplicate explanatory English lines (keeps headings & examples safe) */
+html[data-ui-mode="hi-only"] .bilingual-pair {
+  flex-direction: column-reverse;
+}
+html[data-ui-mode="hi-only"] .bilingual-pair .en-line {
+  display: none !important;
+}
+html[data-ui-mode="hi-only"] .bilingual-pair .hi-line {
+  font-size: 1.05em;
   font-weight: 600;
-  border-left-width: 4px;
-  border-left-color: var(--secondary);
+  color: var(--text-primary);
+}
+html[data-ui-mode="hi-only"] .hi-text {
+  color: var(--text-primary) !important;
+  font-weight: 700 !important;
 }
 
 /* Reduced Motion */

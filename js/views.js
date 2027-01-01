@@ -264,8 +264,8 @@
         bg: 'linear-gradient(135deg, #4C1D95 0%, #6D28D9 52%, #7C3AED 100%)',
         art: '<polygon points="480,25 560,72 560,166 480,213 400,166 400,72" fill="#A78BFA" opacity="0.18"/><circle cx="480" cy="118" r="36" fill="#FDE047" opacity="0.24"/><path d="M0 230 C160 150 320 240 600 155 L600 260 L0 260 Z" fill="#2E1065" opacity="0.6"/>',
         titleTag: 'h2',
-        title: 'Vocab Swipe & 87,500+ Words Vault',
-        hi: 'Tinder-Style कार्ड स्वाइप, NCERT 1–12, Silent Words व V1–V2–V3 Verbs!',
+        title: 'Swipe Cards & 267,000+ Words Vault',
+        hi: 'स्वाइपेबल कार्ड मोड, NCERT 1–12, Silent Words व V1–V2–V3 Verbs!',
         sub: 'Swipe cards in 20+ gradient patterns with instant Hindi meaning & audio.',
         cta1: { href: '#/vocab', text: 'Launch Vocab Swipe →' },
         cta2: { href: '#/vocab?tab=verbs', text: 'V1–V2–V3 Verb Forms' }
@@ -571,7 +571,7 @@
           class: 'btn btn-sm btn-primary',
           text: '▶ Resume Exact Spot →'
         }),
-        U.el('a', { href: '#/lab', id: 'home-open-lab-btn', class: 'btn btn-sm btn-amber', text: '🔬 Interactive Lab (27 Tools) →' })
+        U.el('a', { href: '#/lab', id: 'home-open-lab-btn', class: 'btn btn-sm btn-amber', text: '🔬 Interactive Lab (28 Tools) →' })
       ])
     ]);
     container.appendChild(smartStrip);
@@ -836,10 +836,10 @@
     const studioData = (global.GrammarData && global.GrammarData.studio) || {};
     const qaGrid = U.el('div', { class: 'quick-tiles-grid', id: 'home-quick-access-grid' });
     const quickTiles = [
-      { href: '#/vocab?tab=swipe', id: 'qa-tile-swipe', tone: 'tile-rose', icon: 'cards', title: '🃏 Tinder Card Swipe Mode', sub: '25 gradient patterns · ← Review / → Know' },
+      { href: '#/vocab?tab=swipe', id: 'qa-tile-swipe', tone: 'tile-rose', icon: 'cards', title: '🃏 Swipeable Card Mode', sub: '25 gradient patterns · ← Review / → Know' },
       { href: '#/vocab?tab=ncert', id: 'qa-tile-ncert', tone: 'tile-blue', icon: 'book', title: '🎓 NCERT Class 1–12 Books', sub: ncertCount.toLocaleString() + '+ Eng, Maths, Physics, Chem, Bio' },
       { href: '#/vocab?tab=oneword', id: 'qa-tile-oneword', tone: 'tile-purple', icon: 'award', title: '🎯 One-Word Substitutions', sub: owCount.toLocaleString() + '+ entries · multi-examples & rules' },
-      { href: '#/vocab?tab=antonyms', id: 'qa-tile-antonyms', tone: 'tile-teal', icon: 'repeat', title: '⚖️ Antonyms & Synonyms', sub: antCount.toLocaleString() + '+ opposites · 594+ synonyms + audio' },
+      { href: '#/vocab?tab=antonyms', id: 'qa-tile-antonyms', tone: 'tile-teal', icon: 'repeat', title: '⚖️ Antonyms & Synonyms', sub: antCount.toLocaleString() + '+ opposites · 1,680+ synonyms + audio' },
       { href: '#/vocab?tab=words&cat=' + encodeURIComponent('Civil Engineering'), id: 'qa-tile-eng', tone: 'tile-indigo', icon: 'puzzle', title: '⚙️ Engineering, IT & Agri', sub: 'Civil, Mech, ECE, CS/AI, Robotics, Farming' },
       { href: '#/tenses', tone: 'tile-amber', icon: 'repeat', title: 'All 12 Tenses & Flags', sub: tCount.toLocaleString() + '+ sentences · ' + tCatCount + ' categories' },
       { href: '#/vocab', tone: 'tile-purple', icon: 'list', title: 'Verbs (V1–V3) & ' + Math.floor(vCount / 1000) + 'k+ Vocab', sub: 'Spices, silent words, audio & word games' },
@@ -1637,49 +1637,153 @@
     });
 
     const sortSel = U.el('select', { class: 'select-field', id: 'cur-sort-select' });
-    [['seq', 'Sequential (Ch 1 → 75)'], ['short', 'Shortest First (~min)'], ['pending', 'Uncompleted First']].forEach(([v, t]) => {
+    [['seq', 'Sequential / Best Match'], ['short', 'Shortest First (~min)'], ['pending', 'Uncompleted First']].forEach(([v, t]) => {
       sortSel.appendChild(U.el('option', { value: v, text: t }));
     });
 
-    const searchInp = U.el('input', { type: 'search', id: 'cur-search-input', class: 'input-field', placeholder: 'Filter chapters / अध्याय खोजें...' });
+    const searchInp = U.el('input', {
+      type: 'search',
+      id: 'cur-search-input',
+      class: 'input-field',
+      autocomplete: 'off',
+      placeholder: 'Search any topic, typo, Hinglish or Hindi (e.g., pasiv, artical, kaal, कर्मवाच्य, ch 35)...'
+    });
+    const clearSearchBtn = U.el('button', {
+      type: 'button',
+      id: 'cur-search-clear-btn',
+      class: 'btn btn-sm btn-outline no-print',
+      text: '✕',
+      title: 'Clear search / खोज साफ़ करें',
+      hidden: true
+    });
+    const micSearchBtn = U.el('button', {
+      type: 'button',
+      id: 'cur-search-mic-btn',
+      class: 'btn btn-sm btn-outline no-print',
+      text: '🎤',
+      title: 'Voice Search / बोलकर अध्याय खोजें'
+    });
     const resetBtn = U.el('button', { type: 'button', id: 'cur-reset-filters-btn', class: 'btn btn-sm btn-outline', style: 'align-self:flex-end;', text: '↺ Reset' });
+
+    // Smart Fuzzy Search Hero Box (always front-and-center above filters)
+    const CS = global.GrammarCurriculumSearch;
+    const smartBox = U.el('div', { class: 'cur-smart-search-box no-print', id: 'cur-smart-search-box' });
+    smartBox.appendChild(U.el('div', { style: 'display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;' }, [
+      U.el('strong', { style: 'font-size:0.9rem; color:var(--primary);', text: '🔎 Smart Typo-Tolerant Topic Search (EN · Hinglish · हिंदी)' }),
+      U.el('span', { lang: 'hi', style: 'font-size:0.75rem; color:var(--text-muted); font-weight:600;', text: 'गलत स्पेलिंग लिखें जैसे pasiv, narasion, tens, kaal — सही अध्याय तुरंत मिलेगा!' })
+    ]));
+    smartBox.appendChild(U.el('div', { class: 'cur-smart-row' }, [
+      U.el('div', { class: 'cur-smart-input-wrap' }, [searchInp, clearSearchBtn, micSearchBtn])
+    ]));
+
+    const recentMount = U.el('div', { class: 'cur-topic-strip', id: 'cur-recent-searches' });
+    function paintRecentChips() {
+      recentMount.innerHTML = '';
+      if (!CS) return;
+      const rec = CS.getRecentSearches();
+      if (!rec.length) return;
+      recentMount.appendChild(U.el('span', { style: 'font-size:0.72rem; font-weight:800; color:var(--text-muted);', text: 'Recent:' }));
+      rec.forEach((rq) => {
+        recentMount.appendChild(U.el('button', {
+          type: 'button',
+          class: 'cur-topic-chip is-recent',
+          text: rq,
+          onClick: () => {
+            searchInp.value = rq;
+            query = rq;
+            clearSearchBtn.hidden = !query.trim();
+            drawList();
+          }
+        }));
+      });
+      recentMount.appendChild(U.el('button', {
+        type: 'button',
+        class: 'cur-topic-chip',
+        text: 'Clear',
+        onClick: () => { CS.clearRecentSearches(); paintRecentChips(); }
+      }));
+    }
+    paintRecentChips();
+
+    const popularStrip = U.el('div', { class: 'cur-topic-strip', id: 'cur-popular-topics' });
+    popularStrip.appendChild(U.el('span', { style: 'font-size:0.72rem; font-weight:800; color:var(--text-muted);', text: 'Quick Topics:' }));
+    ((CS && CS.POPULAR_TOPICS) || []).forEach((tp) => {
+      popularStrip.appendChild(U.el('button', {
+        type: 'button',
+        class: 'cur-topic-chip',
+        'data-cur-topic': tp.query,
+        text: tp.label,
+        onClick: () => {
+          searchInp.value = tp.query;
+          query = tp.query;
+          clearSearchBtn.hidden = false;
+          if (CS) CS.pushRecentSearch(tp.query);
+          paintRecentChips();
+          drawList();
+        }
+      }));
+    });
+    const searchMetaEl = U.el('div', { class: 'cur-search-meta', id: 'cur-search-meta', hidden: true });
+    smartBox.appendChild(recentMount);
+    smartBox.appendChild(popularStrip);
+    smartBox.appendChild(searchMetaEl);
+    container.appendChild(smartBox);
 
     filterBar.appendChild(U.el('div', { class: 'filter-group' }, [U.el('label', { for: 'cur-stage-filter', text: 'Stage / चरण' }), stageSel]));
     filterBar.appendChild(U.el('div', { class: 'filter-group' }, [U.el('label', { for: 'cur-band-filter', text: 'Band / स्तर' }), bandSel]));
     filterBar.appendChild(U.el('div', { class: 'filter-group' }, [U.el('label', { for: 'cur-status-filter', text: 'Status / स्थिति' }), statusSel]));
     filterBar.appendChild(U.el('div', { class: 'filter-group' }, [U.el('label', { for: 'cur-diff-filter', text: 'Difficulty / कठिनाई' }), diffSel]));
     filterBar.appendChild(U.el('div', { class: 'filter-group' }, [U.el('label', { for: 'cur-sort-select', text: 'Sort / क्रम' }), sortSel]));
-    filterBar.appendChild(U.el('div', { class: 'filter-group' }, [U.el('label', { for: 'cur-search-input', text: 'Keyword / खोज' }), searchInp]));
     filterBar.appendChild(resetBtn);
     container.appendChild(filterBar);
 
     const listMount = U.el('div', { id: 'cur-stages-list' });
     container.appendChild(listMount);
 
+    let lastSearchBundle = { results: [], closest: [], didYouMean: '' };
+
     function getFilteredChapters() {
-      const qNorm = query.trim().toLowerCase();
+      const qRaw = query.trim();
       const prog = global.GrammarProgress.getProgress();
-      const list = meta.chapters.filter((ch) => {
+      let matchById = null;
+
+      let pool = meta.chapters;
+      if (qRaw && CS && typeof CS.searchChapters === 'function') {
+        lastSearchBundle = CS.searchChapters(meta.chapters, qRaw);
+        matchById = new Map();
+        lastSearchBundle.results.forEach((m) => matchById.set(m.ch.id, m));
+        pool = lastSearchBundle.results.map((m) => m.ch);
+      } else {
+        lastSearchBundle = { results: [], closest: [], didYouMean: '' };
+      }
+
+      const list = pool.filter((ch) => {
         if (stageFilter !== 'all' && String(ch.stage) !== stageFilter) return false;
         if (bandFilter !== 'all' && String(ch.band) !== bandFilter) return false;
         if (diffFilter !== 'all' && ch.difficulty !== diffFilter) return false;
         const st = global.GrammarCurriculum.getChapterStatus(ch);
         if (statusFilter !== 'all' && st !== statusFilter) return false;
-        if (qNorm) {
-          const hay = ('ch ' + ch.number + ' ' + ch.title.en + ' ' + ch.title.hi + ' ' + (ch.summaryLine ? ch.summaryLine.en : '') + ' ' + (ch.keywords || []).join(' ')).toLowerCase();
-          if (!hay.includes(qNorm)) return false;
+        if (qRaw && !CS) {
+          const hay = ('ch ' + ch.number + ' ' + ch.title.en + ' ' + ch.title.hi + ' ' + (ch.summaryLine ? ch.summaryLine.en + ' ' + (ch.summaryLine.hi || '') : '') + ' ' + (ch.keywords || []).join(' ')).toLowerCase();
+          if (!hay.includes(qRaw.toLowerCase())) return false;
         }
         return true;
       });
+
+      list._matchById = matchById;
       if (sortMode === 'short') {
-        return list.slice().sort((a, b) => (a.estimatedMinutes || 0) - (b.estimatedMinutes || 0) || a.number - b.number);
+        const sorted = list.slice().sort((a, b) => (a.estimatedMinutes || 0) - (b.estimatedMinutes || 0) || a.number - b.number);
+        sorted._matchById = matchById;
+        return sorted;
       }
       if (sortMode === 'pending') {
-        return list.slice().sort((a, b) => {
+        const sorted = list.slice().sort((a, b) => {
           const ad = prog.completedChapters.includes(a.id) ? 1 : 0;
           const bd = prog.completedChapters.includes(b.id) ? 1 : 0;
           return ad - bd || a.number - b.number;
         });
+        sorted._matchById = matchById;
+        return sorted;
       }
       return list;
     }
@@ -1753,9 +1857,186 @@
       const prog = global.GrammarProgress.getProgress();
       const doneSet = new Set(prog.completedChapters || []);
 
+      const qRaw = query.trim();
+      clearSearchBtn.hidden = !qRaw;
+      const matchById = filtered._matchById || null;
+
+      if (qRaw) {
+        searchMetaEl.hidden = false;
+        searchMetaEl.innerHTML = '';
+        searchMetaEl.appendChild(U.el('span', {
+          text: filtered.length
+            ? ('✨ Found ' + filtered.length + ' matching chapter' + (filtered.length > 1 ? 's' : '') + ' for "' + qRaw + '"')
+            : ('No exact match for "' + qRaw + '" — showing closest suggestions below')
+        }));
+        if (lastSearchBundle.didYouMean) {
+          searchMetaEl.appendChild(U.el('span', { style: 'color:var(--text-secondary);', text: 'Did you mean:' }));
+          searchMetaEl.appendChild(U.el('button', {
+            type: 'button',
+            class: 'cur-didyoumean-btn',
+            id: 'cur-didyoumean-btn',
+            text: '💡 ' + lastSearchBundle.didYouMean,
+            onClick: () => {
+              searchInp.value = lastSearchBundle.didYouMean;
+              query = lastSearchBundle.didYouMean;
+              if (CS) CS.pushRecentSearch(lastSearchBundle.didYouMean);
+              paintRecentChips();
+              drawList();
+            }
+          }));
+        }
+      } else {
+        searchMetaEl.hidden = true;
+      }
+
       if (!filtered.length) {
-        listMount.appendChild(U.semanticPanel('warning', 'No Matching Chapters', 'कोई अध्याय नहीं मिला', 'info',
-          U.bilingualPair({ en: 'Try clearing one of your filters or resetting filters.', hi: 'कृपया फ़िल्टर बदलकर या रीसेट करके पुनः देखें।' })));
+        const sugBox = U.el('div');
+        sugBox.appendChild(U.bilingualPair({ en: 'Try another spelling, Hinglish term (e.g., kaal, kriya, karmavachya), or reset filters.', hi: 'कोई और शब्द, हिंग्लिश (जैसे kaal, kriya, galti) आज़माएँ या नीचे सुझाए गए नज़दीकी अध्याय खोलें।' }));
+        if (lastSearchBundle.closest && lastSearchBundle.closest.length) {
+          const sugRow = U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;' });
+          lastSearchBundle.closest.forEach((m) => {
+            sugRow.appendChild(U.el('a', {
+              href: '#/chapter/' + m.ch.id,
+              class: 'btn btn-sm btn-primary',
+              text: 'Ch ' + m.ch.number + ': ' + m.ch.title.en + ' →'
+            }));
+          });
+          sugBox.appendChild(sugRow);
+        }
+        listMount.appendChild(U.semanticPanel('warning', 'No Exact Chapters Matched', 'सटीक अध्याय नहीं मिला — नज़दीकी सुझाव देखें', 'info', sugBox));
+        return;
+      }
+
+      function buildChapterCard(ch, matchInfo, rankIdx) {
+            const status = global.GrammarCurriculum.getChapterStatus(ch);
+            const isDone = status === 'completed';
+            const decor = U.getCardDecor ? U.getCardDecor(ch.number - 1) : { palIdx: 0, patIdx: 0, curveIdx: 0, c1: '#2563EB', c2: '#06B6D4', accent: '#0284C7', patternCss: '' };
+            const card = U.el('article', {
+              class: 'subtopic-card cur-ch-card is-colorful-ch',
+              'data-palette': String(decor.palIdx),
+              'data-pattern': String(decor.patIdx),
+              'data-curve': String(decor.curveIdx),
+              'data-ch-id': ch.id,
+              style: '--ch-c1:' + decor.c1 + '; --ch-c2:' + decor.c2 + '; --ch-accent:' + decor.accent + '; margin-bottom:0;'
+            });
+
+            const banner = U.el('div', {
+              class: 'cur-ch-banner is-curve-' + decor.curveIdx,
+              style: 'background-image:' + decor.patternCss + ', linear-gradient(135deg, ' + decor.c1 + ' 0%, ' + decor.c2 + ' 100%);'
+            });
+            const top = U.el('div', { style: 'display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap; align-items:center;' });
+            const leftBadges = U.el('div', { style: 'display:flex; gap:5px; flex-wrap:wrap; align-items:center;' });
+            leftBadges.appendChild(U.el('span', { class: 'cur-hero-pill', text: 'Ch ' + ch.number + ' • Band ' + ch.band }));
+            const statusLabel = isDone ? 'Completed ✓' : status === 'current' ? 'Current' : status === 'locked-prereq' ? 'Prereqs Suggested' : 'Ready';
+            leftBadges.appendChild(U.el('span', {
+              class: 'cur-hero-pill' + (isDone ? ' is-done' : status === 'current' ? ' is-current' : ''),
+              text: statusLabel
+            }));
+            const qAttempt = (prog.quizAttempts || {})[ch.id];
+            if (qAttempt && typeof qAttempt.bestScore === 'number') {
+              leftBadges.appendChild(U.el('span', { class: 'cur-hero-pill is-score', text: '🏆 ' + qAttempt.bestScore + '%' }));
+            }
+            if (prog.notes && prog.notes[ch.id]) {
+              leftBadges.appendChild(U.el('span', { class: 'cur-hero-pill', title: 'Personal note saved', text: '📝 Note' }));
+            }
+            top.appendChild(leftBadges);
+
+            const bmBtn = U.createBookmarkBtn({
+              id: 'ch:' + ch.id,
+              chapterId: ch.id,
+              type: 'chapter',
+              route: '#/chapter/' + ch.id,
+              titleEn: 'Chapter ' + ch.number + ': ' + ch.title.en,
+              titleHi: ch.title.hi
+            });
+            bmBtn.classList.add('cur-hero-save');
+            top.appendChild(bmBtn);
+            banner.appendChild(top);
+            banner.appendChild(U.el('div', { class: 'cur-ch-banner-meta' }, [
+              U.el('span', { class: 'cur-ch-num-orb', text: (ch.number < 10 ? '0' : '') + ch.number }),
+              U.el('span', { class: 'cur-ch-stage-tag', text: 'Stage ' + ch.stage + ' • ' + ch.difficulty + ' • ~' + ch.estimatedMinutes + ' min' })
+            ]));
+            card.appendChild(banner);
+
+            const cardBody = U.el('div', { class: 'cur-ch-body' });
+            if (matchInfo) {
+              cardBody.appendChild(U.el('div', { class: 'cur-match-badge', text: (rankIdx === 0 ? '★ Best Match · ' : 'Match · ') + matchInfo.reasonEn }));
+            }
+            cardBody.appendChild(U.bilingualHeading('h3', ch.title));
+            if (ch.summaryLine) cardBody.appendChild(U.bilingualPair(ch.summaryLine));
+
+            if (ch.prerequisites && ch.prerequisites.length) {
+              const pRow = U.el('div', { class: 'cur-prereq-row' });
+              pRow.appendChild(U.el('span', { style: 'font-size:0.72rem; font-weight:700; color:var(--text-secondary);', text: 'Prerequisites:' }));
+              ch.prerequisites.forEach((pid) => {
+                const pm = global.GrammarCurriculum.getChapterMeta(pid);
+                if (!pm) return;
+                const pDone = doneSet.has(pid);
+                pRow.appendChild(U.el('a', {
+                  href: '#/chapter/' + pm.id,
+                  class: 'cur-prereq-chip ' + (pDone ? 'is-done' : 'is-pending'),
+                  title: pm.title.en,
+                  text: (pDone ? '✓ ' : '⏳ ') + 'Ch ' + pm.number + ': ' + pm.title.en
+                }));
+              });
+              cardBody.appendChild(pRow);
+            }
+
+            const hasVocab = VOCAB_LINK_CHS.has(ch.number);
+            const hasTenses = TENSE_LINK_CHS.has(ch.number);
+            const hasMaster = MASTER_LINK_CHS.has(ch.number);
+            if (hasVocab || hasTenses || hasMaster) {
+              const cRow = U.el('div', { class: 'cur-cross-row' });
+              if (hasTenses) cRow.appendChild(U.el('a', { href: '#/tenses', class: 'cur-cross-link', text: 'Tenses Hub (7,400+) →' }));
+              if (hasVocab) cRow.appendChild(U.el('a', { href: '#/vocab', class: 'cur-cross-link', text: 'Vocab Vault (2.67L+) →' }));
+              if (hasMaster) cRow.appendChild(U.el('a', { href: '#/vocab?tab=master', class: 'cur-cross-link', text: 'Grammar Master List →' }));
+              cardBody.appendChild(cRow);
+            }
+
+            const actRow = U.el('div', { class: 'cur-card-actions' }, [
+              U.el('a', {
+                href: '#/chapter/' + ch.id,
+                class: 'btn btn-sm btn-primary cur-open-btn',
+                style: 'background:linear-gradient(135deg, ' + decor.c1 + ' 0%, ' + decor.c2 + ' 100%); border-color:transparent; color:#ffffff;',
+                text: isDone ? 'Review Chapter / दोहराएँ' : 'Open Chapter / पढ़ें'
+              }),
+              U.el('a', {
+                href: '#/chapter/' + ch.id + '?mode=pdf',
+                class: 'btn btn-sm btn-outline',
+                text: '📚 Easy PDF Tab'
+              }),
+              U.el('a', {
+                href: '#/practice?chapter=' + ch.id,
+                class: 'btn btn-sm btn-outline',
+                text: 'Practice Quiz →'
+              }),
+              U.el('button', {
+                type: 'button',
+                class: 'btn btn-sm ' + (isDone ? 'btn-outline' : 'btn-amber'),
+                text: isDone ? '✓ Done' : 'Mark Complete ✓',
+                onClick: () => {
+                  global.GrammarProgress.markChapterComplete(ch.id, !isDone);
+                  U.toast(!isDone ? 'Chapter ' + ch.number + ' marked complete!' : 'Chapter ' + ch.number + ' unmarked.', !isDone ? 'success' : 'info');
+                  drawList();
+                }
+              })
+            ]);
+            cardBody.appendChild(actRow);
+            card.appendChild(cardBody);
+            return card;
+      }
+
+      // When searching actively, show a top relevance-ranked section (never hidden by collapsed stages!)
+      if (qRaw && matchById) {
+        const resSec = U.el('section', { class: 'card', id: 'cur-search-results-sec', style: 'margin-bottom:16px;' });
+        resSec.appendChild(U.bilingualHeading('h2', {
+          en: 'Best Matching Chapters (' + filtered.length + ')',
+          hi: 'सबसे सटीक मिलते अध्याय'
+        }));
+        const resGrid = U.el('div', { class: 'grid-2', style: 'margin-top:12px;' });
+        filtered.forEach((ch, idx) => resGrid.appendChild(buildChapterCard(ch, matchById.get(ch.id), idx)));
+        resSec.appendChild(resGrid);
+        listMount.appendChild(resSec);
         return;
       }
 
@@ -1804,7 +2085,6 @@
         pTrack.appendChild(U.el('div', { class: 'progress-fill', style: 'width:' + stPct + '%' }));
         sec.appendChild(pTrack);
 
-        // Visual Stage Chapter Dependency Flow Strip
         const flowStrip = U.el('div', { class: 'cur-stage-flow', 'aria-label': 'Stage ' + stMeta.id + ' chapter sequence' });
         allStageChs.forEach((sc, idx) => {
           const isD = doneSet.has(sc.id);
@@ -1824,122 +2104,7 @@
 
         if (!isCollapsed) {
           const grid = U.el('div', { class: 'grid-2', style: 'margin-top:14px;' });
-          grouped[stId].forEach((ch) => {
-            const status = global.GrammarCurriculum.getChapterStatus(ch);
-            const isDone = status === 'completed';
-            const decor = U.getCardDecor ? U.getCardDecor(ch.number - 1) : { palIdx: 0, patIdx: 0, curveIdx: 0, c1: '#2563EB', c2: '#06B6D4', accent: '#0284C7', patternCss: '' };
-            const card = U.el('article', {
-              class: 'subtopic-card cur-ch-card is-colorful-ch',
-              'data-palette': String(decor.palIdx),
-              'data-pattern': String(decor.patIdx),
-              'data-curve': String(decor.curveIdx),
-              style: '--ch-c1:' + decor.c1 + '; --ch-c2:' + decor.c2 + '; --ch-accent:' + decor.accent + '; margin-bottom:0;'
-            });
-
-            // Vibrant Patterned Gradient Curved Banner at Top of Every Chapter Card
-            const banner = U.el('div', {
-              class: 'cur-ch-banner is-curve-' + decor.curveIdx,
-              style: 'background-image:' + decor.patternCss + ', linear-gradient(135deg, ' + decor.c1 + ' 0%, ' + decor.c2 + ' 100%);'
-            });
-            const top = U.el('div', { style: 'display:flex; justify-content:space-between; gap:6px; flex-wrap:wrap; align-items:center;' });
-            const leftBadges = U.el('div', { style: 'display:flex; gap:5px; flex-wrap:wrap; align-items:center;' });
-            leftBadges.appendChild(U.el('span', { class: 'cur-hero-pill', text: 'Ch ' + ch.number + ' • Band ' + ch.band }));
-            const statusLabel = isDone ? 'Completed ✓' : status === 'current' ? 'Current' : status === 'locked-prereq' ? 'Prereqs Suggested' : 'Ready';
-            leftBadges.appendChild(U.el('span', {
-              class: 'cur-hero-pill' + (isDone ? ' is-done' : status === 'current' ? ' is-current' : ''),
-              text: statusLabel
-            }));
-
-            const qAttempt = (prog.quizAttempts || {})[ch.id];
-            if (qAttempt && typeof qAttempt.bestScore === 'number') {
-              leftBadges.appendChild(U.el('span', { class: 'cur-hero-pill is-score', text: '🏆 ' + qAttempt.bestScore + '%' }));
-            }
-            if (prog.notes && prog.notes[ch.id]) {
-              leftBadges.appendChild(U.el('span', { class: 'cur-hero-pill', title: 'Personal note saved', text: '📝 Note' }));
-            }
-            top.appendChild(leftBadges);
-
-            const bmBtn = U.createBookmarkBtn({
-              id: 'ch:' + ch.id,
-              chapterId: ch.id,
-              type: 'chapter',
-              route: '#/chapter/' + ch.id,
-              titleEn: 'Chapter ' + ch.number + ': ' + ch.title.en,
-              titleHi: ch.title.hi
-            });
-            bmBtn.classList.add('cur-hero-save');
-            top.appendChild(bmBtn);
-            banner.appendChild(top);
-
-            const heroSub = U.el('div', { class: 'cur-ch-banner-meta' }, [
-              U.el('span', { class: 'cur-ch-num-orb', text: (ch.number < 10 ? '0' : '') + ch.number }),
-              U.el('span', { class: 'cur-ch-stage-tag', text: 'Stage ' + ch.stage + ' • ' + ch.difficulty + ' • ~' + ch.estimatedMinutes + ' min' })
-            ]);
-            banner.appendChild(heroSub);
-            card.appendChild(banner);
-
-            const cardBody = U.el('div', { class: 'cur-ch-body' });
-            cardBody.appendChild(U.bilingualHeading('h3', ch.title));
-            if (ch.summaryLine) cardBody.appendChild(U.bilingualPair(ch.summaryLine));
-
-            // Clickable Prerequisite Links
-            if (ch.prerequisites && ch.prerequisites.length) {
-              const pRow = U.el('div', { class: 'cur-prereq-row' });
-              pRow.appendChild(U.el('span', { style: 'font-size:0.72rem; font-weight:700; color:var(--text-secondary);', text: 'Prerequisites:' }));
-              ch.prerequisites.forEach((pid) => {
-                const pm = global.GrammarCurriculum.getChapterMeta(pid);
-                if (!pm) return;
-                const pDone = doneSet.has(pid);
-                pRow.appendChild(U.el('a', {
-                  href: '#/chapter/' + pm.id,
-                  class: 'cur-prereq-chip ' + (pDone ? 'is-done' : 'is-pending'),
-                  title: pm.title.en,
-                  text: (pDone ? '✓ ' : '⏳ ') + 'Ch ' + pm.number + ': ' + pm.title.en
-                }));
-              });
-              cardBody.appendChild(pRow);
-            }
-
-            // Topic Cross-Links (Vocab Vault / Tenses Hub / Grammar Master List)
-            const hasVocab = VOCAB_LINK_CHS.has(ch.number);
-            const hasTenses = TENSE_LINK_CHS.has(ch.number);
-            const hasMaster = MASTER_LINK_CHS.has(ch.number);
-            if (hasVocab || hasTenses || hasMaster) {
-              const cRow = U.el('div', { class: 'cur-cross-row' });
-              if (hasTenses) cRow.appendChild(U.el('a', { href: '#/tenses', class: 'cur-cross-link', text: 'Tenses Hub (7,400+) →' }));
-              if (hasVocab) cRow.appendChild(U.el('a', { href: '#/vocab', class: 'cur-cross-link', text: 'Vocab Vault (2.5L+) →' }));
-              if (hasMaster) cRow.appendChild(U.el('a', { href: '#/vocab?tab=master', class: 'cur-cross-link', text: 'Grammar Master List →' }));
-              cardBody.appendChild(cRow);
-            }
-
-            // Action Buttons (Open, Practice Quiz, Quick Mark Complete)
-            const actRow = U.el('div', { class: 'cur-card-actions' }, [
-              U.el('a', {
-                href: '#/chapter/' + ch.id,
-                class: 'btn btn-sm btn-primary cur-open-btn',
-                style: 'background:linear-gradient(135deg, ' + decor.c1 + ' 0%, ' + decor.c2 + ' 100%); border-color:transparent; color:#ffffff;',
-                text: isDone ? 'Review Chapter / दोहराएँ' : 'Open Chapter / पढ़ें'
-              }),
-              U.el('a', {
-                href: '#/practice?chapter=' + ch.id,
-                class: 'btn btn-sm btn-outline',
-                text: 'Practice Quiz →'
-              }),
-              U.el('button', {
-                type: 'button',
-                class: 'btn btn-sm ' + (isDone ? 'btn-outline' : 'btn-amber'),
-                text: isDone ? '✓ Done' : 'Mark Complete ✓',
-                onClick: () => {
-                  global.GrammarProgress.markChapterComplete(ch.id, !isDone);
-                  U.toast(!isDone ? 'Chapter ' + ch.number + ' marked complete!' : 'Chapter ' + ch.number + ' unmarked.', !isDone ? 'success' : 'info');
-                  drawList();
-                }
-              })
-            ]);
-            cardBody.appendChild(actRow);
-            card.appendChild(cardBody);
-            grid.appendChild(card);
-          });
+          grouped[stId].forEach((ch) => grid.appendChild(buildChapterCard(ch, null, -1)));
           sec.appendChild(grid);
         }
         listMount.appendChild(sec);
@@ -1999,7 +2164,56 @@
     statusSel.addEventListener('change', () => { statusFilter = statusSel.value; drawList(); });
     diffSel.addEventListener('change', () => { diffFilter = diffSel.value; drawList(); });
     sortSel.addEventListener('change', () => { sortMode = sortSel.value; drawList(); });
-    searchInp.addEventListener('input', U.debounce(() => { query = searchInp.value; drawList(); }, 140));
+    searchInp.addEventListener('input', U.debounce(() => {
+      query = searchInp.value;
+      clearSearchBtn.hidden = !query.trim();
+      drawList();
+    }, 120));
+    searchInp.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && searchInp.value.trim() && CS) {
+        CS.pushRecentSearch(searchInp.value.trim());
+        paintRecentChips();
+        drawList();
+      }
+    });
+    clearSearchBtn.addEventListener('click', () => {
+      searchInp.value = '';
+      query = '';
+      clearSearchBtn.hidden = true;
+      searchInp.focus();
+      drawList();
+    });
+    micSearchBtn.addEventListener('click', () => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        U.toast('Voice search unavailable on this device — please type instead.', 'info');
+        searchInp.focus();
+        return;
+      }
+      try {
+        const rec = new SR();
+        rec.lang = 'en-IN';
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        micSearchBtn.textContent = '🔴';
+        rec.onresult = (ev) => {
+          const spoken = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
+          if (spoken) {
+            searchInp.value = spoken;
+            query = spoken;
+            if (CS) CS.pushRecentSearch(spoken);
+            paintRecentChips();
+            drawList();
+          }
+        };
+        rec.onerror = () => U.toast('Could not hear speech — try typing instead.', 'info');
+        rec.onend = () => { micSearchBtn.textContent = '🎤'; };
+        rec.start();
+      } catch (_) {
+        micSearchBtn.textContent = '🎤';
+        U.toast('Mic permission unavailable — please type instead.', 'info');
+      }
+    });
     drawList();
   }
 
@@ -2160,13 +2374,13 @@
         const topicSel = U.el('select', { class: 'select-field', id: 'power-topic-select', 'aria-label': 'Power drill topic' });
         [
           ['newspaper', '📰 10-Yr Newspaper & Editorial (2016–2026)'],
-          ['oxford', '📕 Oxford 3000™ Core Vocabulary (A1–B2)'],
+          ['oxford', '📕 Core 3000 Essential Vocabulary (A1–B2)'],
           ['tenses', '⏰ All 12 Tenses & Grammar Structures (7.4k+)'],
           ['gk', '🌍 General Knowledge & Current Affairs (21.6k+)'],
-          ['oneword', '🎯 One-Word Substitutions (1,070+)'],
+          ['oneword', '🎯 One-Word Substitutions (1,850+)'],
           ['ncert', '🎓 NCERT Class 1–12 Books (20.5k+)'],
           ['silent', '🤫 Silent Letters & Pronunciation (7.1k+)'],
-          ['antonyms', '⚖️ Antonyms & Opposites (964+)'],
+          ['antonyms', '⚖️ Antonyms & Opposites (2,048+)'],
           ['weakspots', '🔁 My Error Notebook Weak-Spots Drill']
         ].forEach(([v, l]) => topicSel.appendChild(U.el('option', { value: v, text: l })));
         topicSel.value = powerTopic;
@@ -2436,7 +2650,7 @@
       en: 'Flashcards Studio (' + totalAvail.toLocaleString() + '+ Cards Available)',
       hi: 'विशाल फ़्लैशकार्ड स्टूडियो (' + totalAvail.toLocaleString() + '+ द्विभाषी कार्ड्स)'
     }));
-    hRow.appendChild(U.el('a', { href: '#/vocab?tab=swipe', class: 'btn btn-sm btn-amber', text: '🃏 Tinder Swipe Mode →' }));
+    hRow.appendChild(U.el('a', { href: '#/vocab?tab=swipe', class: 'btn btn-sm btn-amber', text: '🃏 Swipeable Cards →' }));
     top.appendChild(hRow);
 
     const deckPills = U.el('div', { class: 'az-pill-bar', id: 'fc-deck-pills', style: 'margin-top:10px;' });
@@ -3557,7 +3771,7 @@
           type: 'button',
           id: 'export-anki-csv-btn',
           class: 'btn btn-sm btn-outline',
-          text: '📤 Export Anki / CSV',
+          text: '📤 Export Flashcards CSV',
           onClick: () => global.GrammarProToolsV28 && global.GrammarProToolsV28.exportBookmarksCsv && global.GrammarProToolsV28.exportBookmarksCsv()
         })
       ]);

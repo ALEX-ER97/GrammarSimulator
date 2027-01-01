@@ -1,30 +1,90 @@
 {
-  "versionCode": 32,
-  "versionName": "3.2.0",
-  "sizeMb": "2.09",
-  "sha256": "2cc88b4615085f8fb3c97dfa57d8da40a0eaad92a8eeca2317aba7f01cd847a9",
+  "versionCode": 36,
+  "versionName": "3.6.0",
+  "sizeMb": "2.13",
+  "sha256": "df00a153c2ab49180f31d4ad7d233c1ff70973aa1c20011ba0d7cb7726aff64d",
   "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
   "releasePage": "https://github.com/ALEX-ER97/GrammarSimulator/releases",
-  "notes": "Complete 75/75 PDF-Style Zero-to-Master Release (v3.2.0): Added all remaining 65 bilingual chapters (Stages 0–5: Ch 1–75, zero duplicates) to the Flexible Section-Based PDF-Style Engine (js/pdf-lesson-mode.js). Covers easy Devanagari Hindi + English explanations, WH-Family, Demonstratives, Quantifiers, Question Tags, Causative Verbs, Confusing Words, Word Families, Punctuation in Depth, Hindi-speaker Hinglish error fixes, Practical Writing, and friendly Linguistics (Ch 61–75), with 3-level quizzes, SM-2 review, and Print/PDF sheet support.",
-  "notesHi": "पूर्ण 75/75 PDF-Style Zero-to-Master रिलीज़ (v3.2.0): अब सभी 75 के 75 अध्याय (Stage 0–5, शून्य डुप्लीकेट) आसान देवनागरी हिंदी + अंग्रेज़ी में PDF-Style टैब के अंदर तैयार हैं! इसमें WH-Family, Question Tags, Causative Verbs, Punctuation, हिंदी-भाषियों की आम गलतियाँ, Writing और सरल Linguistics शामिल हैं — 3-स्तरीय क्विज़, SM-2 व Print/PDF शीट के साथ।",
+  "notes": "18 Writing Layout Blueprints, 4-Way Live Language Toggle & Deep Web+APK Audit Release (v3.6.0): Added Visual Writing Layout & Structure Blueprints (#/lab?tab=writing-blueprints, 28 Lab Tools total) covering Formal/Informal Letter, Leave Application, Resume/CV/Bio-Data, Email, Notice, Speech, Article, Report, Debate, Essay, Diary, Message, Invitation & Reply, Poster/Classified Ad, Story, Précis/Summary, and Office Memo/Circular with Copy, Live Writer bridge & Print. Upgraded EN/HI toggle into a live 4-way switch (EN + हिंदी · EN Only · हिंदी प्रमुख · हिंदी) in Aa popover & Settings, renamed Ch 35 to Active & Passive Voice, and removed the duplicate search clear icon.",
+  "notesHi": "18 दृश्य लेखन ढाँचे, 4-मोड लाइव भाषा स्विच व डीप Web+APK ऑडिट रिलीज़ (v3.6.0): अब पत्र, आवेदन, CV/रिज़्यूमे, ईमेल, नोटिस बॉक्स, भाषण, लेख, रिपोर्ट, वाद-विवाद, निबंध, डायरी, संदेश, निमंत्रण, पोस्टर/विज्ञापन, कहानी, सार और कार्यालय मेमो के पूरे बॉक्स-दर-बॉक्स ढाँचे तैयार हैं (28 लैब टूल्स)। साथ ही लाइव 4-मोड भाषा स्विच (EN+हिंदी · EN Only · हिंदी प्रमुख · हिंदी), Ch 35 का नया नाम (Active & Passive Voice) और खोज का दोहरा × ठीक किया गया।",
   "changelog": [
     {
       "type": "add",
-      "en": "Completed ALL 75/75 PDF-Style Zero-to-Master chapters across 4 modular packs (stage0-1: 15, stage2: 14, stage3: 11, stage4-5: 25) + 10 pilot chapters — zero duplicates, single source of truth.",
-      "hi": "सभी 75/75 अध्यायों के PDF-Style पाठ 4 मॉड्यूलर पैकों (stage0-1, stage2, stage3, stage4-5) + 10 पायलट में शून्य डुप्लीकेट के साथ पूरे किए।"
-    },
-    {
-      "type": "add",
-      "en": "Integrated extra core topics inside chapters: WH-Family, Demonstratives, Quantifiers, Question Tags, Short Answers, Causative Verbs, Confusing Words, Word Families & Punctuation in Depth.",
-      "hi": "WH-Family, Demonstratives, Quantifiers, Question Tags, Causative Verbs, Confusing Words, Word Families व Punctuation को संबंधित अध्यायों में शामिल किया।"
+      "en": "Added 18 Visual Writing Layout & Structure Blueprints (js/writing-blueprints.js, Lab Tool #28) with Copy, Live Editor bridge & Print.",
+      "hi": "18 दृश्य लेखन ढाँचे (Letter, CV/Resume, Notice, Speech, Article, Report, Debate, Essay, Diary, Message, Invitation, Poster/Ad, Story, Précis, Memo) जोड़े।"
     },
     {
       "type": "improve",
-      "en": "Upgraded automated smoke test to verify all 75/75 curriculum IDs, unique keys, summaries, 3-level quiz answers/explanations & mobile layout across Stages 0–5.",
-      "hi": "ऑटोमेटेड टेस्ट को सभी 75/75 अध्यायों, अद्वितीय ID, सारांश, 3-स्तरीय क्विज़ व मोबाइल लेआउट सत्यापित करने हेतु अपग्रेड किया।"
+      "en": "Upgraded Language Mode to a live 4-way switch (EN + हिंदी · EN Only · हिंदी प्रमुख · हिंदी) inside Aa popover & Settings without hiding quiz options.",
+      "hi": "Aa पॉपओवर व Settings में लाइव 4-मोड भाषा स्विच (EN+हिंदी · EN Only · हिंदी प्रमुख · हिंदी) जोड़ा।"
+    },
+    {
+      "type": "fix",
+      "en": "Renamed Ch 35 to Active & Passive Voice, fixed duplicate × inside #cur-search-input, and verified all 28 Lab Tools, 4 language modes & APK.",
+      "hi": "Ch 35 का नाम Active & Passive Voice किया, दोहरा × हटाया व सभी 28 लैब टूल्स और APK जाँचे।"
     }
   ],
   "history": [
+    {
+      "versionCode": 36,
+      "versionName": "3.6.0",
+      "date": "2027-01-02",
+      "sizeMb": "2.13",
+      "sha256": "df00a153c2ab49180f31d4ad7d233c1ff70973aa1c20011ba0d7cb7726aff64d",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
+      "items": [
+        {
+          "type": "add",
+          "en": "18 Visual Writing Layout Blueprints (Lab #28) + 4-Way Live Language Switch (EN+हिंदी / EN / हिंदी प्रमुख / हिंदी) + Ch 35 rename + duplicate × fix.",
+          "hi": "18 दृश्य लेखन ढाँचे + 4-मोड लाइव भाषा स्विच + Ch 35 नाम सुधार + दोहरा × फ़िक्स।"
+        }
+      ]
+    },
+    {
+      "versionCode": 35,
+      "versionName": "3.5.0",
+      "date": "2027-01-02",
+      "sizeMb": "2.12",
+      "sha256": "e06ad8774d874d81b738f6720c2ae252eacc7922deab05abd56e91c65b313b84",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
+      "items": [
+        {
+          "type": "add",
+          "en": "Smart Typo-Tolerant Curriculum Search (EN + Hinglish + Hindi + Voice + Quick Topics + Did-You-Mean + direct Easy PDF Tab).",
+          "hi": "स्मार्ट गलत-स्पेलिंग सहनशील 75-अध्याय खोज (EN + हिंग्लिश + हिंदी + आवाज़ खोज + Quick Topics + सीधा Easy PDF Tab)।"
+        }
+      ]
+    },
+    {
+      "versionCode": 34,
+      "versionName": "3.4.0",
+      "date": "2027-01-01",
+      "sizeMb": "2.11",
+      "sha256": "a8d6f757ad86d7786ff581f2c9768925ec3dc2dcb17582fdf9b2e4b34d59ff78",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
+      "items": [
+        {
+          "type": "add",
+          "en": "Automatic Launch Update Popup + Settings ON/OFF + Copyright-safe rename (WordPath Quest, Swipeable Card Deck, Core 3000, Flashcards CSV) + Error & RAM optimization.",
+          "hi": "लॉन्च अपडेट पॉपअप + Settings ON/OFF + कॉपीराइट-सेफ़ नाम + एरर व RAM ऑप्टिमाइज़ेशन।"
+        }
+      ]
+    },
+    {
+      "versionCode": 33,
+      "versionName": "3.3.0",
+      "date": "2027-01-01",
+      "sizeMb": "2.10",
+      "sha256": "d1d88b544a72ce1455d10ff4d5a5338041b61f58a125de4294eac2f06a310524",
+      "apkUrl": "https://github.com/ALEX-ER97/GrammarSimulator/raw/main/app/GrammarSimulator.apk",
+      "items": [
+        {
+          "type": "add",
+          "en": "WordPath Quest (12 units, 5 Hearts, 6 mixed formats, 267k+ vault, Custom Category) + upgraded Vocab/Verb/Spelling games.",
+          "hi": "शब्द-पथ क्वेस्ट (12 यूनिट, 5 Hearts, 6 अभ्यास रूप, 2.67L+ वॉल्ट) + अपग्रेडेड Vocab/Spelling खेल।"
+        }
+      ]
+    },
     {
       "versionCode": 32,
       "versionName": "3.2.0",

@@ -1,7 +1,7 @@
 /* ==========================================================================
    GrammarSimulator Studio — Offline Cache Service Worker (HTTP / HTTPS Only)
    ========================================================================== */
-const CACHE_NAME = 'grammarsimulator-shell-v112';
+const CACHE_NAME = 'grammarsimulator-shell-v118';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -65,9 +65,11 @@ const CORE_ASSETS = [
   './js/app.js',
   './js/chapter-study-aids.js',
   './js/curriculum.js',
+  './js/curriculum-search.js',
   './js/diagrams.js',
   './js/eyecare.js',
   './js/flashcards.js',
+  './js/wordpath-quest.js',
   './js/games.js',
   './js/games-arcade.js',
   './js/gk-hub.js',
@@ -79,6 +81,7 @@ const CORE_ASSETS = [
   './js/pdf-lesson-mode.js',
   './js/power-features.js',
   './js/pro-tools-v28.js',
+  './js/writing-blueprints.js',
   './js/progress.js',
   './js/qr-mini.js',
   './js/router.js',

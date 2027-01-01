@@ -261,10 +261,15 @@
       ['spoken', 'Spoken & Daily Fluency (बोलचाल अंग्रेज़ी)']
     ], (v) => global.GrammarSettings.updateSetting('learningGoal', v)));
 
-    form.appendChild(makeSelect('UI Language Emphasis / भाषा प्राथमिकता', s.uiMode || 'bilingual', [
-      ['bilingual', 'Standard Bilingual (English + हिंदी)'],
-      ['hi-priority', 'Hindi-Prominent (हिंदी प्रमुख)']
-    ], (v) => global.GrammarSettings.updateSetting('uiMode', v)));
+    form.appendChild(makeSelect('UI Language Mode / भाषा मोड (Instant Live Switch)', s.uiMode || 'bilingual', [
+      ['bilingual', 'EN + हिंदी — Standard Bilingual (दोनों साथ)'],
+      ['hi-priority', 'हिंदी प्रमुख — Hindi First & Bold'],
+      ['en-only', 'EN Only — English Immersion (व्याख्या अंग्रेज़ी में)'],
+      ['hi-only', 'हिंदी — Hindi Explanations First (उदाहरण EN सुरक्षित)']
+    ], (v) => {
+      global.GrammarSettings.updateSetting('uiMode', v);
+      U.toast('Language mode updated: ' + v, 'info');
+    }));
 
     form.appendChild(makeSelect('Default Audio Speed / ऑडियो गति', String(s.speechSpeed || 0.92), [
       ['0.75', '0.75× Slow (धीमी स्पष्ट आवाज़)'],
@@ -453,6 +458,10 @@
     switchGrid.appendChild(makeSwitchCard('sw-confetti', 'Celebration Confetti Effects', '100% अध्याय या 80%+ मॉक स्कोर पर रंगीन उत्सव', s.confettiEnabled !== false, (val) => {
       global.GrammarSettings.updateSetting('confettiEnabled', val);
       if (val && U.launchCelebrationConfetti) U.launchCelebrationConfetti('Confetti Enabled!', 'उत्सव प्रभाव चालू!');
+    }));
+    switchGrid.appendChild(makeSwitchCard('sw-auto-update-popup', 'Auto-Check Update Popup on Launch', 'नया अपडेट आने पर ऐप खुलते ही पॉपअप दिखाएँ (इंटरनेट होने पर)', s.autoUpdatePopup !== false, (val) => {
+      global.GrammarSettings.updateSetting('autoUpdatePopup', val);
+      U.toast('Launch Update Popup ' + (val ? 'ON' : 'OFF'), 'info');
     }));
     switchBox.appendChild(switchGrid);
     card.appendChild(switchBox);

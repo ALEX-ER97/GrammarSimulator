@@ -248,8 +248,8 @@
       hi: 'क्रिया रूप (1·2·3), A–Z शब्दावली, वाक्यांश, मुहावरे, पर्यायवाची व खेल'
     }));
     headerCard.appendChild(U.bilingualPair({
-      en: 'Explore ' + (vault.totalCount || 0) + '+ entries across ' + (vault.categories ? vault.categories.length : 30) + ' topics—Civil/Mechanical/Electrical/Electronics/CS & AI/Robotics Engineering, IT & Corporate, Agriculture & Farming, One-Word Substitutions (' + oneWordList.length + '+), Antonyms (' + (vault.antonyms ? vault.antonyms.length : 0) + '+), Traveling, Interview & more—with English + Hindi audio and Tinder Card Swipe Mode.',
-      hi: 'Civil, Electrical, Electronics, CS/AI, Robotics Engineering, IT-Corporate, Agriculture, One-Word Substitution (' + oneWordList.length + '+) व विलोम शब्दों सहित ' + (vault.totalCount || 0) + '+ प्रविष्टियाँ EN+HI ऑडियो व Tinder Card Swipe मोड में सीखें।'
+      en: 'Explore ' + (vault.totalCount || 0) + '+ entries across ' + (vault.categories ? vault.categories.length : 30) + ' topics—Civil/Mechanical/Electrical/Electronics/CS & AI/Robotics Engineering, IT & Corporate, Agriculture & Farming, One-Word Substitutions (' + oneWordList.length + '+), Antonyms (' + (vault.antonyms ? vault.antonyms.length : 0) + '+), Traveling, Interview & more—with English + Hindi audio and Swipeable Card Mode.',
+      hi: 'Civil, Electrical, Electronics, CS/AI, Robotics Engineering, IT-Corporate, Agriculture, One-Word Substitution (' + oneWordList.length + '+) व विलोम शब्दों सहित ' + (vault.totalCount || 0) + '+ प्रविष्टियाँ EN+HI ऑडियो व स्वाइपेबल कार्ड मोड में सीखें।'
     }, { noExpand: true }));
     const quickLaunchRow = U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;' });
     const btnLaunchSwipe = U.el('button', {
@@ -258,7 +258,7 @@
       id: 'vault-launch-swipe-btn',
       'data-qtab': 'swipe',
       'aria-pressed': String(activeTab === 'swipe'),
-      text: '🃏 Open Tinder-Style Card Swipe Mode',
+      text: '🃏 Open Swipeable Card Mode',
       onClick: () => {
         const swTab = tabBar.querySelector('[data-tab="swipe"]');
         if (swTab) swTab.click();
@@ -578,7 +578,7 @@
       { id: 'antonyms', en: '⚖️ Antonyms (विलोम)', hi: 'विलोम: ' + (vault.antonyms ? vault.antonyms.length : 0) },
       { id: 'oneword', en: '🎯 One-Word Substitution', hi: '1 शब्द: ' + oneWordList.length },
       { id: 'ncert', en: '🎓 NCERT Class 1–12', hi: 'कक्षा 1–12: ' + (ncertVault.entries ? ncertVault.entries.length : 0) },
-      { id: 'swipe', en: '🃏 Card Swipe (Tinder)', hi: 'स्वाइप मोड' },
+      { id: 'swipe', en: '🃏 Swipeable Cards', hi: 'स्वाइप मोड' },
       { id: 'roots', en: '🌱 Roots & Affixes', hi: 'मूल शब्द व उपसर्ग-प्रत्यय' },
       { id: 'collocations', en: '🔗 Collocations & Matrix', hi: 'शब्द-संयोजन व Phrasal Verbs' },
       { id: 'master', en: 'Grammar Master List', hi: 'Parts 1–6: ' + (masterData.items.length || 0) },
@@ -1058,7 +1058,7 @@
             value: 'My ' + activeTab.toUpperCase() + ' Deck (' + Math.min(filtered.length, 60) + ')'
           });
           const body = U.el('div', { style: 'display:flex; flex-direction:column; gap:10px;' }, [
-            U.el('p', { style: 'margin:0; font-size:0.88rem;', text: 'Save the first ' + Math.min(filtered.length, 60) + ' matching entries into a personal offline Deck (launchable anytime in Tinder Swipe!).' }),
+            U.el('p', { style: 'margin:0; font-size:0.88rem;', text: 'Save the first ' + Math.min(filtered.length, 60) + ' matching entries into a personal offline Deck (launchable anytime in Swipeable Card Mode!).' }),
             nameIn
           ]);
           U.showModal({ en: 'Save to My Decks', hi: 'अपना कस्टम डेक बनाएँ' }, body, [
@@ -2291,7 +2291,7 @@
       const srcSel = U.el('select', { class: 'select-field', id: 'vault-game-src' });
       [
         ['ALL', 'Mixed (Verbs + Words + Synonyms + Idioms + Phrases)'],
-        ['oxford', '📕 Oxford 3000™ Core (1,389+)'],
+        ['oxford', '📕 Core 3000 Essential (1,389+)'],
         ['newspaper', '📰 10-Yr Newspaper & Editorial (2016–2026)'],
         ['verbs', 'Verbs Only (क्रिया रूप)'],
         ['words', 'A–Z Words Only (शब्द-अर्थ)'],
@@ -3064,8 +3064,8 @@
 
       const topRow = U.el('div', { style: 'display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;' });
       topRow.appendChild(U.bilingualHeading('h2', {
-        en: 'Tinder-Style Vocabulary & Verb Card Swipe',
-        hi: 'स्वाइप कार्ड मोड (दाएँ स्वाइप = याद है ✓ · बाएँ स्वाइप = फिर दोहराएँ ↻ · टैप = पलटें)'
+        en: 'Swipeable Vocabulary & Verb Card Deck',
+        hi: 'स्वाइपेबल कार्ड मोड (दाएँ स्वाइप = याद है ✓ · बाएँ स्वाइप = फिर दोहराएँ ↻ · टैप = पलटें)'
       }));
       const settingsToggleBtn = U.el('button', {
         type: 'button',
@@ -3102,7 +3102,7 @@
         ['gk', 'General Knowledge Q&A (' + (gkBank.questions ? gkBank.questions.length : 0) + ')'],
         ['ncert', 'NCERT Class 1–12 All Subjects (' + (ncertVault.entries ? ncertVault.entries.length : 0) + ')'],
         ['ncert-ff', 'NCERT Full Forms & Acronyms (' + (ncertVault.fullForms ? ncertVault.fullForms.length : 0) + ')'],
-        ['oxford', 'Oxford 3000™ & Reference Dictionary'],
+        ['oxford', 'Core 3000 Essential & Reference Dictionary'],
         ['newspaper', 'Indian / US / UK Newspaper & Editorial (2016–2026)'],
         ['oneword', 'One-Word Substitutions (' + oneWordList.length + ')'],
         ['antonyms', 'Antonyms / विलोम (' + (vault.antonyms ? vault.antonyms.length : 0) + ')'],

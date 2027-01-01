@@ -4,6 +4,22 @@
 (function (global) {
   'use strict';
 
+  // Resilient global error & promise-rejection ring buffer (keeps app usable instead of blank screen)
+  global.__gsErrorLog = Array.isArray(global.__gsErrorLog) ? global.__gsErrorLog : [];
+  function pushRuntimeError(source, msg) {
+    try {
+      global.__gsErrorLog.unshift({ source, msg: String(msg || 'Unknown error').slice(0, 220), at: new Date().toISOString() });
+      if (global.__gsErrorLog.length > 30) global.__gsErrorLog.length = 30;
+    } catch (_) {}
+  }
+  window.addEventListener('error', (ev) => {
+    pushRuntimeError('error', (ev && ev.message) || 'Script error');
+  });
+  window.addEventListener('unhandledrejection', (ev) => {
+    const r = ev && ev.reason;
+    pushRuntimeError('promise', (r && r.message) || String(r || 'Rejected promise'));
+  });
+
   document.addEventListener('DOMContentLoaded', () => {
     global.GrammarUtils.hydrateIcons(document);
     global.GrammarSettings.init();
@@ -40,6 +56,18 @@
         window.setTimeout(warmVault, 2400);
       }
     }
+
+    // Silent Launch Update Check — shows popup ONLY if remote versionCode > installed versionCode
+    window.setTimeout(() => {
+      try {
+        const sNow = global.GrammarSettings && global.GrammarSettings.getSettings ? global.GrammarSettings.getSettings() : {};
+        if (sNow.autoUpdatePopup !== false && global.GrammarUpdateShareView && typeof global.GrammarUpdateShareView.checkLaunchUpdatePopup === 'function') {
+          global.GrammarUpdateShareView.checkLaunchUpdatePopup();
+        }
+      } catch (e) {
+        pushRuntimeError('update-popup', e && e.message);
+      }
+    }, 1800);
 
     if (global.GrammarStorage && typeof global.GrammarStorage.initIdbMirror === 'function') {
       global.GrammarStorage.initIdbMirror().then((restored) => {

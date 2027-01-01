@@ -40,6 +40,7 @@
         learningGoal: 'all',
         hapticFeedback: true,
         confettiEnabled: true,
+        autoUpdatePopup: true,
         wallpaperBg: 'none',
         studentName: '',
         reminderTime: '',
@@ -132,7 +133,7 @@
           .map((n) => Number(n))
           .filter((n) => Number.isFinite(n) && n >= 0 && n <= 365);
       }
-      if (['bilingual', 'hi-priority'].includes(s.uiMode)) base.settings.uiMode = s.uiMode;
+      if (['bilingual', 'hi-priority', 'en-only', 'hi-only'].includes(s.uiMode)) base.settings.uiMode = s.uiMode;
       if (typeof s.showRomanHindi === 'boolean') base.settings.showRomanHindi = s.showRomanHindi;
       if (typeof s.hideMobileBottomNav === 'boolean') base.settings.hideMobileBottomNav = s.hideMobileBottomNav;
       if (typeof s.sunlightBoost === 'boolean') base.settings.sunlightBoost = s.sunlightBoost;
@@ -145,6 +146,7 @@
       if (['all', 'class1-5', 'class6-8', 'class9-12', 'competitive', 'spoken'].includes(s.learningGoal)) base.settings.learningGoal = s.learningGoal;
       if (typeof s.hapticFeedback === 'boolean') base.settings.hapticFeedback = s.hapticFeedback;
       if (typeof s.confettiEnabled === 'boolean') base.settings.confettiEnabled = s.confettiEnabled;
+      if (typeof s.autoUpdatePopup === 'boolean') base.settings.autoUpdatePopup = s.autoUpdatePopup;
       if (['none', 'aurora', 'mesh-blue', 'warm-paper', 'forest', 'sunset'].includes(s.wallpaperBg)) base.settings.wallpaperBg = s.wallpaperBg;
       if (typeof s.studentName === 'string') base.settings.studentName = s.studentName.slice(0, 80);
       if (typeof s.reminderTime === 'string' && (/^$|^\d{2}:\d{2}$/.test(s.reminderTime))) base.settings.reminderTime = s.reminderTime;
@@ -352,8 +354,23 @@
       storageAvailable = true;
       return true;
     } catch (err) {
-      storageAvailable = false;
-      return false;
+      // Attempt safe quota recovery by trimming non-essential history before giving up
+      try {
+        if (memoryState && memoryState.progress) {
+          if (Array.isArray(memoryState.progress.errorNotebook) && memoryState.progress.errorNotebook.length > 60) {
+            memoryState.progress.errorNotebook = memoryState.progress.errorNotebook.slice(0, 60);
+          }
+          if (Array.isArray(memoryState.progress.mockExamHistory) && memoryState.progress.mockExamHistory.length > 10) {
+            memoryState.progress.mockExamHistory = memoryState.progress.mockExamHistory.slice(0, 10);
+          }
+        }
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(memoryState));
+        storageAvailable = true;
+        return true;
+      } catch (_) {
+        storageAvailable = false;
+        return false;
+      }
     }
   }
 

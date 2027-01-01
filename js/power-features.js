@@ -1884,8 +1884,8 @@
 
     const card = U.el('div', { class: 'card', style: 'margin-bottom:16px;' });
     card.appendChild(U.bilingualHeading('h1', {
-      en: 'Interactive Grammar & Exam Lab (27 Smart Tools)',
-      hi: 'इंटरैक्टिव व्याकरण और परीक्षा लैब (27 स्मार्ट विज़ुअल टूल्स)'
+      en: 'Interactive Grammar & Exam Lab (28 Smart Tools)',
+      hi: 'इंटरैक्टिव व्याकरण और परीक्षा लैब (28 स्मार्ट विज़ुअल टूल्स)'
     }));
 
     const tabs = [
@@ -1912,6 +1912,7 @@
       ['recorder', '🎙️ Voice Recorder Lab'],
       ['timetable', '📅 Exam Timetable'],
       ['writer', '✍️ Essay & Letter Builder'],
+      ['writing-blueprints', '📐 18 Writing Layouts'],
       ['challenge', '🏅 Challenge Card PNG'],
       ['sm2', '🧠 SM-2 Revision Hub'],
       ['debate', '🗣️ Debate & Upgrade Coach'],
@@ -1948,6 +1949,7 @@
       else if (activeTab === 'recorder' && P) P.renderVoiceRecorderTool(host);
       else if (activeTab === 'timetable' && P) P.renderExamTimetableTool(host);
       else if (activeTab === 'writer' && P) P.renderEssayWriterTool(host);
+      else if (activeTab === 'writing-blueprints' && global.GrammarWritingBlueprints) global.GrammarWritingBlueprints.renderWritingBlueprints(host);
       else if (activeTab === 'challenge' && P) P.renderChallengeCardTool(host);
       else if (activeTab === 'sm2' && V30) V30.renderSm2HubTool(host);
       else if (activeTab === 'debate' && V30) V30.renderDebateCoachTool(host);

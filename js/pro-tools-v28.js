@@ -364,12 +364,24 @@
     ]);
 
     card.appendChild(tabBar);
+    card.appendChild(U.el('div', { style: 'margin-bottom:8px;' }, [
+      U.el('a', { href: '#/lab?tab=writing-blueprints', class: 'btn btn-xs btn-amber', text: '📐 Open 18 Visual Layout Blueprints (Letter · CV · Notice · Speech · Article...) →' })
+    ]));
     card.appendChild(guideEl);
     card.appendChild(statsBar);
     card.appendChild(ta);
     card.appendChild(actions);
     container.appendChild(card);
     selectTmpl('essay');
+    try {
+      const pending = localStorage.getItem('gs_wb_pending_draft');
+      if (pending) {
+        localStorage.removeItem('gs_wb_pending_draft');
+        ta.value = pending;
+        guideEl.textContent = '💡 Loaded Blueprint Sample! Edit freely, check Word Count, Print or Share.';
+        updateStats();
+      }
+    } catch (_) {}
   }
 
   /* =========================================================================
@@ -556,10 +568,10 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'GrammarSimulator-Anki-Flashcards.csv';
+    a.download = 'GrammarSimulator-Flashcards.csv';
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    if (U && U.toast) U.toast('Exported ' + (rows.length - 1) + ' card(s) to Anki / CSV!', 'success');
+    if (U && U.toast) U.toast('Exported ' + (rows.length - 1) + ' card(s) to Flashcards CSV!', 'success');
     return rows.length - 1;
   }
 

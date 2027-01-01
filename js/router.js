@@ -158,6 +158,11 @@
         global.GrammarProgress.saveLastSpot(window.location.hash || ('#/' + parsed.route), lbl, '');
       }
     } catch (err) {
+      try {
+        global.__gsErrorLog = Array.isArray(global.__gsErrorLog) ? global.__gsErrorLog : [];
+        global.__gsErrorLog.unshift({ source: 'router:' + parsed.route, msg: String((err && err.message) || err || 'Unknown error').slice(0, 220), at: new Date().toISOString() });
+        if (global.__gsErrorLog.length > 30) global.__gsErrorLog.length = 30;
+      } catch (_) {}
       container.innerHTML = '';
       const U = global.GrammarUtils;
       container.appendChild(U.semanticPanel('mistake', 'Navigation Error', 'नेविगेशन त्रुटि', 'warning', [

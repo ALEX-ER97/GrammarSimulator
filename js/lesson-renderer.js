@@ -632,6 +632,14 @@
     mainCol.appendChild(focusBar);
     if (pdfHost) mainCol.appendChild(pdfHost);
 
+    // Auto-select requested focus mode from hash query (?mode=pdf | fast | practice)
+    try {
+      const reqMode = global.GrammarRouter && global.GrammarRouter.parseHash ? global.GrammarRouter.parseHash().params.mode : '';
+      if (reqMode && (reqMode === 'pdf' && hasPdfMode || ['fast', 'practice', 'full'].includes(reqMode))) {
+        setTimeout(() => applyFocusMode(reqMode), 0);
+      }
+    } catch (_) {}
+
     // 3. Quick Introduction & Chapter Key Points
     const keyPoints = extractChapterKeyPoints(ch);
     const kpBox = U.el('div', { class: 'key-points-box', id: 'ch-key-points-box' });

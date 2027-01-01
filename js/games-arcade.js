@@ -38,6 +38,9 @@
     if (global.GrammarProgress && global.GrammarProgress.recordDailyActivity) {
       global.GrammarProgress.recordDailyActivity('games', 1);
     }
+    if (global.GrammarProgress && global.GrammarProgress.addXp && score > 0) {
+      global.GrammarProgress.addXp(Math.min(12, Math.max(2, Math.round(score / 2))));
+    }
     if (streak && streak >= 10 && global.GrammarUtils) {
       global.GrammarUtils.toast('🏆 10-Streak Mastery! / लगातार 10 सही उत्तर!', 'success');
     }
@@ -45,7 +48,9 @@
 
   function renderArcadeGame(arena, gameId, ctx) {
     const U = global.GrammarUtils;
-    const vault = (global.GrammarData && global.GrammarData.vocabVault) || { words: [], verbs: [], synonyms: [] };
+    const vault = (global.GrammarData && typeof global.GrammarData.ensureFullVocabVault === 'function')
+      ? global.GrammarData.ensureFullVocabVault()
+      : ((global.GrammarData && global.GrammarData.vocabVault) || { words: [], verbs: [], synonyms: [] });
     const diff = (ctx && ctx.difficulty) || 'all';
     const maxRounds = (ctx && ctx.mode === 'round10') ? 10 : 0;
 
@@ -54,7 +59,7 @@
       let hmSrc = 'all';
       const srcRow = U.el('div', { style: 'display:flex; flex-wrap:wrap; gap:6px; margin:8px 0;' });
       [
-        ['all', 'All Words (48k+)'],
+        ['all', 'All Words (108k+)'],
         ['oxford', '📕 Oxford 3000'],
         ['newspaper', '📰 10-Yr Newspaper'],
         ['verbs', '⚡ Verbs V1']

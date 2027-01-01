@@ -389,7 +389,7 @@
       { keys: 'sepia paper warm book theme', tag: 'Action', title: '📜 Switch Theme: Sepia Paper', sub: 'Warm eye-comfort book paper mode', run: () => global.GrammarSettings && global.GrammarSettings.updateSetting('theme', 'sepia') },
       { keys: 'eyecare eye care sound music play stop audio ध्यान ध्वनि', tag: 'Action', title: '🕯️ Eye-Care: Play / Stop Focus Sound', sub: 'Toggle ambient focus audio instantly', run: () => global.GrammarEyeCare && global.GrammarEyeCare.toggleAmbientSound && global.GrammarEyeCare.toggleAmbientSound() },
       { keys: 'focus timer pomodoro 25 min study टाइमर', tag: 'Action', title: '⏱️ Start 25-Min Focus Timer', sub: 'Launch Pomodoro study timer with bell', run: () => global.GrammarEyeCare && global.GrammarEyeCare.startFocusTimer && global.GrammarEyeCare.startFocusTimer(25) },
-      { keys: 'tinder swipe card vocab flashcard स्वाइप', tag: 'Jump', title: '🃏 Open Tinder-Style Card Swipe', sub: 'Swipe verbs, vocab, tenses & NCERT cards', hash: '#/vocab?tab=swipe' },
+      { keys: 'swipe card vocab flashcard स्वाइप', tag: 'Jump', title: '🃏 Open Swipeable Card Deck', sub: 'Swipe verbs, vocab, tenses & NCERT cards', hash: '#/vocab?tab=swipe' },
       { keys: 'tenses 12 kaal काल', tag: 'Jump', title: '🔁 Open All 12 Tenses (7,404+)', sub: 'Explore tenses with audio & filters', hash: '#/tenses' },
       { keys: 'comprehension unseen passage reading mcq गद्यांश', tag: 'Jump', title: '🧠 Open Comprehension & Listening Lab', sub: 'Unseen passages with audio & 5 MCQs', hash: '#/lab?tab=comprehension' },
       { keys: 'phonics trace handwriting canvas a-z alphabet कर्सिव', tag: 'Jump', title: '✍️ Open Phonics & Letter-Trace Board', sub: 'A–Z tracing canvas + 44 phonics sounds', hash: '#/lab?tab=phonics' },
@@ -403,10 +403,11 @@
       { keys: 'voice recorder record audio pronunciation आवाज़ रिकॉर्ड', tag: 'Jump', title: '🎙️ Open Self-Voice Recorder Lab', sub: 'Record & compare your voice vs Model Audio', hash: '#/lab?tab=recorder' },
       { keys: 'exam countdown timetable schedule परीक्षा टाइमटेबल', tag: 'Jump', title: '📅 Open Exam Countdown & Timetable', sub: 'Auto daily study plan & missed-day reschedule', hash: '#/lab?tab=timetable' },
       { keys: 'essay letter notice resume writer निबंध पत्र रिज़्यूमे', tag: 'Jump', title: '✍️ Open Essay / Letter / Resume Builder', sub: 'Guided templates + live Word Count & CEFR', hash: '#/lab?tab=writer' },
+      { keys: 'writing layout blueprint structure cv speech article report debate diary message poster invitation पत्र भाषण नोटिस लेख', tag: 'Jump', title: '📐 Open 18 Writing Layouts & Blueprints', sub: 'Box-by-box Letter, CV/Resume, Notice, Speech, Article & more', hash: '#/lab?tab=writing-blueprints' },
       { keys: 'challenge score card league friend png चैलेंज', tag: 'Jump', title: '🏅 Open Friend Challenge Card PNG', sub: 'Export PNG score card & GSCHAL1 compare code', hash: '#/lab?tab=challenge' },
-      { keys: 'anki csv export flashcards bookmarks डाउनलोड', tag: 'Action', title: '📤 Export Bookmarks to Anki / CSV', sub: 'Download saved words, verbs & notes as .csv', run: () => global.GrammarProToolsV28 && global.GrammarProToolsV28.exportBookmarksCsv && global.GrammarProToolsV28.exportBookmarksCsv() },
+      { keys: 'srs csv export flashcards bookmarks डाउनलोड', tag: 'Action', title: '📤 Export Bookmarks to Flashcard CSV', sub: 'Download saved words, verbs & notes as .csv', run: () => global.GrammarProToolsV28 && global.GrammarProToolsV28.exportBookmarksCsv && global.GrammarProToolsV28.exportBookmarksCsv() },
       { keys: 'keyboard shortcuts help keybindings शॉर्टकट', tag: 'Action', title: '⌨️ Show Keyboard Shortcuts (Shift + ?)', sub: 'Open quick laptop shortcut cheat-sheet', run: () => openShortcutsModal() },
-      { keys: 'games arcade quiz खेल', tag: 'Jump', title: '🎮 Open All 32 Grammar Games', sub: 'Crossword, Word Ladder, Spin Wheel & more', hash: '#/games' }
+      { keys: 'wordpath quest levels hearts games arcade quiz खेल', tag: 'Jump', title: '🎮 Open All 33 Grammar Games', sub: 'WordPath Quest, Crossword, Word Ladder & more', hash: '#/games' }
     ];
 
     function collectInstantHits(rawQ) {
